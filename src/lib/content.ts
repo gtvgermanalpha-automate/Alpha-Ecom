@@ -110,7 +110,7 @@ export const mainNav: NavItem[] = [
         })),
       },
       {
-        heading: "Search & AI Visibility",
+        heading: "Organic Growth",
         items: marketplaces.slice(PLATFORM_COUNT).map((m) => ({
           label: m.name,
           href: `/services#${m.slug}`,
