@@ -90,6 +90,9 @@ export type NavChild = { label: string; href: string; description?: string; logo
 export type NavColumn = { heading?: string; items: NavChild[] };
 export type NavItem = { label: string; href: string; columns?: NavColumn[] };
 
+/** How many entries at the start of the Marketplaces list are selling platforms. */
+const PLATFORM_COUNT = 6;
+
 export const mainNav: NavItem[] = [
   { label: "Home", href: "/" },
   {
@@ -97,8 +100,9 @@ export const mainNav: NavItem[] = [
     href: "/services",
     columns: [
       {
-        heading: "Marketplace management",
-        items: marketplaces.slice(0, 3).map((m) => ({
+        // The six marketplace platforms come first in the CMS list; later entries are other services.
+        heading: "Platforms",
+        items: marketplaces.slice(0, PLATFORM_COUNT).map((m) => ({
           label: m.name,
           href: `/services#${m.slug}`,
           description: m.blurb,
@@ -106,8 +110,8 @@ export const mainNav: NavItem[] = [
         })),
       },
       {
-        heading: "More channels",
-        items: marketplaces.slice(3).map((m) => ({
+        heading: "Search & AI Visibility",
+        items: marketplaces.slice(PLATFORM_COUNT).map((m) => ({
           label: m.name,
           href: `/services#${m.slug}`,
           description: m.blurb,
