@@ -1573,5 +1573,299 @@
     ],
     "ctaTitle": "",
     "ctaDescription": ""
+  },
+  {
+    "slug": "aeo-and-geo-services",
+    "name": "AEO & GEO Services",
+    "logo": "/images/service-aeo-geo.svg",
+    "blurb": "Get your brand cited and recommended in ChatGPT, Gemini, Perplexity and Google AI Overviews, with AEO and GEO services built on solid SEO.",
+    "description": "We combine answer engine optimization (AEO) and generative engine optimization (GEO) with solid SEO, so people find you in classic search results and in AI-written answers.",
+    "features": [
+      "AI search visibility analysis",
+      "Answer-focused content",
+      "Structured data and schema",
+      "Brand mentions and citations"
+    ],
+    "accent": "#4A5FC1",
+    "seoTitle": "AEO and GEO Services for AI Search",
+    "seoDescription": "Alpha Digital Solutions offers AEO and GEO services to get your brand cited in ChatGPT, Gemini, Perplexity and AI Overviews. Book a free consultation.",
+    "heroTitle": "AEO & GEO Services: Get Your Brand Recommended in AI Search",
+    "headingSize": "",
+    "textSize": "",
+    "overviewTitle": "Be the brand AI tools recommend",
+    "intro": [
+      "Your customers are asking ChatGPT, Perplexity, Gemini and Google AI Overviews who to buy from, and those tools answer with a short list of names. Our AEO and GEO services are built to get your brand onto that list.",
+      "At Alpha Digital Solutions, we combine answer engine optimization (AEO) and generative engine optimization (GEO) with solid SEO, so people find you in classic search results and in AI-written answers.",
+      "Not sure where your brand stands? Book a free consultation and we'll go through it with you."
+    ],
+    "ctaLabel": "Book a Free Consultation",
+    "sections": [
+      {
+        "style": "Text",
+        "eyebrow": "Why it matters",
+        "title": "Why AI Search Visibility Matters for Your Business",
+        "intro": "More buyers now skip scrolling through pages of blue links. Instead, they open an AI tool and ask direct questions like \"which agency handles Shopify migrations\" or \"what is the best accounting software for startups.\"\nWhen an AI platform answers those questions, it typically names only a handful of brands.\nIf your business is not part of that answer, potential customers may never know you exist, even if your website ranks well on Google.\nShowing up in AI responses can build instant trust because the platform itself is recommending your brand to the user.",
+        "items": [],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "List",
+        "eyebrow": "The basics",
+        "title": "What are AEO and GEO?",
+        "intro": "Both terms, AEO and GEO, sound technical, but the ideas are simple. Both work alongside traditional SEO to support your overall online visibility.",
+        "items": [
+          {
+            "title": "Answer Engine Optimization (AEO)",
+            "text": "Makes your website content easier for answer engines to understand and use when responding to specific questions.",
+            "icon": "search"
+          },
+          {
+            "title": "Generative Engine Optimization (GEO)",
+            "text": "Focuses on improving your brand's visibility and presence in AI-generated responses across platforms like ChatGPT, Gemini, and Perplexity.",
+            "icon": "zap"
+          }
+        ],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "The two work as a pair. AEO makes your content easy to quote. GEO makes your brand worth quoting. That is why we offer AEO and GEO services together instead of selling them as separate projects.",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Cards",
+        "eyebrow": "What we do",
+        "title": "Our Comprehensive AEO & GEO Optimization Services",
+        "intro": "Our AEO optimization services cover the technical, content and brand sides of AI search. Here is what we actually do.",
+        "items": [
+          {
+            "title": "AI Search Visibility Analysis",
+            "text": "We test how AI tools describe your brand today. We run real buyer questions across ChatGPT, Perplexity, Gemini and Google AI Overviews and record who gets cited and where you are missing.",
+            "icon": "search"
+          },
+          {
+            "title": "Answer-Focused Content Optimization",
+            "text": "We rework key pages so each one answers a real question near the top, then backs it up with detail. Clear headings and short direct answers make a page easier to quote.",
+            "icon": "pencil-ruler"
+          },
+          {
+            "title": "Structured Data and Schema Markup",
+            "text": "We add schema such as Organization, Product, Service, FAQ and Review markup where it fits. This gives search engines and AI tools clean facts about who you are and what you sell.",
+            "icon": "layers"
+          },
+          {
+            "title": "Entity and Brand Authority Building",
+            "text": "AI tools lean on what the wider web says about you. We make sure your brand name, services, locations and details are consistent across your site, profiles and listings.",
+            "icon": "award"
+          },
+          {
+            "title": "Citation and Brand Mention Building",
+            "text": "We help you earn mentions on the sources AI tools tend to trust in your space, such as industry sites, review platforms, directories and relevant publications.",
+            "icon": "megaphone"
+          },
+          {
+            "title": "AI Search Tracking and Reporting",
+            "text": "We track the prompts that matter to your business, along with mentions, citations, snippet wins and traffic from AI platforms, then report what moved and why.",
+            "icon": "bar-chart"
+          }
+        ],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Table",
+        "eyebrow": "Compare",
+        "title": "AEO vs GEO vs SEO: How They Work Together",
+        "intro": "AEO, SEO, and GEO are not rivals. They answer different questions, and the strongest results come when they run side by side. That is the idea behind our AEO and SEO services: one plan, three layers.\nHere is how the three approaches complement each other:",
+        "items": [],
+        "tableColumns": [
+          "Feature",
+          "Traditional SEO",
+          "Answer Engine Optimization (AEO)",
+          "Generative Engine Optimization (GEO)"
+        ],
+        "tableRows": [
+          {
+            "label": "Main goal",
+            "cells": [
+              "Rank higher in search results to earn website clicks",
+              "Become the direct, factual answer in quick-answer boxes",
+              "Get your brand recommended in AI conversations"
+            ]
+          },
+          {
+            "label": "Where you show up",
+            "cells": [
+              "Google and Bing organic search listings",
+              "Featured snippets, voice search, Google AI Overviews",
+              "ChatGPT, Perplexity, Gemini, Claude, Microsoft Copilot"
+            ]
+          },
+          {
+            "label": "How people search",
+            "cells": [
+              "Typing keywords to browse websites and compare options",
+              "Asking direct questions like \"how much does X cost\"",
+              "Asking for advice like \"best company for X\""
+            ]
+          },
+          {
+            "label": "What we work on",
+            "cells": [
+              "Technical health, content, links",
+              "Question-led content, schema, snippets",
+              "Brand mentions, citations, entity signals"
+            ]
+          },
+          {
+            "label": "How we measure it",
+            "cells": [
+              "Rankings, clicks, conversions",
+              "Snippet and AI Overview appearances",
+              "Mentions, citations, AI referral traffic"
+            ]
+          }
+        ],
+        "outro": "We treat SEO as the foundation, AEO as the answer layer and GEO as the recommendation layer.\nWant the full breakdown?",
+        "ctaLabel": "Book a Free Consultation Now",
+        "ctaHref": "/contact"
+      },
+      {
+        "style": "Cards",
+        "eyebrow": "Industries",
+        "title": "AEO and GEO Services for Businesses Across Different Industries",
+        "intro": "AI search is changing how customers discover businesses in almost every sector. We adapt our strategies to match how buyers research in your specific market:",
+        "items": [
+          {
+            "title": "eCommerce and Retail",
+            "text": "Online shoppers increasingly ask AI tools for product recommendations, gift ideas, and brand comparisons. We help stores structure product data so AI assistants can read and understand their catalog.",
+            "icon": "shopping-cart"
+          },
+          {
+            "title": "Professional Services",
+            "text": "Law firms, consultants, and agencies win clients through trust. We position your expertise so AI tools cite your firm when buyers ask for reliable local or national providers.",
+            "icon": "handshake"
+          },
+          {
+            "title": "Healthcare",
+            "text": "Patients look for clear, accurate explanations of treatments and clinics. We structure medical and wellness content clearly while respecting strict accuracy standards.",
+            "icon": "heart-pulse"
+          },
+          {
+            "title": "Finance and Accounting",
+            "text": "Financial buyers research carefully before choosing an advisor or software. We strengthen your brand authority signals so AI platforms recognize your credentials.",
+            "icon": "dollar-sign"
+          },
+          {
+            "title": "Technology and SaaS",
+            "text": "Software buyers regularly ask ChatGPT and Perplexity to compare tools and features. We optimize your comparison pages and documentation to capture those high-intent prompts.",
+            "icon": "zap"
+          },
+          {
+            "title": "B2B Businesses",
+            "text": "Decision-makers use AI to shortlist vendors before ever speaking to a sales rep. We help ensure your company makes that shortlist.",
+            "icon": "building-2"
+          }
+        ],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "List",
+        "eyebrow": "Why Alpha",
+        "title": "Why Choose Alpha Digital Solutions for AEO and GEO Services?",
+        "intro": "If you are comparing the best AEO GEO services on the market, ask every agency three things: how they test AI visibility, how they report it and what they do about SEO. Here is where we stand.",
+        "items": [
+          {
+            "title": "A Plan Built Around Your Goals",
+            "text": "We do not hand every client the same checklist. Your audience and your sales goals shape the work.",
+            "icon": "target"
+          },
+          {
+            "title": "SEO and AI Search Under One Roof",
+            "text": "Our team already delivers SEO, eCommerce and website services, so your AEO and GEO work connects to the rest of your marketing.",
+            "icon": "layers"
+          },
+          {
+            "title": "Audience-Focused Content",
+            "text": "We write clear, factual content built for real human readers first, which is exactly what modern AI models look for when choosing sources to cite.",
+            "icon": "users-round"
+          },
+          {
+            "title": "Transparent Reporting",
+            "text": "You receive clear updates showing what work was completed, how your citations are growing, and what steps come next.",
+            "icon": "bar-chart"
+          }
+        ],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Steps",
+        "eyebrow": "How it works",
+        "title": "Our AEO and GEO Services Process",
+        "intro": "We keep our workflow straightforward so you know what is happening at every stage:",
+        "items": [
+          {
+            "title": "Free Consultation",
+            "text": "We start with a conversation about your business model, target audience, and current marketing goals to see where AI search fits best."
+          },
+          {
+            "title": "Website and AI Visibility Audit",
+            "text": "We review your technical setup, schema markup, and existing content while testing how major AI platforms currently describe your brand."
+          },
+          {
+            "title": "Strategy and Implementation",
+            "text": "Our team builds a tailored roadmap, updates your on-page content, adds structured data, and strengthens your off-site brand citations."
+          },
+          {
+            "title": "Monitor and Improve",
+            "text": "AI models update constantly. We track your brand mentions over time and refine your content to capture new buyer questions as they emerge."
+          }
+        ],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "Book a Free Consultation",
+        "ctaHref": "/contact"
+      }
+    ],
+    "faqTitle": "Frequently Asked Questions About AEO & GEO Services",
+    "faqs": [
+      {
+        "question": "What is the difference between SEO, AEO and GEO?",
+        "answer": "SEO helps your pages rank in search results. AEO helps your content get picked as a direct answer in snippets, voice search and AI Overviews. GEO helps your brand get mentioned and recommended inside AI tools like ChatGPT and Perplexity. They overlap, and we plan them together."
+      },
+      {
+        "question": "How long does it take to see results from AEO and GEO?",
+        "answer": "Some on-page changes, such as answer-focused content and schema, can show up in search within weeks. Building brand mentions and trust signals takes longer, often several months. Timing depends on your market and how competitive your topic is."
+      },
+      {
+        "question": "Do I still need SEO with AEO and GEO?",
+        "answer": "Yes. Traditional SEO remains an important foundation for website visibility and supports your wider AI search strategy."
+      },
+      {
+        "question": "Can a small business benefit from AEO and GEO?",
+        "answer": "Yes. Smaller brands often win by being specific and helpful on narrow topics. At Alpha Digital Solutions, we offer affordable AEO services for small businesses designed to help smaller brands compete effectively in their market."
+      },
+      {
+        "question": "Can you guarantee my brand will appear in ChatGPT or other AI tools?",
+        "answer": "No one honestly can. AI tools decide what to show, and their answers change. What we can do is remove the barriers, strengthen the signals AI tools rely on and track progress openly."
+      }
+    ],
+    "ctaTitle": "Ready to Improve Your Brand's AI Search Visibility?",
+    "ctaDescription": "People are already asking AI tools who to trust in your market. Let Alpha Digital Solutions help your business become part of the answer."
   }
 ]

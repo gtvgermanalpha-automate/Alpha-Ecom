@@ -62,12 +62,19 @@ export type Marketplace = {
 
 export type ServiceItem = { title: string; text?: string; icon?: string };
 export type ServiceSection = {
-  /** "Cards" = grid of cards, "List" = heading beside a list, "Steps" = numbered process. */
+  /**
+   * "Cards" = grid of cards, "List" = heading beside a list, "Steps" = numbered process,
+   * "Table" = comparison table, "Text" = heading with plain paragraphs.
+   */
   style?: string;
   eyebrow?: string;
   title: string;
   intro?: string;
   items?: ServiceItem[];
+  /** Table layout: column headings (the first one sits above the row labels). */
+  tableColumns?: string[];
+  /** Table layout: one entry per row; `cells` line up with the columns after the first. */
+  tableRows?: { label: string; cells?: string[] }[];
   outro?: string;
   ctaLabel?: string;
   ctaHref?: string;

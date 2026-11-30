@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160" width="320" height="160" role="img" aria-label="AEO and GEO services">
+  <!-- chat bubble with an AI sparkle -->
+  <path d="M30 34h88a14 14 0 0 1 14 14v52a14 14 0 0 1-14 14H76l-26 22v-22H30a14 14 0 0 1-14-14V48a14 14 0 0 1 14-14z" fill="#eef1fc" stroke="#111144" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M74 50l7 17 17 7-17 7-7 17-7-17-17-7 17-7z" fill="#f98513"/>
+  <path d="M108 50l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#4a5fc1"/>
+  <!-- wordmark -->
+  <text x="150" y="80" font-family="Arial, Helvetica, sans-serif" font-size="46" font-weight="800" fill="#111144">AEO</text>
+  <text x="150" y="124" font-family="Arial, Helvetica, sans-serif" font-size="46" font-weight="800" fill="#f98513">&amp; GEO</text>
+</svg>

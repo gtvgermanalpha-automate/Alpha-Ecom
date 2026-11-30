@@ -19,6 +19,12 @@ const nextConfig: NextConfig = {
         destination: "https://www.alphadigitalsol.com/:path*",
         permanent: true,
       },
+      {
+        // Short address for the AEO & GEO page; the page itself lives with the other services.
+        source: "/aeo-and-geo-services",
+        destination: "/services/aeo-and-geo-services",
+        permanent: true,
+      },
     ];
   },
   async headers() {

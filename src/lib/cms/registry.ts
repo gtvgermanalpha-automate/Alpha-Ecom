@@ -144,7 +144,7 @@ const socialFields: FieldSpec[] = [
 ];
 
 const TEXT_SIZES = ["Small", "Medium", "Large"] as const;
-const SECTION_STYLES = ["Cards", "List", "Steps"] as const;
+const SECTION_STYLES = ["Cards", "List", "Steps", "Table", "Text"] as const;
 const sizeFields: FieldSpec[] = [
   {
     key: "headingSize",
@@ -815,7 +815,7 @@ const defs: Omit<Collection, "validate">[] = [
           title: "Service page: content sections",
           steps: [
             "Add one entry per section. They appear on the page in the same order.",
-            "Pick a layout for each: Cards (grid), List (heading on the left, points on the right) or Steps (numbered).",
+            "Pick a layout for each: Cards (grid), List (heading on the left, points on the right), Steps (numbered), Table (comparison table) or Text (paragraphs only).",
             "Each point gets an icon. Leave it on Default to pick one from the point title, or choose one.",
             "Fill in Button text to show an orange button in that section.",
           ],
@@ -827,7 +827,7 @@ const defs: Omit<Collection, "validate">[] = [
           {
             key: "style",
             label:
-              "Layout: Cards (grid), List (heading beside a list) or Steps (numbered)",
+              "Layout: Cards (grid), List (heading beside a list), Steps (numbered), Table (comparison table) or Text (paragraphs only)",
             type: "string",
             enum: SECTION_STYLES,
           },
@@ -846,9 +846,9 @@ const defs: Omit<Collection, "validate">[] = [
           },
           {
             key: "intro",
-            label: "Intro paragraph (optional)",
+            label: "Intro text (optional). In the Table and Text layouts, each new line is a paragraph",
             type: "text",
-            max: 800,
+            max: 2000,
           },
           {
             key: "items",
@@ -870,6 +870,22 @@ const defs: Omit<Collection, "validate">[] = [
                 type: "string",
                 enum: SERVICE_ICONS,
               },
+            ],
+          },
+          {
+            key: "tableColumns",
+            label: "Table layout only: column headings (the first is above the row names)",
+            type: "string[]",
+            max: 80,
+          },
+          {
+            key: "tableRows",
+            label: "Table layout only: rows",
+            type: "object[]",
+            itemLabel: "Row",
+            fields: [
+              { key: "label", label: "Row name (first column)", type: "string", required: true, max: 80 },
+              { key: "cells", label: "Values, one per remaining column, in order", type: "string[]", max: 300 },
             ],
           },
           {

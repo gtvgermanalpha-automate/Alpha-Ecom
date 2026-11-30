@@ -39,9 +39,15 @@ function SectionFooter({ section }: { section: ServiceSection }) {
   if (!section.outro?.trim() && !section.ctaLabel?.trim()) return null;
   return (
     <Reveal className="mx-auto mt-12 flex max-w-3xl flex-col items-center gap-6 text-center">
-      {section.outro?.trim() ? (
-        <p className="text-lg leading-relaxed text-muted-foreground">{section.outro}</p>
-      ) : null}
+      {(section.outro ?? "")
+        .split(/\r?\n/)
+        .map((p) => p.trim())
+        .filter(Boolean)
+        .map((p) => (
+          <p key={p} className="text-lg leading-relaxed text-muted-foreground">
+            {p}
+          </p>
+        ))}
       <SectionButton label={section.ctaLabel} href={section.ctaHref} />
     </Reveal>
   );
@@ -160,11 +166,114 @@ function StepsSection({ section, tone }: { section: ServiceSection; tone: Tone }
   );
 }
 
+/** Paragraphs from a text field: each non-empty line is one paragraph. */
+function paragraphs(text?: string): string[] {
+  return (text ?? "")
+    .split(/\r?\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+}
+
+/** Heading with plain paragraphs (no cards). */
+function TextSection({ section, tone }: { section: ServiceSection; tone: Tone }) {
+  return (
+    <Section tone={tone}>
+      <SectionHeading eyebrow={section.eyebrow || undefined} title={section.title} className="mb-8" />
+      <Reveal className="mx-auto max-w-3xl space-y-5 text-center">
+        {paragraphs(section.intro).map((p) => (
+          <p key={p} className="text-lg leading-relaxed text-muted-foreground">
+            {p}
+          </p>
+        ))}
+      </Reveal>
+      <SectionFooter section={section} />
+    </Section>
+  );
+}
+
+/**
+ * Comparison table. It is one real <table> (so search engines read it as a table);
+ * below the `md` breakpoint each row turns into a stacked card, with the column
+ * name shown above each value through `data-label`.
+ */
+function TableSection({ section, tone }: { section: ServiceSection; tone: Tone }) {
+  const columns = (section.tableColumns ?? []).filter((c) => c.trim());
+  const rows = (section.tableRows ?? []).filter((r) => r.label?.trim());
+  const valueColumns = columns.slice(1);
+  const intro = paragraphs(section.intro);
+
+  return (
+    <Section tone={tone}>
+      <SectionHeading eyebrow={section.eyebrow || undefined} title={section.title} className="mb-8" />
+      {intro.length ? (
+        <Reveal className="mx-auto mb-10 max-w-3xl space-y-4 text-center">
+          {intro.map((p) => (
+            <p key={p} className="text-lg leading-relaxed text-muted-foreground">
+              {p}
+            </p>
+          ))}
+        </Reveal>
+      ) : null}
+
+      {columns.length > 1 && rows.length ? (
+        <Reveal direction="up">
+          <div className="overflow-hidden rounded-2xl border border-border bg-white shadow-soft">
+            <table className="w-full border-collapse text-left">
+              <caption className="sr-only">{section.title}</caption>
+              <thead className="max-md:sr-only">
+                <tr className="bg-aster-100">
+                  {columns.map((col, i) => (
+                    <th
+                      key={col}
+                      scope="col"
+                      className={cn("px-6 py-4 text-sm font-bold text-aster-700", i === 0 && "w-[18%]")}
+                    >
+                      {col}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((row) => (
+                  <tr
+                    key={row.label}
+                    className="border-t border-border even:bg-aster-50 max-md:block max-md:px-5 max-md:py-5 max-md:first:border-t-0"
+                  >
+                    <th
+                      scope="row"
+                      className="px-6 py-4 align-top font-bold text-navy max-md:block max-md:px-0 max-md:pb-3 max-md:pt-0 max-md:text-lg"
+                    >
+                      {row.label}
+                    </th>
+                    {valueColumns.map((col, i) => (
+                      <td
+                        key={col}
+                        data-label={col}
+                        className="px-6 py-4 align-top leading-relaxed text-muted-foreground max-md:block max-md:px-0 max-md:py-2 max-md:before:mb-0.5 max-md:before:block max-md:before:text-xs max-md:before:font-bold max-md:before:uppercase max-md:before:tracking-wide max-md:before:text-aster-700 max-md:before:content-[attr(data-label)]"
+                      >
+                        {row.cells?.[i] ?? ""}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Reveal>
+      ) : null}
+
+      <SectionFooter section={section} />
+    </Section>
+  );
+}
+
 /** One CMS-defined content section of a service page, in the layout the editor picked. */
 export function ServiceContentSection({ section, tone }: { section: ServiceSection; tone: Tone }) {
   const style = (section.style || "Cards").toLowerCase();
   if (style === "list") return <ListSection section={section} tone={tone} />;
   if (style === "steps") return <StepsSection section={section} tone={tone} />;
+  if (style === "table") return <TableSection section={section} tone={tone} />;
+  if (style === "text") return <TextSection section={section} tone={tone} />;
   return <CardsSection section={section} tone={tone} />;
 }
 
