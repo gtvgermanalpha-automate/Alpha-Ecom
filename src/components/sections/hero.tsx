@@ -15,7 +15,7 @@ import {
 import { ArrowRight, PlayCircle, Star } from "lucide-react";
 import * as React from "react";
 
-import { hero, marketplaces } from "@/lib/content";
+import { hero, marketplaces, platforms } from "@/lib/content";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/shared/container";
 import { Magnetic } from "@/components/shared/magnetic";
@@ -38,8 +38,8 @@ const floats = [
 export function Hero() {
   const [idx, setIdx] = React.useState(0);
   // Rotate the marketplace name in the headline, each in its own brand colour.
-  // Only the first six (the marketplaces): the headline reads "...Your <name> Store".
-  const rotators = marketplaces.slice(0, floats.length).map((m) => ({ label: m.name, color: m.accent, slug: m.slug }));
+  // Only the selling platforms: the headline reads "...Your <name> Store".
+  const rotators = (platforms.length ? platforms : marketplaces).slice(0, floats.length).map((m) => ({ label: m.name, color: m.accent, slug: m.slug }));
   const reduce = useReducedMotion();
 
   const sectionRef = React.useRef<HTMLElement>(null);
@@ -101,7 +101,7 @@ export function Hero() {
       {/* Floating marketplace logos (desktop) */}
       <div className="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden>
         {/* Only as many floating logos as there are positions; extra services still show everywhere else. */}
-        {marketplaces.slice(0, floats.length).map((m, i) => (
+        {(platforms.length ? platforms : marketplaces).slice(0, floats.length).map((m, i) => (
           <FloatingTile key={m.slug} logo={m.logo} cfg={floats[i]} index={i} smx={smx} smy={smy} reduce={!!reduce} />
         ))}
       </div>

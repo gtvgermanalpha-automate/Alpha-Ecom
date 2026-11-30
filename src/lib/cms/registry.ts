@@ -144,6 +144,8 @@ const socialFields: FieldSpec[] = [
 ];
 
 const TEXT_SIZES = ["Small", "Medium", "Large"] as const;
+// "Right" first: it is what a newly created service starts with.
+const MENU_COLUMNS = ["Right", "Left", "Hidden"] as const;
 const SECTION_STYLES = ["Cards", "List", "Steps", "Table", "Text"] as const;
 const sizeFields: FieldSpec[] = [
   {
@@ -299,6 +301,16 @@ const defs: Omit<Collection, "validate">[] = [
     file: "src/content/sections.json",
     mode: "object",
     fields: [
+      {
+        key: "servicesMenu",
+        label: "Services menu (top navigation): column headings",
+        type: "object",
+        required: true,
+        fields: [
+          { key: "leftHeading", label: "Left column heading", type: "string", required: true, max: 40 },
+          { key: "rightHeading", label: "Right column heading", type: "string", required: true, max: 40 },
+        ],
+      },
       {
         key: "marqueeLine",
         label: "Line above the marketplace logos",
@@ -737,6 +749,13 @@ const defs: Omit<Collection, "validate">[] = [
       { key: "description", type: "text", required: true },
       { key: "features", type: "string[]", required: true },
       { key: "accent", type: "string", format: "hex", required: true },
+      {
+        key: "menuColumn",
+        label:
+          "Services menu column: Left (platforms), Right (other services) or Hidden (not in the menu). Default = Right. The column headings are edited under Section headings",
+        type: "string",
+        enum: MENU_COLUMNS,
+      },
       ...withGuide(seoOverrideFields, {
         diagram: "seo",
         title: "Google search result for this service page",

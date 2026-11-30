@@ -2,6 +2,7 @@
   {
     "slug": "amazon",
     "name": "Amazon",
+    "menuColumn": "Left",
     "logo": "/amazon-logo-amazon-icon-transparent-free-png.webp",
     "blurb": "One dedicated team for your listings, ads, stock and account health.",
     "description": "From a brand-new Seller Central account to a fully optimized catalog, we run your Amazon channel end to end — listings, A+ content, Brand Registry, PPC and account health.",
@@ -203,6 +204,7 @@
   {
     "slug": "ebay",
     "name": "eBay",
+    "menuColumn": "Left",
     "logo": "/Ebay.png",
     "blurb": "Full eBay store setup, listing optimization and Promoted Listings.",
     "description": "We build and manage high-performing eBay stores — bulk listing, SEO-rich titles, Promoted Listings campaigns and best-match optimization that keeps you top of search.",
@@ -379,6 +381,7 @@
   {
     "slug": "etsy",
     "name": "Etsy",
+    "menuColumn": "Left",
     "logo": "/Etsy-circular.png",
     "blurb": "Etsy shop creation, SEO and ads for handmade & creative brands.",
     "description": "We help makers and creative brands stand out on Etsy with keyword-rich listings, branded shop design, Etsy Ads management and a strategy tuned to the Etsy algorithm.",
@@ -580,6 +583,7 @@
   {
     "slug": "onbuy",
     "name": "OnBuy",
+    "menuColumn": "Left",
     "logo": "/OnBuy.png",
     "blurb": "Get selling fast on the UK's fastest-growing marketplace.",
     "description": "OnBuy is one of the fastest-growing marketplaces in the UK. We handle onboarding, catalog integration, pricing strategy and Boost ads so you capture demand early.",
@@ -775,6 +779,7 @@
   {
     "slug": "tiktok-shop",
     "name": "TikTok Shop",
+    "menuColumn": "Left",
     "logo": "/TikTok.png",
     "blurb": "Set up TikTok Shop and turn short-form content into sales.",
     "description": "We launch your TikTok Shop, connect product catalogs, set up affiliate and live-shopping, and pair it with creator partnerships that turn views into checkout.",
@@ -976,6 +981,7 @@
   {
     "slug": "shopify",
     "name": "Shopify",
+    "menuColumn": "Left",
     "logo": "/Shopify.png",
     "blurb": "One team to build, manage and maintain your Shopify store.",
     "description": "Your own branded home base — we design and build fast, conversion-focused Shopify stores, integrate apps and payments, and connect every marketplace back to one dashboard.",
@@ -1174,6 +1180,7 @@
   {
     "slug": "seo-services-for-ecommerce",
     "name": "SEO Services For Ecommerce",
+    "menuColumn": "Right",
     "logo": "/images/service-seo.svg",
     "blurb": "Our SEO services for ecommerce help more customers find your products through search.\n",
     "description": "From technical audits to product page optimization, we help online stores rank higher, attract ready-to-buy shoppers, and grow organic revenue.",
@@ -1379,6 +1386,7 @@
   {
     "slug": "seo-services-for-shopify",
     "name": "SEO Services for Shopify",
+    "menuColumn": "Right",
     "logo": "/images/service-seo-shopify.svg",
     "blurb": "Our SEO services for Shopify help more customers find your store through Google.",
     "description": "Our SEO services for Shopify help your store rank higher on Google and bring in ready-to-buy shoppers. We fix technical problems, improve your collection and product pages and grow your organic sales.",
@@ -1577,6 +1585,7 @@
   {
     "slug": "aeo-and-geo-services",
     "name": "AEO & GEO Services",
+    "menuColumn": "Right",
     "logo": "/images/service-aeo-geo.svg",
     "blurb": "Get your brand cited and recommended in ChatGPT, Gemini, Perplexity and Google AI Overviews, with AEO and GEO services built on solid SEO.",
     "description": "We combine answer engine optimization (AEO) and generative engine optimization (GEO) with solid SEO, so people find you in classic search results and in AI-written answers.",

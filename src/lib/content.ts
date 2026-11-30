@@ -46,6 +46,8 @@ export type Marketplace = {
   seoTitle?: string;
   seoDescription?: string;
   /* Optional long-form content for the /services/[slug] page (all editable in the CMS). */
+  /** Services menu column: "Left", "Right" or "Hidden". Empty = Right. Left = a selling platform. */
+  menuColumn?: string;
   heroTitle?: string;
   /** "Small" | "Medium" | "Large" — text sizes for the service page body (empty = Medium). */
   headingSize?: string;
@@ -82,6 +84,9 @@ export type ServiceSection = {
 
 export const marketplaces = marketplacesData as Marketplace[];
 
+/** The selling platforms (left menu column). The home headline and floating logos use only these. */
+export const platforms = marketplaces.filter((m) => m.menuColumn === "Left");
+
 /* ------------------------------------------------------------------ */
 /* Navigation                                                          */
 /* ------------------------------------------------------------------ */
@@ -90,35 +95,28 @@ export type NavChild = { label: string; href: string; description?: string; logo
 export type NavColumn = { heading?: string; items: NavChild[] };
 export type NavItem = { label: string; href: string; columns?: NavColumn[] };
 
-/** How many entries at the start of the Marketplaces list are selling platforms. */
-const PLATFORM_COUNT = 6;
+const menuItem = (m: Marketplace): NavChild => ({
+  label: m.name,
+  href: `/services#${m.slug}`,
+  description: m.blurb,
+  logo: m.logo,
+});
 
 export const mainNav: NavItem[] = [
   { label: "Home", href: "/" },
   {
     label: "Services",
     href: "/services",
+    // Each service picks its column in the CMS (Marketplaces > Services menu column).
     columns: [
+      { heading: sectionsData.servicesMenu.leftHeading, items: platforms.map(menuItem) },
       {
-        // The six marketplace platforms come first in the CMS list; later entries are other services.
-        heading: "Platforms",
-        items: marketplaces.slice(0, PLATFORM_COUNT).map((m) => ({
-          label: m.name,
-          href: `/services#${m.slug}`,
-          description: m.blurb,
-          logo: m.logo,
-        })),
+        heading: sectionsData.servicesMenu.rightHeading,
+        items: marketplaces
+          .filter((m) => m.menuColumn !== "Left" && m.menuColumn !== "Hidden")
+          .map(menuItem),
       },
-      {
-        heading: "Organic Growth",
-        items: marketplaces.slice(PLATFORM_COUNT).map((m) => ({
-          label: m.name,
-          href: `/services#${m.slug}`,
-          description: m.blurb,
-          logo: m.logo,
-        })),
-      },
-    ],
+    ].filter((col) => col.items.length > 0),
   },
   {
     label: "What we do",

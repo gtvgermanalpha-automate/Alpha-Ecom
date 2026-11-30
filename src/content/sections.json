@@ -48,5 +48,9 @@
   "cta": {
     "title": "Ready to grow on every marketplace?",
     "description": "Book a free 60-minute consultation. We'll review your products, pick the right channels and show you the fastest path to more sales."
+  },
+  "servicesMenu": {
+    "leftHeading": "Platforms",
+    "rightHeading": "Organic Growth"
   }
 }
