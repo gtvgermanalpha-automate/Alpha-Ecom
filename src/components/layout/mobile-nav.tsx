@@ -81,25 +81,35 @@ export function MobileNav({
                 <AccordionItem key={item.label} value={item.label} className="border-border">
                   <AccordionTrigger className="px-2 text-base">{item.label}</AccordionTrigger>
                   <AccordionContent className="pr-2">
-                    <div className="flex flex-col gap-1">
-                      {item.columns.flatMap((col) => col.items).map((child) => (
-                        <Link
-                          key={child.label}
-                          href={child.href}
-                          onClick={onClose}
-                          className="flex items-center gap-3 rounded-xl px-2 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-aster-50 hover:text-navy"
-                        >
-                          {child.logo ? (
-                            <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-white p-1 ring-1 ring-border">
-                              <Image src={child.logo} alt="" width={32} height={32} className="size-full object-contain" />
-                            </span>
-                          ) : child.icon ? (
-                            <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-aster-100 text-aster-700">
-                              <Icon name={child.icon} className="size-4" />
-                            </span>
+                    {/* Same groups and headings as the desktop menu. */}
+                    <div className="flex flex-col gap-4">
+                      {item.columns.map((col, i) => (
+                        <div key={col.heading ?? i} className="flex flex-col gap-1">
+                          {col.heading ? (
+                            <p className="px-2 pb-1 text-xs font-bold uppercase tracking-[0.14em] text-aster-700">
+                              {col.heading}
+                            </p>
                           ) : null}
-                          {child.label}
-                        </Link>
+                          {col.items.map((child) => (
+                            <Link
+                              key={child.label}
+                              href={child.href}
+                              onClick={onClose}
+                              className="flex items-center gap-3 rounded-xl px-2 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-aster-50 hover:text-navy"
+                            >
+                              {child.logo ? (
+                                <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-white p-1 ring-1 ring-border">
+                                  <Image src={child.logo} alt="" width={32} height={32} className="size-full object-contain" />
+                                </span>
+                              ) : child.icon ? (
+                                <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-aster-100 text-aster-700">
+                                  <Icon name={child.icon} className="size-4" />
+                                </span>
+                              ) : null}
+                              {child.label}
+                            </Link>
+                          ))}
+                        </div>
                       ))}
                     </div>
                   </AccordionContent>
