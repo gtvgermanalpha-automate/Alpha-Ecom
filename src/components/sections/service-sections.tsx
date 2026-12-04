@@ -12,6 +12,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
+import { ComparisonTable } from "@/components/shared/comparison-table";
 import { Reveal } from "@/components/shared/reveal";
 import { Section } from "@/components/shared/section";
 import { SectionHeading } from "@/components/shared/section-heading";
@@ -199,7 +200,6 @@ function TextSection({ section, tone }: { section: ServiceSection; tone: Tone })
 function TableSection({ section, tone }: { section: ServiceSection; tone: Tone }) {
   const columns = (section.tableColumns ?? []).filter((c) => c.trim());
   const rows = (section.tableRows ?? []).filter((r) => r.label?.trim());
-  const valueColumns = columns.slice(1);
   const intro = paragraphs(section.intro);
 
   return (
@@ -217,48 +217,7 @@ function TableSection({ section, tone }: { section: ServiceSection; tone: Tone }
 
       {columns.length > 1 && rows.length ? (
         <Reveal direction="up">
-          <div className="overflow-hidden rounded-2xl border border-border bg-white shadow-soft">
-            <table className="w-full border-collapse text-left">
-              <caption className="sr-only">{section.title}</caption>
-              <thead className="max-md:sr-only">
-                <tr className="bg-aster-100">
-                  {columns.map((col, i) => (
-                    <th
-                      key={col}
-                      scope="col"
-                      className={cn("px-6 py-4 text-sm font-bold text-aster-700", i === 0 && "w-[18%]")}
-                    >
-                      {col}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((row) => (
-                  <tr
-                    key={row.label}
-                    className="border-t border-border even:bg-aster-50 max-md:block max-md:px-5 max-md:py-5 max-md:first:border-t-0"
-                  >
-                    <th
-                      scope="row"
-                      className="px-6 py-4 align-top font-bold text-navy max-md:block max-md:px-0 max-md:pb-3 max-md:pt-0 max-md:text-lg"
-                    >
-                      {row.label}
-                    </th>
-                    {valueColumns.map((col, i) => (
-                      <td
-                        key={col}
-                        data-label={col}
-                        className="px-6 py-4 align-top leading-relaxed text-muted-foreground max-md:block max-md:px-0 max-md:py-2 max-md:before:mb-0.5 max-md:before:block max-md:before:text-xs max-md:before:font-bold max-md:before:uppercase max-md:before:tracking-wide max-md:before:text-aster-700 max-md:before:content-[attr(data-label)]"
-                      >
-                        {row.cells?.[i] ?? ""}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <ComparisonTable caption={section.title} columns={columns} rows={rows} />
         </Reveal>
       ) : null}
 

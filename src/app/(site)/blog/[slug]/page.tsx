@@ -16,6 +16,7 @@ import { CTA } from "@/components/sections/cta";
 import { Button } from "@/components/ui/button";
 import { Sized } from "@/components/shared/sized";
 import { RichInline, parseImageLine } from "@/components/shared/rich-text";
+import { ComparisonTable, isTableLine, parseTableLines } from "@/components/shared/comparison-table";
 
 export function generateStaticParams() {
   return insights.filter((p) => p.slug).map((p) => ({ slug: p.slug as string }));
@@ -44,6 +45,13 @@ function ArticleBody({ blocks }: { blocks: string[] }) {
   const out: React.ReactNode[] = [];
   for (let i = 0; i < blocks.length; ) {
     const block = blocks[i];
+    if (isTableLine(block)) {
+      const lines: string[] = [];
+      while (i < blocks.length && isTableLine(blocks[i])) lines.push(blocks[i++]);
+      const { columns, rows } = parseTableLines(lines);
+      out.push(<ComparisonTable key={out.length} columns={columns} rows={rows} className="mt-8" />);
+      continue;
+    }
     const image = parseImageLine(block);
     if (image) {
       out.push(

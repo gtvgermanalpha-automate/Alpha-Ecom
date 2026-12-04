@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Bold, ImageUp, Italic, Link2, Loader2 } from "lucide-react";
+import { Bold, ImageUp, Italic, Link2, Loader2, Table } from "lucide-react";
 
 import { uploadImage } from "@/components/admin/cms-client";
 
@@ -25,7 +25,15 @@ export function textToBlocks(text: string): string[] {
     .map((line) => (BULLET.test(line) && !line.startsWith("**") ? line.replace(BULLET, "- ") : line));
 }
 
-export const blocksToText = (blocks: string[]) => blocks.join("\n\n");
+const isTableLine = (line: string) => line.trim().startsWith("|");
+
+/** Blocks -> text box content. Rows of one table stay on consecutive lines. */
+export const blocksToText = (blocks: string[]) =>
+  blocks.reduce(
+    (text, block, i) =>
+      i === 0 ? block : text + (isTableLine(block) && isTableLine(blocks[i - 1]) ? "\n" : "\n\n") + block,
+    ""
+  );
 
 /** Google Docs wraps links as google.com/url?q=<real link>; unwrap those. */
 function cleanHref(href: string): string {
@@ -83,7 +91,18 @@ const tidy = (s: string) =>
 function htmlToLines(html: string): string[] {
   const doc = new DOMParser().parseFromString(html, "text/html");
   const lines: string[] = [];
-  doc.body.querySelectorAll("h1, h2, h3, h4, h5, h6, p, li").forEach((el) => {
+  doc.body.querySelectorAll("h1, h2, h3, h4, h5, h6, p, li, table").forEach((el) => {
+    if (el.tagName === "TABLE") {
+      // One line per row: "| cell | cell |". A "|" inside a cell would break the row, so swap it.
+      const rows = Array.from(el.querySelectorAll("tr")).map((tr) =>
+        Array.from(tr.querySelectorAll("th, td")).map((cell) => tidy(inline(cell)).replace(/\|/g, "/"))
+      );
+      const table = rows.filter((cells) => cells.some(Boolean)).map((cells) => `| ${cells.join(" | ")} |`);
+      if (table.length) lines.push(table.join("\n"));
+      return;
+    }
+    // Text inside a table was handled with its table.
+    if (el.closest("table")) return;
     // A paragraph inside a list item is covered by the list item itself.
     if (el.tagName === "P" && el.closest("li")) return;
     if (/^H[1-6]$/.test(el.tagName)) {
@@ -196,6 +215,20 @@ export function LongTextField({
         <button type="button" className={toolBtn} title="Turn the selected text into a link" onClick={addLink}>
           <Link2 className="size-3.5" /> Link
         </button>
+        <button
+          type="button"
+          className={toolBtn}
+          title="Insert a table: the first line is the heading row, each next line is one row"
+          onClick={() =>
+            replaceSelection(
+              () =>
+                "| Feature | Option A | Option B |\n| First row | Value | Value |\n| Second row | Value | Value |",
+              true
+            )
+          }
+        >
+          <Table className="size-3.5" /> Table
+        </button>
         <label className={`${toolBtn} cursor-pointer`}>
           {busy ? <Loader2 className="size-3.5 animate-spin" /> : <ImageUp className="size-3.5" />} Insert image
           <input type="file" accept="image/*" className="sr-only" onChange={onImage} disabled={busy} />
@@ -213,10 +246,10 @@ export function LongTextField({
       />
       {err ? <p className="mt-1 text-xs text-destructive">{err}</p> : null}
       <p className="mt-1.5 text-xs text-muted-foreground">
-        Paste the whole article from Google Docs: headings, bullet points, bold, italics and links are kept.
+        Paste the whole article from Google Docs: headings, bullet points, tables, bold, italics and links are kept.
         Images are not pasted; put the cursor where the image should go and use <b>Insert image</b>. Each
         line is one paragraph. By hand: <b>##</b> heading, <b>-</b> bullet, <b>**bold**</b>, <b>*italic*</b>,{" "}
-        <b>[text](link)</b>. {words} words, {blocks.length} blocks.
+        <b>[text](link)</b>. A table is lines like <b>| Feature | SEO | AEO |</b>: the first line is the heading row. {words} words, {blocks.length} blocks.
       </p>
       {tooLong ? (
         <p className="mt-1 text-xs text-destructive">
