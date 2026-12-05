@@ -14,7 +14,7 @@ import { OperationsVisual } from "@/components/visuals/operations-visual";
  */
 export function Process() {
   return (
-    <Section tone="luster-strong">
+    <Section tone="white">
       <div className="grid gap-x-14 gap-y-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <SectionHeading

@@ -72,7 +72,7 @@ export default function ContactPage() {
       />
 
       {/* Consultation + form */}
-      <section className="bg-aster-50 py-20 lg:py-28">
+      <section className="bg-white py-20 lg:py-28">
         <Container>
           <div className="grid gap-10 lg:grid-cols-5">
             {/* LEFT — consultation card + contact methods */}
@@ -160,7 +160,7 @@ export default function ContactPage() {
       </section>
 
       {/* Offices */}
-      <section className="bg-aster-50 py-20 lg:py-28">
+      <section className="bg-luster-50 py-20 lg:py-28">
         <Container>
           <SectionHeading
             eyebrow={sectionCopy.locations.eyebrow}

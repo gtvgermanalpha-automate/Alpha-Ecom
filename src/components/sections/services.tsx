@@ -18,23 +18,33 @@ export function ServicesGrid({
   heading = true,
   tone = "white",
   allLink = true,
+  compactHeading = false,
 }: {
+  /** Home page: a smaller left-aligned heading, because the big statement sits above the section. */
+  compactHeading?: boolean;
   heading?: boolean;
   /** Show the "All services" button beside the heading (not needed on the Services page itself). */
   allLink?: boolean;
   tone?: "white" | "luster";
 }) {
   return (
-    <Section id="services" tone={tone}>
+    <Section id="services" tone={tone} className={compactHeading ? "scroll-mt-40 !pt-8 !pb-[clamp(3rem,2rem+3vw,5rem)]" : "scroll-mt-28"}>
       {heading ? (
-        <div className="mb-12 flex flex-col gap-6 lg:mb-16 lg:flex-row lg:items-end lg:justify-between">
-          <SectionHeading
-            align="left"
-            eyebrow={sectionCopy.services.eyebrow}
-            title={sectionCopy.services.title}
-            description={sectionCopy.services.description}
-            className="max-w-3xl"
-          />
+        <div className="mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          {compactHeading ? (
+            <div className="max-w-2xl">
+              <h2 className="display-3 text-navy">{sectionCopy.marqueeLine}</h2>
+              <p className="mt-3 leading-relaxed text-muted-foreground">{sectionCopy.services.description}</p>
+            </div>
+          ) : (
+            <SectionHeading
+              align="left"
+              eyebrow={sectionCopy.services.eyebrow}
+              title={sectionCopy.services.title}
+              description={sectionCopy.services.description}
+              className="max-w-3xl"
+            />
+          )}
           {allLink ? (
             <Button asChild variant="outline" size="lg" className="shrink-0 self-start lg:self-auto">
               <Link href="/services">
@@ -66,26 +76,26 @@ function ServiceCard({ marketplace: m, index }: { marketplace: Marketplace; inde
       <Link
         href={`/services/${m.slug}`}
         aria-label={`${m.name}: view service`}
-        className="relative block aspect-[16/9] overflow-hidden rounded-xl bg-navy outline-offset-4"
+        className="relative block aspect-[2/1] overflow-hidden rounded-xl bg-habanero outline-offset-4"
       >
         <RibbonArt
           variant={index}
           className="transition-transform duration-500 ease-out group-hover:scale-[1.04]"
         />
         <span
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-navy-900/90 via-navy-900/45 to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-habanero-700/85 via-habanero-600/40 to-transparent"
           aria-hidden
         />
-        <span className="absolute left-4 top-4 grid h-11 min-w-11 place-items-center rounded-lg bg-white px-2 shadow-soft">
+        <span className="absolute right-4 top-4 grid h-9 min-w-9 place-items-center rounded-md bg-white px-1.5 shadow-soft">
           <Image
             src={m.logo}
             alt=""
             width={96}
             height={40}
-            className="h-6 w-auto max-w-[5.5rem] object-contain"
+            className="h-5 w-auto max-w-[4.5rem] object-contain"
           />
         </span>
-        <h3 className="display-3 absolute inset-x-4 bottom-4 text-white [text-shadow:0_1px_14px_rgba(11,11,46,0.55)]">
+        <h3 className="absolute inset-y-0 left-6 flex max-w-[60%] items-center text-[clamp(1.4rem,1.1rem+1vw,1.9rem)] font-semibold leading-[1.1] tracking-tight text-white [text-shadow:0_1px_12px_rgba(11,11,46,0.45)]">
           {m.name}
         </h3>
       </Link>
@@ -96,7 +106,7 @@ function ServiceCard({ marketplace: m, index }: { marketplace: Marketplace; inde
         <ul className="mt-4 space-y-2.5">
           {points.map((point) => (
             <li key={point} className="flex items-start gap-2.5 text-sm font-medium text-navy">
-              <span className="mt-0.5 grid size-4.5 shrink-0 place-items-center rounded-full bg-aster-100 text-aster-700">
+              <span className="mt-0.5 grid size-4.5 shrink-0 place-items-center rounded-full border border-habanero text-habanero-600">
                 <Check className="size-3" strokeWidth={3} aria-hidden />
               </span>
               {point}

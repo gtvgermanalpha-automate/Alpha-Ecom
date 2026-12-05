@@ -17,7 +17,7 @@ export function CTA({
   description?: string;
 }) {
   return (
-    <section className="bg-aster-50 py-[clamp(3rem,2rem+4vw,6rem)]">
+    <section className="bg-white py-[clamp(3rem,2rem+4vw,6rem)]">
       <Container>
         <Reveal>
           <div className="on-dark relative isolate grid items-center gap-8 overflow-hidden rounded-2xl bg-navy px-6 py-12 sm:px-10 lg:grid-cols-12 lg:px-14 lg:py-16">

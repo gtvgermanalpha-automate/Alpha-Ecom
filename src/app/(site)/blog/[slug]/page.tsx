@@ -127,7 +127,7 @@ export default async function BlogPostPage({
         image={post.image}
       />
 
-      <article className="bg-aster-50 py-16 lg:py-24">
+      <article className="bg-white py-16 lg:py-24">
         <Container className="max-w-3xl">
           {/* byline */}
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-border pb-6 text-sm text-muted-foreground">

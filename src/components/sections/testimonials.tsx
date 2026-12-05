@@ -34,7 +34,7 @@ export function Testimonials() {
   }, [paused, count]);
 
   return (
-    <section className="bg-aster-50 py-20 lg:py-28">
+    <section className="bg-luster-50 py-[clamp(4rem,3rem+5vw,7rem)]">
       <Container>
         <SectionHeading
           eyebrow={sectionCopy.testimonials.eyebrow}

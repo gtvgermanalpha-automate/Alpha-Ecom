@@ -83,7 +83,8 @@
 
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  /* Headings use the same grotesk as body text, set tight and semibold */
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
 
   /* shadcn semantic colours */
   --color-background: var(--background);
@@ -196,8 +197,8 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-display font-bold text-navy;
-    letter-spacing: -0.02em;
+    @apply font-display font-semibold text-navy;
+    letter-spacing: -0.025em;
     text-wrap: balance;
   }
   p {
@@ -265,32 +266,32 @@
   .display-1 {
     font-size: calc(clamp(2.5rem, 1.3rem + 4.7vw, 5.25rem) * var(--heading-scale, 1));
     line-height: 1.02;
-    letter-spacing: -0.04em;
-    font-weight: 800;
+    letter-spacing: -0.045em;
+    font-weight: 600;
   }
   /* Home headline: sized so the longest rotating name still fits on one line */
   .hero-title {
-    font-size: calc(clamp(2.125rem, 1rem + 3.3vw, 4.25rem) * var(--heading-scale, 1));
-    line-height: 1.05;
+    font-size: calc(clamp(2.25rem, 1.2rem + 3.4vw, 4.25rem) * var(--heading-scale, 1));
+    line-height: 1.04;
     letter-spacing: -0.04em;
-    font-weight: 800;
+    font-weight: 600;
   }
   .display-2 {
-    font-size: calc(clamp(2rem, 1.35rem + 2.7vw, 3.5rem) * var(--heading-scale, 1));
-    line-height: 1.06;
+    font-size: calc(clamp(2rem, 1.3rem + 2.5vw, 3.25rem) * var(--heading-scale, 1));
+    line-height: 1.08;
     letter-spacing: -0.035em;
-    font-weight: 800;
+    font-weight: 600;
   }
   /* A display-2 heading sitting in a narrow (5/12) column */
   .display-2.is-compact {
-    font-size: calc(clamp(1.875rem, 1.35rem + 1.9vw, 2.875rem) * var(--heading-scale, 1));
-    line-height: 1.08;
+    font-size: calc(clamp(1.75rem, 1.35rem + 1.5vw, 2.5rem) * var(--heading-scale, 1));
+    line-height: 1.12;
   }
   .display-3 {
-    font-size: calc(clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem) * var(--heading-scale, 1));
-    line-height: 1.15;
+    font-size: calc(clamp(1.5rem, 1.25rem + 0.9vw, 2rem) * var(--heading-scale, 1));
+    line-height: 1.18;
     letter-spacing: -0.025em;
-    font-weight: 700;
+    font-weight: 600;
   }
   .lead {
     font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
@@ -298,7 +299,7 @@
   }
   /* Second tone of a two-tone headline */
   .tone-accent {
-    color: var(--aster-600);
+    color: var(--habanero-600);
   }
   .on-dark .tone-accent,
   .tone-accent-dark {
@@ -307,7 +308,11 @@
 
   /* Hairline surfaces: flat cards separated by borders, not heavy shadows */
   .surface {
-    @apply rounded-xl border border-aster-200 bg-white;
+    @apply rounded-2xl border border-luster-100 bg-white;
+  }
+  /* Cream card used on white sections */
+  .surface-cream {
+    @apply rounded-2xl bg-luster-50;
   }
   .surface-hover {
     transition:
@@ -392,7 +397,7 @@
     bottom: -0.1rem;
     height: 2px;
     border-radius: 2px;
-    background: var(--habanero);
+    background: #fff;
     transform: scaleX(0);
     transform-origin: left;
     transition: transform var(--dur-base) var(--ease-out);

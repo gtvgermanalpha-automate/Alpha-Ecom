@@ -7,9 +7,8 @@ import { usePathname } from "next/navigation";
 import { ArrowRight, ChevronDown } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { mainNav, type NavItem } from "@/lib/content";
+import { mainNav, sectionCopy, type NavItem } from "@/lib/content";
 import { Icon } from "@/lib/icons";
-import { Button } from "@/components/ui/button";
 import { Container } from "@/components/shared/container";
 import { Logo } from "@/components/layout/logo";
 import { MobileNav } from "@/components/layout/mobile-nav";
@@ -28,20 +27,35 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full">
+      {/* Announcement bar */}
+      <div className="bg-navy-900 text-white">
+        <Container className="flex min-h-10 flex-wrap items-center justify-center gap-x-2.5 gap-y-1 py-2 text-center text-[0.8125rem]">
+          <span className="size-2 rounded-sm bg-habanero" aria-hidden />
+          {/* The full line needs room; phones show just the link */}
+          <span className="hidden text-white/85 md:inline">{sectionCopy.cta.description}</span>
+          <Link
+            href="/contact"
+            className="font-semibold text-white underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-white"
+          >
+            Book a consultation
+          </Link>
+        </Container>
+      </div>
+
       {/* Main bar */}
       <div
         className={cn(
-          "border-b bg-white transition-[box-shadow,border-color,background-color] duration-300",
-          scrolled ? "border-aster-200 bg-white/90 shadow-soft backdrop-blur-md" : "border-aster-100"
+          "on-dark bg-navy-600 text-white transition-shadow duration-300",
+          scrolled && "shadow-[0_10px_30px_-18px_rgba(11,11,46,0.7)]"
         )}
       >
         <Container
           className={cn(
             "flex items-center justify-between gap-4 transition-all duration-300",
-            scrolled ? "h-16" : "h-[4.5rem]"
+            "h-16"
           )}
         >
-          <Logo priority />
+          <Logo priority inverted />
 
           <nav aria-label="Primary" className="hidden items-center gap-1 xl:flex">
             {mainNav.map((item) =>
@@ -56,19 +70,20 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <Button asChild className="hidden sm:inline-flex">
-              <Link href="/contact">
-                Get a Free Quote
-                <span className="arrow-badge bg-white/20">
-                  <ArrowRight className="size-3.5" />
-                </span>
-              </Link>
-            </Button>
+            <Link
+              href="/contact"
+              className="group hidden h-10 items-center gap-2 rounded-lg bg-white px-4 text-sm font-semibold text-navy transition-[background-color,transform] duration-200 ease-out hover:bg-luster-50 active:scale-[0.97] sm:inline-flex"
+            >
+              Get a Free Quote
+              <span className="arrow-badge size-5 bg-habanero text-white">
+                <ArrowRight className="size-3" />
+              </span>
+            </Link>
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open menu"
-              className="grid size-11 place-items-center rounded-lg text-navy transition-colors hover:bg-aster-100 xl:hidden"
+              className="grid size-11 place-items-center rounded-lg text-white transition-colors hover:bg-white/10 xl:hidden"
             >
               <svg viewBox="0 0 24 24" className="size-6" fill="none" aria-hidden="true">
                 <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -93,7 +108,7 @@ function NavLink({ href, active, children }: { href: string; active?: boolean; c
     <Link
       href={href}
       className={cn(
-        "nav-link relative px-3.5 py-2 text-[0.9rem] font-semibold text-navy transition-colors duration-200",
+        "nav-link relative px-3.5 py-2 text-[0.9rem] font-medium text-white/90 transition-colors duration-200 hover:text-white",
         active && "is-active"
       )}
     >
@@ -131,7 +146,7 @@ function NavDropdown({ item, pathname }: { item: NavItem; pathname: string }) {
         aria-haspopup="true"
         aria-expanded={open}
         className={cn(
-          "nav-link relative flex items-center gap-1 px-3.5 py-2 text-[0.9rem] font-semibold text-navy transition-colors duration-200",
+          "nav-link relative flex items-center gap-1 px-3.5 py-2 text-[0.9rem] font-medium text-white/90 transition-colors duration-200 hover:text-white",
           (isActive(pathname, item.href) || open) && "is-active"
         )}
       >

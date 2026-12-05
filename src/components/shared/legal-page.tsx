@@ -58,7 +58,7 @@ export function LegalPage({ banner, doc }: { banner: LegalBanner; doc: LegalDoc 
         image={banner.image}
       />
 
-      <section className="bg-aster-50 py-16 lg:py-24">
+      <section className="bg-white py-16 lg:py-24">
         <Container className="grid gap-12 lg:grid-cols-12">
           {/* Table of contents */}
           <aside className="lg:col-span-4">

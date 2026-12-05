@@ -1,101 +1,204 @@
+"use client";
+
+import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, ChevronRight, Pause, Play } from "lucide-react";
 
+import { cn } from "@/lib/utils";
 import { hero, marketplaces, platforms } from "@/lib/content";
-import { Button } from "@/components/ui/button";
 import { Container } from "@/components/shared/container";
-import { Reveal } from "@/components/shared/reveal";
-import { HeroRotator } from "@/components/sections/hero-rotator";
-import { EcosystemVisual } from "@/components/visuals/ecosystem-visual";
+
+// Full-bleed photo behind each platform's slide.
+const SLIDE_IMAGES: Record<string, string> = {
+  amazon: "/images/case-home.jpg",
+  ebay: "/images/case-vintage.jpg",
+  etsy: "/images/case-handmade.jpg",
+  onbuy: "/images/case-warehouse.jpg",
+  "tiktok-shop": "/images/case-beauty.jpg",
+  shopify: "/images/case-tech.jpg",
+};
+const FALLBACK_IMAGE = "/images/case-warehouse.jpg";
+const SLIDE_MS = 6500;
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
- * Home hero: a full-bleed navy stage with an oversized left-aligned headline,
- * the ecosystem illustration on the right and a row of platform shortcuts
- * along the bottom edge.
+ * Home hero: a full-bleed photo stage. Each selling platform is one slide —
+ * the headline names it, the tiles along the bottom switch between them and
+ * the active tile fills with the brand colour. Slides advance on their own
+ * until the visitor pauses them, picks a tile or prefers reduced motion.
  */
 export function Hero() {
-  // The headline reads "...Your <name> Store", so only selling platforms rotate.
-  const rotating = (platforms.length ? platforms : marketplaces).map((m) => m.name);
-  const shortcuts = (platforms.length ? platforms : marketplaces).slice(0, 6);
+  const slides = (platforms.length ? platforms : marketplaces).slice(0, 6);
+  const [index, setIndex] = React.useState(0);
+  const [playing, setPlaying] = React.useState(true);
+  const reduce = useReducedMotion();
+  const active = slides[index];
+
+  React.useEffect(() => {
+    if (!playing || reduce || slides.length < 2) return;
+    const id = window.setInterval(() => setIndex((i) => (i + 1) % slides.length), SLIDE_MS);
+    return () => window.clearInterval(id);
+  }, [playing, reduce, slides.length]);
+
+  const select = (i: number) => {
+    setIndex(i);
+    setPlaying(false);
+  };
 
   return (
-    <section className="on-dark relative isolate overflow-hidden bg-navy text-white">
-      {/* Atmosphere: fine grid, one cool glow, one warm glow */}
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-grid-light opacity-50" aria-hidden />
-      <div
-        className="pointer-events-none absolute -right-40 top-[-20%] -z-10 size-[46rem] rounded-full bg-aster-700/40 blur-[120px]"
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none absolute -left-32 bottom-[-30%] -z-10 size-[34rem] rounded-full bg-habanero/10 blur-[120px]"
-        aria-hidden
-      />
+    <section
+      className="on-dark relative isolate overflow-hidden bg-navy-900 text-white"
+      aria-roledescription="carousel"
+      aria-label="Platforms we manage"
+    >
+      {/* Photos: all stacked, only the active one is visible */}
+      <div className="absolute inset-0 -z-10" aria-hidden>
+        {slides.map((m, i) => (
+          <Image
+            key={m.slug}
+            src={SLIDE_IMAGES[m.slug] ?? FALLBACK_IMAGE}
+            alt=""
+            fill
+            priority={i === 0}
+            sizes="100vw"
+            className={cn(
+              "object-cover transition-opacity duration-700 ease-out",
+              i === index ? "opacity-100" : "opacity-0"
+            )}
+          />
+        ))}
+        {/* Darken for legible white text: heavier on the left, where the copy sits */}
+        <div className="absolute inset-0 bg-gradient-to-r from-navy-900/95 via-navy-900/75 to-navy-900/35" />
+        <div className="absolute inset-0 bg-gradient-to-t from-navy-900/90 via-transparent to-navy-900/30" />
+      </div>
 
-      <Container className="grid items-center gap-x-10 gap-y-12 pb-12 pt-[clamp(3rem,2rem+5vw,6.5rem)] lg:grid-cols-12">
-        <div className="lg:col-span-7">
-          <Reveal direction="up">
-            <span className="eyebrow eyebrow-light">{hero.badge}</span>
-          </Reveal>
+      <Container className="flex min-h-[min(46rem,calc(100svh-6.5rem))] flex-col justify-between gap-12 pb-8 pt-[clamp(3.5rem,2rem+6vw,7.5rem)]">
+        <div className="max-w-2xl">
+          <p className="text-sm font-medium text-white/70">{hero.badge}</p>
 
-          <Reveal direction="up" delay={1}>
-            <h1 className="hero-title mt-6 text-white">
-              <span className="block">{hero.titleLead}</span>
-              <span className="block">
-                <HeroRotator words={rotating} /> <span className="block sm:inline">{hero.titleTail}</span>
+          <h1 className="hero-title mt-5 text-white">
+            <span className="block">{hero.titleLead}</span>
+            <span className="block">
+              <span className="relative inline-flex overflow-hidden align-bottom">
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.span
+                    key={active.slug}
+                    className="tone-accent-dark inline-block whitespace-nowrap"
+                    initial={reduce ? { opacity: 0 } : { y: "0.45em", opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    exit={
+                      reduce
+                        ? { opacity: 0, transition: { duration: 0.08 } }
+                        : { y: "-0.3em", opacity: 0, transition: { duration: 0.14 } }
+                    }
+                    transition={{ duration: reduce ? 0.12 : 0.32, ease: EASE }}
+                  >
+                    {active.name}
+                  </motion.span>
+                </AnimatePresence>
+              </span>{" "}
+              <span className="block sm:inline">{hero.titleTail}</span>
+            </span>
+          </h1>
+
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.p
+              key={active.slug}
+              className="lead mt-6 max-w-xl text-white/80"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0, transition: { duration: 0.12 } }}
+              transition={{ duration: 0.3, ease: EASE }}
+            >
+              {active.blurb}
+            </motion.p>
+          </AnimatePresence>
+
+          <div className="mt-9 flex flex-wrap items-center gap-3">
+            <Link
+              href={hero.primaryCta.href}
+              className="group inline-flex h-12 items-center gap-2.5 rounded-lg bg-white pl-5 pr-3 text-[0.95rem] font-semibold text-navy transition-[background-color,transform] duration-200 ease-out hover:bg-luster-50 active:scale-[0.97]"
+            >
+              {hero.primaryCta.label}
+              <span className="arrow-badge bg-habanero text-white">
+                <ArrowRight className="size-3.5" />
               </span>
-            </h1>
-          </Reveal>
-
-          <Reveal direction="up" delay={2}>
-            <p className="lead mt-7 max-w-xl text-white/75">{hero.subtitle}</p>
-          </Reveal>
-
-          <Reveal direction="up" delay={3}>
-            <div className="mt-9 flex flex-wrap items-center gap-3">
-              <Button asChild size="xl">
-                <Link href={hero.primaryCta.href}>
-                  {hero.primaryCta.label}
-                  <span className="arrow-badge bg-white/20">
-                    <ArrowRight className="size-3.5" />
-                  </span>
-                </Link>
-              </Button>
-              <Button asChild size="xl" variant="outline-white">
-                <Link href={hero.secondaryCta.href}>{hero.secondaryCta.label}</Link>
-              </Button>
-            </div>
-          </Reveal>
+            </Link>
+            <Link
+              href={`/services/${active.slug}`}
+              className="group inline-flex h-12 items-center gap-2.5 rounded-lg bg-white/10 pl-5 pr-3 text-[0.95rem] font-semibold text-white backdrop-blur-sm transition-[background-color,transform] duration-200 ease-out hover:bg-white/20 active:scale-[0.97]"
+            >
+              Learn more
+              <span className="arrow-badge bg-habanero text-white">
+                <ArrowRight className="size-3.5" />
+              </span>
+            </Link>
+          </div>
         </div>
 
-        <Reveal direction="left" delay={2} className="lg:col-span-5">
-          <EcosystemVisual className="mx-auto w-full max-w-[34rem] lg:max-w-none" />
-        </Reveal>
-      </Container>
-
-      {/* Platform shortcuts */}
-      <Container className="pb-[clamp(2.5rem,2rem+2vw,4rem)]">
-        <nav aria-label="Platforms we manage">
-          <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/12 bg-white/12 sm:grid-cols-3 xl:grid-cols-6">
-            {shortcuts.map((m) => (
-              <li key={m.slug} className="bg-navy">
-                <Link
-                  href={`/services/${m.slug}`}
-                  className="group flex h-full items-center gap-3 px-4 py-4 transition-colors duration-200 hover:bg-white/[0.07] focus-visible:bg-white/[0.07]"
+        {/* Slide tiles */}
+        <div className="flex items-end gap-3">
+          <div
+            role="tablist"
+            aria-label="Choose a platform"
+            className="grid flex-1 grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6"
+          >
+            {slides.map((m, i) => {
+              const selected = i === index;
+              return (
+                <button
+                  key={m.slug}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={() => select(i)}
+                  className={cn(
+                    "group relative flex min-h-[4.75rem] cursor-pointer flex-col justify-between overflow-hidden rounded-lg border p-3 text-left transition-[background-color,border-color] duration-200",
+                    selected
+                      ? "border-habanero bg-habanero text-white"
+                      : "border-white/15 bg-navy-900/60 text-white backdrop-blur-sm hover:border-white/40 hover:bg-navy-900/80"
+                  )}
                 >
-                  <span className="grid size-9 shrink-0 place-items-center rounded-md bg-white p-1.5">
-                    <Image src={m.logo} alt="" width={36} height={36} className="size-full object-contain" />
+                  <span className="flex items-center justify-between">
+                    <span className="grid size-6 place-items-center rounded bg-white p-1">
+                      <Image src={m.logo} alt="" width={24} height={24} className="size-full object-contain" />
+                    </span>
+                    <ChevronRight
+                      className={cn(
+                        "size-4 transition-transform duration-200 group-hover:translate-x-0.5",
+                        selected ? "text-white" : "text-white/50"
+                      )}
+                      aria-hidden
+                    />
                   </span>
-                  <span className="min-w-0 flex-1 truncate text-sm font-semibold text-white">{m.name}</span>
-                  <ArrowUpRight
-                    className="size-4 shrink-0 text-white/40 transition-[color,transform] duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-habanero"
-                    aria-hidden
-                  />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+                  <span className="mt-2 text-sm font-medium leading-tight">{m.name}</span>
+                  {/* Progress line on the active tile while slides advance */}
+                  {selected && playing && !reduce ? (
+                    <motion.span
+                      key={`${m.slug}-progress`}
+                      className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-white/80"
+                      initial={{ scaleX: 0 }}
+                      animate={{ scaleX: 1 }}
+                      transition={{ duration: SLIDE_MS / 1000, ease: "linear" }}
+                      aria-hidden
+                    />
+                  ) : null}
+                </button>
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setPlaying((p) => !p)}
+            aria-label={playing ? "Pause slides" : "Play slides"}
+            className="hidden size-11 shrink-0 cursor-pointer place-items-center rounded-full border border-white/40 text-white transition-colors duration-200 hover:bg-white hover:text-navy sm:grid"
+          >
+            {playing ? <Pause className="size-4" aria-hidden /> : <Play className="size-4" aria-hidden />}
+          </button>
+        </div>
       </Container>
     </section>
   );

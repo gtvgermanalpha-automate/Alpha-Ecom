@@ -1,60 +1,82 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+
 import { sectionCopy, stats } from "@/lib/content";
-import { Icon } from "@/lib/icons";
 import { Container } from "@/components/shared/container";
 import { Counter } from "@/components/shared/counter";
 import { Reveal, RevealGroup, RevealItem } from "@/components/shared/reveal";
-import { SectionHeading } from "@/components/shared/section-heading";
+import { TwoTone } from "@/components/shared/section-heading";
 import { AnalyticsVisual } from "@/components/visuals/analytics-visual";
 
 /**
- * Performance and expertise: the company's own figures as stat tiles, beside
- * an analytics dashboard illustration (labelled as illustrative).
+ * Performance and expertise: the analytics dashboard illustration rises out of
+ * a cream panel, then a gradient brand panel carries the headline, two buttons
+ * and the company's own figures as a row of tiles.
  */
 export function Performance() {
   return (
-    <section className="on-dark relative isolate overflow-hidden bg-navy py-[clamp(4rem,3rem+5vw,8rem)] text-white">
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-grid-light opacity-40" aria-hidden />
-      <div
-        className="pointer-events-none absolute -right-24 bottom-[-40%] -z-10 size-[40rem] rounded-full bg-aster-700/35 blur-[120px]"
-        aria-hidden
-      />
-
-      <Container className="grid items-center gap-x-14 gap-y-12 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <SectionHeading
-            align="left"
-            titleClassName="is-compact"
-            inverted
-            eyebrow={sectionCopy.performance.eyebrow}
-            title={sectionCopy.performance.title}
-            description={sectionCopy.performance.description}
-          />
-
-          <RevealGroup
-            as="ul"
-            className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/12 bg-white/12"
-            stagger={0.06}
-          >
-            {stats.map((stat) => (
-              <RevealItem as="li" key={stat.label} className="bg-navy p-5 sm:p-6">
-                <Icon name={stat.icon} className="size-5 text-habanero" aria-hidden />
-                <p className="mt-4 font-display text-[clamp(1.75rem,1.4rem+1.5vw,2.5rem)] font-extrabold leading-none tracking-tight text-white tabular-nums">
-                  <Counter value={stat.value} prefix={stat.prefix} suffix={stat.suffix} />
-                </p>
-                <p className="mt-2 text-sm text-white/65">{stat.label}</p>
-              </RevealItem>
-            ))}
-          </RevealGroup>
-        </div>
-
-        <Reveal direction="left" className="lg:col-span-7">
-          <figure>
-            <AnalyticsVisual className="w-full" />
-            <figcaption className="mt-3 text-xs text-white/50">
+    <section className="bg-white pb-[clamp(3rem,2rem+4vw,6rem)] pt-[clamp(2rem,1.5rem+2vw,3.5rem)]">
+      <Container>
+        {/* Dashboard on cream */}
+        <Reveal>
+          <figure className="rounded-t-[2rem] bg-gradient-to-b from-luster to-luster-50 px-4 pt-8 sm:px-10 sm:pt-12">
+            <AnalyticsVisual className="mx-auto block w-full max-w-4xl" />
+            <figcaption className="sr-only">
               Illustration of a reporting dashboard. The chart data is a visual example, not client results.
             </figcaption>
           </figure>
         </Reveal>
+
+        {/* Gradient brand panel */}
+        <div className="on-dark relative isolate overflow-hidden rounded-b-[2rem] rounded-t-none bg-navy-600 px-5 pb-6 pt-14 text-center text-white sm:px-8 sm:pt-16">
+          <div
+            className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(120%_90%_at_50%_0%,var(--aster)_0%,transparent_55%),radial-gradient(90%_70%_at_50%_115%,var(--habanero)_0%,transparent_60%)] opacity-70"
+            aria-hidden
+          />
+          <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-transparent via-navy-600/40 to-navy/80" aria-hidden />
+
+          <Reveal>
+            <p className="text-sm font-medium text-white/75">{sectionCopy.performance.eyebrow}</p>
+            <h2 className="display-2 mx-auto mt-4 max-w-3xl text-white">
+              <TwoTone text={sectionCopy.performance.title} />
+            </h2>
+            <p className="lead mx-auto mt-4 max-w-2xl text-white/80">{sectionCopy.performance.description}</p>
+
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+              <Link
+                href="/contact"
+                className="group inline-flex h-12 items-center gap-2.5 rounded-lg bg-white pl-5 pr-3 text-[0.95rem] font-semibold text-navy transition-[background-color,transform] duration-200 ease-out hover:bg-luster-50 active:scale-[0.97]"
+              >
+                Get a Free Quote
+                <span className="arrow-badge bg-habanero text-white">
+                  <ArrowRight className="size-3.5" />
+                </span>
+              </Link>
+              <Link
+                href="/about"
+                className="group inline-flex h-12 items-center gap-2.5 rounded-lg bg-navy pl-5 pr-3 text-[0.95rem] font-semibold text-white transition-[background-color,transform] duration-200 ease-out hover:bg-navy-900 active:scale-[0.97]"
+              >
+                About Alpha
+                <span className="arrow-badge bg-white text-navy">
+                  <ArrowRight className="size-3.5" />
+                </span>
+              </Link>
+            </div>
+          </Reveal>
+
+          <RevealGroup as="ul" className="mt-12 grid grid-cols-2 gap-2 text-left lg:grid-cols-4" stagger={0.06}>
+            {stats.map((stat) => (
+              <RevealItem as="li" key={stat.label}>
+                <div className="flex h-full min-h-[9.5rem] flex-col justify-between rounded-2xl border border-white/15 bg-navy/45 p-5 backdrop-blur-sm">
+                  <p className="text-right text-[clamp(1.9rem,1.4rem+1.8vw,3rem)] font-semibold leading-none tracking-tight text-white tabular-nums">
+                    <Counter value={stat.value} prefix={stat.prefix} suffix={stat.suffix} />
+                  </p>
+                  <p className="max-w-[10rem] text-sm leading-snug text-white/85">{stat.label}</p>
+                </div>
+              </RevealItem>
+            ))}
+          </RevealGroup>
+        </div>
       </Container>
     </section>
   );

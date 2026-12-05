@@ -25,7 +25,7 @@ export function Footer() {
   const year = 2026;
 
   return (
-    <footer className="on-dark relative isolate overflow-hidden bg-navy text-white">
+    <footer className="on-dark relative isolate overflow-hidden bg-navy-900 text-white">
       {/* Final call to action */}
       <div className="border-b border-white/10">
         <Container className="flex flex-col gap-8 py-14 lg:flex-row lg:items-end lg:justify-between lg:py-20">
@@ -144,7 +144,7 @@ export function Footer() {
           width={600}
           height={219}
           sizes="100vw"
-          className="mx-auto h-auto w-full max-w-5xl opacity-[0.07] brightness-0 invert"
+          className="mx-auto h-auto w-full max-w-5xl py-6 brightness-0 invert"
         />
       </Container>
 

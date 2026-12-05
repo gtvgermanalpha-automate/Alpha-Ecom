@@ -41,7 +41,7 @@ export function SectionHeading({
           titleClassName
         )}
       >
-        {title}
+        {typeof title === "string" ? <TwoTone text={title} /> : title}
       </TitleTag>
       {description ? (
         <p
@@ -54,5 +54,20 @@ export function SectionHeading({
         </p>
       ) : null}
     </Reveal>
+  );
+}
+
+/**
+ * Two-tone headline in the style of the reference: when a title has two
+ * sentences ("Six marketplaces. One expert team."), the first one takes the
+ * brand accent and the rest stays navy. Single-sentence titles are unchanged.
+ */
+export function TwoTone({ text }: { text: string }) {
+  const m = /^(.+?[.!?])\s+(.+)$/.exec(text.trim());
+  if (!m) return <>{text}</>;
+  return (
+    <>
+      <span className="tone-accent">{m[1]}</span> {m[2]}
+    </>
   );
 }

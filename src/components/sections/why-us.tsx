@@ -7,6 +7,7 @@ import { Section } from "@/components/shared/section";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { RevealGroup, RevealItem } from "@/components/shared/reveal";
 import { Button } from "@/components/ui/button";
+import { EcosystemVisual } from "@/components/visuals/ecosystem-visual";
 
 /**
  * Why choose Alpha: an editorial split. The heading stays pinned on the left
@@ -14,7 +15,7 @@ import { Button } from "@/components/ui/button";
  */
 export function WhyUs() {
   return (
-    <Section tone="white">
+    <Section tone="luster">
       <div className="grid gap-x-14 gap-y-10 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">
@@ -33,6 +34,9 @@ export function WhyUs() {
                 </span>
               </Link>
             </Button>
+            <div className="mt-10 hidden overflow-hidden rounded-2xl bg-navy lg:block">
+              <EcosystemVisual className="w-full" />
+            </div>
           </div>
         </div>
 
@@ -40,7 +44,7 @@ export function WhyUs() {
           {whyUs.map((feature) => (
             <RevealItem as="li" key={feature.title} className="border-b border-navy/12">
               <div className="group grid grid-cols-[auto_1fr] gap-x-5 py-7 sm:gap-x-7">
-                <span className="grid size-12 place-items-center rounded-lg border border-aster-200 bg-white text-aster-700 transition-colors duration-200 group-hover:border-habanero group-hover:text-habanero">
+                <span className="grid size-12 place-items-center rounded-lg bg-white text-habanero-600 ring-1 ring-luster-100 transition-colors duration-200 group-hover:bg-habanero group-hover:text-white">
                   <Icon name={feature.icon} className="size-5.5" aria-hidden />
                 </span>
                 <div>

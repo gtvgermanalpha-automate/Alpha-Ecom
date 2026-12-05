@@ -10,7 +10,7 @@ import { Icon } from "@/lib/icons";
 import { projects, portfolioCategories, type PortfolioCategory, sectionCopy } from "@/lib/content";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { SectionHeading } from "@/components/shared/section-heading";
+import { SectionHeading, TwoTone } from "@/components/shared/section-heading";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -61,16 +61,24 @@ export function PortfolioGrid({
   return (
     <section
       id="case-studies"
-      className="bg-aster-50 py-20 lg:py-28"
+      className="scroll-mt-40 bg-white py-[clamp(3.5rem,2.5rem+4vw,6rem)]"
     >
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         {heading ? (
-          <SectionHeading
-            eyebrow={sectionCopy.caseStudies.eyebrow}
-            title={sectionCopy.caseStudies.title}
-            description={sectionCopy.caseStudies.description}
-            className="mb-12"
-          />
+          showFilters ? (
+            <SectionHeading
+              eyebrow={sectionCopy.caseStudies.eyebrow}
+              title={sectionCopy.caseStudies.title}
+              description={sectionCopy.caseStudies.description}
+              className="mb-12"
+            />
+          ) : (
+            <div className="mb-10 max-w-2xl">
+              <h2 className="display-3 text-navy">
+                <TwoTone text={`${sectionCopy.caseStudies.title}. ${sectionCopy.caseStudies.description}`} />
+              </h2>
+            </div>
+          )
         ) : null}
 
         {showFilters ? (
