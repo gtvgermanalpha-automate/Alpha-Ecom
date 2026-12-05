@@ -35,3 +35,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# AI assistant skills installed locally (not part of the website)
+.claude/skills/
+.agents/
+skills-lock.json
