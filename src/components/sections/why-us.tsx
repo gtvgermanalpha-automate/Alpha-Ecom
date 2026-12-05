@@ -1,70 +1,57 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
 import { whyUs, sectionCopy } from "@/lib/content";
 import { Icon } from "@/lib/icons";
 import { Section } from "@/components/shared/section";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { RevealGroup, RevealItem } from "@/components/shared/reveal";
-import { RevealCard } from "@/components/shared/reveal-card";
 import { Button } from "@/components/ui/button";
 
-// Background photo per why-us card.
-const WHY_IMAGES = [
-  "/images/about-team.jpg",
-  "/images/case-tech.jpg",
-  "/images/insight-amazon.jpg",
-  "/images/case-beauty.jpg",
-  "/images/case-vintage.jpg",
-];
-
+/**
+ * Why choose Alpha: an editorial split. The heading stays pinned on the left
+ * while the reasons run down the right as icon-led rows separated by hairlines.
+ */
 export function WhyUs() {
   return (
-    <Section tone="luster">
-      <SectionHeading
-        eyebrow={sectionCopy.whyUs.eyebrow}
-        title={sectionCopy.whyUs.title}
-        description={sectionCopy.whyUs.description}
-        className="mb-14"
-      />
-
-      <RevealGroup className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" stagger={0.08}>
-        {whyUs.map((f, i) => (
-          <RevealItem key={f.title}>
-            <RevealCard
-              minHeight="min-h-[16rem]"
-              image={WHY_IMAGES[i % WHY_IMAGES.length]}
-              title={f.title}
-              description={f.description}
-              media={
-                <span className="grid size-14 place-items-center rounded-xl bg-white/15 text-white ring-1 ring-white/25 backdrop-blur-sm">
-                  <Icon name={f.icon} className="size-7" />
-                </span>
-              }
+    <Section tone="white">
+      <div className="grid gap-x-14 gap-y-10 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <div className="lg:sticky lg:top-28">
+            <SectionHeading
+              align="left"
+            titleClassName="is-compact"
+              eyebrow={sectionCopy.whyUs.eyebrow}
+              title={sectionCopy.whyUs.title}
+              description={sectionCopy.whyUs.description}
             />
-          </RevealItem>
-        ))}
-
-        {/* 6th cell — habanero CTA card to fill the 3-col grid cleanly */}
-        <RevealItem>
-          <div className="flex h-full flex-col justify-between rounded-2xl bg-navy p-7 text-white shadow-soft">
-            <div>
-              <span className="grid size-14 place-items-center rounded-xl bg-white/15 text-white">
-                <Icon name="rocket" className="size-7" />
-              </span>
-              <p className="mt-6 text-lg font-bold leading-snug">Ready to scale your store?</p>
-              <p className="mt-2 text-sm leading-relaxed text-white/80">
-                Tell us your goals and we&apos;ll map the fastest route to profitable growth.
-              </p>
-            </div>
-            <Button variant="navy" asChild className="mt-7 self-start">
+            <Button asChild size="lg" className="mt-9">
               <Link href="/contact">
                 Talk to us
-                <Icon name="arrow-right" className="size-4" />
+                <span className="arrow-badge bg-white/20">
+                  <ArrowRight className="size-3.5" />
+                </span>
               </Link>
             </Button>
           </div>
-        </RevealItem>
-      </RevealGroup>
+        </div>
+
+        <RevealGroup as="ul" className="border-t border-navy/12 lg:col-span-7" stagger={0.05}>
+          {whyUs.map((feature) => (
+            <RevealItem as="li" key={feature.title} className="border-b border-navy/12">
+              <div className="group grid grid-cols-[auto_1fr] gap-x-5 py-7 sm:gap-x-7">
+                <span className="grid size-12 place-items-center rounded-lg border border-aster-200 bg-white text-aster-700 transition-colors duration-200 group-hover:border-habanero group-hover:text-habanero">
+                  <Icon name={feature.icon} className="size-5.5" aria-hidden />
+                </span>
+                <div>
+                  <h3 className="text-xl font-bold leading-snug text-navy">{feature.title}</h3>
+                  <p className="mt-2 max-w-xl leading-relaxed text-muted-foreground">{feature.description}</p>
+                </div>
+              </div>
+            </RevealItem>
+          ))}
+        </RevealGroup>
+      </div>
     </Section>
   );
 }

@@ -326,6 +326,20 @@ const defs: Omit<Collection, "validate">[] = [
         fields: headingFields,
       },
       {
+        key: "process",
+        label: "How we work (home)",
+        type: "object",
+        required: true,
+        fields: headingFields,
+      },
+      {
+        key: "performance",
+        label: "Performance and expertise (home)",
+        type: "object",
+        required: true,
+        fields: headingFields,
+      },
+      {
         key: "whyUs",
         label: "Why Alpha",
         type: "object",

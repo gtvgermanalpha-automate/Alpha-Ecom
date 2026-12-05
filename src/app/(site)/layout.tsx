@@ -33,7 +33,10 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       </a>
       <ScrollProgress />
       <Header />
-      <main id="main-content">{children}</main>
+      {/* overflow-x-clip: slide-in reveals start off to the side and must not widen the page */}
+      <main id="main-content" className="overflow-x-clip">
+        {children}
+      </main>
       <Footer />
       <script
         type="application/ld+json"

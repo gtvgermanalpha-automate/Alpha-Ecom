@@ -5,6 +5,8 @@ import { Hero } from "@/components/sections/hero";
 import { AboutSection } from "@/components/sections/about-section";
 import { ServicesGrid } from "@/components/sections/services";
 import { WhyUs } from "@/components/sections/why-us";
+import { Process } from "@/components/sections/process";
+import { Performance } from "@/components/sections/performance";
 import { PlatformTabs } from "@/components/sections/platform-tabs";
 import { PortfolioGrid } from "@/components/sections/portfolio-grid";
 import { Testimonials } from "@/components/sections/testimonials";
@@ -23,11 +25,13 @@ export default function HomePage() {
     <Sized page="home">
       <Hero />
       <PartnerMarquee />
-      <AboutSection />
       <ServicesGrid />
-      <WhyUs />
+      <Process />
       <PlatformTabs />
-      <PortfolioGrid limit={6} showFilters={false} heading />
+      <AboutSection />
+      <PortfolioGrid limit={4} showFilters={false} heading />
+      <Performance />
+      <WhyUs />
       <Testimonials />
       <Insights />
       <FAQ />

@@ -29,7 +29,7 @@ export default function ServicesPage() {
         breadcrumbs={[{ label: "Services" }]}
         image={pageCopy.services.image}
       />
-      <ServicesGrid heading tone="white" />
+      <ServicesGrid heading tone="white" allLink={false} />
       <MarketplaceShowcase />
       <FAQ />
       <CTA

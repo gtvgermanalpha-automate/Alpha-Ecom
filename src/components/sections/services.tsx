@@ -1,43 +1,57 @@
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, Check } from "lucide-react";
 
 import { marketplaces, type Marketplace, sectionCopy } from "@/lib/content";
 import { Section } from "@/components/shared/section";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { RevealGroup, RevealItem } from "@/components/shared/reveal";
-import { RevealCard } from "@/components/shared/reveal-card";
+import { Button } from "@/components/ui/button";
+import { RibbonArt } from "@/components/visuals/ribbon-art";
 
-// Background photo per marketplace card (the case study run on that channel).
-const CARD_IMAGES: Record<string, string> = {
-  amazon: "/images/case-home.jpg",
-  ebay: "/images/case-vintage.jpg",
-  etsy: "/images/case-handmade.jpg",
-  onbuy: "/images/case-warehouse.jpg",
-  "tiktok-shop": "/images/case-beauty.jpg",
-  shopify: "/images/case-tech.jpg",
-};
-
+/**
+ * Core services: one capability card per service. Each card has its own ribbon
+ * banner (so no two look the same), the service logo, its key points and a
+ * link to the full service page.
+ */
 export function ServicesGrid({
   heading = true,
   tone = "white",
+  allLink = true,
 }: {
   heading?: boolean;
+  /** Show the "All services" button beside the heading (not needed on the Services page itself). */
+  allLink?: boolean;
   tone?: "white" | "luster";
 }) {
   return (
     <Section id="services" tone={tone}>
       {heading ? (
-        <SectionHeading
-          eyebrow={sectionCopy.services.eyebrow}
-          title={sectionCopy.services.title}
-          description={sectionCopy.services.description}
-          className="mb-14"
-        />
+        <div className="mb-12 flex flex-col gap-6 lg:mb-16 lg:flex-row lg:items-end lg:justify-between">
+          <SectionHeading
+            align="left"
+            eyebrow={sectionCopy.services.eyebrow}
+            title={sectionCopy.services.title}
+            description={sectionCopy.services.description}
+            className="max-w-3xl"
+          />
+          {allLink ? (
+            <Button asChild variant="outline" size="lg" className="shrink-0 self-start lg:self-auto">
+              <Link href="/services">
+                All services
+                <span className="arrow-badge bg-navy/10 group-hover/btn:bg-white/20">
+                  <ArrowRight className="size-3.5" />
+                </span>
+              </Link>
+            </Button>
+          ) : null}
+        </div>
       ) : null}
 
-      <RevealGroup className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" stagger={0.08}>
-        {marketplaces.map((m) => (
-          <RevealItem key={m.slug}>
-            <ServiceCard marketplace={m} />
+      <RevealGroup as="ul" className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3" stagger={0.05}>
+        {marketplaces.map((m, i) => (
+          <RevealItem as="li" key={m.slug}>
+            <ServiceCard marketplace={m} index={i} />
           </RevealItem>
         ))}
       </RevealGroup>
@@ -45,27 +59,59 @@ export function ServicesGrid({
   );
 }
 
-function ServiceCard({ marketplace }: { marketplace: Marketplace }) {
+function ServiceCard({ marketplace: m, index }: { marketplace: Marketplace; index: number }) {
+  const points = m.features.slice(0, 3);
   return (
-    <RevealCard
-      href={`/services#${marketplace.slug}`}
-      minHeight="min-h-[24rem]"
-      image={CARD_IMAGES[marketplace.slug] ?? "/images/case-home.jpg"}
-      title={marketplace.name}
-      summary={marketplace.blurb}
-      description={marketplace.description}
-      media={
-        <Image
-          src={marketplace.logo}
-          alt={`${marketplace.name} logo`}
-          width={180}
-          height={88}
-          className="h-14 w-auto max-w-[10rem] object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)]"
+    <article className="group flex h-full flex-col">
+      <Link
+        href={`/services/${m.slug}`}
+        aria-label={`${m.name}: view service`}
+        className="relative block aspect-[16/9] overflow-hidden rounded-xl bg-navy outline-offset-4"
+      >
+        <RibbonArt
+          variant={index}
+          className="transition-transform duration-500 ease-out group-hover:scale-[1.04]"
         />
-      }
-      points={marketplace.features.slice(0, 3)}
-      // "Manage my Amazon store" only reads well for selling platforms; other services get a neutral label.
-      cta={marketplace.menuColumn === "Left" ? `Manage my ${marketplace.name} store` : "Explore this service"}
-    />
+        <span
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-navy-900/90 via-navy-900/45 to-transparent"
+          aria-hidden
+        />
+        <span className="absolute left-4 top-4 grid h-11 min-w-11 place-items-center rounded-lg bg-white px-2 shadow-soft">
+          <Image
+            src={m.logo}
+            alt=""
+            width={96}
+            height={40}
+            className="h-6 w-auto max-w-[5.5rem] object-contain"
+          />
+        </span>
+        <h3 className="display-3 absolute inset-x-4 bottom-4 text-white [text-shadow:0_1px_14px_rgba(11,11,46,0.55)]">
+          {m.name}
+        </h3>
+      </Link>
+
+      <p className="mt-5 text-[0.95rem] leading-relaxed text-muted-foreground">{m.blurb}</p>
+
+      {points.length ? (
+        <ul className="mt-4 space-y-2.5">
+          {points.map((point) => (
+            <li key={point} className="flex items-start gap-2.5 text-sm font-medium text-navy">
+              <span className="mt-0.5 grid size-4.5 shrink-0 place-items-center rounded-full bg-aster-100 text-aster-700">
+                <Check className="size-3" strokeWidth={3} aria-hidden />
+              </span>
+              {point}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+
+      <div className="mt-auto pt-6">
+        <Button asChild variant="outline" size="sm">
+          <Link href={`/services/${m.slug}`}>
+            Learn more <ArrowRight className="size-3.5" aria-hidden />
+          </Link>
+        </Button>
+      </div>
+    </article>
   );
 }

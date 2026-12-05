@@ -9,12 +9,12 @@ import { Button } from "@/components/ui/button";
 
 export function AboutSection() {
   return (
-    <Section tone="luster">
-      <div className="grid items-center gap-12 lg:grid-cols-2">
+    <Section tone="luster-strong">
+      <div className="grid items-center gap-x-16 gap-y-14 lg:grid-cols-2">
         {/* Left: copy */}
         <Reveal direction="right">
           <span className="eyebrow">{aboutContent.eyebrow}</span>
-          <h2 className="mt-4 text-3xl font-extrabold text-navy sm:text-4xl">{aboutContent.title}</h2>
+          <h2 className="display-2 is-compact mt-5 text-navy">{aboutContent.title}</h2>
 
           {aboutContent.paragraphs.map((paragraph, i) => (
             <p
@@ -50,12 +50,12 @@ export function AboutSection() {
           <div className="relative">
             {/* Blurred glow behind the frame */}
             <div
-              className="pointer-events-none absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-aster/15 to-aster/25 blur-2xl"
+              className="pointer-events-none absolute -bottom-5 -left-5 h-2/3 w-2/3 rounded-xl bg-habanero"
               aria-hidden
             />
 
             {/* Framed visual */}
-            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-border shadow-card">
+            <div className="image-reveal relative aspect-[4/3] overflow-hidden rounded-xl border border-aster-200">
               <Image
                 src={aboutContent.image}
                 alt={aboutContent.imageAlt}
@@ -66,9 +66,9 @@ export function AboutSection() {
             </div>
 
             {/* Floating stat card */}
-            <div className="absolute -bottom-5 left-5 rounded-2xl bg-white p-4 shadow-card ring-1 ring-border">
+            <div className="absolute right-3 -top-5 rounded-xl border border-aster-200 bg-white p-4 shadow-card sm:-right-5">
               <div className="flex items-center gap-3">
-                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-aster-100">
+                <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-aster-100">
                   <TrendingUp className="size-5 text-aster-700" />
                 </span>
                 <div>

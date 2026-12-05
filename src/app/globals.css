@@ -14,7 +14,14 @@
 */
 
 :root {
-  --radius: 0.85rem;
+  --radius: 0.625rem;
+
+  /* Motion: one easing family and three durations for the whole site */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 150ms;
+  --dur-base: 240ms;
+  --dur-slow: 480ms;
 
   /* Navy scale */
   --navy: #111144;
@@ -189,8 +196,12 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-display font-bold tracking-tight text-navy;
+    @apply font-display font-bold text-navy;
+    letter-spacing: -0.02em;
     text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
   }
 
   ::selection {
@@ -199,8 +210,9 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--aster);
-    outline-offset: 2px;
+    outline: 2px solid var(--habanero);
+    outline-offset: 3px;
+    border-radius: 4px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -235,7 +247,88 @@
   }
 
   .eyebrow {
-    @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-aster-700;
+    @apply inline-flex items-center gap-2.5 text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-aster-700;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 2px;
+    background: var(--habanero);
+    flex: none;
+  }
+  .eyebrow-light {
+    color: var(--aster-300);
+  }
+
+  /* Fluid display type. --heading-scale comes from the CMS "Text sizes" setting. */
+  .display-1 {
+    font-size: calc(clamp(2.5rem, 1.3rem + 4.7vw, 5.25rem) * var(--heading-scale, 1));
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+    font-weight: 800;
+  }
+  /* Home headline: sized so the longest rotating name still fits on one line */
+  .hero-title {
+    font-size: calc(clamp(2.125rem, 1rem + 3.3vw, 4.25rem) * var(--heading-scale, 1));
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    font-weight: 800;
+  }
+  .display-2 {
+    font-size: calc(clamp(2rem, 1.35rem + 2.7vw, 3.5rem) * var(--heading-scale, 1));
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+    font-weight: 800;
+  }
+  /* A display-2 heading sitting in a narrow (5/12) column */
+  .display-2.is-compact {
+    font-size: calc(clamp(1.875rem, 1.35rem + 1.9vw, 2.875rem) * var(--heading-scale, 1));
+    line-height: 1.08;
+  }
+  .display-3 {
+    font-size: calc(clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem) * var(--heading-scale, 1));
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    font-weight: 700;
+  }
+  .lead {
+    font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+    line-height: 1.6;
+  }
+  /* Second tone of a two-tone headline */
+  .tone-accent {
+    color: var(--aster-600);
+  }
+  .on-dark .tone-accent,
+  .tone-accent-dark {
+    color: var(--habanero);
+  }
+
+  /* Hairline surfaces: flat cards separated by borders, not heavy shadows */
+  .surface {
+    @apply rounded-xl border border-aster-200 bg-white;
+  }
+  .surface-hover {
+    transition:
+      border-color var(--dur-base) var(--ease-out),
+      box-shadow var(--dur-base) var(--ease-out),
+      transform var(--dur-base) var(--ease-out);
+  }
+  .surface-hover:hover {
+    border-color: var(--aster);
+    box-shadow: 0 18px 40px -22px rgba(17, 17, 68, 0.28);
+    transform: translateY(-2px);
+  }
+
+  /* Arrow badge used at the end of buttons and text links */
+  .arrow-badge {
+    @apply grid size-6 shrink-0 place-items-center rounded-full;
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+  .group\/btn:hover .arrow-badge,
+  .group:hover .arrow-badge {
+    transform: translateX(3px);
   }
 
   .bg-dots {
@@ -260,13 +353,13 @@
   }
 
   .shadow-soft {
-    box-shadow: 0 1px 2px rgba(17, 17, 68, 0.04), 0 14px 38px -14px rgba(17, 17, 68, 0.16);
+    box-shadow: 0 1px 2px rgba(17, 17, 68, 0.04), 0 10px 28px -16px rgba(17, 17, 68, 0.16);
   }
   .shadow-card {
-    box-shadow: 0 2px 6px rgba(17, 17, 68, 0.05), 0 22px 50px -20px rgba(17, 17, 68, 0.22);
+    box-shadow: 0 1px 3px rgba(17, 17, 68, 0.05), 0 18px 44px -24px rgba(17, 17, 68, 0.24);
   }
   .shadow-glow {
-    box-shadow: 0 16px 40px -14px rgba(249, 133, 19, 0.5);
+    box-shadow: 0 10px 26px -14px rgba(249, 133, 19, 0.55);
   }
 
   /* Animated underline for nav links */
@@ -288,6 +381,26 @@
   .link-underline:hover::after {
     transform: scaleX(1);
     transform-origin: left;
+  }
+
+  /* Header links: an orange bar grows from the left under the active/hovered link */
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0.875rem;
+    right: 0.875rem;
+    bottom: -0.1rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--habanero);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+  .nav-link:hover::after,
+  .nav-link:focus-visible::after,
+  .nav-link.is-active::after {
+    transform: scaleX(1);
   }
 
   .mask-fade-x {
@@ -329,3 +442,28 @@
   :is(p, .sized-text):not(.text-xs, .text-sm, .text-lg, .text-xl, .text-2xl, .text-3xl, .text-4xl, .text-5xl, [class*="text-["], :is(.text-xs, .text-sm) *) {
   font-size: var(--text-base);
 }
+
+.sized[data-heading-size="Small"] :is(h1, h2, h3, h4) { --heading-scale: 0.86; }
+.sized[data-heading-size="Large"] :is(h1, h2, h3, h4) { --heading-scale: 1.14; }
+
+/* Scroll-driven reveal for images: a soft un-mask as the block enters the viewport. */
+@keyframes image-reveal {
+  from { clip-path: inset(8% 6% 8% 6% round 16px); transform: scale(1.04); opacity: 0.4; }
+  to { clip-path: inset(0 round 12px); transform: scale(1); opacity: 1; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .image-reveal {
+      animation: image-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 32%;
+    }
+  }
+}
+
+/* Ribbon drift for decorative gradient shapes */
+@keyframes ribbon-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(1.5%, -2%, 0) rotate(1.2deg); }
+}
+.ribbon-drift { animation: ribbon-drift 14s var(--ease-in-out) infinite; transform-origin: center; }

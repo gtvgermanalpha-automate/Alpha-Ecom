@@ -35,7 +35,7 @@ export function Section({
   bare?: boolean;
 }) {
   return (
-    <section id={id} className={cn("relative py-20 lg:py-28", toneClass[tone], className)}>
+    <section id={id} className={cn("relative py-[clamp(4rem,3rem+5vw,8rem)]", tone === "navy" && "on-dark", toneClass[tone], className)}>
       {bare ? children : <Container className={containerClassName}>{children}</Container>}
     </section>
   );

@@ -2,32 +2,32 @@ import Image from "next/image";
 
 import { Container } from "@/components/shared/container";
 import { Marquee } from "@/components/shared/marquee";
-import { marketplaces, sectionCopy } from "@/lib/content";
+import { marketplaces, platforms, sectionCopy } from "@/lib/content";
 
 /**
- * Trust strip: an infinite marquee of the six marketplace logos we build &
- * manage stores on. Logos render large and borderless (no tile/ring) for
- * prominence. Server component — no interactivity beyond the CSS marquee.
+ * Platform strip under the hero: a quiet label on the left and the logos of
+ * the marketplaces we work on, scrolling slowly on the right.
  */
 export function PartnerMarquee() {
+  const logos = platforms.length ? platforms : marketplaces;
   return (
-    <section className="border-y border-border bg-white py-14">
-      <Container>
-        <p className="mb-10 text-center text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-          {sectionCopy.marqueeLine}
-        </p>
-        <Marquee itemClassName="gap-20">
-          {marketplaces.map((m) => (
-            <Image
-              key={m.name}
-              src={m.logo}
-              alt={`${m.name} logo`}
-              width={260}
-              height={104}
-              className="h-16 w-auto max-w-[20rem] shrink-0 object-contain transition-transform duration-300 hover:scale-110"
-            />
-          ))}
-        </Marquee>
+    <section className="border-b border-aster-200 bg-white">
+      <Container className="grid grid-cols-1 items-center gap-x-10 gap-y-6 py-9 lg:grid-cols-12">
+        <p className="text-sm font-semibold leading-snug text-navy lg:col-span-3">{sectionCopy.marqueeLine}</p>
+        <div className="min-w-0 lg:col-span-9">
+          <Marquee itemClassName="gap-16">
+            {logos.map((m) => (
+              <Image
+                key={m.name}
+                src={m.logo}
+                alt={`${m.name} logo`}
+                width={200}
+                height={80}
+                className="h-10 w-auto max-w-[9rem] shrink-0 object-contain"
+              />
+            ))}
+          </Marquee>
+        </div>
       </Container>
     </section>
   );

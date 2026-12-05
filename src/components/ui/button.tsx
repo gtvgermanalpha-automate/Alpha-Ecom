@@ -5,31 +5,31 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 /*
-  Palette rule: buttons are Habanero; hover state shifts to Aster blue (with navy
-  text for contrast). Links/nav hover to Aster blue too. Only the four brand
-  colours are used.
+  Palette rule: primary buttons are Habanero and deepen on hover; secondary
+  buttons are navy or outlined. Only the four brand colours are used. Every
+  button gives press feedback (scale 0.97).
 */
 const buttonVariants = cva(
-  "group/btn inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-semibold transition-all duration-300 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-[3px] focus-visible:ring-aster/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+  "group/btn inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold transition-[background-color,border-color,color,box-shadow,transform] duration-200 ease-out active:scale-[0.97] cursor-pointer disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-[3px] focus-visible:ring-aster/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
   {
     variants: {
       variant: {
         default:
-          "bg-habanero text-white shadow-glow hover:bg-aster hover:text-navy hover:-translate-y-0.5 active:translate-y-0",
-        navy: "bg-navy text-white hover:bg-aster hover:text-navy hover:-translate-y-0.5 active:translate-y-0",
+          "bg-habanero text-white hover:bg-habanero-600 hover:shadow-glow",
+        navy: "bg-navy text-white hover:bg-navy-700",
         outline:
-          "border border-navy/15 bg-transparent text-navy hover:border-aster hover:bg-aster hover:text-navy hover:-translate-y-0.5",
+          "border border-navy/20 bg-transparent text-navy hover:border-navy hover:bg-navy hover:text-white",
         "outline-white":
-          "border border-white/40 bg-transparent text-white hover:border-aster hover:bg-aster hover:text-navy",
-        soft: "bg-aster-100 text-navy hover:bg-aster hover:text-navy",
+          "border border-white/30 bg-white/5 text-white hover:border-white hover:bg-white hover:text-navy",
+        soft: "bg-aster-100 text-navy hover:bg-aster-200",
         ghost: "text-navy hover:bg-aster-100",
         link: "text-navy underline-offset-4 hover:text-aster-700 hover:underline",
       },
       size: {
         sm: "h-9 px-4 text-sm",
         default: "h-11 px-6",
-        lg: "h-13 px-8 text-base",
-        xl: "h-14 px-9 text-base",
+        lg: "h-12 px-6 text-[0.95rem]",
+        xl: "h-14 px-7 text-base",
         icon: "size-11",
       },
     },

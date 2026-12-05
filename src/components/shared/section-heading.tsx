@@ -26,20 +26,17 @@ export function SectionHeading({
   return (
     <Reveal
       className={cn(
-        "flex flex-col gap-4",
+        "flex flex-col gap-5",
         align === "center" ? "mx-auto max-w-3xl items-center text-center" : "items-start text-left",
         className
       )}
     >
       {eyebrow ? (
-        <span className={cn("eyebrow", inverted && "text-aster-700")}>
-          <span className="h-px w-6 bg-aster" aria-hidden />
-          {eyebrow}
-        </span>
+        <span className={cn("eyebrow", inverted && "eyebrow-light")}>{eyebrow}</span>
       ) : null}
       <TitleTag
         className={cn(
-          "text-3xl font-extrabold leading-[1.12] sm:text-4xl lg:text-[length:var(--heading-xl,2.7rem)]",
+          "display-2",
           inverted ? "text-white" : "text-navy",
           titleClassName
         )}
@@ -49,7 +46,7 @@ export function SectionHeading({
       {description ? (
         <p
           className={cn(
-            "max-w-2xl text-lg leading-relaxed",
+            "lead max-w-2xl",
             inverted ? "text-white/70" : "text-muted-foreground"
           )}
         >

@@ -52,5 +52,15 @@
   "servicesMenu": {
     "leftHeading": "Platforms",
     "rightHeading": "Organic Growth"
+  },
+  "process": {
+    "eyebrow": "How we work",
+    "title": "A clear path from first audit to steady growth",
+    "description": "Four stages, one team. You always know what we are working on and what comes next."
+  },
+  "performance": {
+    "eyebrow": "Performance and expertise",
+    "title": "Experience you can measure",
+    "description": "A snapshot of the work our team handles across the marketplaces we manage."
   }
 }
