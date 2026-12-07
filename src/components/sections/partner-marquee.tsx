@@ -1,33 +1,27 @@
-import Image from "next/image";
-
 import { Container } from "@/components/shared/container";
+import { EqualLogo } from "@/components/shared/equal-logo";
 import { Marquee } from "@/components/shared/marquee";
 import { marketplaces, platforms, sectionCopy } from "@/lib/content";
 
 /**
- * Platform strip under the hero: a quiet label on the left and the logos of
- * the marketplaces we work on, scrolling slowly on the right.
+ * Moving logo strip directly under the hero: the platforms we work on, drifting
+ * slowly from right to left. Every logo is sized to cover the same area, so
+ * wide wordmarks and square marks read as the same size.
  */
 export function PartnerMarquee() {
   const logos = platforms.length ? platforms : marketplaces;
+  // Two passes of the list per copy, so the strip is wider than a large screen.
+  const run = [...logos, ...logos];
   return (
-    <section className="border-b border-aster-200 bg-white">
-      <Container className="grid grid-cols-1 items-center gap-x-10 gap-y-6 py-9 lg:grid-cols-12">
-        <p className="text-sm font-semibold leading-snug text-navy lg:col-span-3">{sectionCopy.marqueeLine}</p>
-        <div className="min-w-0 lg:col-span-9">
-          <Marquee itemClassName="gap-16 pr-16">
-            {logos.map((m) => (
-              <Image
-                key={m.name}
-                src={m.logo}
-                alt={`${m.name} logo`}
-                width={200}
-                height={80}
-                className="h-10 w-auto max-w-[9rem] shrink-0 object-contain"
-              />
-            ))}
-          </Marquee>
-        </div>
+    <section className="border-b border-luster-100 bg-white py-9" aria-label={sectionCopy.marqueeLine}>
+      <Container>
+        <Marquee duration={36} itemClassName="gap-20 pr-20">
+          {run.map((m, i) => (
+            <span key={`${m.slug}-${i}`} className="grid h-16 w-44 shrink-0 place-items-center">
+              <EqualLogo src={m.logo} alt={i < logos.length ? `${m.name} logo` : ""} area={3400} maxWidth={170} maxHeight={60} />
+            </span>
+          ))}
+        </Marquee>
       </Container>
     </section>
   );

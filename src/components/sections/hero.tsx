@@ -35,6 +35,10 @@ const SLIDE_VIDEOS: Record<string, string> = {
 const SLIDE_MS = 8000;
 const EASE = [0.22, 1, 0.36, 1] as const;
 
+// Hero clips play faster than real time so a new visitor sees every platform sooner:
+// at 1.75x the six slides average about 7.5 seconds each (a full round is ~45s, not ~79s).
+const CLIP_RATE = 1.75;
+
 // Progress ring around the pause button.
 const RING_R = 22;
 const RING_LENGTH = 2 * Math.PI * RING_R;
@@ -86,8 +90,15 @@ export function Hero() {
   React.useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
+    video.defaultPlaybackRate = CLIP_RATE;
+    video.playbackRate = CLIP_RATE;
     if (!playing) {
       video.pause();
+      return;
+    }
+    // Already finished before the page's scripts were ready: move on, do not replay it.
+    if (video.ended && slides.length > 1) {
+      advance();
       return;
     }
     const slug = active.slug;
@@ -163,6 +174,9 @@ export function Hero() {
             loop={slides.length < 2}
             playsInline
             preload="auto"
+            onLoadedMetadata={(e) => {
+              e.currentTarget.playbackRate = CLIP_RATE;
+            }}
             onEnded={advance}
             onError={() => setFailedSlug(active.slug)}
           />

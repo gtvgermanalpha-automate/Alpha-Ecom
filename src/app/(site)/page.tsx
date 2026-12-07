@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { seo } from "@/lib/content";
 import { Hero } from "@/components/sections/hero";
+import { PartnerMarquee } from "@/components/sections/partner-marquee";
 import { HomeIntro, HomeSectionNav } from "@/components/sections/home-intro";
 import { HomeShowcase } from "@/components/sections/home-showcase";
 import { ServicesGrid } from "@/components/sections/services";
@@ -26,6 +27,7 @@ export default function HomePage() {
   return (
     <Sized page="home">
       <Hero />
+      <PartnerMarquee />
       <HomeIntro />
       {/* The section switcher stays pinned while these three sections are on screen. */}
       <div>

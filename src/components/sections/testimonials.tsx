@@ -10,7 +10,7 @@ import { Container } from "@/components/shared/container";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { Reveal } from "@/components/shared/reveal";
 
-const AUTOPLAY_MS = 6000;
+const AUTOPLAY_MS = 4500;
 
 export function Testimonials() {
   const [index, setIndex] = useState(0);

@@ -50,7 +50,7 @@ export function HomeAbout() {
       </Container>
 
       {/* Tile strip: drifts sideways on its own, edge to edge, and pauses under the pointer */}
-      <Marquee fade={false} duration={48} className="mt-14 sm:mt-16" itemClassName="gap-3 pr-3 sm:gap-4 sm:pr-4">
+      <Marquee fade={false} duration={26} className="mt-14 sm:mt-16" itemClassName="gap-3 pr-3 sm:gap-4 sm:pr-4">
         {tiles.map((tile, i) => (
           <div
             key={i}
