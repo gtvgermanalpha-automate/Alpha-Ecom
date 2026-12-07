@@ -39,6 +39,10 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 // at 1.75x the six slides average about 7.5 seconds each (a full round is ~45s, not ~79s).
 const CLIP_RATE = 1.75;
 
+// Each clip dips to black as it ends and lifts out of black as the next begins.
+// Length of each half of that dip, in real seconds.
+const FADE_S = 0.6;
+
 // Progress ring around the pause button.
 const RING_R = 22;
 const RING_LENGTH = 2 * Math.PI * RING_R;
@@ -84,6 +88,51 @@ export function Hero() {
     const id = window.setTimeout(advance, SLIDE_MS);
     return () => window.clearTimeout(id);
   }, [playing, reduce, slides.length, waitingOnClip, advance, index]);
+
+  // Black dip between clips. The overlay's opacity is a CSS transition (FADE_S long), so
+  // it stays smooth whatever else the page is doing:
+  //  - when a clip starts playing, the overlay clears (the clip lifts out of black);
+  //  - a timer set from the clip's remaining time turns it black FADE_S before the end.
+  // It then stays black until the next clip is actually playing, which hides the swap.
+  const fadeRef = React.useRef<HTMLDivElement>(null);
+  React.useEffect(() => {
+    const fade = fadeRef.current;
+    if (!fade) return;
+    const video = videoRef.current;
+    if (!waitingOnClip || !video) {
+      fade.style.opacity = "0"; // no clip on this slide: never leave the stage black
+      return;
+    }
+    let timer = 0;
+    const scheduleDip = () => {
+      window.clearTimeout(timer);
+      if (!(video.duration > 0) || video.paused || slides.length < 2) return;
+      const remaining = (video.duration - video.currentTime) / (video.playbackRate || 1);
+      timer = window.setTimeout(() => {
+        fade.style.opacity = "1";
+      }, Math.max(0, remaining - FADE_S - 0.1) * 1000); // a touch early, so it is fully black at the cut
+    };
+    const onPlaying = () => {
+      fade.style.opacity = "0";
+      scheduleDip();
+    };
+    const onPause = () => {
+      window.clearTimeout(timer);
+      // Paused by the visitor part-way through the dip: show the frame again.
+      // (A clip also reports "pause" when it ends; that one stays black.)
+      if (!video.ended) fade.style.opacity = "0";
+    };
+    video.addEventListener("playing", onPlaying);
+    video.addEventListener("ratechange", scheduleDip);
+    video.addEventListener("pause", onPause);
+    if (!video.paused && video.readyState > 2) onPlaying(); // already running when this attached
+    return () => {
+      window.clearTimeout(timer);
+      video.removeEventListener("playing", onPlaying);
+      video.removeEventListener("ratechange", scheduleDip);
+      video.removeEventListener("pause", onPause);
+    };
+  }, [index, waitingOnClip, slides.length]);
 
   // The pause button also holds the clip, so nothing on the stage moves while paused.
   const videoRef = React.useRef<HTMLVideoElement>(null);
@@ -181,6 +230,12 @@ export function Hero() {
             onError={() => setFailedSlug(active.slug)}
           />
         ) : null}
+        {/* The black dip between clips */}
+        <div
+          ref={fadeRef}
+          className="absolute inset-0 bg-black opacity-0 transition-opacity ease-in-out"
+          style={{ transitionDuration: `${FADE_S}s` }}
+        />
         {/* Quietly fetch the next slide's clip so it starts the moment this one ends. */}
         {nextVideo && nextVideo !== activeVideo ? (
           <video key={`preload-${nextVideo}`} className="hidden" src={nextVideo} preload="auto" muted playsInline tabIndex={-1} />
