@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { seo } from "@/lib/content";
 import { Hero } from "@/components/sections/hero";
 import { HomeIntro, HomeSectionNav } from "@/components/sections/home-intro";
+import { HomeShowcase } from "@/components/sections/home-showcase";
 import { ServicesGrid } from "@/components/sections/services";
 import { SupportCards } from "@/components/sections/support-cards";
 import { PortfolioGrid } from "@/components/sections/portfolio-grid";
@@ -29,6 +30,7 @@ export default function HomePage() {
       {/* The section switcher stays pinned while these three sections are on screen. */}
       <div>
         <HomeSectionNav />
+        <HomeShowcase />
         <ServicesGrid compactHeading />
         <SupportCards />
         <PortfolioGrid limit={2} showFilters={false} heading />

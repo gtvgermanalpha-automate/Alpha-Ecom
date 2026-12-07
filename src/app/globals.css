@@ -480,3 +480,15 @@
   to { opacity: 1; }
 }
 .hero-video { animation: hero-video-in 700ms var(--ease-out) both; }
+
+/* Hero tiles: the active one widens and fills, with the reference's easing */
+.hero-tile {
+  transition:
+    flex-grow 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.45s ease,
+    border-color 0.45s ease;
+}
+/* Hero copy sits straight on the footage, so give it a soft shadow instead of a tint */
+.hero-copy {
+  text-shadow: 0 1px 22px rgba(11, 11, 46, 0.45);
+}

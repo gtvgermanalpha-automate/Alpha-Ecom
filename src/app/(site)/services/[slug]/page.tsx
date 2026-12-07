@@ -29,6 +29,16 @@ const IMAGES: Record<string, string> = {
   shopify: "/images/case-tech.jpg",
 };
 
+// Looping clip for the banner card, where the service has one.
+const CLIPS: Record<string, string> = {
+  amazon: "/videos/hero-amazon.mp4",
+  ebay: "/videos/hero-ebay.mp4",
+  etsy: "/videos/hero-etsy.mp4",
+  onbuy: "/videos/hero-onbuy.mp4",
+  "tiktok-shop": "/videos/hero-tiktok-shop.mp4",
+  shopify: "/videos/hero-shopify.mp4",
+};
+
 export function generateStaticParams() {
   return marketplaces.map((m) => ({ slug: m.slug }));
 }
@@ -83,6 +93,8 @@ export default async function ServiceDetailPage({
           { label: m.name },
         ]}
         image={IMAGES[m.slug] ?? "/images/case-tech.jpg"}
+        video={CLIPS[m.slug]}
+        mediaCaption={`How we run ${m.name} for sellers`}
       />
 
         {/* Overview */}

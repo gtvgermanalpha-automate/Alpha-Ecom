@@ -3,12 +3,15 @@ import { ArrowRight, Mail } from "lucide-react";
 
 import { siteConfig } from "@/lib/site";
 import { sectionCopy } from "@/lib/content";
-import { Button } from "@/components/ui/button";
 import { Container } from "@/components/shared/container";
 import { Reveal } from "@/components/shared/reveal";
 import { GrowthVisual } from "@/components/visuals/growth-visual";
 
-/** Closing call to action: a navy panel with the growth illustration. */
+/**
+ * Closing call to action, in the reference's arrangement: a cream band, a
+ * white rounded card on it, and inside the card one solid brand-colour block
+ * with a short heading, two buttons and the growth illustration.
+ */
 export function CTA({
   title = sectionCopy.cta.title,
   description = sectionCopy.cta.description,
@@ -17,39 +20,41 @@ export function CTA({
   description?: string;
 }) {
   return (
-    <section className="bg-white py-[clamp(3rem,2rem+4vw,6rem)]">
+    <section className="bg-luster-50 py-10">
       <Container>
         <Reveal>
-          <div className="on-dark relative isolate grid items-center gap-8 overflow-hidden rounded-2xl bg-navy px-6 py-12 sm:px-10 lg:grid-cols-12 lg:px-14 lg:py-16">
-            <div className="pointer-events-none absolute inset-0 -z-10 bg-grid-light opacity-50" aria-hidden />
-            <div
-              className="pointer-events-none absolute -right-24 -top-24 -z-10 size-[30rem] rounded-full bg-aster-700/40 blur-[100px]"
-              aria-hidden
-            />
+          <div className="rounded-3xl bg-white p-3 ring-1 ring-luster-100 sm:p-9">
+            <div className="on-dark relative isolate grid items-center gap-8 overflow-hidden rounded-2xl bg-navy-600 px-6 py-10 sm:px-10 lg:grid-cols-12 lg:py-12">
+              <div
+                className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(80%_120%_at_100%_0%,var(--aster-700)_0%,transparent_60%)] opacity-80"
+                aria-hidden
+              />
+              <div className="lg:col-span-7">
+                <h2 className="display-3 text-white">{title}</h2>
+                <p className="mt-3 max-w-xl leading-relaxed text-white/80">{description}</p>
 
-            <div className="lg:col-span-7">
-              <h2 className="display-2 text-white">{title}</h2>
-              <p className="lead mt-5 max-w-xl text-white/70">{description}</p>
-
-              <div className="mt-9 flex flex-wrap items-center gap-3">
-                <Button asChild size="xl">
-                  <Link href="/contact">
+                <div className="mt-8 flex flex-wrap items-center gap-3">
+                  <Link
+                    href="/contact"
+                    className="group inline-flex h-14 items-center gap-3 rounded-xl bg-white pl-5 pr-4 text-base font-medium text-navy transition-[background-color,transform] duration-200 ease-out hover:bg-luster-50 active:scale-[0.97]"
+                  >
                     Get a Free Quote
-                    <span className="arrow-badge bg-white/20">
+                    <span className="arrow-badge bg-habanero text-white">
                       <ArrowRight className="size-3.5" />
                     </span>
                   </Link>
-                </Button>
-                <Button asChild size="xl" variant="outline-white">
-                  <a href={`mailto:${siteConfig.email}`}>
+                  <a
+                    href={`mailto:${siteConfig.email}`}
+                    className="inline-flex h-14 items-center gap-2.5 rounded-xl bg-navy-900/60 px-5 text-base font-medium text-white transition-[background-color,transform] duration-200 ease-out hover:bg-navy-900 active:scale-[0.97]"
+                  >
                     <Mail className="size-4" aria-hidden /> Email Us
                   </a>
-                </Button>
+                </div>
               </div>
-            </div>
 
-            <div className="hidden lg:col-span-5 lg:block">
-              <GrowthVisual className="w-full" />
+              <div className="hidden lg:col-span-5 lg:block">
+                <GrowthVisual className="-my-6 w-full" />
+              </div>
             </div>
           </div>
         </Reveal>

@@ -6,6 +6,7 @@ import { aboutContent } from "@/lib/content";
 import { Container } from "@/components/shared/container";
 import { Reveal, RevealGroup, RevealItem } from "@/components/shared/reveal";
 import { RibbonArt } from "@/components/visuals/ribbon-art";
+import { WordReveal } from "@/components/shared/word-reveal";
 
 /**
  * About statement on cream: a large centred headline whose opening words take
@@ -31,7 +32,7 @@ export function HomeAbout() {
       <Container className="text-center">
         <Reveal>
           <h2 className="display-2 mx-auto max-w-4xl text-navy">
-            <span className="tone-accent">{lead}</span> {rest}
+            <WordReveal parts={[{ text: lead, accent: true }, { text: rest }]} />
           </h2>
           <p className="lead mx-auto mt-6 max-w-2xl text-muted-foreground">{aboutContent.paragraphs[0]}</p>
           <Link

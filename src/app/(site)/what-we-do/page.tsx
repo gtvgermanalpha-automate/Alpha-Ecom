@@ -29,6 +29,7 @@ export default function WhatWeDoPage() {
         breadcrumbs={[{ label: "What We Do" }]}
         variant="capabilities"
         image={pageCopy.whatWeDo.image}
+        video="/videos/hero-onbuy.mp4"
       />
       <Capabilities />
       <PlatformTabs />

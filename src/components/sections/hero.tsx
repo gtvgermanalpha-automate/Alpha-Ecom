@@ -30,7 +30,8 @@ const SLIDE_VIDEOS: Record<string, string> = {
   "tiktok-shop": "/videos/hero-tiktok-shop.mp4",
   shopify: "/videos/hero-shopify.mp4",
 };
-const SLIDE_MS = 6500;
+// The reference holds each slide for about eight seconds.
+const SLIDE_MS = 8000;
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
@@ -106,13 +107,20 @@ export function Hero() {
             preload="auto"
           />
         ) : null}
-        {/* Darken for legible white text: heavier on the left, where the copy sits */}
-        <div className="absolute inset-0 bg-gradient-to-r from-navy-900/90 via-navy-900/55 to-navy-900/15" />
-        <div className="absolute inset-0 bg-gradient-to-t from-navy-900/85 via-transparent to-navy-900/25" />
+        {/* No colour wash over the footage. Only the reference's faint neutral shade:
+            darkest at the left edge behind the copy, gone by 72% across, plus a
+            soft foot under the tiles. */}
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundImage:
+              "linear-gradient(90deg, rgba(11,11,46,0.54) 0%, rgba(11,11,46,0.16) 48%, rgba(11,11,46,0) 72%), linear-gradient(0deg, rgba(11,11,46,0.72) 0%, rgba(11,11,46,0) 54%)",
+          }}
+        />
       </div>
 
       <Container className="flex min-h-[min(49rem,calc(100svh-6rem))] flex-col justify-between gap-12 pb-10 pt-[clamp(4rem,2.5rem+8vw,11rem)]">
-        <div className="max-w-[35rem]">
+        <div className="hero-copy max-w-[35rem]">
           <h1 className="hero-title text-white">
             <span className="block">{hero.titleLead}</span>
             <span className="block">
@@ -178,7 +186,7 @@ export function Hero() {
           <div
             role="tablist"
             aria-label="Choose a platform"
-            className="grid flex-1 grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6"
+            className="grid flex-1 grid-cols-2 gap-2 sm:grid-cols-3 xl:flex"
           >
             {slides.map((m, i) => {
               const selected = i === index;
@@ -190,10 +198,10 @@ export function Hero() {
                   aria-selected={selected}
                   onClick={() => select(i)}
                   className={cn(
-                    "group relative flex min-h-[5.5rem] cursor-pointer flex-col justify-between overflow-hidden rounded-lg border p-3.5 text-left transition-[background-color,border-color] duration-200",
+                    "hero-tile group relative flex min-h-[5.5rem] min-w-0 cursor-pointer flex-col justify-between overflow-hidden rounded-lg border p-3.5 text-left xl:basis-0",
                     selected
-                      ? "border-habanero bg-habanero text-white"
-                      : "border-white/15 bg-navy-900/60 text-white backdrop-blur-sm hover:border-white/40 hover:bg-navy-900/80"
+                      ? "border-habanero bg-habanero text-white xl:grow-[1.55]"
+                      : "border-white/10 bg-navy-900/60 text-white backdrop-blur-md hover:bg-navy-900/75 xl:grow"
                   )}
                 >
                   <span className="flex items-center justify-between">
@@ -209,17 +217,6 @@ export function Hero() {
                     />
                   </span>
                   <span className="mt-2 text-base leading-tight">{m.name}</span>
-                  {/* Progress line on the active tile while slides advance */}
-                  {selected && playing && !reduce ? (
-                    <motion.span
-                      key={`${m.slug}-progress`}
-                      className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-white/80"
-                      initial={{ scaleX: 0 }}
-                      animate={{ scaleX: 1 }}
-                      transition={{ duration: SLIDE_MS / 1000, ease: "linear" }}
-                      aria-hidden
-                    />
-                  ) : null}
                 </button>
               );
             })}

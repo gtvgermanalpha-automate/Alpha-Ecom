@@ -2,6 +2,7 @@ import * as React from "react";
 
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/shared/reveal";
+import { WordReveal } from "@/components/shared/word-reveal";
 
 /** Eyebrow + title + optional description used at the top of sections. */
 export function SectionHeading({
@@ -64,10 +65,5 @@ export function SectionHeading({
  */
 export function TwoTone({ text }: { text: string }) {
   const m = /^(.+?[.!?])\s+(.+)$/.exec(text.trim());
-  if (!m) return <>{text}</>;
-  return (
-    <>
-      <span className="tone-accent">{m[1]}</span> {m[2]}
-    </>
-  );
+  return <WordReveal parts={m ? [{ text: m[1], accent: true }, { text: m[2] }] : [{ text }]} />;
 }

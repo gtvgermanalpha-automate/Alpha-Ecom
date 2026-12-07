@@ -28,6 +28,7 @@ export default function ServicesPage() {
         description={pageCopy.services.description}
         breadcrumbs={[{ label: "Services" }]}
         image={pageCopy.services.image}
+        video="/videos/hero-ebay.mp4"
       />
       <ServicesGrid heading tone="white" allLink={false} />
       <MarketplaceShowcase />
