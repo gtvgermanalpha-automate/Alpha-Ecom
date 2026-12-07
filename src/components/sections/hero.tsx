@@ -30,15 +30,15 @@ const SLIDE_VIDEOS: Record<string, string> = {
   "tiktok-shop": "/videos/hero-tiktok-shop.mp4",
   shopify: "/videos/hero-shopify.mp4",
 };
-// The reference holds each slide for about eight seconds.
+// Used only when a slide has no clip to wait for (it failed to load or could not autoplay).
 const SLIDE_MS = 8000;
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
  * Home hero: a full-bleed video stage. Each selling platform is one slide —
  * the headline names it, the tiles along the bottom switch between them and
- * the active tile fills with the brand colour. Slides advance on their own
- * until the visitor pauses them, picks a tile or prefers reduced motion.
+ * the active tile fills with the brand colour. Each slide lasts exactly as
+ * long as its clip, then the next one starts; the pause button holds both.
  */
 export function Hero() {
   const slides = (platforms.length ? platforms : marketplaces).slice(0, 6);
@@ -47,27 +47,59 @@ export function Hero() {
   const reduce = useReducedMotion();
   const active = slides[index];
 
+  const activeVideo = reduce ? undefined : SLIDE_VIDEOS[active.slug];
+  // Slug of a slide whose clip could not play; that slide falls back to the timer.
+  const [failedSlug, setFailedSlug] = React.useState<string | null>(null);
+  const waitingOnClip = Boolean(activeVideo) && failedSlug !== active.slug;
+  const upcoming = slides[(index + 1) % slides.length];
+  const nextVideo = reduce || slides.length < 2 ? undefined : SLIDE_VIDEOS[upcoming.slug];
+
+  const next = React.useCallback(() => setIndex((i) => (i + 1) % slides.length), [slides.length]);
+
+  // A slide may only be left once, however many signals say its clip has ended.
+  const left = React.useRef(false);
   React.useEffect(() => {
-    if (!playing || reduce || slides.length < 2) return;
-    const id = window.setInterval(() => setIndex((i) => (i + 1) % slides.length), SLIDE_MS);
-    return () => window.clearInterval(id);
-  }, [playing, reduce, slides.length]);
+    left.current = false;
+  }, [index]);
+  const advance = React.useCallback(() => {
+    if (left.current) return;
+    left.current = true;
+    next();
+  }, [next]);
+
+  // Each slide lasts exactly as long as its clip: the clip plays once and its
+  // `ended` event moves to the next slide, so no footage ever repeats.
+  // The timer below only runs for a slide that has no working clip.
+  React.useEffect(() => {
+    if (!playing || reduce || slides.length < 2 || waitingOnClip) return;
+    const id = window.setTimeout(advance, SLIDE_MS);
+    return () => window.clearTimeout(id);
+  }, [playing, reduce, slides.length, waitingOnClip, advance, index]);
 
   // The pause button also holds the clip, so nothing on the stage moves while paused.
   const videoRef = React.useRef<HTMLVideoElement>(null);
   React.useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-    if (playing) video.play().catch(() => {});
-    else video.pause();
-  }, [playing, index]);
+    if (!playing) {
+      video.pause();
+      return;
+    }
+    const slug = active.slug;
+    video.play().catch((err: unknown) => {
+      // Autoplay refused by the browser: do not leave the slide stuck on a still frame.
+      if (err instanceof DOMException && err.name === "NotAllowedError") setFailedSlug(slug);
+    });
+    // Backstop for a missed `ended` event (a short clip can finish before the page
+    // has finished loading its scripts): check once a second.
+    if (slides.length < 2) return;
+    const watch = window.setInterval(() => {
+      if (video.ended) advance();
+    }, 1000);
+    return () => window.clearInterval(watch);
+  }, [playing, index, active.slug, slides.length, advance]);
 
-  const activeVideo = reduce ? undefined : SLIDE_VIDEOS[active.slug];
-
-  const select = (i: number) => {
-    setIndex(i);
-    setPlaying(false);
-  };
+  const select = (i: number) => setIndex(i);
 
   return (
     <section
@@ -102,10 +134,17 @@ export function Hero() {
             poster={SLIDE_IMAGES[active.slug] ?? FALLBACK_IMAGE}
             autoPlay
             muted
-            loop
+            // With a single slide there is nothing to move on to, so that clip loops.
+            loop={slides.length < 2}
             playsInline
             preload="auto"
+            onEnded={advance}
+            onError={() => setFailedSlug(active.slug)}
           />
+        ) : null}
+        {/* Quietly fetch the next slide's clip so it starts the moment this one ends. */}
+        {nextVideo && nextVideo !== activeVideo ? (
+          <video key={`preload-${nextVideo}`} className="hidden" src={nextVideo} preload="auto" muted playsInline tabIndex={-1} />
         ) : null}
         {/* No colour wash over the footage. Only the reference's faint neutral shade:
             darkest at the left edge behind the copy, gone by 72% across, plus a

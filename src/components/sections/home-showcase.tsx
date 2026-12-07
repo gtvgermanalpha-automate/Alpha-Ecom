@@ -12,9 +12,9 @@ export function HomeShowcase() {
       <Container>
         <Reveal>
           <Clip
-            src="/videos/hero-ebay.mp4"
+            src="/videos/home-showcase.mp4"
             poster="/images/case-warehouse.jpg"
-            label="Orders being packed for dispatch"
+            label="Two people packing an order into a box"
             className="aspect-[2/1] w-full rounded-3xl"
           />
         </Reveal>

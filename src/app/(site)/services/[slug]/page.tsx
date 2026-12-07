@@ -29,14 +29,14 @@ const IMAGES: Record<string, string> = {
   shopify: "/images/case-tech.jpg",
 };
 
-// Looping clip for the banner card, where the service has one.
+// Looping clip for the banner card, where the service has one (different from the home hero's clips).
 const CLIPS: Record<string, string> = {
-  amazon: "/videos/hero-amazon.mp4",
-  ebay: "/videos/hero-ebay.mp4",
-  etsy: "/videos/hero-etsy.mp4",
-  onbuy: "/videos/hero-onbuy.mp4",
-  "tiktok-shop": "/videos/hero-tiktok-shop.mp4",
-  shopify: "/videos/hero-shopify.mp4",
+  amazon: "/videos/service-amazon.mp4",
+  ebay: "/videos/service-ebay.mp4",
+  etsy: "/videos/service-etsy.mp4",
+  onbuy: "/videos/service-onbuy.mp4",
+  "tiktok-shop": "/videos/service-tiktok-shop.mp4",
+  shopify: "/videos/service-shopify.mp4",
 };
 
 export function generateStaticParams() {
