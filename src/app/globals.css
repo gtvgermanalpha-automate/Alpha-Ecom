@@ -264,38 +264,39 @@
 
   /* Fluid display type. --heading-scale comes from the CMS "Text sizes" setting. */
   .display-1 {
-    font-size: calc(clamp(2.5rem, 1.3rem + 4.7vw, 5.25rem) * var(--heading-scale, 1));
-    line-height: 1.02;
-    letter-spacing: -0.045em;
+    font-size: calc(clamp(2.25rem, 1.5rem + 2.6vw, 3.5rem) * var(--heading-scale, 1));
+    line-height: 1.06;
+    letter-spacing: -0.042em;
     font-weight: 600;
   }
   /* Home headline: sized so the longest rotating name still fits on one line */
   .hero-title {
-    font-size: calc(clamp(2.25rem, 1.2rem + 3.4vw, 4.25rem) * var(--heading-scale, 1));
-    line-height: 1.04;
-    letter-spacing: -0.04em;
+    font-size: calc(clamp(2.125rem, 1.55rem + 1.9vw, 3rem) * var(--heading-scale, 1));
+    line-height: 1.09;
+    letter-spacing: -0.042em;
     font-weight: 600;
   }
   .display-2 {
-    font-size: calc(clamp(2rem, 1.3rem + 2.5vw, 3.25rem) * var(--heading-scale, 1));
-    line-height: 1.08;
-    letter-spacing: -0.035em;
+    font-size: calc(clamp(1.875rem, 1.4rem + 1.9vw, 3rem) * var(--heading-scale, 1));
+    line-height: 1.09;
+    letter-spacing: -0.042em;
     font-weight: 600;
   }
   /* A display-2 heading sitting in a narrow (5/12) column */
   .display-2.is-compact {
-    font-size: calc(clamp(1.75rem, 1.35rem + 1.5vw, 2.5rem) * var(--heading-scale, 1));
+    font-size: calc(clamp(1.625rem, 1.35rem + 1.1vw, 2.25rem) * var(--heading-scale, 1));
     line-height: 1.12;
   }
   .display-3 {
-    font-size: calc(clamp(1.5rem, 1.25rem + 0.9vw, 2rem) * var(--heading-scale, 1));
-    line-height: 1.18;
-    letter-spacing: -0.025em;
+    font-size: calc(clamp(1.5rem, 1.3rem + 0.75vw, 1.875rem) * var(--heading-scale, 1));
+    line-height: 1.1;
+    letter-spacing: -0.033em;
     font-weight: 600;
   }
   .lead {
-    font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
-    line-height: 1.6;
+    font-size: 1.125rem;
+    line-height: 1.45;
+    letter-spacing: -0.012em;
   }
   /* Second tone of a two-tone headline */
   .tone-accent {
@@ -472,3 +473,10 @@
   50% { transform: translate3d(1.5%, -2%, 0) rotate(1.2deg); }
 }
 .ribbon-drift { animation: ribbon-drift 14s var(--ease-in-out) infinite; transform-origin: center; }
+
+/* Hero clip fades in over its poster photo once it starts playing */
+@keyframes hero-video-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.hero-video { animation: hero-video-in 700ms var(--ease-out) both; }

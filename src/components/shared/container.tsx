@@ -13,7 +13,7 @@ export function Container({
   as?: React.ElementType;
 }) {
   return (
-    <Tag className={cn("mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8", className)}>
+    <Tag className={cn("mx-auto w-full max-w-[72.5rem] px-5 sm:px-6", className)}>
       {children}
     </Tag>
   );

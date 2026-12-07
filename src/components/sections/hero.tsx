@@ -20,11 +20,21 @@ const SLIDE_IMAGES: Record<string, string> = {
   shopify: "/images/case-tech.jpg",
 };
 const FALLBACK_IMAGE = "/images/case-warehouse.jpg";
+
+// Background clip per platform (720p, muted, looping). The photo above is its poster.
+const SLIDE_VIDEOS: Record<string, string> = {
+  amazon: "/videos/hero-amazon.mp4",
+  ebay: "/videos/hero-ebay.mp4",
+  etsy: "/videos/hero-etsy.mp4",
+  onbuy: "/videos/hero-onbuy.mp4",
+  "tiktok-shop": "/videos/hero-tiktok-shop.mp4",
+  shopify: "/videos/hero-shopify.mp4",
+};
 const SLIDE_MS = 6500;
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
- * Home hero: a full-bleed photo stage. Each selling platform is one slide —
+ * Home hero: a full-bleed video stage. Each selling platform is one slide —
  * the headline names it, the tiles along the bottom switch between them and
  * the active tile fills with the brand colour. Slides advance on their own
  * until the visitor pauses them, picks a tile or prefers reduced motion.
@@ -41,6 +51,17 @@ export function Hero() {
     const id = window.setInterval(() => setIndex((i) => (i + 1) % slides.length), SLIDE_MS);
     return () => window.clearInterval(id);
   }, [playing, reduce, slides.length]);
+
+  // The pause button also holds the clip, so nothing on the stage moves while paused.
+  const videoRef = React.useRef<HTMLVideoElement>(null);
+  React.useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (playing) video.play().catch(() => {});
+    else video.pause();
+  }, [playing, index]);
+
+  const activeVideo = reduce ? undefined : SLIDE_VIDEOS[active.slug];
 
   const select = (i: number) => {
     setIndex(i);
@@ -69,16 +90,30 @@ export function Hero() {
             )}
           />
         ))}
+        {/* Only the active slide's clip is mounted, so one video downloads at a time.
+            Visitors who prefer reduced motion keep the still photo. */}
+        {activeVideo ? (
+          <video
+            key={activeVideo}
+            ref={videoRef}
+            className="hero-video absolute inset-0 size-full object-cover"
+            src={activeVideo}
+            poster={SLIDE_IMAGES[active.slug] ?? FALLBACK_IMAGE}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+          />
+        ) : null}
         {/* Darken for legible white text: heavier on the left, where the copy sits */}
-        <div className="absolute inset-0 bg-gradient-to-r from-navy-900/95 via-navy-900/75 to-navy-900/35" />
-        <div className="absolute inset-0 bg-gradient-to-t from-navy-900/90 via-transparent to-navy-900/30" />
+        <div className="absolute inset-0 bg-gradient-to-r from-navy-900/90 via-navy-900/55 to-navy-900/15" />
+        <div className="absolute inset-0 bg-gradient-to-t from-navy-900/85 via-transparent to-navy-900/25" />
       </div>
 
-      <Container className="flex min-h-[min(46rem,calc(100svh-6.5rem))] flex-col justify-between gap-12 pb-8 pt-[clamp(3.5rem,2rem+6vw,7.5rem)]">
-        <div className="max-w-2xl">
-          <p className="text-sm font-medium text-white/70">{hero.badge}</p>
-
-          <h1 className="hero-title mt-5 text-white">
+      <Container className="flex min-h-[min(49rem,calc(100svh-6rem))] flex-col justify-between gap-12 pb-10 pt-[clamp(4rem,2.5rem+8vw,11rem)]">
+        <div className="max-w-[35rem]">
+          <h1 className="hero-title text-white">
             <span className="block">{hero.titleLead}</span>
             <span className="block">
               <span className="relative inline-flex overflow-hidden align-bottom">
@@ -106,7 +141,7 @@ export function Hero() {
           <AnimatePresence mode="wait" initial={false}>
             <motion.p
               key={active.slug}
-              className="lead mt-6 max-w-xl text-white/80"
+              className="mt-5 max-w-[29rem] text-lg font-medium leading-[1.35] tracking-[-0.02em] text-white"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0, transition: { duration: 0.12 } }}
@@ -116,10 +151,10 @@ export function Hero() {
             </motion.p>
           </AnimatePresence>
 
-          <div className="mt-9 flex flex-wrap items-center gap-3">
+          <div className="mt-10 flex flex-wrap items-center gap-4">
             <Link
               href={hero.primaryCta.href}
-              className="group inline-flex h-12 items-center gap-2.5 rounded-lg bg-white pl-5 pr-3 text-[0.95rem] font-semibold text-navy transition-[background-color,transform] duration-200 ease-out hover:bg-luster-50 active:scale-[0.97]"
+              className="group inline-flex h-14 items-center gap-3 rounded-xl bg-white pl-5 pr-4 text-base font-medium text-navy transition-[background-color,transform] duration-200 ease-out hover:bg-luster-50 active:scale-[0.97]"
             >
               {hero.primaryCta.label}
               <span className="arrow-badge bg-habanero text-white">
@@ -128,7 +163,7 @@ export function Hero() {
             </Link>
             <Link
               href={`/services/${active.slug}`}
-              className="group inline-flex h-12 items-center gap-2.5 rounded-lg bg-white/10 pl-5 pr-3 text-[0.95rem] font-semibold text-white backdrop-blur-sm transition-[background-color,transform] duration-200 ease-out hover:bg-white/20 active:scale-[0.97]"
+              className="group inline-flex h-14 items-center gap-3 rounded-xl bg-navy-900/70 pl-5 pr-4 text-base font-medium text-white backdrop-blur-sm transition-[background-color,transform] duration-200 ease-out hover:bg-navy-900 active:scale-[0.97]"
             >
               Learn more
               <span className="arrow-badge bg-habanero text-white">
@@ -155,7 +190,7 @@ export function Hero() {
                   aria-selected={selected}
                   onClick={() => select(i)}
                   className={cn(
-                    "group relative flex min-h-[4.75rem] cursor-pointer flex-col justify-between overflow-hidden rounded-lg border p-3 text-left transition-[background-color,border-color] duration-200",
+                    "group relative flex min-h-[5.5rem] cursor-pointer flex-col justify-between overflow-hidden rounded-lg border p-3.5 text-left transition-[background-color,border-color] duration-200",
                     selected
                       ? "border-habanero bg-habanero text-white"
                       : "border-white/15 bg-navy-900/60 text-white backdrop-blur-sm hover:border-white/40 hover:bg-navy-900/80"
@@ -173,7 +208,7 @@ export function Hero() {
                       aria-hidden
                     />
                   </span>
-                  <span className="mt-2 text-sm font-medium leading-tight">{m.name}</span>
+                  <span className="mt-2 text-base leading-tight">{m.name}</span>
                   {/* Progress line on the active tile while slides advance */}
                   {selected && playing && !reduce ? (
                     <motion.span

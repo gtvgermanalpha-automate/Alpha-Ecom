@@ -45,14 +45,14 @@ export function Header() {
       {/* Main bar */}
       <div
         className={cn(
-          "on-dark bg-navy-600 text-white transition-shadow duration-300",
+          "on-dark relative bg-navy-600 text-white transition-shadow duration-300",
           scrolled && "shadow-[0_10px_30px_-18px_rgba(11,11,46,0.7)]"
         )}
       >
         <Container
           className={cn(
             "flex items-center justify-between gap-4 transition-all duration-300",
-            "h-16"
+            "h-14"
           )}
         >
           <Logo priority inverted />
@@ -72,7 +72,7 @@ export function Header() {
           <div className="flex items-center gap-2">
             <Link
               href="/contact"
-              className="group hidden h-10 items-center gap-2 rounded-lg bg-white px-4 text-sm font-semibold text-navy transition-[background-color,transform] duration-200 ease-out hover:bg-luster-50 active:scale-[0.97] sm:inline-flex"
+              className="group hidden h-10 items-center gap-2.5 rounded-xl bg-white pl-4 pr-2.5 text-base font-normal text-navy transition-[background-color,transform] duration-200 ease-out hover:bg-luster-50 active:scale-[0.97] sm:inline-flex"
             >
               Get a Free Quote
               <span className="arrow-badge size-5 bg-habanero text-white">
@@ -108,7 +108,7 @@ function NavLink({ href, active, children }: { href: string; active?: boolean; c
     <Link
       href={href}
       className={cn(
-        "nav-link relative px-3.5 py-2 text-[0.9rem] font-medium text-white/90 transition-colors duration-200 hover:text-white",
+        "nav-link relative px-4 py-2 text-base font-normal text-white transition-opacity duration-200",
         active && "is-active"
       )}
     >
@@ -129,16 +129,17 @@ function NavDropdown({ item, pathname }: { item: NavItem; pathname: string }) {
     closeTimer.current = setTimeout(() => setOpen(false), 110);
   };
 
-  const hasLogos = item.columns?.some((c) => c.items.some((i) => i.logo));
-
   return (
+    // Not `relative`: the panel positions itself against the header bar, so it can span the page.
     <div
-      className="relative"
       onMouseEnter={openNow}
       onMouseLeave={closeSoon}
       onFocus={openNow}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node)) setOpen(false);
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") setOpen(false);
       }}
     >
       <Link
@@ -146,70 +147,79 @@ function NavDropdown({ item, pathname }: { item: NavItem; pathname: string }) {
         aria-haspopup="true"
         aria-expanded={open}
         className={cn(
-          "nav-link relative flex items-center gap-1 px-3.5 py-2 text-[0.9rem] font-medium text-white/90 transition-colors duration-200 hover:text-white",
+          "nav-link relative flex items-center gap-1.5 px-4 py-2 text-base font-normal text-white transition-opacity duration-200",
           (isActive(pathname, item.href) || open) && "is-active"
         )}
       >
         {item.label}
-        <ChevronDown className={cn("size-4 transition-transform duration-200", open && "rotate-180")} aria-hidden />
+        <ChevronDown className={cn("size-3.5 transition-transform duration-200", open && "rotate-180")} aria-hidden />
       </Link>
 
+      {/* Full-width cream panel under the bar */}
       <div
         className={cn(
-          "absolute left-1/2 top-full z-50 origin-top -translate-x-1/2 pt-3 transition-[opacity,transform,visibility] ease-out",
-          open ? "visible scale-100 opacity-100 duration-200" : "invisible scale-[0.98] opacity-0 duration-150"
+          "absolute inset-x-2 top-full z-50 origin-top pt-2 transition-[opacity,transform,visibility] ease-out",
+          open ? "visible translate-y-0 opacity-100 duration-200" : "invisible -translate-y-1 opacity-0 duration-150"
         )}
       >
         <div
-          className={cn(
-            "grid gap-x-2 gap-y-1 rounded-xl border border-aster-200 bg-white p-3 shadow-card sm:grid-cols-2",
-            hasLogos ? "w-[min(94vw,44rem)]" : "w-[min(92vw,40rem)]"
-          )}
           role="menu"
+          className="rounded-3xl bg-luster-50 text-navy shadow-[0_30px_60px_-30px_rgba(11,11,46,0.45)] ring-1 ring-luster-100"
         >
-          {item.columns?.map((col, ci) => (
-            <div key={ci} className="flex flex-col gap-1">
-              {col.heading ? (
-                <p className="px-3 pb-2 pt-2 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-aster-700">
-                  {col.heading}
-                </p>
-              ) : null}
-              {col.items.map((child) => (
-                <Link
-                  key={child.label}
-                  href={child.href}
-                  role="menuitem"
-                  className="group flex items-start gap-3 rounded-lg p-3 transition-colors duration-150 hover:bg-aster-50 focus-visible:bg-aster-50"
-                >
-                  {child.logo ? (
-                    <span className="mt-0.5 grid size-10 shrink-0 place-items-center rounded-lg bg-white p-1.5 ring-1 ring-border">
-                      <Image src={child.logo} alt="" width={40} height={40} className="size-full object-contain" />
-                    </span>
-                  ) : child.icon ? (
-                    <span className="mt-0.5 grid size-10 shrink-0 place-items-center rounded-lg bg-aster-100 text-aster-700 transition-colors group-hover:bg-aster group-hover:text-navy">
-                      <Icon name={child.icon} className="size-5" />
-                    </span>
+          <Container className="grid gap-x-10 gap-y-8 py-9 lg:grid-cols-12">
+            {item.columns?.map((col, ci) => {
+              const wide = col.items.length > 4;
+              return (
+                <div key={ci} className={cn("min-w-0", wide ? "lg:col-span-7" : "lg:col-span-5")}>
+                  {col.heading ? (
+                    <p className="mb-4 text-sm text-navy/55">{col.heading}</p>
                   ) : null}
-                  <span className="flex flex-col">
-                    <span className="text-sm font-semibold text-navy">{child.label}</span>
-                    {child.description ? (
-                      <span className="text-xs leading-snug text-muted-foreground">{child.description}</span>
-                    ) : null}
-                  </span>
-                </Link>
-              ))}
-            </div>
-          ))}
-          <Link
-            href={item.href}
-            role="menuitem"
-            className="group mt-1 flex items-center justify-between rounded-lg bg-aster-50 px-4 py-3 text-sm font-semibold text-navy transition-colors duration-150 hover:bg-aster-100 sm:col-span-2"
-          >
-            View all {item.label.toLowerCase()}
-            <span className="arrow-badge bg-navy text-white">
-              <ArrowRight className="size-3.5" />
-            </span>
-          </Link>
+                  <ul className={cn("grid gap-x-8 gap-y-1", wide && "sm:grid-cols-2")}>
+                    {col.items.map((child) => (
+                      <li key={child.label} className="min-w-0">
+                        <Link
+                          href={child.href}
+                          role="menuitem"
+                          className="group -mx-3 flex items-center gap-3.5 rounded-xl px-3 py-2.5 transition-colors duration-150 hover:bg-white focus-visible:bg-white"
+                        >
+                          {child.logo ? (
+                            <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-white p-1.5 ring-1 ring-luster-100">
+                              <Image src={child.logo} alt="" width={40} height={40} className="size-full object-contain" />
+                            </span>
+                          ) : child.icon ? (
+                            <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-white text-habanero-600 ring-1 ring-luster-100">
+                              <Icon name={child.icon} className="size-5" />
+                            </span>
+                          ) : null}
+                          <span className="min-w-0">
+                            <span className="block font-medium leading-snug text-navy">{child.label}</span>
+                            {child.description ? (
+                              <span className="block truncate text-sm text-navy/60">{child.description}</span>
+                            ) : null}
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </Container>
+          <div className="border-t border-luster-100">
+            <Container className="flex items-center justify-between py-4">
+              <span className="text-sm text-navy/60">{item.label}</span>
+              <Link
+                href={item.href}
+                role="menuitem"
+                className="group inline-flex items-center gap-2 text-sm font-medium text-navy"
+              >
+                View all
+                <span className="arrow-badge size-5 bg-habanero text-white">
+                  <ArrowRight className="size-3" />
+                </span>
+              </Link>
+            </Container>
+          </div>
         </div>
       </div>
     </div>

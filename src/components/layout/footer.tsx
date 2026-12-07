@@ -5,7 +5,6 @@ import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { footerColumns, offices, footerContent } from "@/lib/content";
 import { siteConfig, fullAddress } from "@/lib/site";
 import { Container } from "@/components/shared/container";
-import { Logo } from "@/components/layout/logo";
 import { NewsletterForm } from "@/components/layout/newsletter-form";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/lib/icons";
@@ -50,8 +49,7 @@ export function Footer() {
       <Container className="py-14 lg:py-20">
         <div className="grid gap-x-10 gap-y-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Logo inverted />
-            <p className="mt-6 max-w-sm text-[0.95rem] leading-relaxed text-white/65">{siteConfig.description}</p>
+            <p className="max-w-sm text-[0.95rem] leading-relaxed text-white/65">{siteConfig.description}</p>
             <NewsletterForm />
           </div>
 
@@ -136,16 +134,28 @@ export function Footer() {
         </ul>
       </Container>
 
-      {/* Oversized wordmark */}
-      <Container aria-hidden className="pointer-events-none select-none">
-        <Image
-          src="/alpha-logo-wordmark.png"
-          alt=""
-          width={600}
-          height={219}
-          sizes="100vw"
-          className="mx-auto h-auto w-full max-w-5xl py-6 brightness-0 invert"
-        />
+      {/* The brand wordmark, large and in its own colours. The small "DIGITAL SOLUTIONS"
+          line is navy in the artwork, so a white copy of just that strip sits on top. */}
+      <Container className="pb-10 pt-2">
+        <Link href="/" aria-label={`${siteConfig.name} — home`} className="relative mx-auto block w-full max-w-3xl">
+          <Image
+            src="/alpha-logo-wordmark.png"
+            alt={siteConfig.legalName}
+            width={600}
+            height={219}
+            sizes="(min-width: 768px) 48rem, 100vw"
+            className="h-auto w-full"
+          />
+          <Image
+            src="/alpha-logo-wordmark.png"
+            alt=""
+            aria-hidden
+            width={600}
+            height={219}
+            sizes="(min-width: 768px) 48rem, 100vw"
+            className="absolute inset-0 h-auto w-full brightness-0 invert [clip-path:inset(89.5%_1%_0_38.5%)]"
+          />
+        </Link>
       </Container>
 
       <div className="border-t border-white/10">

@@ -63,7 +63,7 @@ export function PortfolioGrid({
       id="case-studies"
       className="scroll-mt-40 bg-white py-[clamp(3.5rem,2.5rem+4vw,6rem)]"
     >
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-[72.5rem] px-5 sm:px-6">
         {heading ? (
           showFilters ? (
             <SectionHeading
