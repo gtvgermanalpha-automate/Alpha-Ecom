@@ -4,7 +4,8 @@ import { ArrowRight } from "lucide-react";
 
 import { aboutContent } from "@/lib/content";
 import { Container } from "@/components/shared/container";
-import { Reveal, RevealGroup, RevealItem } from "@/components/shared/reveal";
+import { Reveal } from "@/components/shared/reveal";
+import { Marquee } from "@/components/shared/marquee";
 import { RibbonArt } from "@/components/visuals/ribbon-art";
 import { WordReveal } from "@/components/shared/word-reveal";
 
@@ -25,6 +26,7 @@ export function HomeAbout() {
     { ribbon: 4 },
     { photo: "/images/case-warehouse.jpg" },
     { ribbon: 2 },
+    { photo: "/images/case-home.jpg" },
   ];
 
   return (
@@ -47,30 +49,21 @@ export function HomeAbout() {
         </Reveal>
       </Container>
 
-      {/* Tile strip, wider than the page so the outer tiles are cropped by the edges */}
-      <RevealGroup
-        as="ul"
-        className="mx-auto mt-14 flex w-[130%] max-w-none -translate-x-[11.5%] justify-center gap-3 sm:mt-16 sm:gap-4"
-        stagger={0.06}
-      >
+      {/* Tile strip: drifts sideways on its own, edge to edge, and pauses under the pointer */}
+      <Marquee fade={false} duration={48} className="mt-14 sm:mt-16" itemClassName="gap-3 pr-3 sm:gap-4 sm:pr-4">
         {tiles.map((tile, i) => (
-          <RevealItem as="li" key={i} className="aspect-[4/3] min-w-0 flex-1">
-            <div className="relative size-full overflow-hidden rounded-t-2xl">
-              {"ribbon" in tile ? (
-                <RibbonArt variant={tile.ribbon} animated />
-              ) : (
-                <Image
-                  src={tile.photo}
-                  alt={i === 1 ? aboutContent.imageAlt : ""}
-                  fill
-                  sizes="(min-width: 1024px) 26vw, 40vw"
-                  className="object-cover"
-                />
-              )}
-            </div>
-          </RevealItem>
+          <div
+            key={i}
+            className="relative aspect-[4/3] w-[clamp(15rem,11rem+18vw,26rem)] shrink-0 overflow-hidden rounded-t-2xl"
+          >
+            {"ribbon" in tile ? (
+              <RibbonArt variant={tile.ribbon} />
+            ) : (
+              <Image src={tile.photo} alt="" fill sizes="(min-width: 1024px) 26rem, 60vw" className="object-cover" />
+            )}
+          </div>
         ))}
-      </RevealGroup>
+      </Marquee>
     </section>
   );
 }

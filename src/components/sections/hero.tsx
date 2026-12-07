@@ -9,6 +9,7 @@ import { ArrowRight, ChevronRight, Pause, Play } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { hero, marketplaces, platforms } from "@/lib/content";
 import { Container } from "@/components/shared/container";
+import { EqualLogo } from "@/components/shared/equal-logo";
 
 // Full-bleed photo behind each platform's slide.
 const SLIDE_IMAGES: Record<string, string> = {
@@ -33,6 +34,10 @@ const SLIDE_VIDEOS: Record<string, string> = {
 // Used only when a slide has no clip to wait for (it failed to load or could not autoplay).
 const SLIDE_MS = 8000;
 const EASE = [0.22, 1, 0.36, 1] as const;
+
+// Progress ring around the pause button.
+const RING_R = 22;
+const RING_LENGTH = 2 * Math.PI * RING_R;
 
 /**
  * Home hero: a full-bleed video stage. Each selling platform is one slide —
@@ -98,6 +103,26 @@ export function Hero() {
     }, 1000);
     return () => window.clearInterval(watch);
   }, [playing, index, active.slug, slides.length, advance]);
+
+  // The ring around the pause button follows the clip (or the fallback timer).
+  // It is drawn straight to the SVG each frame, so the page does not re-render.
+  const ringRef = React.useRef<SVGCircleElement>(null);
+  React.useEffect(() => {
+    const ring = ringRef.current;
+    if (!ring) return;
+    const slideStart = performance.now();
+    let frame = 0;
+    const draw = () => {
+      const video = videoRef.current;
+      let progress = 0;
+      if (waitingOnClip && video && video.duration > 0) progress = video.currentTime / video.duration;
+      else if (!waitingOnClip && playing && !reduce) progress = (performance.now() - slideStart) / SLIDE_MS;
+      ring.style.strokeDashoffset = String(RING_LENGTH * (1 - Math.min(1, Math.max(0, progress))));
+      frame = requestAnimationFrame(draw);
+    };
+    frame = requestAnimationFrame(draw);
+    return () => cancelAnimationFrame(frame);
+  }, [index, waitingOnClip, playing, reduce]);
 
   const select = (i: number) => setIndex(i);
 
@@ -244,8 +269,10 @@ export function Hero() {
                   )}
                 >
                   <span className="flex items-center justify-between">
-                    <span className="grid size-6 place-items-center rounded bg-white p-1">
-                      <Image src={m.logo} alt="" width={24} height={24} className="size-full object-contain" />
+                    {/* Same chip for every platform; the logo inside is sized by area, so a wide
+                        wordmark and a round mark read as the same size. */}
+                    <span className="grid h-7 w-[3.25rem] shrink-0 place-items-center rounded-md bg-white">
+                      <EqualLogo src={m.logo} area={340} maxWidth={44} maxHeight={20} />
                     </span>
                     <ChevronRight
                       className={cn(
@@ -261,13 +288,29 @@ export function Hero() {
             })}
           </div>
 
+          {/* Pause / play, ringed by how much of the current clip has played */}
           <button
             type="button"
             onClick={() => setPlaying((p) => !p)}
             aria-label={playing ? "Pause slides" : "Play slides"}
-            className="hidden size-11 shrink-0 cursor-pointer place-items-center rounded-full border border-white/40 text-white transition-colors duration-200 hover:bg-white hover:text-navy sm:grid"
+            className="relative hidden size-12 shrink-0 cursor-pointer place-items-center rounded-full text-white transition-colors duration-200 hover:bg-white/15 sm:grid"
           >
-            {playing ? <Pause className="size-4" aria-hidden /> : <Play className="size-4" aria-hidden />}
+            <svg viewBox="0 0 48 48" className="absolute inset-0 size-full -rotate-90" aria-hidden>
+              <circle cx="24" cy="24" r={RING_R} fill="none" stroke="currentColor" strokeOpacity="0.3" strokeWidth="2" />
+              <circle
+                ref={ringRef}
+                cx="24"
+                cy="24"
+                r={RING_R}
+                fill="none"
+                stroke="var(--habanero)"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeDasharray={RING_LENGTH}
+                strokeDashoffset={RING_LENGTH}
+              />
+            </svg>
+            {playing ? <Pause className="size-4" aria-hidden /> : <Play className="size-4 translate-x-px" aria-hidden />}
           </button>
         </div>
       </Container>

@@ -61,7 +61,7 @@ export function ServicesGrid({
       <RevealGroup as="ul" className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3" stagger={0.05}>
         {marketplaces.map((m, i) => (
           <RevealItem as="li" key={m.slug}>
-            <ServiceCard marketplace={m} index={i} />
+            <ServiceCard marketplace={m} index={i} showLogo={!compactHeading} />
           </RevealItem>
         ))}
       </RevealGroup>
@@ -69,7 +69,16 @@ export function ServicesGrid({
   );
 }
 
-function ServiceCard({ marketplace: m, index }: { marketplace: Marketplace; index: number }) {
+function ServiceCard({
+  marketplace: m,
+  index,
+  showLogo,
+}: {
+  marketplace: Marketplace;
+  index: number;
+  /** The home page leaves the logo off: the tile already carries the name. */
+  showLogo: boolean;
+}) {
   const points = m.features.slice(0, 3);
   return (
     <article className="group flex h-full flex-col">
@@ -86,15 +95,17 @@ function ServiceCard({ marketplace: m, index }: { marketplace: Marketplace; inde
           className="pointer-events-none absolute inset-0 bg-gradient-to-r from-habanero-700/85 via-habanero-600/40 to-transparent"
           aria-hidden
         />
-        <span className="absolute right-4 top-4 grid h-9 min-w-9 place-items-center rounded-md bg-white px-1.5 shadow-soft">
-          <Image
-            src={m.logo}
-            alt=""
-            width={96}
-            height={40}
-            className="h-5 w-auto max-w-[4.5rem] object-contain"
-          />
-        </span>
+        {showLogo ? (
+          <span className="absolute right-4 top-4 grid h-9 min-w-9 place-items-center rounded-md bg-white px-1.5 shadow-soft">
+            <Image
+              src={m.logo}
+              alt=""
+              width={96}
+              height={40}
+              className="h-5 w-auto max-w-[4.5rem] object-contain"
+            />
+          </span>
+        ) : null}
         <h3 className="absolute inset-y-0 left-6 flex max-w-[60%] items-center text-[clamp(1.4rem,1.1rem+1vw,1.9rem)] font-semibold leading-[1.1] tracking-tight text-white [text-shadow:0_1px_12px_rgba(11,11,46,0.45)]">
           {m.name}
         </h3>

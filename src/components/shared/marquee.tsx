@@ -12,7 +12,13 @@ export function Marquee({
   className,
   itemClassName,
   pauseOnHover = true,
+  fade = true,
+  duration,
 }: {
+  /** Fade the strip out at both edges. */
+  fade?: boolean;
+  /** Seconds for one full loop (default 32). */
+  duration?: number;
   children: React.ReactNode;
   reverse?: boolean;
   className?: string;
@@ -20,18 +26,20 @@ export function Marquee({
   pauseOnHover?: boolean;
 }) {
   return (
-    <div className={cn("group relative overflow-hidden mask-fade-x", className)}>
+    <div className={cn("group relative overflow-hidden", fade && "mask-fade-x", className)}>
       <div
         className={cn(
-          "flex w-max items-center gap-12",
+          // No gap here: each copy carries its own trailing space, so the loop point is seamless.
+          "flex w-max items-center",
           reverse ? "animate-marquee-rev" : "animate-marquee",
           pauseOnHover && "group-hover:[animation-play-state:paused]"
         )}
+        style={duration ? { animationDuration: `${duration}s` } : undefined}
       >
-        <div className={cn("flex shrink-0 items-center gap-12", itemClassName)} aria-hidden={false}>
+        <div className={cn("flex shrink-0 items-center gap-12 pr-12", itemClassName)} aria-hidden={false}>
           {children}
         </div>
-        <div className={cn("flex shrink-0 items-center gap-12", itemClassName)} aria-hidden>
+        <div className={cn("flex shrink-0 items-center gap-12 pr-12", itemClassName)} aria-hidden>
           {children}
         </div>
       </div>

@@ -131,9 +131,6 @@ export function PortfolioGrid({
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                   />
-                  <span className="absolute left-4 top-4 rounded-md bg-white/95 px-2.5 py-1 text-xs font-semibold text-navy">
-                    {project.category}
-                  </span>
                 </div>
 
                 <div className="flex flex-1 flex-col p-6 sm:p-7">
