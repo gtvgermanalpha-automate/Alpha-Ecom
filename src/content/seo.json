@@ -1,22 +1,22 @@
 {
   "home": {
-    "title": "Alpha Digital Solutions | Amazon, eBay, Etsy, Shopify & TikTok Shop Store Management",
-    "description": "Alpha Digital Solutions creates and manages your online stores on Amazon, eBay, Etsy, OnBuy, TikTok Shop and Shopify — setup, listings, ads, orders and account health, all handled by one expert team."
+    "title": "Alpha Digital Solutions | E-Commerce, Digital Marketing & Software Development",
+    "description": "Alpha Digital Solutions manages your marketplace stores, grows your search visibility and builds websites, automation and AI agents. One expert team for e-commerce, digital marketing and software."
   },
   "services": {
-    "title": "Services — Marketplace store creation & management",
-    "description": "One partner to build, optimize and run your stores across Amazon, eBay, Etsy, OnBuy, TikTok Shop and Shopify — from setup and listings to advertising, orders and account health."
+    "title": "Services: E-Commerce, Digital Marketing & Software Development",
+    "description": "Marketplace store management on Amazon, eBay, Etsy, OnBuy, TikTok Shop and Shopify, SEO and AI search visibility, plus web development, automation workflows and AI agents."
   },
   "whatWeDo": {
-    "title": "What We Do — End-to-end marketplace management",
-    "description": "Store creation, listing & SEO, advertising, orders & inventory, account health and branding & design — everything Alpha Digital Solutions manages so you can focus on your products."
+    "title": "What We Do: Stores, Marketing and Software, Managed End to End",
+    "description": "Store setup and management, listings and advertising, SEO and content, AI search visibility, web and app development, automation and AI agents. Everything Alpha Digital Solutions handles for you."
   },
   "caseStudies": {
     "title": "Case Studies — Marketplace success stories",
     "description": "Real marketplace results across Amazon, eBay, Etsy, Shopify and TikTok Shop. Browse Alpha Digital Solutions case studies by channel and open any project to see the strategy and outcomes."
   },
   "about": {
-    "title": "About Us — Marketplace growth experts",
+    "title": "About Us: E-Commerce, Marketing and Software Experts",
     "description": "Since 2021, Alpha Digital Solutions has helped 1,200+ brands launch and scale stores on Amazon, eBay, Etsy, OnBuy, TikTok Shop and Shopify. Meet the team behind the growth."
   },
   "contact": {
@@ -24,7 +24,7 @@
     "description": "Tell us about your products and goals and we'll reply within one business day with a clear plan. Book a free 60-minute strategy session. Serving brands in the USA, UK and UAE."
   },
   "blog": {
-    "title": "Blog — Marketplace insights & guides",
+    "title": "Blog: Growth insights & guides",
     "description": "Practical marketplace playbooks and guides from the Alpha Digital Solutions team — Amazon, eBay, Etsy, OnBuy, TikTok Shop and Shopify."
   },
   "privacy": {
@@ -43,11 +43,18 @@
     "TikTok Shop setup",
     "Shopify store creation",
     "marketplace management agency",
-    "marketplace PPC management"
+    "marketplace PPC management",
+    "SEO services",
+    "AEO and GEO services",
+    "web development",
+    "automation workflows",
+    "AI agents",
+    "mobile app development",
+    "custom software development"
   ],
   "social": {
-    "title": "Alpha Digital Solutions | Marketplace Store Creation & Management",
-    "description": "Alpha Digital Solutions creates and manages online stores across Amazon, eBay, Etsy, OnBuy, TikTok Shop and Shopify — from setup and listings to advertising, orders and account health.",
+    "title": "Alpha Digital Solutions | E-Commerce, Digital Marketing & Software Development",
+    "description": "Alpha Digital Solutions helps businesses grow online with marketplace store management, digital marketing and software development, from Amazon, eBay and Shopify stores to SEO, websites, automation and AI agents.",
     "image": ""
   }
 }

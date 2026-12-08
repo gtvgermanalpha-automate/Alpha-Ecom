@@ -4,72 +4,61 @@ import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, ChevronRight, Pause, Play } from "lucide-react";
+import { ArrowRight, ChevronRight, Code2, Megaphone, Pause, Play, ShoppingCart, type LucideIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { hero, marketplaces, platforms } from "@/lib/content";
+import { categories, hero, type CategoryKey } from "@/lib/content";
 import { Container } from "@/components/shared/container";
-import { EqualLogo } from "@/components/shared/equal-logo";
 
-// Full-bleed photo behind each platform's slide.
-const SLIDE_IMAGES: Record<string, string> = {
-  amazon: "/images/case-home.jpg",
-  ebay: "/images/case-vintage.jpg",
-  etsy: "/images/case-handmade.jpg",
-  onbuy: "/images/case-warehouse.jpg",
-  "tiktok-shop": "/images/case-beauty.jpg",
-  shopify: "/images/case-tech.jpg",
+// Background clip (720p, muted), its still frame and the tile icon for each service area.
+const MEDIA: Record<CategoryKey, { video: string; poster: string; icon: LucideIcon }> = {
+  ecommerce: { video: "/videos/hero-ecommerce.mp4", poster: "/images/case-home.jpg", icon: ShoppingCart },
+  marketing: { video: "/videos/hero-marketing.mp4", poster: "/images/hero-marketing.jpg", icon: Megaphone },
+  software: { video: "/videos/hero-software.mp4", poster: "/images/hero-software.jpg", icon: Code2 },
 };
-const FALLBACK_IMAGE = "/images/case-warehouse.jpg";
 
-// Background clip per platform (720p, muted, looping). The photo above is its poster.
-const SLIDE_VIDEOS: Record<string, string> = {
-  amazon: "/videos/hero-amazon.mp4",
-  ebay: "/videos/hero-ebay.mp4",
-  etsy: "/videos/hero-etsy.mp4",
-  onbuy: "/videos/hero-onbuy.mp4",
-  "tiktok-shop": "/videos/hero-tiktok-shop.mp4",
-  shopify: "/videos/hero-shopify.mp4",
-};
 // Used only when a slide has no clip to wait for (it failed to load or could not autoplay).
 const SLIDE_MS = 8000;
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-// Hero clips play faster than real time so a new visitor sees every platform sooner:
-// at 1.75x the six slides average about 7.5 seconds each (a full round is ~45s, not ~79s).
-const CLIP_RATE = 1.75;
+// Clips play a little faster than real time, so a full round of the three areas takes under half a minute.
+const CLIP_RATE = 1.25;
 
-// Each clip dips to black as it ends and lifts out of black as the next begins.
-// Length of each half of that dip, in real seconds.
-const FADE_S = 0.6;
+// Length of the cross-fade between two clips, in real seconds. Keep in step with `.hero-video` in globals.css.
+const XFADE_S = 0.8;
 
 // Progress ring around the pause button.
 const RING_R = 22;
 const RING_LENGTH = 2 * Math.PI * RING_R;
 
 /**
- * Home hero: a full-bleed video stage. Each selling platform is one slide —
- * the headline names it, the tiles along the bottom switch between them and
- * the active tile fills with the brand colour. Each slide lasts exactly as
- * long as its clip, then the next one starts; the pause button holds both.
+ * Home hero: a full-bleed video stage with one slide per service area. The
+ * headline names the area, the tiles along the bottom switch between them and
+ * the active tile fills with the brand colour.
+ *
+ * Every clip stays mounted. Shortly before the clip on show ends, the next one
+ * starts playing underneath and the two cross-fade, so there is no pause and no
+ * hard cut between them. The pause button holds the clip and the slide.
  */
 export function Hero() {
-  const slides = (platforms.length ? platforms : marketplaces).slice(0, 6);
+  const slides = categories;
+  const many = slides.length > 1;
   const [index, setIndex] = React.useState(0);
   const [playing, setPlaying] = React.useState(true);
   const reduce = useReducedMotion();
   const active = slides[index];
 
-  const activeVideo = reduce ? undefined : SLIDE_VIDEOS[active.slug];
-  // Slug of a slide whose clip could not play; that slide falls back to the timer.
-  const [failedSlug, setFailedSlug] = React.useState<string | null>(null);
-  const waitingOnClip = Boolean(activeVideo) && failedSlug !== active.slug;
-  const upcoming = slides[(index + 1) % slides.length];
-  const nextVideo = reduce || slides.length < 2 ? undefined : SLIDE_VIDEOS[upcoming.slug];
+  const videos = React.useRef<(HTMLVideoElement | null)[]>([]);
+  // Clips that have a frame to show, and clips that could not play (those slides use the still and a timer).
+  const [ready, setReady] = React.useState<Record<string, boolean>>({});
+  const [failed, setFailed] = React.useState<Record<string, boolean>>({});
+  const markReady = React.useCallback((key: string) => setReady((r) => (r[key] ? r : { ...r, [key]: true })), []);
+  const markFailed = React.useCallback((key: string) => setFailed((f) => (f[key] ? f : { ...f, [key]: true })), []);
+  const waitingOnClip = !reduce && !failed[active.key];
 
   const next = React.useCallback(() => setIndex((i) => (i + 1) % slides.length), [slides.length]);
 
-  // A slide may only be left once, however many signals say its clip has ended.
+  // A slide may only be left once, however many signals say its clip is over.
   const left = React.useRef(false);
   React.useEffect(() => {
     left.current = false;
@@ -80,65 +69,41 @@ export function Hero() {
     next();
   }, [next]);
 
-  // Each slide lasts exactly as long as its clip: the clip plays once and its
-  // `ended` event moves to the next slide, so no footage ever repeats.
-  // The timer below only runs for a slide that has no working clip.
+  // A clip can have loaded before the page's scripts were ready, in which case its event was missed.
   React.useEffect(() => {
-    if (!playing || reduce || slides.length < 2 || waitingOnClip) return;
+    videos.current.forEach((video, i) => {
+      if (video && video.readyState >= 2) markReady(slides[i].key);
+    });
+  }, [slides, markReady]);
+
+  // Slides without a working clip move on a timer instead.
+  React.useEffect(() => {
+    if (!playing || reduce || !many || waitingOnClip) return;
     const id = window.setTimeout(advance, SLIDE_MS);
     return () => window.clearTimeout(id);
-  }, [playing, reduce, slides.length, waitingOnClip, advance, index]);
+  }, [playing, reduce, many, waitingOnClip, advance, index]);
 
-  // Black dip between clips. The overlay's opacity is a CSS transition (FADE_S long), so
-  // it stays smooth whatever else the page is doing:
-  //  - when a clip starts playing, the overlay clears (the clip lifts out of black);
-  //  - a timer set from the clip's remaining time turns it black FADE_S before the end.
-  // It then stays black until the next clip is actually playing, which hides the swap.
-  const fadeRef = React.useRef<HTMLDivElement>(null);
+  // On a change of slide: the new clip starts from its beginning; the one being left keeps
+  // running until the cross-fade has covered it, then stops and rewinds for its next turn.
+  const firstSlide = React.useRef(true);
   React.useEffect(() => {
-    const fade = fadeRef.current;
-    if (!fade) return;
-    const video = videoRef.current;
-    if (!waitingOnClip || !video) {
-      fade.style.opacity = "0"; // no clip on this slide: never leave the stage black
-      return;
-    }
-    let timer = 0;
-    const scheduleDip = () => {
-      window.clearTimeout(timer);
-      if (!(video.duration > 0) || video.paused || slides.length < 2) return;
-      const remaining = (video.duration - video.currentTime) / (video.playbackRate || 1);
-      timer = window.setTimeout(() => {
-        fade.style.opacity = "1";
-      }, Math.max(0, remaining - FADE_S - 0.1) * 1000); // a touch early, so it is fully black at the cut
-    };
-    const onPlaying = () => {
-      fade.style.opacity = "0";
-      scheduleDip();
-    };
-    const onPause = () => {
-      window.clearTimeout(timer);
-      // Paused by the visitor part-way through the dip: show the frame again.
-      // (A clip also reports "pause" when it ends; that one stays black.)
-      if (!video.ended) fade.style.opacity = "0";
-    };
-    video.addEventListener("playing", onPlaying);
-    video.addEventListener("ratechange", scheduleDip);
-    video.addEventListener("pause", onPause);
-    if (!video.paused && video.readyState > 2) onPlaying(); // already running when this attached
-    return () => {
-      window.clearTimeout(timer);
-      video.removeEventListener("playing", onPlaying);
-      video.removeEventListener("ratechange", scheduleDip);
-      video.removeEventListener("pause", onPause);
-    };
-  }, [index, waitingOnClip, slides.length]);
+    const incoming = videos.current[index];
+    if (firstSlide.current) firstSlide.current = false;
+    else if (incoming) incoming.currentTime = 0;
+    const settle = window.setTimeout(() => {
+      videos.current.forEach((video, i) => {
+        if (!video || i === index) return;
+        video.pause();
+        video.currentTime = 0;
+      });
+    }, XFADE_S * 1000 + 120);
+    return () => window.clearTimeout(settle);
+  }, [index]);
 
-  // The pause button also holds the clip, so nothing on the stage moves while paused.
-  const videoRef = React.useRef<HTMLVideoElement>(null);
+  // Play or hold the clip on show.
   React.useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
+    const video = videos.current[index];
+    if (!video || !waitingOnClip) return;
     video.defaultPlaybackRate = CLIP_RATE;
     video.playbackRate = CLIP_RATE;
     if (!playing) {
@@ -146,23 +111,55 @@ export function Hero() {
       return;
     }
     // Already finished before the page's scripts were ready: move on, do not replay it.
-    if (video.ended && slides.length > 1) {
+    if (video.ended && many) {
       advance();
       return;
     }
-    const slug = active.slug;
+    const key = active.key;
     video.play().catch((err: unknown) => {
       // Autoplay refused by the browser: do not leave the slide stuck on a still frame.
-      if (err instanceof DOMException && err.name === "NotAllowedError") setFailedSlug(slug);
+      if (err instanceof DOMException && err.name === "NotAllowedError") markFailed(key);
     });
-    // Backstop for a missed `ended` event (a short clip can finish before the page
-    // has finished loading its scripts): check once a second.
-    if (slides.length < 2) return;
+  }, [playing, index, waitingOnClip, many, active.key, advance, markFailed]);
+
+  // Hand over to the next slide XFADE_S before the clip ends, so the two clips overlap.
+  React.useEffect(() => {
+    const video = videos.current[index];
+    if (!video || !waitingOnClip || !many || !playing) return;
+    let timer = 0;
+    const remaining = () => (video.duration - video.currentTime) / (video.playbackRate || 1);
+    const schedule = () => {
+      window.clearTimeout(timer);
+      if (!(video.duration > 0) || video.paused) return;
+      timer = window.setTimeout(handOver, Math.max(0, remaining() - XFADE_S) * 1000);
+    };
+    const handOver = () => {
+      // The clip's own clock decides; a timer can run early if playback stalled.
+      if (remaining() > XFADE_S + 0.12) return schedule();
+      // Overlap only when the next clip can start at once. If it cannot, this clip plays
+      // to its last frame and its `ended` event moves on.
+      const upcoming = videos.current[(index + 1) % slides.length];
+      if (upcoming && upcoming.readyState >= 3) advance();
+    };
+    const onPause = () => window.clearTimeout(timer);
+    video.addEventListener("playing", schedule);
+    video.addEventListener("ratechange", schedule);
+    video.addEventListener("seeked", schedule);
+    video.addEventListener("pause", onPause);
+    if (!video.paused && video.readyState > 2) schedule();
+    // Backstop for a missed `ended` event: check once a second.
     const watch = window.setInterval(() => {
       if (video.ended) advance();
     }, 1000);
-    return () => window.clearInterval(watch);
-  }, [playing, index, active.slug, slides.length, advance]);
+    return () => {
+      window.clearTimeout(timer);
+      window.clearInterval(watch);
+      video.removeEventListener("playing", schedule);
+      video.removeEventListener("ratechange", schedule);
+      video.removeEventListener("seeked", schedule);
+      video.removeEventListener("pause", onPause);
+    };
+  }, [index, waitingOnClip, many, playing, slides.length, advance]);
 
   // The ring around the pause button follows the clip (or the fallback timer).
   // It is drawn straight to the SVG each frame, so the page does not re-render.
@@ -173,73 +170,77 @@ export function Hero() {
     const slideStart = performance.now();
     let frame = 0;
     const draw = () => {
-      const video = videoRef.current;
+      const video = videos.current[index];
       let progress = 0;
-      if (waitingOnClip && video && video.duration > 0) progress = video.currentTime / video.duration;
-      else if (!waitingOnClip && playing && !reduce) progress = (performance.now() - slideStart) / SLIDE_MS;
+      if (waitingOnClip && video && video.duration > 0) {
+        // The slide ends when the cross-fade begins, a little before the clip's last frame.
+        const shown = many ? Math.max(0.1, video.duration - XFADE_S * (video.playbackRate || 1)) : video.duration;
+        progress = video.currentTime / shown;
+      } else if (!waitingOnClip && playing && !reduce) progress = (performance.now() - slideStart) / SLIDE_MS;
       ring.style.strokeDashoffset = String(RING_LENGTH * (1 - Math.min(1, Math.max(0, progress))));
       frame = requestAnimationFrame(draw);
     };
     frame = requestAnimationFrame(draw);
     return () => cancelAnimationFrame(frame);
-  }, [index, waitingOnClip, playing, reduce]);
-
-  const select = (i: number) => setIndex(i);
+  }, [index, waitingOnClip, playing, reduce, many]);
 
   return (
     <section
-      className="on-dark relative isolate overflow-hidden bg-navy-900 text-white"
+      className="under-header on-dark relative isolate overflow-hidden bg-navy-900 text-white"
       aria-roledescription="carousel"
-      aria-label="Platforms we manage"
+      aria-label="What we do"
     >
-      {/* Photos: all stacked, only the active one is visible */}
       <div className="absolute inset-0 -z-10" aria-hidden>
-        {slides.map((m, i) => (
+        {/* Still frames: shown until a slide's clip has a frame of its own, or instead of it
+            (reduced motion, or a clip that could not play). */}
+        {slides.map((slide, i) => (
           <Image
-            key={m.slug}
-            src={SLIDE_IMAGES[m.slug] ?? FALLBACK_IMAGE}
+            key={slide.key}
+            src={MEDIA[slide.key].poster}
             alt=""
             fill
             priority={i === 0}
             sizes="100vw"
             className={cn(
               "object-cover transition-opacity duration-700 ease-out",
-              i === index ? "opacity-100" : "opacity-0"
+              i === index && !(ready[slide.key] && waitingOnClip) ? "opacity-100" : "opacity-0"
             )}
           />
         ))}
-        {/* Only the active slide's clip is mounted, so one video downloads at a time.
-            Visitors who prefer reduced motion keep the still photo. */}
-        {activeVideo ? (
-          <video
-            key={activeVideo}
-            ref={videoRef}
-            className="hero-video absolute inset-0 size-full object-cover"
-            src={activeVideo}
-            poster={SLIDE_IMAGES[active.slug] ?? FALLBACK_IMAGE}
-            autoPlay
-            muted
-            // With a single slide there is nothing to move on to, so that clip loops.
-            loop={slides.length < 2}
-            playsInline
-            preload="auto"
-            onLoadedMetadata={(e) => {
-              e.currentTarget.playbackRate = CLIP_RATE;
-            }}
-            onEnded={advance}
-            onError={() => setFailedSlug(active.slug)}
-          />
-        ) : null}
-        {/* The black dip between clips */}
-        <div
-          ref={fadeRef}
-          className="absolute inset-0 bg-black opacity-0 transition-opacity ease-in-out"
-          style={{ transitionDuration: `${FADE_S}s` }}
-        />
-        {/* Quietly fetch the next slide's clip so it starts the moment this one ends. */}
-        {nextVideo && nextVideo !== activeVideo ? (
-          <video key={`preload-${nextVideo}`} className="hidden" src={nextVideo} preload="auto" muted playsInline tabIndex={-1} />
-        ) : null}
+        {/* One clip per slide, all mounted, so a change of slide is only a change of opacity. */}
+        {reduce
+          ? null
+          : slides.map((slide, i) => {
+              const upcoming = i === (index + 1) % slides.length;
+              return (
+                <video
+                  key={slide.key}
+                  ref={(el) => {
+                    videos.current[i] = el;
+                  }}
+                  className={cn(
+                    "hero-video absolute inset-0 size-full object-cover",
+                    i === index && ready[slide.key] && !failed[slide.key] && "is-active"
+                  )}
+                  src={MEDIA[slide.key].video}
+                  autoPlay={i === 0}
+                  muted
+                  // With a single slide there is nothing to move on to, so that clip loops.
+                  loop={!many}
+                  playsInline
+                  // The clip on show and the one after it load fully; the rest wait their turn.
+                  preload={i === index || upcoming ? "auto" : "metadata"}
+                  onLoadedMetadata={(e) => {
+                    e.currentTarget.playbackRate = CLIP_RATE;
+                  }}
+                  onLoadedData={() => markReady(slide.key)}
+                  onEnded={() => {
+                    if (i === index) advance();
+                  }}
+                  onError={() => markFailed(slide.key)}
+                />
+              );
+            })}
         {/* No colour wash over the footage. Only the reference's faint neutral shade:
             darkest at the left edge behind the copy, gone by 72% across, plus a
             soft foot under the tiles. */}
@@ -252,43 +253,41 @@ export function Hero() {
         />
       </div>
 
-      <Container className="flex min-h-[min(49rem,calc(100svh-6rem))] flex-col justify-between gap-12 pb-10 pt-[clamp(4rem,2.5rem+8vw,11rem)]">
-        <div className="hero-copy max-w-[35rem]">
+      <Container className="flex min-h-[min(49rem,calc(100svh-4rem))] flex-col justify-between gap-12 pb-10 pt-[clamp(3.5rem,2rem+8vw,10rem)]">
+        <div className="hero-copy max-w-[36rem]">
           <h1 className="hero-title text-white">
             <span className="block">{hero.titleLead}</span>
-            <span className="block">
-              <span className="relative inline-flex overflow-hidden align-bottom">
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.span
-                    key={active.slug}
-                    className="tone-accent-dark inline-block whitespace-nowrap"
-                    initial={reduce ? { opacity: 0 } : { y: "0.45em", opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    exit={
-                      reduce
-                        ? { opacity: 0, transition: { duration: 0.08 } }
-                        : { y: "-0.3em", opacity: 0, transition: { duration: 0.14 } }
-                    }
-                    transition={{ duration: reduce ? 0.12 : 0.32, ease: EASE }}
-                  >
-                    {active.name}
-                  </motion.span>
-                </AnimatePresence>
-              </span>{" "}
-              <span className="block sm:inline">{hero.titleTail}</span>
+            <span className="block overflow-hidden">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={active.key}
+                  className="tone-accent-dark inline-block"
+                  initial={reduce ? { opacity: 0 } : { y: "0.45em", opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  exit={
+                    reduce
+                      ? { opacity: 0, transition: { duration: 0.08 } }
+                      : { y: "-0.3em", opacity: 0, transition: { duration: 0.14 } }
+                  }
+                  transition={{ duration: reduce ? 0.12 : 0.32, ease: EASE }}
+                >
+                  {active.name}
+                </motion.span>
+              </AnimatePresence>
+              {hero.titleTail ? <span> {hero.titleTail}</span> : null}
             </span>
           </h1>
 
           <AnimatePresence mode="wait" initial={false}>
             <motion.p
-              key={active.slug}
-              className="mt-5 max-w-[29rem] text-lg font-medium leading-[1.35] tracking-[-0.02em] text-white"
+              key={active.key}
+              className="mt-5 max-w-[30rem] text-lg font-medium leading-[1.35] tracking-[-0.02em] text-white"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0, transition: { duration: 0.12 } }}
               transition={{ duration: 0.3, ease: EASE }}
             >
-              {active.blurb}
+              {active.description}
             </motion.p>
           </AnimatePresence>
 
@@ -303,10 +302,10 @@ export function Hero() {
               </span>
             </Link>
             <Link
-              href={`/services/${active.slug}`}
+              href={active.href}
               className="group inline-flex h-14 items-center gap-3 rounded-xl bg-navy-900/70 pl-5 pr-4 text-base font-medium text-white backdrop-blur-sm transition-[background-color,transform] duration-200 ease-out hover:bg-navy-900 active:scale-[0.97]"
             >
-              Learn more
+              Explore services
               <span className="arrow-badge bg-habanero text-white">
                 <ArrowRight className="size-3.5" />
               </span>
@@ -316,32 +315,32 @@ export function Hero() {
 
         {/* Slide tiles */}
         <div className="flex items-end gap-3">
-          <div
-            role="tablist"
-            aria-label="Choose a platform"
-            className="grid flex-1 grid-cols-2 gap-2 sm:grid-cols-3 xl:flex"
-          >
-            {slides.map((m, i) => {
+          <div role="tablist" aria-label="Choose a service area" className="grid flex-1 grid-cols-3 gap-2 xl:flex xl:max-w-[46rem]">
+            {slides.map((slide, i) => {
               const selected = i === index;
+              const TileIcon = MEDIA[slide.key].icon;
               return (
                 <button
-                  key={m.slug}
+                  key={slide.key}
                   type="button"
                   role="tab"
                   aria-selected={selected}
-                  onClick={() => select(i)}
+                  onClick={() => setIndex(i)}
                   className={cn(
-                    "hero-tile group relative flex min-h-[5.5rem] min-w-0 cursor-pointer flex-col justify-between overflow-hidden rounded-lg border p-3.5 text-left xl:basis-0",
+                    "hero-tile group relative flex min-h-[5.5rem] min-w-0 cursor-pointer flex-col justify-between overflow-hidden rounded-lg border p-2.5 text-left sm:p-3.5 xl:basis-0",
                     selected
-                      ? "border-habanero bg-habanero text-white xl:grow-[1.55]"
+                      ? "border-habanero bg-habanero text-white xl:grow-[1.45]"
                       : "border-white/10 bg-navy-900/60 text-white backdrop-blur-md hover:bg-navy-900/75 xl:grow"
                   )}
                 >
                   <span className="flex items-center justify-between">
-                    {/* Same chip for every platform; the logo inside is sized by area, so a wide
-                        wordmark and a round mark read as the same size. */}
-                    <span className="grid h-7 w-[3.25rem] shrink-0 place-items-center rounded-md bg-white">
-                      <EqualLogo src={m.logo} area={340} maxWidth={44} maxHeight={20} />
+                    <span
+                      className={cn(
+                        "grid size-7 shrink-0 place-items-center rounded-md bg-white transition-colors duration-300",
+                        selected ? "text-habanero-600" : "text-navy"
+                      )}
+                    >
+                      <TileIcon className="size-4" aria-hidden />
                     </span>
                     <ChevronRight
                       className={cn(
@@ -351,7 +350,7 @@ export function Hero() {
                       aria-hidden
                     />
                   </span>
-                  <span className="mt-2 text-base leading-tight">{m.name}</span>
+                  <span className="mt-2 text-sm leading-tight sm:text-base">{slide.name}</span>
                 </button>
               );
             })}

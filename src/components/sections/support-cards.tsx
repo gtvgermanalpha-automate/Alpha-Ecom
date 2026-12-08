@@ -9,10 +9,10 @@ import { RevealGroup, RevealItem } from "@/components/shared/reveal";
 const IMAGES = [
   "/images/case-warehouse.jpg",
   "/images/insight-amazon.jpg",
-  "/images/insight-tiktok.jpg",
-  "/images/case-home.jpg",
-  "/images/about-team.jpg",
-  "/images/case-handmade.jpg",
+  "/images/hero-marketing.jpg",
+  "/images/service-ai-agents.jpg",
+  "/images/service-web-development.jpg",
+  "/images/service-automation-workflows.jpg",
 ];
 
 /**

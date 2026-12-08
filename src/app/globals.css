@@ -398,7 +398,7 @@
     bottom: -0.1rem;
     height: 2px;
     border-radius: 2px;
-    background: #fff;
+    background: var(--habanero);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform var(--dur-base) var(--ease-out);
@@ -474,12 +474,13 @@
 }
 .ribbon-drift { animation: ribbon-drift 14s var(--ease-in-out) infinite; transform-origin: center; }
 
-/* Hero clip fades in over its poster photo once it starts playing */
-@keyframes hero-video-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+/* Hero clips are stacked; the one on show is opaque. Changing slide cross-fades the
+   two clips over the dark stage, which reads as a brief soft dip between them. */
+.hero-video {
+  opacity: 0;
+  transition: opacity 0.8s ease-in-out;
 }
-.hero-video { animation: hero-video-in 700ms var(--ease-out) both; }
+.hero-video.is-active { opacity: 1; }
 
 /* Hero tiles: the active one widens and fills, with the reference's easing */
 .hero-tile {
@@ -491,4 +492,13 @@
 /* Hero copy sits straight on the footage, so give it a soft shadow instead of a tint */
 .hero-copy {
   text-shadow: 0 1px 22px rgba(11, 11, 46, 0.45);
+}
+
+/* The header is a frosted bar that stays in the page flow. A page's first banner
+   pulls itself up underneath it, so the bar blurs the banner instead of sitting
+   above it. --header-h is the bar's height. */
+:root { --header-h: 4rem; }
+.under-header {
+  margin-top: calc(var(--header-h) * -1);
+  padding-top: var(--header-h);
 }

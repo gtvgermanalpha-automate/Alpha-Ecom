@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" role="img" aria-label="Web development">
+  <!-- browser window with code brackets -->
+  <rect x="14" y="24" width="132" height="112" rx="16" fill="#eef1fc" stroke="#111144" stroke-width="8"/>
+  <path d="M14 54h132" stroke="#111144" stroke-width="8"/>
+  <circle cx="34" cy="40" r="4.5" fill="#f98513"/>
+  <circle cx="50" cy="40" r="4.5" fill="#4a5fc1"/>
+  <path d="M62 78L44 95l18 17M98 78l18 17-18 17" fill="none" stroke="#4a5fc1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M86 72l-12 46" stroke="#f98513" stroke-width="8" stroke-linecap="round"/>
+</svg>

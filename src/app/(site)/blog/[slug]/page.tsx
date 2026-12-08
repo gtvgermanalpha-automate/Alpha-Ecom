@@ -173,7 +173,7 @@ export default async function BlogPostPage({
       {/* related */}
       {related.length ? (
         <Section tone="luster-strong">
-          <SectionHeading eyebrow="Keep reading" title="More marketplace guides" className="mb-12" />
+          <SectionHeading eyebrow="Keep reading" title="More guides" className="mb-12" />
           <RevealGroup className="grid gap-6 md:grid-cols-3" stagger={0.08}>
             {related.map((post) => (
               <RevealItem key={post.slug}>

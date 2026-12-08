@@ -52,7 +52,7 @@ export function HomeSectionNav() {
   }, []);
 
   return (
-    <div className="pointer-events-none sticky top-[6.75rem] z-30 flex justify-center px-4 py-4">
+    <div className="pointer-events-none sticky top-[4.25rem] z-30 flex justify-center px-4 py-4">
       <nav
         aria-label="Sections on this page"
         className="pointer-events-auto flex max-w-full gap-1 overflow-x-auto rounded-xl border border-luster-100 bg-luster shadow-soft p-1"

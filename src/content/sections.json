@@ -1,34 +1,56 @@
 {
-  "marqueeLine": "We create & manage stores on the world's biggest marketplaces",
+  "nav": {
+    "home": "Home",
+    "services": "Services",
+    "whatWeDo": "What we do",
+    "caseStudies": "Case Studies",
+    "blog": "Blog",
+    "about": "About"
+  },
+  "categories": {
+    "ecommerce": {
+      "name": "E-Commerce",
+      "description": "We set up and run your stores on Amazon, eBay, Etsy, OnBuy, TikTok Shop and Shopify, from listings and ads to orders and account health."
+    },
+    "marketing": {
+      "name": "Digital Marketing",
+      "description": "SEO, content and AI search visibility that bring the right people to your store or website, and keep them coming."
+    },
+    "software": {
+      "name": "Software Development",
+      "description": "Websites, apps, automation workflows and AI agents, built around the way your business actually works."
+    }
+  },
+  "marqueeLine": "Three service areas, one team behind your growth",
   "services": {
     "eyebrow": "What we offer",
-    "title": "Six marketplaces. One expert team.",
-    "description": "We create, optimize and fully manage your stores across the channels your customers already shop on — so you can focus on the product, not the platform."
+    "title": "E-commerce, marketing and software. One expert team.",
+    "description": "We run your marketplace stores, grow your visibility in search and build the software behind your business, so you can focus on what you do best."
   },
   "whyUs": {
     "eyebrow": "Why Alpha",
-    "title": "Everything your store needs, handled by one team",
-    "description": "From setup to scale, every part of your marketplace channel is covered by specialists who treat your store like their own."
+    "title": "Everything your business needs, handled by one team",
+    "description": "From your first store to custom software, every part of your online growth is covered by specialists who treat your business like their own."
   },
   "platformTabs": {
     "eyebrow": "What we handle",
-    "title": "Your whole channel, managed end-to-end",
+    "title": "From storefront to software, managed end to end",
     "description": "Scroll through everything we take off your plate."
   },
   "caseStudies": {
     "eyebrow": "Case studies",
     "title": "Real stores, real results",
-    "description": "A look at the marketplace stores we've launched, fixed and scaled."
+    "description": "A look at the stores we've launched, fixed and scaled."
   },
   "testimonials": {
     "eyebrow": "Client love",
-    "title": "Sellers grow with Alpha",
-    "description": "Founders and store owners on what it's like to work with us."
+    "title": "Businesses grow with Alpha",
+    "description": "Founders and business owners on what it's like to work with us."
   },
   "insights": {
     "eyebrow": "Insights",
-    "title": "Marketplace playbooks & guides",
-    "description": "Practical tips from the team that runs stores every day."
+    "title": "Growth playbooks & guides",
+    "description": "Practical tips from the team that does this work every day."
   },
   "faq": {
     "eyebrow": "FAQ",
@@ -37,21 +59,17 @@
   },
   "capabilities": {
     "eyebrow": "What we do",
-    "title": "Everything it takes to run a marketplace store",
-    "description": "Pick one piece or hand us the whole operation — here's the full scope of what we manage for you."
+    "title": "Everything it takes to grow online",
+    "description": "Pick one piece or hand us the whole operation. Here's the full scope of what we do for you."
   },
   "locations": {
     "eyebrow": "Where we work",
     "title": "Serving brands around the world",
-    "description": "Our head office runs on UK hours, and we work with sellers across three regions — there's always a team awake and shipping for your store."
+    "description": "Our head office runs on UK hours, and we work with businesses across three regions, so there's always a team awake and working on your account."
   },
   "cta": {
-    "title": "Ready to grow on every marketplace?",
-    "description": "Book a free 60-minute consultation. We'll review your products, pick the right channels and show you the fastest path to more sales."
-  },
-  "servicesMenu": {
-    "leftHeading": "Platforms",
-    "rightHeading": "Organic Growth"
+    "title": "Ready to grow your business online?",
+    "description": "Book a free 60-minute consultation. We'll review your goals, pick the right mix of services and show you the fastest path to growth."
   },
   "process": {
     "eyebrow": "How we work",
@@ -61,6 +79,6 @@
   "performance": {
     "eyebrow": "Performance and expertise",
     "title": "Experience you can measure",
-    "description": "A snapshot of the work our team handles across the marketplaces we manage."
+    "description": "A snapshot of the work our team handles across e-commerce, marketing and software."
   }
 }

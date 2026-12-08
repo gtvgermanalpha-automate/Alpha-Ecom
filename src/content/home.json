@@ -1,16 +1,8 @@
 {
-  "badge": "Online store management for marketplace sellers",
-  "titleLead": "We Create & Manage Your",
-  "titleRotators": [
-    "Amazon",
-    "eBay",
-    "Etsy",
-    "OnBuy",
-    "TikTok Shop",
-    "Shopify"
-  ],
-  "titleTail": "Store",
-  "subtitle": "At Alpha Digital Solutions, we set up and run your online store across leading marketplaces, from product research and listings to orders and customer support, so you sell more and manage less.",
+  "badge": "E-commerce, digital marketing and software development",
+  "titleLead": "Grow faster with expert",
+  "titleTail": "",
+  "subtitle": "At Alpha Digital Solutions, one team runs your marketplace stores, grows your visibility in search and builds the software behind your business, so you sell more and manage less.",
   "primaryCta": {
     "label": "Get a Free Quote",
     "href": "/contact"
@@ -20,13 +12,11 @@
     "href": "/portfolio"
   },
   "interestOptions": [
-    "Amazon",
-    "eBay",
-    "Etsy",
-    "OnBuy",
-    "TikTok Shop",
-    "Shopify",
-    "Multiple marketplaces"
+    "E-commerce / marketplace stores",
+    "Digital marketing / SEO",
+    "Software development",
+    "AI agents & automation",
+    "More than one service"
   ],
   "budgetOptions": [
     "Under $1,000 / mo",

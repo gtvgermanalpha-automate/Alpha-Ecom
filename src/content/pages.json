@@ -1,19 +1,19 @@
 {
   "services": {
     "eyebrow": "Our Services",
-    "title": "Marketplace store creation & management",
-    "description": "One partner to build, optimize and run your stores across Amazon, eBay, Etsy, OnBuy, TikTok Shop and Shopify.",
+    "title": "E-commerce, digital marketing & software development",
+    "description": "One partner to run your marketplace stores, grow your search visibility and build the software your business needs.",
     "image": "/images/case-tech.jpg",
-    "ctaTitle": "Ready to launch on a new marketplace?",
+    "ctaTitle": "Not sure which service you need?",
     "ctaDescription": ""
   },
   "whatWeDo": {
     "eyebrow": "What We Do",
-    "title": "Everything your store needs, handled end-to-end",
-    "description": "From first listing to account health, we run the day-to-day of your marketplace channels so you can focus on the product and the brand.",
+    "title": "Everything your business needs online, handled end to end",
+    "description": "From your first listing to custom software, we run the day-to-day of your online growth so you can focus on the product and the brand.",
     "image": "/images/case-warehouse.jpg",
     "ctaTitle": "Not sure where to start?",
-    "ctaDescription": "Tell us your goals and we'll map the exact services your store needs to grow."
+    "ctaDescription": "Tell us your goals and we'll map the exact services your business needs to grow."
   },
   "caseStudies": {
     "eyebrow": "Case Studies",
@@ -25,7 +25,7 @@
   },
   "about": {
     "eyebrow": "About Alpha",
-    "title": "We build & run marketplace stores that grow",
+    "title": "We help businesses sell, get found and scale",
     "description": "Since 2021 we've helped 1,200+ brands launch and scale on the world's biggest marketplaces.",
     "image": "/images/about-team.jpg",
     "ctaTitle": "",
@@ -33,16 +33,16 @@
   },
   "blog": {
     "eyebrow": "Blog",
-    "title": "Marketplace insights & guides",
-    "description": "Practical playbooks from the team that builds and runs marketplace stores every day.",
+    "title": "Growth insights & guides",
+    "description": "Practical playbooks from the team that runs stores, campaigns and software projects every day.",
     "image": "/images/insight-amazon.jpg",
     "ctaTitle": "Want this handled for you?",
-    "ctaDescription": "Tell us your products and goals and we'll map the fastest path to growth across your marketplaces."
+    "ctaDescription": "Tell us your goals and we'll map the fastest path to growth for your business."
   },
   "contact": {
     "eyebrow": "Contact Us",
-    "title": "Let's grow your store",
-    "description": "Tell us about your products and goals — we'll reply within one business day with a clear plan.",
+    "title": "Let's grow your business",
+    "description": "Tell us about your business and goals. We'll reply within one business day with a clear plan.",
     "image": "/images/case-beauty.jpg"
   },
   "privacy": {
@@ -54,7 +54,7 @@
   "terms": {
     "eyebrow": "Legal",
     "title": "Terms & Conditions",
-    "description": "The terms that govern your use of our website and our marketplace services.",
+    "description": "The terms that govern your use of our website and our services.",
     "image": "/images/about-team.jpg"
   }
 }

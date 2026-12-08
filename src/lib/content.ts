@@ -1,7 +1,7 @@
 /**
  * Single source of truth for site content.
- * Alpha Digital Solutions is a marketplace store-creation & management agency.
- * The six services we offer: Amazon, eBay, Etsy, OnBuy, TikTok Shop, Shopify.
+ * Alpha Digital Solutions works in three service areas: e-commerce (marketplace
+ * stores), digital marketing and software development. Every service belongs to one.
  * Icons are string keys resolved through `@/lib/icons`.
  *
  * Data now lives in JSON files under `@/content` (a git-backed JSON CMS).
@@ -31,7 +31,7 @@ import legalData from "@/content/legal.json";
 export type IconKey = string;
 
 /* ------------------------------------------------------------------ */
-/* Marketplaces (the six services)                                     */
+/* Services (each one belongs to a service area)                       */
 /* ------------------------------------------------------------------ */
 
 export type Marketplace = {
@@ -46,7 +46,9 @@ export type Marketplace = {
   seoTitle?: string;
   seoDescription?: string;
   /* Optional long-form content for the /services/[slug] page (all editable in the CMS). */
-  /** Services menu column: "Left", "Right" or "Hidden". Empty = Right. Left = a selling platform. */
+  /** Service area: "E-Commerce", "Digital Marketing" or "Software Development" (empty = Digital Marketing). */
+  category?: string;
+  /** Older entries stored a menu column instead of a service area ("Left" = a selling platform). */
   menuColumn?: string;
   heroTitle?: string;
   /** "Small" | "Medium" | "Large" — text sizes for the service page body (empty = Medium). */
@@ -84,63 +86,129 @@ export type ServiceSection = {
 
 export const marketplaces = marketplacesData as Marketplace[];
 
-/** The selling platforms (left menu column). The home headline and floating logos use only these. */
-export const platforms = marketplaces.filter((m) => m.menuColumn === "Left");
+/* ------------------------------------------------------------------ */
+/* Service areas                                                       */
+/* ------------------------------------------------------------------ */
+
+export type CategoryKey = "ecommerce" | "marketing" | "software";
+
+const CATEGORY_KEYS: CategoryKey[] = ["ecommerce", "marketing", "software"];
+
+/** The value saved on a service in the CMS, mapped to its service area. */
+const CATEGORY_BY_LABEL: Record<string, CategoryKey> = {
+  "E-Commerce": "ecommerce",
+  "Digital Marketing": "marketing",
+  "Software Development": "software",
+};
+
+/** Anchor of each area's group on the Services page. */
+const CATEGORY_ANCHORS: Record<CategoryKey, string> = {
+  ecommerce: "ecommerce",
+  marketing: "digital-marketing",
+  software: "software-development",
+};
+
+export function categoryOf(m: Marketplace): CategoryKey {
+  const key = CATEGORY_BY_LABEL[m.category ?? ""];
+  if (key) return key;
+  // Saved before service areas existed: the old "Left" menu column held the selling platforms.
+  return m.menuColumn === "Left" ? "ecommerce" : "marketing";
+}
+
+export type Category = {
+  key: CategoryKey;
+  /** Name and one-line summary, edited under "Section headings" in the CMS. */
+  name: string;
+  description: string;
+  anchor: string;
+  href: string;
+  services: Marketplace[];
+};
+
+export const categories: Category[] = CATEGORY_KEYS.map((key) => ({
+  key,
+  name: sectionsData.categories[key].name,
+  description: sectionsData.categories[key].description,
+  anchor: CATEGORY_ANCHORS[key],
+  href: `/services#${CATEGORY_ANCHORS[key]}`,
+  services: marketplaces.filter((m) => categoryOf(m) === key),
+}));
+
+/** The selling platforms (the e-commerce area). The logo strip under the hero uses only these. */
+export const platforms = categories[0].services;
+
+/** Wording for a service page wherever its CMS field is left empty. */
+export function serviceCopy(m: Marketplace) {
+  const store = categoryOf(m) === "ecommerce";
+  return {
+    heroTitle: m.heroTitle?.trim() || (store ? `${m.name} Store Creation & Management` : m.name),
+    overviewTitle:
+      m.overviewTitle?.trim() || (store ? `Your ${m.name} channel, run end to end` : `${m.name}, handled end to end`),
+    ctaLabel: m.ctaLabel?.trim() || (store ? `Get started on ${m.name}` : `Get started with ${m.name}`),
+    mediaCaption: store ? `How we run ${m.name} for sellers` : `How we deliver ${m.name}`,
+    featuresTitle: store ? `Everything your ${m.name} store needs` : `What our ${m.name} service covers`,
+    featuresDescription: store
+      ? `The full scope of what we manage for you on ${m.name}.`
+      : "The full scope of what we handle for you.",
+    faqTitle:
+      m.faqTitle?.trim() ||
+      (store ? `${m.name} store management: frequently asked questions` : `${m.name}: frequently asked questions`),
+    ctaTitle: m.ctaTitle?.trim() || (store ? `Ready to grow on ${m.name}?` : `Ready to get started with ${m.name}?`),
+    ctaDescription:
+      m.ctaDescription?.trim() ||
+      (store
+        ? `Tell us about your products and we'll map the fastest path to profitable growth on ${m.name}.`
+        : "Tell us about your goals and we'll come back with a clear plan."),
+  };
+}
 
 /* ------------------------------------------------------------------ */
 /* Navigation                                                          */
 /* ------------------------------------------------------------------ */
 
 export type NavChild = { label: string; href: string; description?: string; logo?: string; icon?: IconKey };
-export type NavColumn = { heading?: string; items: NavChild[] };
+export type NavColumn = { heading?: string; href?: string; items: NavChild[] };
 export type NavItem = { label: string; href: string; columns?: NavColumn[] };
 
 const menuItem = (m: Marketplace): NavChild => ({
   label: m.name,
-  href: `/services#${m.slug}`,
+  href: `/services/${m.slug}`,
   description: m.blurb,
   logo: m.logo,
 });
 
+/** Menu titles, edited under "Section headings" in the CMS. */
+const navLabels = sectionsData.nav;
+
+/** "What we do" menu: the capabilities from the CMS, split over two columns. */
+const capabilityLinks: NavChild[] = (capabilitiesData as CapabilityTab[]).map((c) => ({
+  label: c.label,
+  href: `/what-we-do#${c.key}`,
+  description: c.heading,
+  icon: c.icon,
+}));
+const half = Math.ceil(capabilityLinks.length / 2);
+
 export const mainNav: NavItem[] = [
-  { label: "Home", href: "/" },
+  { label: navLabels.home, href: "/" },
   {
-    label: "Services",
+    label: navLabels.services,
     href: "/services",
-    // Each service picks its column in the CMS (Marketplaces > Services menu column).
-    columns: [
-      { heading: sectionsData.servicesMenu.leftHeading, items: platforms.map(menuItem) },
-      {
-        heading: sectionsData.servicesMenu.rightHeading,
-        items: marketplaces
-          .filter((m) => m.menuColumn !== "Left" && m.menuColumn !== "Hidden")
-          .map(menuItem),
-      },
-    ].filter((col) => col.items.length > 0),
+    // One column per service area; each service picks its area in the CMS.
+    columns: categories
+      .filter((c) => c.services.length > 0)
+      .map((c) => ({ heading: c.name, href: c.href, items: c.services.map(menuItem) })),
   },
   {
-    label: "What we do",
+    label: navLabels.whatWeDo,
     href: "/what-we-do",
-    columns: [
-      {
-        items: [
-          { label: "Store Creation & Setup", href: "/what-we-do#setup", description: "Launch on any marketplace, fast", icon: "store" },
-          { label: "Listing & SEO", href: "/what-we-do#listing", description: "Rank higher, convert more", icon: "search" },
-          { label: "Advertising / PPC", href: "/what-we-do#ads", description: "Profitable, managed ad spend", icon: "megaphone" },
-        ],
-      },
-      {
-        items: [
-          { label: "Order & Inventory", href: "/what-we-do#operations", description: "Stay in stock, ship on time", icon: "package" },
-          { label: "Account Health", href: "/what-we-do#health", description: "Stay compliant and protected", icon: "shield-check" },
-          { label: "Branding & Design", href: "/what-we-do#design", description: "Stores that look the part", icon: "palette" },
-        ],
-      },
-    ],
+    columns: [{ items: capabilityLinks.slice(0, half) }, { items: capabilityLinks.slice(half) }].filter(
+      (col) => col.items.length > 0
+    ),
   },
-  { label: "Case Studies", href: "/portfolio" },
-  { label: "Blog", href: "/blog" },
-  { label: "About", href: "/about" },
+  { label: navLabels.caseStudies, href: "/portfolio" },
+  { label: navLabels.blog, href: "/blog" },
+  { label: navLabels.about, href: "/about" },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -150,7 +218,6 @@ export const mainNav: NavItem[] = [
 export const hero = {
   badge: homeData.badge,
   titleLead: homeData.titleLead,
-  titleRotators: homeData.titleRotators,
   titleTail: homeData.titleTail,
   subtitle: homeData.subtitle,
   primaryCta: homeData.primaryCta,

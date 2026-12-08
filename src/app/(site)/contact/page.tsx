@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 };
 
 const consultationPoints = [
-  "A channel-by-channel review of where your store stands today",
+  "A clear review of where your store, marketing or systems stand today",
   "Honest advice on scope, pricing and the fastest path to growth",
   "A clear next step — no pressure, no jargon, no obligation",
 ];
@@ -92,7 +92,7 @@ export default function ContactPage() {
                       Book a 60-minute strategy session
                     </h2>
                     <p className="mt-3 leading-relaxed text-white/70">
-                      Hop on a call with a marketplace specialist and walk away with a plan you can
+                      Hop on a call with one of our specialists and walk away with a plan you can
                       act on — whether you work with us or not.
                     </p>
 

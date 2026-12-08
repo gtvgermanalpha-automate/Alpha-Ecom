@@ -3,13 +3,13 @@
     "slug": "truly-end-to-end",
     "icon": "layers",
     "title": "Truly end-to-end",
-    "description": "Setup, listings, ads, orders and support — one team handles your entire channel."
+    "description": "Stores, marketing and software handled by one team, so nothing falls between agencies."
   },
   {
     "slug": "listings-that-rank",
     "icon": "search",
-    "title": "Listings that rank",
-    "description": "Keyword-driven titles, rich content and SEO tuned to each marketplace's algorithm."
+    "title": "Found where buyers search",
+    "description": "Marketplace listings, Google results and AI answers, each tuned to how that platform ranks."
   },
   {
     "slug": "profitable-ad-spend",
@@ -20,8 +20,8 @@
   {
     "slug": "account-health-first",
     "icon": "shield-check",
-    "title": "Account health first",
-    "description": "We keep you compliant, protected from suspensions and ready to scale safely."
+    "title": "Built to last",
+    "description": "Compliant accounts, clean code and documented systems that are safe to scale."
   },
   {
     "slug": "a-dedicated-manager",

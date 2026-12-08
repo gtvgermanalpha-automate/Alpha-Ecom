@@ -1,5 +1,5 @@
 {
-  "stripTitle": "Your marketplace growth partner",
+  "stripTitle": "Your digital growth partner",
   "stripText": "",
   "stripButton": {
     "label": "Contact Us",
@@ -37,52 +37,73 @@
       ]
     },
     {
-      "heading": "Marketplaces",
+      "heading": "E-Commerce",
       "links": [
         {
           "label": "Amazon",
-          "href": "/services#amazon"
+          "href": "/services/amazon"
         },
         {
           "label": "eBay",
-          "href": "/services#ebay"
+          "href": "/services/ebay"
         },
         {
           "label": "Etsy",
-          "href": "/services#etsy"
+          "href": "/services/etsy"
         },
         {
           "label": "OnBuy",
-          "href": "/services#onbuy"
+          "href": "/services/onbuy"
         },
         {
           "label": "TikTok Shop",
-          "href": "/services#tiktok-shop"
+          "href": "/services/tiktok-shop"
         },
         {
           "label": "Shopify",
-          "href": "/services#shopify"
+          "href": "/services/shopify"
         }
       ]
     },
     {
-      "heading": "What we do",
+      "heading": "Digital Marketing",
       "links": [
         {
-          "label": "Store Creation",
-          "href": "/services"
+          "label": "SEO Services For Ecommerce",
+          "href": "/services/seo-services-for-ecommerce"
         },
         {
-          "label": "Listing & SEO",
-          "href": "/services"
+          "label": "SEO Services for Shopify",
+          "href": "/services/seo-services-for-shopify"
         },
         {
-          "label": "Advertising / PPC",
-          "href": "/services"
+          "label": "AEO & GEO Services",
+          "href": "/services/aeo-and-geo-services"
+        }
+      ]
+    },
+    {
+      "heading": "Software",
+      "links": [
+        {
+          "label": "Automation Workflows",
+          "href": "/services/automation-workflows"
         },
         {
-          "label": "Account Management",
-          "href": "/services"
+          "label": "Web Development",
+          "href": "/services/web-development"
+        },
+        {
+          "label": "AI Agents",
+          "href": "/services/ai-agents"
+        },
+        {
+          "label": "Mobile App Development",
+          "href": "/services/mobile-app-development"
+        },
+        {
+          "label": "Custom Software & Integrations",
+          "href": "/services/custom-software"
         }
       ]
     }

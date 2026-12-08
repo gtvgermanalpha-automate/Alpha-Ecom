@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" role="img" aria-label="Custom software and integrations">
+  <!-- stacked layers with a connector -->
+  <path d="M80 18l58 28-58 28-58-28z" fill="#f98513"/>
+  <path d="M22 76l58 28 58-28" fill="none" stroke="#4a5fc1" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M22 104l58 28 58-28" fill="none" stroke="#111144" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="80" cy="46" r="9" fill="#fff"/>
+</svg>

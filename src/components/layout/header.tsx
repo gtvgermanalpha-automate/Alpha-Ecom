@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import { ArrowRight, ChevronDown } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { mainNav, sectionCopy, type NavItem } from "@/lib/content";
+import { mainNav, type NavItem } from "@/lib/content";
 import { Icon } from "@/lib/icons";
 import { Container } from "@/components/shared/container";
 import { Logo } from "@/components/layout/logo";
@@ -26,70 +26,44 @@ export function Header() {
   }, []);
 
   return (
+    // In the page flow, so pages without a banner start below it. The home hero and the
+    // inner-page banners pull themselves up underneath (see `.under-header`), which is
+    // what the frosted bar blurs.
     <header className="sticky top-0 z-50 w-full">
-      {/* Announcement bar */}
-      <div className="bg-navy-900 text-white">
-        <Container className="flex min-h-10 flex-wrap items-center justify-center gap-x-2.5 gap-y-1 py-2 text-center text-[0.8125rem]">
-          <span className="size-2 rounded-sm bg-habanero" aria-hidden />
-          {/* The full line needs room; phones show just the link */}
-          <span className="hidden text-white/85 md:inline">{sectionCopy.cta.description}</span>
-          <Link
-            href="/contact"
-            className="font-semibold text-white underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-white"
-          >
-            Book a consultation
-          </Link>
-        </Container>
-      </div>
-
-      {/* Main bar */}
+      {/* Frosted glass: no brand colour, just a light blur of whatever is behind */}
       <div
         className={cn(
-          "on-dark relative bg-navy-600 text-white transition-shadow duration-300",
-          scrolled && "shadow-[0_10px_30px_-18px_rgba(11,11,46,0.7)]"
+          "relative border-b bg-white/65 text-navy backdrop-blur-xl backdrop-saturate-150 transition-[background-color,box-shadow,border-color] duration-300",
+          scrolled
+            ? "border-navy/10 bg-white/80 shadow-[0_10px_30px_-22px_rgba(11,11,46,0.55)]"
+            : "border-white/30"
         )}
       >
-        <Container
-          className={cn(
-            "flex items-center justify-between gap-4 transition-all duration-300",
-            "h-14"
-          )}
-        >
-          <Logo priority inverted />
+        <Container className="flex h-16 items-center justify-between gap-4">
+          <Logo priority />
 
           <nav aria-label="Primary" className="hidden items-center gap-1 xl:flex">
             {mainNav.map((item) =>
               item.columns ? (
-                <NavDropdown key={item.label} item={item} pathname={pathname} />
+                <NavDropdown key={item.href} item={item} pathname={pathname} />
               ) : (
-                <NavLink key={item.label} href={item.href} active={isActive(pathname, item.href)}>
+                <NavLink key={item.href} href={item.href} active={isActive(pathname, item.href)}>
                   {item.label}
                 </NavLink>
               )
             )}
           </nav>
 
-          <div className="flex items-center gap-2">
-            <Link
-              href="/contact"
-              className="group hidden h-10 items-center gap-2.5 rounded-xl bg-white pl-4 pr-2.5 text-base font-normal text-navy transition-[background-color,transform] duration-200 ease-out hover:bg-luster-50 active:scale-[0.97] sm:inline-flex"
-            >
-              Get a Free Quote
-              <span className="arrow-badge size-5 bg-habanero text-white">
-                <ArrowRight className="size-3" />
-              </span>
-            </Link>
-            <button
-              type="button"
-              onClick={() => setMobileOpen(true)}
-              aria-label="Open menu"
-              className="grid size-11 place-items-center rounded-lg text-white transition-colors hover:bg-white/10 xl:hidden"
-            >
-              <svg viewBox="0 0 24 24" className="size-6" fill="none" aria-hidden="true">
-                <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-              </svg>
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setMobileOpen(true)}
+            aria-label="Open menu"
+            className="grid size-11 place-items-center rounded-lg text-navy transition-colors hover:bg-navy/10 xl:hidden"
+          >
+            <svg viewBox="0 0 24 24" className="size-6" fill="none" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            </svg>
+          </button>
         </Container>
       </div>
 
@@ -108,7 +82,7 @@ function NavLink({ href, active, children }: { href: string; active?: boolean; c
     <Link
       href={href}
       className={cn(
-        "nav-link relative px-4 py-2 text-base font-normal text-white transition-opacity duration-200",
+        "nav-link relative px-4 py-2 text-base font-medium text-navy transition-opacity duration-200",
         active && "is-active"
       )}
     >
@@ -147,7 +121,7 @@ function NavDropdown({ item, pathname }: { item: NavItem; pathname: string }) {
         aria-haspopup="true"
         aria-expanded={open}
         className={cn(
-          "nav-link relative flex items-center gap-1.5 px-4 py-2 text-base font-normal text-white transition-opacity duration-200",
+          "nav-link relative flex items-center gap-1.5 px-4 py-2 text-base font-medium text-navy transition-opacity duration-200",
           (isActive(pathname, item.href) || open) && "is-active"
         )}
       >
@@ -166,15 +140,30 @@ function NavDropdown({ item, pathname }: { item: NavItem; pathname: string }) {
           role="menu"
           className="rounded-3xl bg-luster-50 text-navy shadow-[0_30px_60px_-30px_rgba(11,11,46,0.45)] ring-1 ring-luster-100"
         >
-          <Container className="grid gap-x-10 gap-y-8 py-9 lg:grid-cols-12">
+          <Container
+            className={cn(
+              "grid gap-x-10 gap-y-8 py-9",
+              (item.columns?.length ?? 0) > 2 ? "lg:grid-cols-3" : "lg:grid-cols-2"
+            )}
+          >
             {item.columns?.map((col, ci) => {
-              const wide = col.items.length > 4;
               return (
-                <div key={ci} className={cn("min-w-0", wide ? "lg:col-span-7" : "lg:col-span-5")}>
+                <div key={ci} className="min-w-0">
                   {col.heading ? (
-                    <p className="mb-4 text-sm text-navy/55">{col.heading}</p>
+                    col.href ? (
+                      <Link
+                        href={col.href}
+                        role="menuitem"
+                        className="mb-4 inline-flex items-center gap-1.5 text-sm font-semibold text-navy/60 transition-colors hover:text-habanero-600"
+                      >
+                        {col.heading}
+                        <ArrowRight className="size-3.5" aria-hidden />
+                      </Link>
+                    ) : (
+                      <p className="mb-4 text-sm font-semibold text-navy/60">{col.heading}</p>
+                    )
                   ) : null}
-                  <ul className={cn("grid gap-x-8 gap-y-1", wide && "sm:grid-cols-2")}>
+                  <ul className="grid gap-y-1">
                     {col.items.map((child) => (
                       <li key={child.label} className="min-w-0">
                         <Link

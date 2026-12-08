@@ -1,86 +1,86 @@
 [
   {
-    "key": "setup",
-    "slug": "setup",
-    "label": "Store Creation",
+    "key": "stores",
+    "slug": "stores",
+    "label": "Store Setup & Management",
     "icon": "store",
-    "heading": "Launch on any marketplace, the right way",
-    "description": "We open and configure your store correctly from day one, so there's nothing to redo later.",
+    "heading": "Marketplace stores, launched and run properly",
+    "description": "We open, configure and manage your stores on Amazon, eBay, Etsy, OnBuy, TikTok Shop and Shopify.",
     "points": [
       "Account registration & verification",
-      "Catalog & category setup",
-      "Tax, shipping & payment config",
-      "Brand & storefront design"
-    ]
-  },
-  {
-    "key": "listing",
-    "slug": "listing",
-    "label": "Listing & SEO",
-    "icon": "search",
-    "heading": "Listings engineered to rank and convert",
-    "description": "Every listing is built around the keywords your buyers actually search.",
-    "points": [
-      "Keyword & competitor research",
-      "Title, bullet & description copy",
-      "Image & A+ / rich content",
-      "Variation & catalog structure"
+      "Catalogue & storefront design",
+      "Orders, inventory & returns",
+      "Account health & compliance"
     ]
   },
   {
     "key": "ads",
     "slug": "ads",
-    "label": "Advertising",
+    "label": "Listings & Advertising",
     "icon": "megaphone",
-    "heading": "Ad management focused on profit",
-    "description": "We manage spend toward your target ROAS — not vanity impressions.",
+    "heading": "Listings and ads focused on profit",
+    "description": "Listings built around what buyers search for, and ad spend managed toward your target return.",
     "points": [
-      "Sponsored Products & Brands",
-      "TikTok Spark & Promoted Listings",
-      "Bid & budget optimization",
+      "Keyword & competitor research",
+      "Titles, images & rich content",
+      "Sponsored & promoted campaigns",
       "Weekly performance reporting"
     ]
   },
   {
-    "key": "operations",
-    "slug": "operations",
-    "label": "Orders & Inventory",
-    "icon": "package",
-    "heading": "Operations that just run",
-    "description": "Stay in stock and ship on time across every channel, from one place.",
+    "key": "seo",
+    "slug": "seo",
+    "label": "SEO & Content",
+    "icon": "search",
+    "heading": "Be found by people ready to buy",
+    "description": "Technical fixes, page optimisation and content that help your store or website rank on Google.",
     "points": [
-      "Inventory & restock planning",
-      "Order & returns handling",
-      "FBA / fulfillment coordination",
-      "Multichannel sync"
+      "Technical SEO audits & fixes",
+      "Keyword research & page optimisation",
+      "Content & blog writing",
+      "Monthly reporting"
     ]
   },
   {
-    "key": "health",
-    "slug": "health",
-    "label": "Account Health",
-    "icon": "shield-check",
-    "heading": "Compliant, protected, scalable",
-    "description": "We monitor metrics and policy so a single issue never derails your growth.",
+    "key": "ai-search",
+    "slug": "ai-search",
+    "label": "AI Search Visibility",
+    "icon": "eye",
+    "heading": "Get recommended in AI answers",
+    "description": "AEO and GEO work that helps ChatGPT, Gemini, Perplexity and AI Overviews mention your brand.",
     "points": [
-      "Policy & compliance monitoring",
-      "Suspension prevention & appeals",
-      "Performance metric management",
-      "Buyer-message & feedback handling"
+      "AI visibility analysis",
+      "Answer-focused content",
+      "Structured data & schema",
+      "Brand mentions & citations"
     ]
   },
   {
-    "key": "design",
-    "slug": "design",
-    "label": "Branding & Design",
-    "icon": "palette",
-    "heading": "Stores that look the part",
-    "description": "Cohesive branding that builds trust and lifts conversion across channels.",
+    "key": "web-apps",
+    "slug": "web-apps",
+    "label": "Web & App Development",
+    "icon": "code-2",
+    "heading": "Websites and apps that win customers",
+    "description": "Fast websites, online stores and mobile apps, designed around your brand and easy to update.",
     "points": [
-      "Storefront & banner design",
-      "Listing image & infographics",
-      "Brand guidelines & assets",
-      "Shopify theme customization"
+      "Business websites & landing pages",
+      "Shopify & custom online stores",
+      "iOS & Android apps",
+      "Speed & technical SEO built in"
+    ]
+  },
+  {
+    "key": "automation",
+    "slug": "automation",
+    "label": "Automation & AI Agents",
+    "icon": "cpu",
+    "heading": "Less manual work, fewer mistakes",
+    "description": "Workflows and AI agents that move data between your tools and handle routine tasks for your team.",
+    "points": [
+      "Workflow automation",
+      "AI agents for support & sales",
+      "API & system integrations",
+      "Dashboards & internal tools"
     ]
   }
 ]

@@ -26,6 +26,11 @@ const ctaFields: FieldSpec[] = [
   { key: "href", type: "string", required: true },
 ];
 
+const areaFields: FieldSpec[] = [
+  { key: "name", label: "Name", type: "string", required: true, max: 40 },
+  { key: "description", label: "Summary (home page slide and Services page)", type: "text", required: true, max: 220 },
+];
+
 const headingFields: FieldSpec[] = [
   {
     key: "eyebrow",
@@ -145,7 +150,7 @@ const socialFields: FieldSpec[] = [
 
 const TEXT_SIZES = ["Small", "Medium", "Large"] as const;
 // "Right" first: it is what a newly created service starts with.
-const MENU_COLUMNS = ["Right", "Left", "Hidden"] as const;
+const SERVICE_AREAS = ["E-Commerce", "Digital Marketing", "Software Development"] as const;
 const SECTION_STYLES = ["Cards", "List", "Steps", "Table", "Text"] as const;
 const sizeFields: FieldSpec[] = [
   {
@@ -217,9 +222,17 @@ const defs: Omit<Collection, "validate">[] = [
     mode: "object",
     fields: [
       { key: "badge", type: "string", required: true },
-      { key: "titleLead", type: "string", required: true },
-      { key: "titleRotators", type: "string[]", required: true },
-      { key: "titleTail", type: "string", required: true },
+      {
+        key: "titleLead",
+        label: "Hero headline: first line (the name of the service area follows it)",
+        type: "string",
+        required: true,
+      },
+      {
+        key: "titleTail",
+        label: "Hero headline: words after the service area name (optional)",
+        type: "string",
+      },
       { key: "subtitle", type: "text", required: true },
       { key: "primaryCta", type: "object", required: true, fields: ctaFields },
       {
@@ -302,25 +315,41 @@ const defs: Omit<Collection, "validate">[] = [
     mode: "object",
     fields: [
       {
-        key: "servicesMenu",
-        label: "Services menu (top navigation): column headings",
+        key: "nav",
+        label: "Top navigation: menu titles",
         type: "object",
         required: true,
         fields: [
-          { key: "leftHeading", label: "Left column heading", type: "string", required: true, max: 40 },
-          { key: "rightHeading", label: "Right column heading", type: "string", required: true, max: 40 },
+          { key: "home", label: "Home", type: "string", required: true, max: 30 },
+          { key: "services", label: "Services", type: "string", required: true, max: 30 },
+          { key: "whatWeDo", label: "What we do", type: "string", required: true, max: 30 },
+          { key: "caseStudies", label: "Case studies", type: "string", required: true, max: 30 },
+          { key: "blog", label: "Blog", type: "string", required: true, max: 30 },
+          { key: "about", label: "About", type: "string", required: true, max: 30 },
+        ],
+      },
+      {
+        key: "categories",
+        label:
+          "Service areas: name and summary. Used for the home page slides, the Services menu columns and the Services page groups",
+        type: "object",
+        required: true,
+        fields: [
+          { key: "ecommerce", label: "Area 1: e-commerce (marketplaces)", type: "object", required: true, fields: areaFields },
+          { key: "marketing", label: "Area 2: digital marketing", type: "object", required: true, fields: areaFields },
+          { key: "software", label: "Area 3: software development", type: "object", required: true, fields: areaFields },
         ],
       },
       {
         key: "marqueeLine",
-        label: "Line above the marketplace logos",
+        label: "Home: heading above the three service areas",
         type: "string",
         required: true,
         max: 120,
       },
       {
         key: "services",
-        label: "Marketplaces grid (home)",
+        label: "Home: opening statement, and the heading of the Services page list",
         type: "object",
         required: true,
         fields: headingFields,
@@ -735,9 +764,9 @@ const defs: Omit<Collection, "validate">[] = [
   },
   {
     id: "marketplaces",
-    label: "Marketplaces",
+    label: "Services",
     description:
-      "The six marketplace services shown across the site. Each entry also holds the content of its own service page: sections, FAQs and buttons.",
+      "Every service shown across the site, in three areas: e-commerce, digital marketing and software development. Each entry also holds the content of its own service page: sections, FAQs and buttons.",
     file: "src/content/marketplaces.json",
     mode: "list",
     titleField: "name",
@@ -764,11 +793,11 @@ const defs: Omit<Collection, "validate">[] = [
       { key: "features", type: "string[]", required: true },
       { key: "accent", type: "string", format: "hex", required: true },
       {
-        key: "menuColumn",
+        key: "category",
         label:
-          "Services menu column: Left (platforms), Right (other services) or Hidden (not in the menu). Default = Right. The column headings are edited under Section headings",
+          "Service area: decides the Services menu column, the group on the Services page and the home page slide. Default = Digital Marketing. The area names are edited under Section headings",
         type: "string",
-        enum: MENU_COLUMNS,
+        enum: SERVICE_AREAS,
       },
       ...withGuide(seoOverrideFields, {
         diagram: "seo",

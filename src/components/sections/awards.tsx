@@ -13,7 +13,7 @@ export function Awards() {
       <Container>
         <SectionHeading
           eyebrow="Recognition"
-          title="Trusted, certified & rated 5 stars by sellers"
+          title="Trusted, certified & rated 5 stars by clients"
           className="mb-10"
         />
 

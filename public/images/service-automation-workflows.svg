@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" role="img" aria-label="Automation workflows">
+  <!-- three connected steps -->
+  <path d="M48 44h36a16 16 0 0 1 16 16v8M100 92v8a16 16 0 0 1-16 16H60" fill="none" stroke="#4a5fc1" stroke-width="8" stroke-linecap="round"/>
+  <rect x="14" y="22" width="44" height="44" rx="12" fill="#eef1fc" stroke="#111144" stroke-width="8"/>
+  <rect x="78" y="58" width="44" height="44" rx="12" fill="#f98513"/>
+  <rect x="14" y="94" width="44" height="44" rx="12" fill="#eef1fc" stroke="#111144" stroke-width="8"/>
+  <path d="M94 80l8 8 14-16" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="138" cy="80" r="8" fill="#111144"/>
+</svg>

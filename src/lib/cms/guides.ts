@@ -12,7 +12,7 @@ export const COLLECTION_GUIDES: Record<string, Guide> = {
     diagram: "settings",
     title: "Site settings: details used all over the site",
     steps: [
-      "Phone and email: the dark bar at the very top, the Contact page and the footer.",
+      "Phone and email: the Contact page, the mobile menu and the footer.",
       "Address, office hours and time zone: the footer and the Contact page.",
       "Social links: the round icons in the footer.",
       "Name is the brand name used in page titles and the copyright line. Url is the live site address; do not change it unless the domain changes.",
@@ -22,10 +22,10 @@ export const COLLECTION_GUIDES: Record<string, Guide> = {
     diagram: "homeHero",
     title: "Home page: the first screen visitors see",
     steps: [
-      "Badge: the small pill above the headline.",
-      "Headline: Title lead, then the rotating words (one shows at a time), then Title tail.",
-      "Subtitle: the sentence under the headline.",
-      "Primary and secondary buttons.",
+      "Headline: the first line, then the name of the service area on show, then the optional words after it. The area names are edited under Section headings > Service areas.",
+      "The sentence under the headline is that service area's summary, also under Section headings.",
+      "Primary button. The second button always opens the service area on show.",
+      "Badge, Subtitle and Secondary button are not shown on the current home page.",
       "Interest, budget and source options: the dropdown choices in the contact form.",
     ],
   },
@@ -48,6 +48,7 @@ export const COLLECTION_GUIDES: Record<string, Guide> = {
       "Title: the large heading.",
       "Intro line: the sentence under the heading.",
       "Each group below is one block of the page (Services, Why us, Case studies, FAQ and so on).",
+      "The first two groups are different: the menu titles in the top navigation, and the name and summary of the three service areas.",
     ],
   },
   seo: {

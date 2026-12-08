@@ -78,7 +78,7 @@ export function MobileNav({
           <Accordion type="multiple" className="w-full">
             {mainNav.map((item) =>
               item.columns ? (
-                <AccordionItem key={item.label} value={item.label} className="border-border">
+                <AccordionItem key={item.href} value={item.href} className="border-border">
                   <AccordionTrigger className="px-2 text-base">{item.label}</AccordionTrigger>
                   <AccordionContent className="pr-2">
                     {/* Same groups and headings as the desktop menu. */}
@@ -116,7 +116,7 @@ export function MobileNav({
                 </AccordionItem>
               ) : (
                 <Link
-                  key={item.label}
+                  key={item.href}
                   href={item.href}
                   onClick={onClose}
                   className={cn(

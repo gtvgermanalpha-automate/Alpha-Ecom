@@ -38,7 +38,7 @@ export function PageHero({
   mediaCaption?: string;
 }) {
   return (
-    <section className="on-dark relative isolate overflow-hidden bg-navy-600 text-white">
+    <section className="under-header on-dark relative isolate overflow-hidden bg-navy-600 text-white">
       {/* Stepped blocks */}
       <div className="pointer-events-none absolute inset-y-0 right-0 -z-10 w-full sm:w-[72%]" aria-hidden>
         <StepsArt />

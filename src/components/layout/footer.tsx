@@ -48,12 +48,13 @@ export function Footer() {
       {/* Navigation */}
       <Container className="py-14 lg:py-20">
         <div className="grid gap-x-10 gap-y-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-5">
             <p className="max-w-sm text-[0.95rem] leading-relaxed text-white/65">{siteConfig.description}</p>
             <NewsletterForm />
           </div>
 
-          <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:col-span-5">
+          {/* Link columns: a full-width row under the intro and contact details */}
+          <div className="grid grid-cols-2 gap-x-8 gap-y-10 border-white/10 md:grid-cols-4 lg:order-3 lg:col-span-12 lg:border-t lg:pt-12">
             {footerColumns.map((col) => (
               <nav key={col.heading} aria-label={col.heading}>
                 <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-white/45">{col.heading}</h3>
@@ -70,7 +71,7 @@ export function Footer() {
             ))}
           </div>
 
-          <div className="lg:col-span-3">
+          <div className="lg:order-2 lg:col-span-4 lg:col-start-9">
             <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-white/45">Contact</h3>
             <ul className="mt-5 space-y-4 text-[0.95rem]">
               <li>

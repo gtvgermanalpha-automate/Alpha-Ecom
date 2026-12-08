@@ -98,11 +98,13 @@ export function RevealGroup({
 export function RevealItem({
   children,
   className,
+  id,
   direction = "up",
   as = "div",
 }: {
   children: React.ReactNode;
   className?: string;
+  id?: string;
   direction?: Direction;
   as?: "div" | "li";
 }) {
@@ -110,6 +112,7 @@ export function RevealItem({
   const MotionTag = motion[as];
   return (
     <MotionTag
+      id={id}
       className={cn(className)}
       variants={{
         hidden: { opacity: 0, x: o.x ?? 0, y: o.y ?? 0, scale: o.scale ?? 1 },

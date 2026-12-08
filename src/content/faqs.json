@@ -1,5 +1,10 @@
 [
   {
+    "slug": "what-does-alpha-digital-solutions-do",
+    "question": "What does Alpha Digital Solutions do?",
+    "answer": "We work in three areas. E-commerce: creating and managing stores on Amazon, eBay, Etsy, OnBuy, TikTok Shop and Shopify. Digital marketing: SEO, content and AI search visibility. Software development: websites, mobile apps, automation workflows, AI agents and custom software. You can use one service or combine them under one team."
+  },
+  {
     "slug": "which-marketplaces-do-you-work-with",
     "question": "Which marketplaces do you work with?",
     "answer": "We create and manage stores on Amazon, eBay, Etsy, OnBuy, TikTok Shop and Shopify. We can run a single channel or manage all of them together from one place."
@@ -12,7 +17,7 @@
   {
     "slug": "how-much-does-it-cost",
     "question": "How much does it cost?",
-    "answer": "It depends on the marketplaces and the level of management you need. After a short discovery call we'll send a clear, fixed proposal with no surprises."
+    "answer": "It depends on the services and the level of support you need. After a short discovery call we'll send a clear, fixed proposal with no surprises."
   },
   {
     "slug": "how-quickly-can-my-store-go-live",
@@ -23,5 +28,10 @@
     "slug": "can-you-fix-or-recover-an-existing-account",
     "question": "Can you fix or recover an existing account?",
     "answer": "Yes. We regularly audit, clean up and recover under-performing or suspended accounts, then rebuild them into healthy, profitable channels."
+  },
+  {
+    "slug": "what-kind-of-software-do-you-build",
+    "question": "What kind of software do you build?",
+    "answer": "Websites and online stores, iOS and Android apps, automation workflows that connect your tools, AI agents for support and sales, and custom dashboards or internal systems. Every project starts with a short discovery call and a fixed proposal."
   }
 ]
