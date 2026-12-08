@@ -123,7 +123,7 @@ export function PortfolioGrid({
                 aria-label={`View ${project.title} case study`}
                 className="surface surface-hover group flex cursor-pointer flex-col overflow-hidden text-left"
               >
-                <div className="relative aspect-[16/10] overflow-hidden">
+                <div className="relative aspect-[16/10] overflow-hidden border-b border-luster-100">
                   <Image
                     src={project.image}
                     alt={`${project.title} — ${project.category} project`}
@@ -186,7 +186,7 @@ export function PortfolioGrid({
             />
 
             <motion.div
-              className="relative z-10 w-full max-w-4xl overflow-hidden rounded-3xl bg-white shadow-card"
+              className="relative z-10 w-full max-w-4xl overflow-hidden rounded-3xl bg-white shadow-card ring-1 ring-navy/10"
               initial={{ opacity: 0, scale: 0.95, y: 14 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
@@ -256,7 +256,7 @@ export function PortfolioGrid({
 
                   <div className="mt-6 grid grid-cols-2 gap-4">
                     {active.results.map((r) => (
-                      <div key={r.label} className="rounded-xl bg-aster-50 p-4">
+                      <div key={r.label} className="rounded-xl bg-aster-50 p-4 ring-1 ring-aster-100">
                         <p className="font-display text-2xl font-extrabold text-navy">
                           {r.value}
                         </p>

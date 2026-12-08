@@ -69,7 +69,8 @@ export default function ContactPage() {
         description={pageCopy.contact.description}
         breadcrumbs={[{ label: "Contact" }]}
         image={pageCopy.contact.image}
-        video="/videos/page-about.mp4"
+        video="/videos/page-contact.mp4"
+        poster="/videos/posters/page-contact.jpg"
       />
 
       {/* Consultation + form */}
@@ -79,7 +80,7 @@ export default function ContactPage() {
             {/* LEFT — consultation card + contact methods */}
             <div className="lg:col-span-2">
               <Reveal direction="left">
-                <div className="relative overflow-hidden rounded-3xl bg-navy p-8 text-white shadow-card">
+                <div className="relative overflow-hidden rounded-3xl bg-navy p-8 text-white shadow-card ring-1 ring-inset ring-white/10">
                   <div
                     className="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-aster/30 blur-3xl"
                     aria-hidden
@@ -117,7 +118,7 @@ export default function ContactPage() {
                   const MethodIcon = method.icon;
                   const inner = (
                     <div className="flex items-start gap-4 rounded-2xl border border-border bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-aster hover:shadow-card">
-                      <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-aster-100 text-aster-700">
+                      <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-aster-100 text-aster-700 ring-1 ring-aster-200">
                         <MethodIcon className="size-5" />
                       </span>
                       <div className="min-w-0">

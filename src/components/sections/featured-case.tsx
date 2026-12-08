@@ -20,7 +20,7 @@ export function FeaturedCase() {
       <Container>
         <Reveal>
           <article className="grid overflow-hidden rounded-2xl bg-white p-2 ring-1 ring-luster-100 lg:grid-cols-2">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-xl lg:aspect-auto lg:min-h-[24rem]">
+            <div className="frame relative aspect-[4/3] overflow-hidden rounded-xl lg:aspect-auto lg:min-h-[24rem]">
               <Image
                 src={project.image}
                 alt={`${project.title} — ${project.category} project`}

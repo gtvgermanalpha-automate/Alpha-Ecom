@@ -66,7 +66,7 @@ export function BackdropClip({ src, poster, label }: { src: string; poster?: str
         type="button"
         onClick={toggle}
         aria-label={playing ? "Pause background video" : "Play background video"}
-        className="absolute bottom-5 right-5 z-10 grid size-11 cursor-pointer place-items-center rounded-full border border-white/25 bg-navy-900/55 text-white backdrop-blur-md transition-[background-color,transform] duration-200 ease-out hover:bg-navy-900/80 active:scale-95 sm:bottom-7 sm:right-7"
+        className="absolute bottom-5 right-5 z-10 grid size-11 cursor-pointer place-items-center rounded-full border border-white/30 bg-navy-900/55 text-white backdrop-blur-md transition-[background-color,transform] duration-200 ease-out hover:bg-navy-900/80 active:scale-95 sm:bottom-7 sm:right-7"
       >
         {playing ? <Pause className="size-4" aria-hidden /> : <Play className="size-4 translate-x-px" aria-hidden />}
       </button>

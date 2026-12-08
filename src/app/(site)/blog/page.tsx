@@ -28,7 +28,8 @@ export default function BlogIndexPage() {
         description={pageCopy.blog.description}
         breadcrumbs={[{ label: "Blog" }]}
         image={pageCopy.blog.image}
-        video="/videos/hero-marketing.mp4"
+        video="/videos/page-blog.mp4"
+        poster="/videos/posters/page-blog.jpg"
       />
 
       <Section tone="white">

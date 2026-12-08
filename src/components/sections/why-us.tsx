@@ -34,7 +34,7 @@ export function WhyUs() {
                 </span>
               </Link>
             </Button>
-            <div className="mt-10 hidden overflow-hidden rounded-2xl bg-navy lg:block">
+            <div className="edge-dark mt-10 hidden overflow-hidden rounded-2xl bg-navy lg:block">
               <EcosystemVisual className="w-full" />
             </div>
           </div>

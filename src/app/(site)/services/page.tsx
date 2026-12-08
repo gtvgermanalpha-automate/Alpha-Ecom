@@ -28,6 +28,7 @@ export default function ServicesPage() {
         breadcrumbs={[{ label: "Services" }]}
         image={pageCopy.services.image}
         video="/videos/page-services.mp4"
+        poster="/videos/posters/page-services.jpg"
       />
       <ServicesGrid heading tone="white" allLink={false} />
       <FAQ />

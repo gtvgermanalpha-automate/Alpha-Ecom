@@ -30,6 +30,7 @@ export default function WhatWeDoPage() {
         variant="capabilities"
         image={pageCopy.whatWeDo.image}
         video="/videos/page-what-we-do.mp4"
+        poster="/videos/posters/page-what-we-do.jpg"
       />
       <Capabilities />
       <PlatformTabs />

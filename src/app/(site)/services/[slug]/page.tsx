@@ -55,6 +55,16 @@ const CLIPS: Record<string, string> = {
   "custom-software": "/videos/service-custom-software.mp4",
 };
 
+// First frame of the marketplace clips, shown until the clip plays (the software
+// services' photos above already are their clips' first frames).
+const POSTERS: Record<string, string> = {
+  amazon: "/videos/posters/service-amazon.jpg",
+  ebay: "/videos/posters/service-ebay.jpg",
+  etsy: "/videos/posters/service-etsy.jpg",
+  onbuy: "/videos/posters/service-onbuy.jpg",
+  "tiktok-shop": "/videos/posters/service-tiktok-shop.jpg",
+  shopify: "/videos/posters/service-shopify.jpg",
+};
 // Services without a clip of their own (new ones added in the CMS) use their area's.
 const AREA_CLIPS = {
   ecommerce: "/videos/hero-ecommerce.mp4",
@@ -116,6 +126,7 @@ export default async function ServiceDetailPage({
         ]}
         image={IMAGES[m.slug] ?? AREA_IMAGES[categoryOf(m)]}
         video={CLIPS[m.slug] ?? AREA_CLIPS[categoryOf(m)]}
+        poster={POSTERS[m.slug] ?? (CLIPS[m.slug] ? undefined : AREA_IMAGES[categoryOf(m)])}
         mediaCaption={copy.mediaCaption}
       />
 
@@ -173,7 +184,7 @@ export default async function ServiceDetailPage({
               {m.features.map((f, i) => (
                 <Reveal key={f} direction="up" delay={i}>
                   <div className="flex h-full items-start gap-4 rounded-2xl border border-border bg-white p-6 shadow-soft">
-                    <span className="mt-0.5 grid size-10 shrink-0 place-items-center rounded-xl bg-aster-100 text-aster-700">
+                    <span className="mt-0.5 grid size-10 shrink-0 place-items-center rounded-xl bg-aster-100 text-aster-700 ring-1 ring-aster-200">
                       <Check className="size-5" strokeWidth={3} />
                     </span>
                     <p className="font-semibold leading-snug text-navy">{f}</p>

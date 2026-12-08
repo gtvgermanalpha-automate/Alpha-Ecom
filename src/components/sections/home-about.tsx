@@ -54,7 +54,7 @@ export function HomeAbout() {
         {tiles.map((tile, i) => (
           <div
             key={i}
-            className="relative aspect-[4/3] w-[clamp(15rem,11rem+18vw,26rem)] shrink-0 overflow-hidden rounded-t-2xl"
+            className="frame relative aspect-[4/3] w-[clamp(15rem,11rem+18vw,26rem)] shrink-0 overflow-hidden rounded-t-2xl"
           >
             {"ribbon" in tile ? (
               <RibbonArt variant={tile.ribbon} />

@@ -33,7 +33,7 @@ export function SupportCards() {
                 href={`/what-we-do#${cap.key}`}
                 className="group block h-full rounded-2xl bg-luster-50 p-2 ring-1 ring-luster-100 transition-[box-shadow,--tw-ring-color] duration-200 ease-out hover:ring-2 hover:ring-habanero"
               >
-                <div className="relative aspect-[5/4] overflow-hidden rounded-xl">
+                <div className="frame relative aspect-[5/4] overflow-hidden rounded-xl">
                   <Image
                     src={IMAGES[i % IMAGES.length]}
                     alt=""

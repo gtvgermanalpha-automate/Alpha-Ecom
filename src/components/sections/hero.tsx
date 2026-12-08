@@ -294,7 +294,7 @@ export function Hero() {
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <Link
               href={hero.primaryCta.href}
-              className="group inline-flex h-14 items-center gap-3 rounded-xl bg-white pl-5 pr-4 text-base font-medium text-navy transition-[background-color,transform] duration-200 ease-out hover:bg-luster-50 active:scale-[0.97]"
+              className="group inline-flex h-14 items-center gap-3 key-light rounded-xl bg-white pl-5 pr-4 text-base font-medium text-navy transition-[background-color,transform] duration-200 ease-out hover:bg-luster-50 active:scale-[0.97]"
             >
               {hero.primaryCta.label}
               <span className="arrow-badge bg-habanero text-white">
@@ -303,7 +303,7 @@ export function Hero() {
             </Link>
             <Link
               href={active.href}
-              className="group inline-flex h-14 items-center gap-3 rounded-xl bg-navy-900/70 pl-5 pr-4 text-base font-medium text-white backdrop-blur-sm transition-[background-color,transform] duration-200 ease-out hover:bg-navy-900 active:scale-[0.97]"
+              className="group inline-flex h-14 items-center gap-3 glass-edge rounded-xl bg-navy-900/70 pl-5 pr-4 text-base font-medium text-white backdrop-blur-sm transition-[background-color,transform] duration-200 ease-out hover:bg-navy-900 active:scale-[0.97]"
             >
               Explore services
               <span className="arrow-badge bg-habanero text-white">
@@ -330,7 +330,7 @@ export function Hero() {
                     "hero-tile group relative flex min-h-[5.5rem] min-w-0 cursor-pointer flex-col justify-between overflow-hidden rounded-lg border p-2.5 text-left sm:p-3.5 xl:basis-0",
                     selected
                       ? "border-habanero bg-habanero text-white xl:grow-[1.45]"
-                      : "border-white/10 bg-navy-900/60 text-white backdrop-blur-md hover:bg-navy-900/75 xl:grow"
+                      : "border-white/20 bg-navy-900/60 text-white backdrop-blur-md hover:border-white/35 hover:bg-navy-900/75 xl:grow"
                   )}
                 >
                   <span className="flex items-center justify-between">
@@ -361,7 +361,7 @@ export function Hero() {
             type="button"
             onClick={() => setPlaying((p) => !p)}
             aria-label={playing ? "Pause slides" : "Play slides"}
-            className="relative hidden size-12 shrink-0 cursor-pointer place-items-center rounded-full text-white transition-colors duration-200 hover:bg-white/15 sm:grid"
+            className="relative hidden size-12 shrink-0 cursor-pointer place-items-center rounded-full bg-navy-900/35 text-white backdrop-blur-sm transition-colors duration-200 hover:bg-white/15 sm:grid"
           >
             <svg viewBox="0 0 48 48" className="absolute inset-0 size-full -rotate-90" aria-hidden>
               <circle cx="24" cy="24" r={RING_R} fill="none" stroke="currentColor" strokeOpacity="0.3" strokeWidth="2" />

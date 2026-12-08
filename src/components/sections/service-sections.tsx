@@ -73,7 +73,7 @@ function CardsSection({ section, tone }: { section: ServiceSection; tone: Tone }
         {items.map((item, i) => (
           <Reveal key={item.title} direction="up" delay={i % 3}>
             <div className="h-full rounded-2xl border border-border bg-white p-6 shadow-soft">
-              <span className="grid size-10 place-items-center rounded-xl bg-aster-100 text-aster-700">
+              <span className="grid size-10 place-items-center rounded-xl bg-aster-100 text-aster-700 ring-1 ring-aster-200">
                 <ItemIcon item={item} />
               </span>
               <h3 className="mt-4 text-lg font-bold leading-snug text-navy">{item.title}</h3>
@@ -114,7 +114,7 @@ function ListSection({ section, tone }: { section: ServiceSection; tone: Tone })
           {(section.items ?? []).map((item, i) => (
             <Reveal key={item.title} as="li" direction="up" delay={i % 3}>
               <div className="flex items-start gap-4 rounded-2xl border border-border bg-white p-6 shadow-soft">
-                <span className="mt-0.5 grid size-10 shrink-0 place-items-center rounded-xl bg-aster-100 text-aster-700">
+                <span className="mt-0.5 grid size-10 shrink-0 place-items-center rounded-xl bg-aster-100 text-aster-700 ring-1 ring-aster-200">
                   <ItemIcon item={item} />
                 </span>
                 <div>

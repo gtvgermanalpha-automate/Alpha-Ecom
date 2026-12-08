@@ -22,6 +22,7 @@ export function PageHero({
   breadcrumbs = [],
   image,
   video,
+  poster,
   mediaCaption,
 }: {
   eyebrow?: string;
@@ -34,14 +35,16 @@ export function PageHero({
   image?: string;
   /** Looping background clip. */
   video?: string;
+  /** The clip's own first frame, shown until it plays. Defaults to the photo. */
+  poster?: string;
   /** What the clip shows, for screen readers. Defaults to the page title. */
   mediaCaption?: string;
 }) {
   const hasMedia = Boolean(video || image);
   return (
-    <section className="under-header on-dark relative isolate overflow-hidden bg-navy-600 text-white">
+    <section className="under-header on-dark relative isolate overflow-hidden border-b border-navy/10 bg-navy-600 text-white">
       {video ? (
-        <BackdropClip src={video} poster={image} label={mediaCaption ?? title} />
+        <BackdropClip src={video} poster={poster ?? image} label={mediaCaption ?? title} />
       ) : image ? (
         <Image src={image} alt="" fill priority sizes="100vw" className="-z-20 object-cover" />
       ) : (
@@ -106,7 +109,7 @@ export function PageHero({
           <div>
             <Link
               href="/contact"
-              className="group mt-9 inline-flex h-14 items-center gap-3 rounded-xl bg-white pl-5 pr-4 text-base font-medium text-navy transition-[background-color,transform] duration-200 ease-out [text-shadow:none] hover:bg-luster-50 active:scale-[0.97]"
+              className="group mt-9 inline-flex h-14 items-center gap-3 key-light rounded-xl bg-white pl-5 pr-4 text-base font-medium text-navy transition-[background-color,transform] duration-200 ease-out [text-shadow:none] hover:bg-luster-50 active:scale-[0.97]"
             >
               Get a Free Quote
               <span className="arrow-badge bg-habanero text-white">

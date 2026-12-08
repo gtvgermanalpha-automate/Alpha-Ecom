@@ -100,11 +100,11 @@ export function ServicesGrid({
 /** Home page: one service area with the services inside it. */
 function AreaCard({ area, index }: { area: Category; index: number }) {
   return (
-    <article className="flex h-full flex-col rounded-2xl bg-luster-50 p-2 ring-1 ring-luster-100">
+    <article className="flex h-full flex-col rounded-2xl bg-luster-50 p-2 ring-1 ring-luster-100 transition-[box-shadow] duration-200 ease-out hover:ring-navy/20">
       <Link
         href={area.href}
         aria-label={`${area.name}: view services`}
-        className="group relative block aspect-[2/1] overflow-hidden rounded-xl bg-habanero outline-offset-4"
+        className="frame frame-light group relative block aspect-[2/1] overflow-hidden rounded-xl bg-habanero outline-offset-4"
       >
         <RibbonArt variant={index} className="transition-transform duration-500 ease-out group-hover:scale-[1.04]" />
         <span
@@ -151,11 +151,11 @@ function AreaCard({ area, index }: { area: Category; index: number }) {
 function ServiceCard({ marketplace: m, index }: { marketplace: Marketplace; index: number }) {
   const points = m.features.slice(0, 3);
   return (
-    <article className="group flex h-full flex-col">
+    <article className="group flex h-full flex-col rounded-2xl bg-white p-2 ring-1 ring-luster-100 transition-[box-shadow] duration-200 ease-out hover:ring-navy/20">
       <Link
         href={`/services/${m.slug}`}
         aria-label={`${m.name}: view service`}
-        className="relative block aspect-[2/1] overflow-hidden rounded-xl bg-habanero outline-offset-4"
+        className="frame frame-light relative block aspect-[2/1] overflow-hidden rounded-xl bg-habanero outline-offset-4"
       >
         <RibbonArt
           variant={index}
@@ -179,10 +179,10 @@ function ServiceCard({ marketplace: m, index }: { marketplace: Marketplace; inde
         </h3>
       </Link>
 
-      <p className="mt-5 text-[0.95rem] leading-relaxed text-muted-foreground">{m.blurb}</p>
+      <p className="mt-5 px-4 text-[0.95rem] leading-relaxed text-muted-foreground">{m.blurb}</p>
 
       {points.length ? (
-        <ul className="mt-4 space-y-2.5">
+        <ul className="mt-4 space-y-2.5 border-t border-luster-100 px-4 pt-4">
           {points.map((point) => (
             <li key={point} className="flex items-start gap-2.5 text-sm font-medium text-navy">
               <span className="mt-0.5 grid size-4.5 shrink-0 place-items-center rounded-full border border-habanero text-habanero-600">
@@ -194,7 +194,7 @@ function ServiceCard({ marketplace: m, index }: { marketplace: Marketplace; inde
         </ul>
       ) : null}
 
-      <div className="mt-auto pt-6">
+      <div className="mt-auto px-4 pb-4 pt-6">
         <Button asChild variant="outline" size="sm">
           <Link href={`/services/${m.slug}`}>
             Learn more <ArrowRight className="size-3.5" aria-hidden />

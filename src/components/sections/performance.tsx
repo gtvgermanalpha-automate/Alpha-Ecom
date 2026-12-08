@@ -19,7 +19,7 @@ export function Performance() {
       <Container>
         {/* Dashboard on cream */}
         <Reveal>
-          <figure className="rounded-t-[2rem] bg-gradient-to-b from-luster to-luster-50 px-4 pt-8 sm:px-10 sm:pt-12">
+          <figure className="rounded-t-[2rem] border border-b-0 border-luster-100 bg-gradient-to-b from-luster to-luster-50 px-4 pt-8 sm:px-10 sm:pt-12">
             <AnalyticsVisual className="mx-auto block w-full max-w-4xl" />
             <figcaption className="sr-only">
               Illustration of a reporting dashboard. The chart data is a visual example, not client results.
@@ -28,7 +28,7 @@ export function Performance() {
         </Reveal>
 
         {/* Gradient brand panel */}
-        <div className="on-dark relative isolate overflow-hidden rounded-b-[2rem] rounded-t-none bg-navy-600 px-5 pb-6 pt-14 text-center text-white sm:px-8 sm:pt-16">
+        <div className="edge-dark on-dark relative isolate overflow-hidden rounded-b-[2rem] rounded-t-none bg-navy-600 px-5 pb-6 pt-14 text-center text-white sm:px-8 sm:pt-16">
           <div
             className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(120%_90%_at_50%_0%,var(--aster)_0%,transparent_55%),radial-gradient(90%_70%_at_50%_115%,var(--habanero)_0%,transparent_60%)] opacity-70"
             aria-hidden
@@ -45,7 +45,7 @@ export function Performance() {
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <Link
                 href="/contact"
-                className="group inline-flex h-12 items-center gap-2.5 rounded-lg bg-white pl-5 pr-3 text-[0.95rem] font-semibold text-navy transition-[background-color,transform] duration-200 ease-out hover:bg-luster-50 active:scale-[0.97]"
+                className="group inline-flex h-12 items-center gap-2.5 key-light rounded-lg bg-white pl-5 pr-3 text-[0.95rem] font-semibold text-navy transition-[background-color,transform] duration-200 ease-out hover:bg-luster-50 active:scale-[0.97]"
               >
                 Get a Free Quote
                 <span className="arrow-badge bg-habanero text-white">
@@ -54,7 +54,7 @@ export function Performance() {
               </Link>
               <Link
                 href="/about"
-                className="group inline-flex h-12 items-center gap-2.5 rounded-lg bg-navy pl-5 pr-3 text-[0.95rem] font-semibold text-white transition-[background-color,transform] duration-200 ease-out hover:bg-navy-900 active:scale-[0.97]"
+                className="group inline-flex h-12 items-center gap-2.5 glass-edge rounded-lg bg-navy pl-5 pr-3 text-[0.95rem] font-semibold text-white transition-[background-color,transform] duration-200 ease-out hover:bg-navy-900 active:scale-[0.97]"
               >
                 About Alpha
                 <span className="arrow-badge bg-white text-navy">

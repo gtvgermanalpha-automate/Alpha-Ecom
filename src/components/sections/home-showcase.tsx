@@ -13,9 +13,9 @@ export function HomeShowcase() {
         <Reveal>
           <Clip
             src="/videos/home-showcase.mp4"
-            poster="/images/case-warehouse.jpg"
+            poster="/videos/posters/home-showcase.jpg"
             label="Two people packing an order into a box"
-            className="aspect-[2/1] w-full rounded-3xl"
+            className="frame aspect-[2/1] w-full rounded-3xl shadow-[0_30px_60px_-40px_rgba(17,17,68,0.45)]"
           />
         </Reveal>
       </Container>

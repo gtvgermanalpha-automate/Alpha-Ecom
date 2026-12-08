@@ -15,13 +15,13 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-habanero text-white hover:bg-habanero-600 hover:shadow-glow",
-        navy: "bg-navy text-white hover:bg-navy-700",
+          "border border-habanero-600 bg-habanero text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] hover:bg-habanero-600 hover:shadow-glow",
+        navy: "border border-navy-900 bg-navy text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] hover:bg-navy-700",
         outline:
           "border border-navy/20 bg-transparent text-navy hover:border-navy hover:bg-navy hover:text-white",
         "outline-white":
           "border border-white/30 bg-white/5 text-white hover:border-white hover:bg-white hover:text-navy",
-        soft: "bg-aster-100 text-navy hover:bg-aster-200",
+        soft: "border border-aster-200 bg-aster-100 text-navy hover:bg-aster-200",
         ghost: "text-navy hover:bg-aster-100",
         link: "text-navy underline-offset-4 hover:text-aster-700 hover:underline",
       },
