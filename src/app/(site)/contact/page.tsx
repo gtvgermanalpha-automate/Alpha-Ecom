@@ -69,6 +69,7 @@ export default function ContactPage() {
         description={pageCopy.contact.description}
         breadcrumbs={[{ label: "Contact" }]}
         image={pageCopy.contact.image}
+        video="/videos/page-about.mp4"
       />
 
       {/* Consultation + form */}

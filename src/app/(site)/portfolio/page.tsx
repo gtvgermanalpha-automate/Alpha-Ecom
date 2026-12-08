@@ -27,6 +27,7 @@ export default function PortfolioPage() {
         description={pageCopy.caseStudies.description}
         breadcrumbs={[{ label: "Case Studies" }]}
         image={pageCopy.caseStudies.image}
+        video="/videos/home-showcase.mp4"
       />
       <PortfolioGrid showFilters heading />
       <Testimonials />

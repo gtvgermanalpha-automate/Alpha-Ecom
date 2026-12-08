@@ -40,7 +40,7 @@ const AREA_IMAGES = {
   software: "/images/hero-software.jpg",
 };
 
-// Looping clip for the banner card, where the service has one (different from the home hero's clips).
+// Looping clip behind the page banner.
 const CLIPS: Record<string, string> = {
   amazon: "/videos/service-amazon.mp4",
   ebay: "/videos/service-ebay.mp4",
@@ -53,6 +53,13 @@ const CLIPS: Record<string, string> = {
   "ai-agents": "/videos/service-ai-agents.mp4",
   "mobile-app-development": "/videos/service-mobile-app-development.mp4",
   "custom-software": "/videos/service-custom-software.mp4",
+};
+
+// Services without a clip of their own (new ones added in the CMS) use their area's.
+const AREA_CLIPS = {
+  ecommerce: "/videos/hero-ecommerce.mp4",
+  marketing: "/videos/hero-marketing.mp4",
+  software: "/videos/hero-software.mp4",
 };
 
 export function generateStaticParams() {
@@ -108,7 +115,7 @@ export default async function ServiceDetailPage({
           { label: m.name },
         ]}
         image={IMAGES[m.slug] ?? AREA_IMAGES[categoryOf(m)]}
-        video={CLIPS[m.slug]}
+        video={CLIPS[m.slug] ?? AREA_CLIPS[categoryOf(m)]}
         mediaCaption={copy.mediaCaption}
       />
 
