@@ -320,7 +320,6 @@ const defs: Omit<Collection, "validate">[] = [
         type: "object",
         required: true,
         fields: [
-          { key: "home", label: "Home", type: "string", required: true, max: 30 },
           { key: "services", label: "Services", type: "string", required: true, max: 30 },
           { key: "whatWeDo", label: "What we do", type: "string", required: true, max: 30 },
           { key: "caseStudies", label: "Case studies", type: "string", required: true, max: 30 },

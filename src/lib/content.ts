@@ -189,8 +189,8 @@ const capabilityLinks: NavChild[] = (capabilitiesData as CapabilityTab[]).map((c
 }));
 const half = Math.ceil(capabilityLinks.length / 2);
 
+// No "Home" entry: the logo is the link back to the home page.
 export const mainNav: NavItem[] = [
-  { label: navLabels.home, href: "/" },
   {
     label: navLabels.services,
     href: "/services",
