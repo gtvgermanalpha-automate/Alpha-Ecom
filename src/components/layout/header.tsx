@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import { ArrowRight, ChevronDown } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { mainNav, type NavItem } from "@/lib/content";
+import { mainNav, type IconKey, type NavItem } from "@/lib/content";
 import { Icon } from "@/lib/icons";
 import { Container } from "@/components/shared/container";
 import { Logo } from "@/components/layout/logo";
@@ -138,79 +138,201 @@ function NavDropdown({ item, pathname }: { item: NavItem; pathname: string }) {
       >
         <div
           role="menu"
-          className="rounded-3xl bg-luster-50 text-navy shadow-[0_30px_60px_-30px_rgba(11,11,46,0.45)] ring-1 ring-luster-100"
+          className="max-h-[calc(100dvh-5.5rem)] overflow-y-auto rounded-3xl bg-luster-50 text-navy shadow-[0_30px_60px_-30px_rgba(11,11,46,0.45)] ring-1 ring-luster-100"
         >
-          <Container
-            className={cn(
-              "grid gap-x-10 gap-y-8 py-9",
-              (item.columns?.length ?? 0) > 2 ? "lg:grid-cols-3" : "lg:grid-cols-2"
-            )}
-          >
-            {item.columns?.map((col, ci) => {
-              return (
-                <div key={ci} className="min-w-0">
-                  {col.heading ? (
-                    col.href ? (
-                      <Link
-                        href={col.href}
-                        role="menuitem"
-                        className="mb-4 inline-flex items-center gap-1.5 text-sm font-semibold text-navy/60 transition-colors hover:text-habanero-600"
-                      >
-                        {col.heading}
-                        <ArrowRight className="size-3.5" aria-hidden />
-                      </Link>
-                    ) : (
-                      <p className="mb-4 text-sm font-semibold text-navy/60">{col.heading}</p>
-                    )
-                  ) : null}
-                  <ul className="grid gap-y-1">
-                    {col.items.map((child) => (
-                      <li key={child.label} className="min-w-0">
-                        <Link
-                          href={child.href}
-                          role="menuitem"
-                          className="group -mx-3 flex items-center gap-3.5 rounded-xl px-3 py-2.5 transition-colors duration-150 hover:bg-white focus-visible:bg-white"
-                        >
-                          {child.logo ? (
-                            <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-white p-1.5 ring-1 ring-luster-100">
-                              <Image src={child.logo} alt="" width={40} height={40} className="size-full object-contain" />
-                            </span>
-                          ) : child.icon ? (
-                            <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-white text-habanero-600 ring-1 ring-luster-100">
-                              <Icon name={child.icon} className="size-5" />
-                            </span>
-                          ) : null}
-                          <span className="min-w-0">
-                            <span className="block font-medium leading-snug text-navy">{child.label}</span>
-                            {child.description ? (
-                              <span className="block truncate text-sm text-navy/60">{child.description}</span>
-                            ) : null}
-                          </span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              );
-            })}
-          </Container>
-          <div className="border-t border-luster-100">
-            <Container className="flex items-center justify-between py-4">
-              <span className="text-sm text-navy/60">{item.label}</span>
-              <Link
-                href={item.href}
-                role="menuitem"
-                className="group inline-flex items-center gap-2 text-sm font-medium text-navy"
-              >
-                View all
-                <span className="arrow-badge size-5 bg-habanero text-white">
-                  <ArrowRight className="size-3" />
-                </span>
-              </Link>
-            </Container>
-          </div>
+          {item.layout === "cards" ? <CardsMenu item={item} /> : <AreasMenu item={item} />}
         </div>
       </div>
     </div>
+  );
+}
+
+/** Solid accent chip that marks a card's heading. */
+function AccentChip({ icon, className }: { icon?: IconKey; className?: string }) {
+  return (
+    <span
+      className={cn(
+        "grid size-10 shrink-0 place-items-center rounded-xl bg-habanero text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_6px_14px_-6px_rgba(249,133,19,0.75)]",
+        className
+      )}
+    >
+      {icon ? <Icon name={icon} className="size-5" /> : <ArrowRight className="size-5" aria-hidden />}
+    </span>
+  );
+}
+
+/** Accent rings tucked into the corner of a card heading. */
+function Rings() {
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 120 120"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.25"
+      className="pointer-events-none absolute -right-8 -top-12 -z-10 size-40 text-habanero/30"
+    >
+      <circle cx="60" cy="60" r="20" />
+      <circle cx="60" cy="60" r="34" />
+      <circle cx="60" cy="60" r="48" />
+      <circle cx="60" cy="60" r="59" />
+    </svg>
+  );
+}
+
+/** One outlined card per group: an accent heading, then the group's links. */
+function AreasMenu({ item }: { item: NavItem }) {
+  const columns = item.columns ?? [];
+  const total = columns.reduce((n, col) => n + col.items.length, 0);
+
+  return (
+    <>
+      <Container className={cn("grid gap-4 py-6", columns.length > 2 ? "lg:grid-cols-3" : "lg:grid-cols-2")}>
+        {columns.map((col, ci) => (
+          <div
+            key={col.heading ?? ci}
+            className="flex min-w-0 flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-luster-100 transition-shadow duration-200 hover:shadow-[0_18px_36px_-24px_rgba(11,11,46,0.4)]"
+          >
+            {col.heading ? (
+              <Link
+                href={col.href ?? item.href}
+                role="menuitem"
+                className="group/head relative isolate flex items-start gap-3.5 overflow-hidden border-b border-habanero-100 bg-gradient-to-br from-habanero-50 via-habanero-50 to-habanero-100/70 px-4 py-4"
+              >
+                <span aria-hidden className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-habanero via-[#ffb15c] to-habanero" />
+                <Rings />
+                <AccentChip icon={col.icon} />
+                <span className="min-w-0 flex-1">
+                  <span className="block font-semibold leading-snug text-navy">{col.heading}</span>
+                  {col.description ? (
+                    <span className="mt-0.5 line-clamp-2 text-sm leading-snug text-navy/65">{col.description}</span>
+                  ) : null}
+                </span>
+                <ArrowRight
+                  className="mt-1 size-4 shrink-0 text-habanero-600 transition-transform duration-200 group-hover/head:translate-x-0.5"
+                  aria-hidden
+                />
+              </Link>
+            ) : null}
+            <ul className="grid gap-0.5 p-2">
+              {col.items.map((child) => (
+                <li key={child.label} className="min-w-0">
+                  <Link
+                    href={child.href}
+                    role="menuitem"
+                    className="group flex items-center gap-3 rounded-xl px-2.5 py-2 transition-colors duration-150 hover:bg-habanero-50 focus-visible:bg-habanero-50"
+                  >
+                    {child.logo ? (
+                      <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-white p-1.5 ring-1 ring-luster-100 transition-[--tw-ring-color] duration-150 group-hover:ring-habanero/50">
+                        <Image src={child.logo} alt="" width={40} height={40} className="size-full object-contain" />
+                      </span>
+                    ) : child.icon ? (
+                      <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-habanero-50 text-habanero-600 ring-1 ring-habanero-100">
+                        <Icon name={child.icon} className="size-5" />
+                      </span>
+                    ) : null}
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-medium leading-snug text-navy">{child.label}</span>
+                      {child.description ? (
+                        <span className="block truncate text-sm text-navy/60">{child.description}</span>
+                      ) : null}
+                    </span>
+                    <ArrowRight
+                      className="size-4 shrink-0 -translate-x-1 text-habanero-600 opacity-0 transition-[opacity,transform] duration-150 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"
+                      aria-hidden
+                    />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </Container>
+      <div className="border-t border-luster-100">
+        <Container className="flex items-center justify-between gap-4 py-3.5">
+          <span className="text-sm text-navy/60">
+            {total} {item.label.toLowerCase()} across {columns.length} areas
+          </span>
+          <Link
+            href={item.href}
+            role="menuitem"
+            className="group inline-flex items-center gap-2.5 rounded-xl bg-habanero py-2 pl-4 pr-2.5 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3)] transition-colors duration-150 hover:bg-habanero-600"
+          >
+            View all
+            <span className="grid size-5 place-items-center rounded-full bg-white text-habanero-600 transition-transform duration-200 group-hover:translate-x-0.5">
+              <ArrowRight className="size-3" aria-hidden />
+            </span>
+          </Link>
+        </Container>
+      </div>
+    </>
+  );
+}
+
+/** A headline on the left, then every link as its own photo card. */
+function CardsMenu({ item }: { item: NavItem }) {
+  const items = (item.columns ?? []).flatMap((col) => col.items);
+
+  return (
+    <Container className="grid gap-6 py-6 lg:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] lg:gap-8">
+      <div className="flex flex-col justify-center">
+        <p className="font-display text-2xl font-semibold leading-tight tracking-tight text-navy">
+          {item.intro?.title ?? item.label}
+        </p>
+        {item.intro?.description ? (
+          <p className="mt-2.5 text-sm leading-relaxed text-navy/65">{item.intro.description}</p>
+        ) : null}
+        <Link
+          href={item.href}
+          role="menuitem"
+          className="group mt-5 inline-flex w-fit items-center gap-2.5 rounded-xl bg-habanero py-2.5 pl-4 pr-3 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3)] transition-colors duration-150 hover:bg-habanero-600"
+        >
+          View all
+          <span className="grid size-5 place-items-center rounded-full bg-white text-habanero-600 transition-transform duration-200 group-hover:translate-x-0.5">
+            <ArrowRight className="size-3" aria-hidden />
+          </span>
+        </Link>
+      </div>
+
+      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map((child) => (
+          <li key={child.label} className="min-w-0">
+            <Link
+              href={child.href}
+              role="menuitem"
+              className="group flex h-full flex-col rounded-2xl bg-white p-2 ring-1 ring-luster-100 transition-[box-shadow,--tw-ring-color] duration-200 hover:shadow-[0_18px_36px_-24px_rgba(11,11,46,0.45)] hover:ring-habanero/60 focus-visible:ring-habanero/60"
+            >
+              <span className="flex items-center gap-3 px-1.5 pt-1.5">
+                <AccentChip icon={child.icon} className="size-9 rounded-lg" />
+                <span className="min-w-0 flex-1 text-[0.95rem] font-semibold leading-snug text-navy">{child.label}</span>
+                <ArrowRight
+                  className="size-4 shrink-0 text-habanero-600 transition-transform duration-200 group-hover:translate-x-0.5"
+                  aria-hidden
+                />
+              </span>
+              {child.description ? (
+                <span className="line-clamp-2 px-1.5 pb-3 pt-2 text-sm leading-snug text-navy/60">{child.description}</span>
+              ) : (
+                <span className="pb-3" />
+              )}
+              {child.image ? (
+                <span className="relative mt-auto block h-24 overflow-hidden rounded-xl">
+                  <Image
+                    src={child.image}
+                    alt=""
+                    fill
+                    sizes="20rem"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]"
+                  />
+                  {/* Accent wash rising from the bottom edge */}
+                  <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-habanero/75 via-habanero/15 to-transparent" />
+                  <span aria-hidden className="absolute inset-0 rounded-xl ring-1 ring-inset ring-navy/10" />
+                </span>
+              ) : null}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </Container>
   );
 }

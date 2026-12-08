@@ -1,19 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { capabilities, sectionCopy } from "@/lib/content";
+import { CAPABILITY_IMAGES, capabilities, sectionCopy } from "@/lib/content";
 import { Container } from "@/components/shared/container";
 import { RevealGroup, RevealItem } from "@/components/shared/reveal";
-
-// Photo per capability card, in the order the capabilities are listed in the CMS.
-const IMAGES = [
-  "/images/case-warehouse.jpg",
-  "/images/insight-amazon.jpg",
-  "/images/hero-marketing.jpg",
-  "/images/service-ai-agents.jpg",
-  "/images/service-web-development.jpg",
-  "/images/service-automation-workflows.jpg",
-];
 
 /**
  * "What we handle": one cream card per capability — a photo with a label chip
@@ -35,7 +25,7 @@ export function SupportCards() {
               >
                 <div className="frame relative aspect-[5/4] overflow-hidden rounded-xl">
                   <Image
-                    src={IMAGES[i % IMAGES.length]}
+                    src={CAPABILITY_IMAGES[i % CAPABILITY_IMAGES.length]}
                     alt=""
                     fill
                     sizes="(min-width: 1024px) 24rem, (min-width: 640px) 50vw, 100vw"

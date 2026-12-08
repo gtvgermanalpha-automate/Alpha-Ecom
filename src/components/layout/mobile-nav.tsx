@@ -86,7 +86,10 @@ export function MobileNav({
                       {item.columns.map((col, i) => (
                         <div key={col.heading ?? i} className="flex flex-col gap-1">
                           {col.heading ? (
-                            <p className="px-2 pb-1 text-xs font-bold uppercase tracking-[0.14em] text-aster-700">
+                            <p className="mb-1 flex items-center gap-2.5 rounded-xl bg-habanero-50 px-2 py-2 text-sm font-semibold text-navy ring-1 ring-habanero-100">
+                              <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-habanero text-white">
+                                {col.icon ? <Icon name={col.icon} className="size-4" /> : null}
+                              </span>
                               {col.heading}
                             </p>
                           ) : null}
@@ -95,14 +98,14 @@ export function MobileNav({
                               key={child.label}
                               href={child.href}
                               onClick={onClose}
-                              className="flex items-center gap-3 rounded-xl px-2 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-aster-50 hover:text-navy"
+                              className="flex items-center gap-3 rounded-xl px-2 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-habanero-50 hover:text-navy"
                             >
                               {child.logo ? (
                                 <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-white p-1 ring-1 ring-border">
                                   <Image src={child.logo} alt="" width={32} height={32} className="size-full object-contain" />
                                 </span>
                               ) : child.icon ? (
-                                <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-aster-100 text-aster-700">
+                                <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-habanero text-white">
                                   <Icon name={child.icon} className="size-4" />
                                 </span>
                               ) : null}

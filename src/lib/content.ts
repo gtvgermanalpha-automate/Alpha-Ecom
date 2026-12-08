@@ -166,9 +166,42 @@ export function serviceCopy(m: Marketplace) {
 /* Navigation                                                          */
 /* ------------------------------------------------------------------ */
 
-export type NavChild = { label: string; href: string; description?: string; logo?: string; icon?: IconKey };
-export type NavColumn = { heading?: string; href?: string; items: NavChild[] };
-export type NavItem = { label: string; href: string; columns?: NavColumn[] };
+export type NavChild = {
+  label: string;
+  href: string;
+  description?: string;
+  logo?: string;
+  icon?: IconKey;
+  /** Photo shown on the item's card in the "cards" menu. */
+  image?: string;
+};
+export type NavColumn = { heading?: string; href?: string; description?: string; icon?: IconKey; items: NavChild[] };
+export type NavItem = {
+  label: string;
+  href: string;
+  columns?: NavColumn[];
+  /** "areas": one card per column with its links inside. "cards": every link is its own photo card. */
+  layout?: "areas" | "cards";
+  /** Headline beside the cards in the "cards" menu. */
+  intro?: { title: string; description?: string };
+};
+
+/** Icon on each service area's card in the Services menu. */
+const CATEGORY_ICONS: Record<CategoryKey, IconKey> = {
+  ecommerce: "shopping-cart",
+  marketing: "megaphone",
+  software: "code-2",
+};
+
+/** Photo per capability, in the order the capabilities are listed in the CMS. */
+export const CAPABILITY_IMAGES = [
+  "/images/case-warehouse.jpg",
+  "/images/insight-amazon.jpg",
+  "/images/hero-marketing.jpg",
+  "/images/service-ai-agents.jpg",
+  "/images/service-web-development.jpg",
+  "/images/service-automation-workflows.jpg",
+];
 
 const menuItem = (m: Marketplace): NavChild => ({
   label: m.name,
@@ -180,31 +213,38 @@ const menuItem = (m: Marketplace): NavChild => ({
 /** Menu titles, edited under "Section headings" in the CMS. */
 const navLabels = sectionsData.nav;
 
-/** "What we do" menu: the capabilities from the CMS, split over two columns. */
-const capabilityLinks: NavChild[] = (capabilitiesData as CapabilityTab[]).map((c) => ({
+/** "What we do" menu: one photo card per capability from the CMS. */
+const capabilityLinks: NavChild[] = (capabilitiesData as CapabilityTab[]).map((c, i) => ({
   label: c.label,
   href: `/what-we-do#${c.key}`,
   description: c.heading,
   icon: c.icon,
+  image: CAPABILITY_IMAGES[i % CAPABILITY_IMAGES.length],
 }));
-const half = Math.ceil(capabilityLinks.length / 2);
 
 // No "Home" entry: the logo is the link back to the home page.
 export const mainNav: NavItem[] = [
   {
     label: navLabels.services,
     href: "/services",
-    // One column per service area; each service picks its area in the CMS.
+    layout: "areas",
+    // One card per service area; each service picks its area in the CMS.
     columns: categories
       .filter((c) => c.services.length > 0)
-      .map((c) => ({ heading: c.name, href: c.href, items: c.services.map(menuItem) })),
+      .map((c) => ({
+        heading: c.name,
+        href: c.href,
+        description: c.description,
+        icon: CATEGORY_ICONS[c.key],
+        items: c.services.map(menuItem),
+      })),
   },
   {
     label: navLabels.whatWeDo,
     href: "/what-we-do",
-    columns: [{ items: capabilityLinks.slice(0, half) }, { items: capabilityLinks.slice(half) }].filter(
-      (col) => col.items.length > 0
-    ),
+    layout: "cards",
+    intro: { title: sectionsData.capabilities.title, description: sectionsData.capabilities.description },
+    columns: capabilityLinks.length > 0 ? [{ items: capabilityLinks }] : undefined,
   },
   { label: navLabels.caseStudies, href: "/portfolio" },
   { label: navLabels.blog, href: "/blog" },
