@@ -27,7 +27,6 @@ import pagesData from "@/content/pages.json";
 import footerData from "@/content/footer.json";
 import sizesData from "@/content/sizes.json";
 import legalData from "@/content/legal.json";
-import { siteConfig } from "@/lib/site";
 
 export type IconKey = string;
 
@@ -175,16 +174,14 @@ export type NavChild = {
   icon?: IconKey;
   /** Photo on the item's card. */
   image?: string;
-  /** Small label on a photo card (a case study's marketplace). */
+  /** Small label on a photo card (a case study's marketplace, an article's topic). */
   tag?: string;
   /** Rendered as a plain link, so the page sees the "#…" part change. */
   native?: boolean;
 };
 export type NavColumn = { heading?: string; href?: string; description?: string; icon?: IconKey; items: NavChild[] };
-/** Hover menu of a single-page item: an optional headline and button, then its links. */
+/** Hover menu of a single-page item: an optional headline and button, then a photo card per link. */
 export type NavMenu = {
-  /** "media": photo cards with the title on the photo. "cards": title, line and photo. "links": icon rows. */
-  layout: "media" | "cards" | "links";
   title?: string;
   description?: string;
   cta?: { label: string; href: string };
@@ -425,7 +422,6 @@ export const mainNav: NavItem[] = [
     label: navLabels.caseStudies,
     href: "/portfolio",
     menu: {
-      layout: "media",
       title: sectionsData.caseStudies.title,
       description: sectionsData.caseStudies.description,
       cta: { label: "View all case studies", href: "/portfolio" },
@@ -445,7 +441,6 @@ export const mainNav: NavItem[] = [
     label: navLabels.blog,
     href: "/blog",
     menu: {
-      layout: "cards",
       title: sectionsData.insights.title,
       description: sectionsData.insights.description,
       cta: { label: "View all articles", href: "/blog" },
@@ -456,8 +451,8 @@ export const mainNav: NavItem[] = [
         .map((post) => ({
           label: post.title,
           href: `/blog/${post.slug}`,
-          icon: "lightbulb",
           image: post.image,
+          tag: post.category,
         })),
     },
   },
@@ -465,58 +460,14 @@ export const mainNav: NavItem[] = [
     label: navLabels.about,
     href: "/about",
     menu: {
-      layout: "cards",
       items: [
-        {
-          label: navLabels.about,
-          href: "/about",
-          description: pagesData.about.description,
-          icon: "users-round",
-          image: pagesData.about.image,
-        },
-        {
-          label: sectionsData.whyUs.eyebrow,
-          href: "/about#why-us",
-          description: sectionsData.whyUs.title,
-          icon: "badge-check",
-          image: "/images/hero-marketing.jpg",
-        },
-        {
-          label: sectionsData.testimonials.eyebrow,
-          href: "/about#testimonials",
-          description: sectionsData.testimonials.title,
-          icon: "message-square-quote",
-          image: "/images/case-home.jpg",
-        },
-        {
-          label: sectionsData.process.eyebrow,
-          href: "/#process",
-          description: sectionsData.process.title,
-          icon: "list-checks",
-          image: "/images/hero-software.jpg",
-        },
+        { label: navLabels.about, href: "/about", image: pagesData.about.image },
+        { label: sectionsData.whyUs.eyebrow, href: "/about#why-us", image: "/images/hero-marketing.jpg" },
+        { label: sectionsData.testimonials.eyebrow, href: "/about#testimonials", image: "/images/case-home.jpg" },
+        { label: sectionsData.process.eyebrow, href: "/#process", image: "/images/hero-software.jpg" },
       ],
     },
   },
-  {
-    label: navLabels.contact,
-    href: "/contact",
-    menu: {
-      layout: "links",
-      title: pagesData.contact.title,
-      description: pagesData.contact.description,
-      cta: { label: homeData.primaryCta.label, href: "/contact" },
-      items: [
-        { label: "Send us a message", href: "/contact", description: "Tell us about your goals", icon: "send" },
-        { label: "Call us", href: `tel:${siteConfig.phoneHref}`, description: siteConfig.phone, icon: "phone" },
-        { label: "Email us", href: `mailto:${siteConfig.email}`, description: siteConfig.email, icon: "mail" },
-        {
-          label: "Office hours",
-          href: "/contact",
-          description: `${siteConfig.officeHours}, ${siteConfig.timezone}`,
-          icon: "clock",
-        },
-      ],
-    },
-  },
+  // No hover menu: Contact is a plain link.
+  { label: navLabels.contact, href: "/contact" },
 ];

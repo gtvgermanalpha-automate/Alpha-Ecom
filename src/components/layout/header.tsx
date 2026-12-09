@@ -283,10 +283,9 @@ const MENU_GRID: Record<number, string> = {
   4: "sm:grid-cols-2 lg:grid-cols-4",
 };
 
-/** A menu link; phone, email and "#" links that a page listens for are plain anchors. */
+/** A menu link; "#" links that a page listens for are plain anchors. */
 function MenuLink({ child, className, children }: { child: NavChild; className?: string; children: React.ReactNode }) {
-  const plain = child.native || /^(tel:|mailto:|https?:)/.test(child.href);
-  return plain ? (
+  return child.native ? (
     <a href={child.href} role="menuitem" className={className}>
       {children}
     </a>
@@ -297,7 +296,7 @@ function MenuLink({ child, className, children }: { child: NavChild; className?:
   );
 }
 
-/** Hover menu of a single-page item: headline and accent button, then its cards or rows. */
+/** Hover menu of a single-page item: headline and accent button, then a photo card per link. */
 function MenuPanel({ menu, showImages }: { menu: NavMenu; showImages: boolean }) {
   const intro = Boolean(menu.title || menu.cta);
   return (
@@ -325,16 +324,10 @@ function MenuPanel({ menu, showImages }: { menu: NavMenu; showImages: boolean })
         </div>
       ) : null}
 
-      <ul className={cn("grid gap-3", menu.layout === "links" ? "content-center sm:grid-cols-2" : MENU_GRID[Math.min(menu.items.length, 4)])}>
+      <ul className={cn("grid gap-3", MENU_GRID[Math.min(menu.items.length, 4)])}>
         {menu.items.map((child) => (
           <li key={child.href + child.label} className="min-w-0">
-            {menu.layout === "media" ? (
-              <MediaCard child={child} showImage={showImages} />
-            ) : menu.layout === "cards" ? (
-              <PhotoCard child={child} showImage={showImages} />
-            ) : (
-              <LinkRow child={child} />
-            )}
+            <MediaCard child={child} showImage={showImages} />
           </li>
         ))}
       </ul>
@@ -342,12 +335,13 @@ function MenuPanel({ menu, showImages }: { menu: NavMenu; showImages: boolean })
   );
 }
 
-/** A photo with an accent wash; the title sits on the photo. */
+/** A full photo with an accent wash; a label on top, the title along the bottom. */
 function MediaCard({ child, showImage }: { child: NavChild; showImage: boolean }) {
   return (
     <MenuLink
       child={child}
-      className="group relative isolate flex h-56 flex-col justify-between overflow-hidden rounded-2xl bg-navy-800 p-3 ring-1 ring-luster-100 transition-shadow duration-200 hover:shadow-[0_18px_36px_-22px_rgba(11,11,46,0.55)]"
+      // As tall as the reference's menu cards; shorter on a low window so the menu still fits.
+      className="group relative isolate flex h-[clamp(13rem,44vh,22rem)] flex-col justify-between overflow-hidden rounded-2xl bg-navy-800 p-3.5 ring-1 ring-luster-100 transition-shadow duration-200 hover:shadow-[0_18px_36px_-22px_rgba(11,11,46,0.55)]"
     >
       {showImage && child.image ? (
         <Image
@@ -360,13 +354,13 @@ function MediaCard({ child, showImage }: { child: NavChild; showImage: boolean }
       ) : null}
       <span
         aria-hidden
-        className="absolute inset-0 -z-10 bg-gradient-to-t from-habanero-700 from-5% via-habanero/45 via-50% to-transparent"
+        className="absolute inset-0 -z-10 bg-gradient-to-t from-habanero-700 from-5% via-habanero/40 via-40% to-transparent to-70%"
       />
       <span className="flex items-start justify-between gap-3">
         {child.tag ? (
-          <span className="inline-flex w-fit items-center gap-1.5 rounded-lg bg-white/95 py-1 pl-1.5 pr-2.5 text-xs font-semibold text-navy shadow-sm">
+          <span className="inline-flex w-fit items-center gap-1.5 rounded-lg bg-white/95 px-2.5 py-1 text-xs font-semibold text-navy shadow-sm">
             {child.logo ? (
-              <Image src={child.logo} alt="" width={20} height={20} className="size-5 object-contain" />
+              <Image src={child.logo} alt="" width={20} height={20} className="-ml-1 size-5 object-contain" />
             ) : null}
             {child.tag}
           </span>
@@ -379,77 +373,11 @@ function MediaCard({ child, showImage }: { child: NavChild; showImage: boolean }
         </span>
       </span>
       <span className="block [text-shadow:0_1px_3px_rgba(60,25,0,0.55)]">
-        <span className="block font-semibold leading-snug text-white">{child.label}</span>
+        <span className="line-clamp-2 text-lg font-semibold leading-snug text-white">{child.label}</span>
         {child.description ? (
-          <span className="mt-0.5 line-clamp-2 text-sm leading-snug text-white/90">{child.description}</span>
+          <span className="mt-1 line-clamp-2 text-sm leading-snug text-white/90">{child.description}</span>
         ) : null}
       </span>
-    </MenuLink>
-  );
-}
-
-/** An outlined card: accent chip, title and arrow, a short line, then a photo. */
-function PhotoCard({ child, showImage }: { child: NavChild; showImage: boolean }) {
-  return (
-    <MenuLink
-      child={child}
-      className="group flex h-full flex-col rounded-2xl bg-white p-2 ring-1 ring-luster-100 transition-[box-shadow,--tw-ring-color] duration-200 hover:shadow-[0_18px_36px_-24px_rgba(11,11,46,0.45)] hover:ring-habanero/60 focus-visible:ring-habanero/60"
-    >
-      <span className="flex items-center gap-3 px-1.5 pt-1.5">
-        <AccentChip icon={child.icon} className="size-9 rounded-lg" />
-        <span className="line-clamp-2 min-w-0 flex-1 text-[0.95rem] font-semibold leading-snug text-navy">
-          {child.label}
-        </span>
-        <ArrowRight
-          className="size-4 shrink-0 text-habanero-600 transition-transform duration-200 group-hover:translate-x-0.5"
-          aria-hidden
-        />
-      </span>
-      {child.description ? (
-        <span className="block px-1.5 pb-3 pt-2">
-          <span className="line-clamp-2 text-sm leading-snug text-navy/60">{child.description}</span>
-        </span>
-      ) : (
-        <span className="pb-3" />
-      )}
-      {child.image ? (
-        <span className="relative mt-auto block h-28 overflow-hidden rounded-xl bg-luster-100">
-          {showImage ? (
-            <Image
-              src={child.image}
-              alt=""
-              fill
-              sizes="20rem"
-              className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]"
-            />
-          ) : null}
-          {/* Accent wash rising from the bottom edge */}
-          <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-habanero/75 via-habanero/15 to-transparent" />
-          <span aria-hidden className="absolute inset-0 rounded-xl ring-1 ring-inset ring-navy/10" />
-        </span>
-      ) : null}
-    </MenuLink>
-  );
-}
-
-/** An outlined row: accent chip, title and a short line. */
-function LinkRow({ child }: { child: NavChild }) {
-  return (
-    <MenuLink
-      child={child}
-      className="group flex h-full items-center gap-3.5 rounded-2xl bg-white px-3.5 py-3 ring-1 ring-luster-100 transition-[box-shadow,--tw-ring-color] duration-200 hover:shadow-[0_18px_36px_-24px_rgba(11,11,46,0.45)] hover:ring-habanero/60 focus-visible:ring-habanero/60"
-    >
-      <AccentChip icon={child.icon} />
-      <span className="min-w-0 flex-1">
-        <span className="block font-semibold leading-snug text-navy">{child.label}</span>
-        {child.description ? (
-          <span className="line-clamp-2 text-sm leading-snug text-navy/60">{child.description}</span>
-        ) : null}
-      </span>
-      <ArrowRight
-        className="size-4 shrink-0 text-habanero-600 transition-transform duration-200 group-hover:translate-x-0.5"
-        aria-hidden
-      />
     </MenuLink>
   );
 }
