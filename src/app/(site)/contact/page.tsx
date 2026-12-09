@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Mail, Phone, Clock, Check, MapPin } from "lucide-react";
 
-import { offices, sectionCopy, seo, pageCopy } from "@/lib/content";
+import { navLabels, offices, sectionCopy, seo, pageCopy } from "@/lib/content";
 import { siteConfig, fullAddress } from "@/lib/site";
 import { shareMeta } from "@/lib/og";
 import { Container } from "@/components/shared/container";
@@ -67,7 +67,7 @@ export default function ContactPage() {
         eyebrow={pageCopy.contact.eyebrow}
         title={pageCopy.contact.title}
         description={pageCopy.contact.description}
-        breadcrumbs={[{ label: "Contact" }]}
+        breadcrumbs={[{ label: navLabels.contact }]}
         image={pageCopy.contact.image}
         video="/videos/page-contact.mp4"
         poster="/videos/posters/page-contact.jpg"

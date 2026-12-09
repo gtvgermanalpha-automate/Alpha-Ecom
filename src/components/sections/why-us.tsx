@@ -15,7 +15,7 @@ import { EcosystemVisual } from "@/components/visuals/ecosystem-visual";
  */
 export function WhyUs() {
   return (
-    <Section tone="luster">
+    <Section tone="luster" id="why-us">
       <div className="grid gap-x-14 gap-y-10 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">

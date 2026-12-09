@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { seo, pageCopy } from "@/lib/content";
+import { navLabels, seo, pageCopy } from "@/lib/content";
 import { shareMeta } from "@/lib/og";
 import { PageHero } from "@/components/sections/page-hero";
 import { PortfolioGrid } from "@/components/sections/portfolio-grid";
@@ -25,7 +25,7 @@ export default function PortfolioPage() {
         eyebrow={pageCopy.caseStudies.eyebrow}
         title={pageCopy.caseStudies.title}
         description={pageCopy.caseStudies.description}
-        breadcrumbs={[{ label: "Case Studies" }]}
+        breadcrumbs={[{ label: navLabels.caseStudies }]}
         image={pageCopy.caseStudies.image}
         video="/videos/page-case-studies.mp4"
         poster="/videos/posters/page-case-studies.jpg"

@@ -27,6 +27,7 @@ import pagesData from "@/content/pages.json";
 import footerData from "@/content/footer.json";
 import sizesData from "@/content/sizes.json";
 import legalData from "@/content/legal.json";
+import { siteConfig } from "@/lib/site";
 
 export type IconKey = string;
 
@@ -166,9 +167,30 @@ export function serviceCopy(m: Marketplace) {
 /* Navigation                                                          */
 /* ------------------------------------------------------------------ */
 
-export type NavChild = { label: string; href: string; description?: string; logo?: string; icon?: IconKey };
+export type NavChild = {
+  label: string;
+  href: string;
+  description?: string;
+  logo?: string;
+  icon?: IconKey;
+  /** Photo on the item's card. */
+  image?: string;
+  /** Small label on a photo card (a case study's marketplace). */
+  tag?: string;
+  /** Rendered as a plain link, so the page sees the "#…" part change. */
+  native?: boolean;
+};
 export type NavColumn = { heading?: string; href?: string; description?: string; icon?: IconKey; items: NavChild[] };
-export type NavItem = { label: string; href: string; columns?: NavColumn[] };
+/** Hover menu of a single-page item: an optional headline and button, then its links. */
+export type NavMenu = {
+  /** "media": photo cards with the title on the photo. "cards": title, line and photo. "links": icon rows. */
+  layout: "media" | "cards" | "links";
+  title?: string;
+  description?: string;
+  cta?: { label: string; href: string };
+  items: NavChild[];
+};
+export type NavItem = { label: string; href: string; columns?: NavColumn[]; menu?: NavMenu };
 
 /** Icon on each service area's card in the Services menu. */
 const CATEGORY_ICONS: Record<CategoryKey, IconKey> = {
@@ -194,30 +216,8 @@ const menuItem = (m: Marketplace): NavChild => ({
   logo: m.logo,
 });
 
-/** Menu titles, edited under "Section headings" in the CMS. */
-const navLabels = sectionsData.nav;
-
-// No "Home" entry: the logo is the link back to the home page.
-export const mainNav: NavItem[] = [
-  {
-    label: navLabels.services,
-    href: "/services",
-    // One card per service area; each service picks its area in the CMS.
-    columns: categories
-      .filter((c) => c.services.length > 0)
-      .map((c) => ({
-        heading: c.name,
-        href: c.href,
-        description: c.description,
-        icon: CATEGORY_ICONS[c.key],
-        items: c.services.map(menuItem),
-      })),
-  },
-  { label: navLabels.caseStudies, href: "/portfolio" },
-  { label: navLabels.blog, href: "/blog" },
-  { label: navLabels.about, href: "/about" },
-  { label: navLabels.contact, href: "/contact" },
-];
+/** Menu titles, edited under "Section headings" in the CMS. Page breadcrumbs use them too. */
+export const navLabels = sectionsData.nav;
 
 /* ------------------------------------------------------------------ */
 /* Hero / generic copy                                                 */
@@ -400,3 +400,123 @@ export const pageCopy = pagesData;
 
 /** Privacy Policy + Terms & Conditions text. */
 export const legal = legalData;
+
+/* ------------------------------------------------------------------ */
+/* Top navigation (last, because its menus draw on the content above)  */
+/* ------------------------------------------------------------------ */
+
+// No "Home" entry: the logo is the link back to the home page.
+export const mainNav: NavItem[] = [
+  {
+    label: navLabels.services,
+    href: "/services",
+    // One card per service area; each service picks its area in the CMS.
+    columns: categories
+      .filter((c) => c.services.length > 0)
+      .map((c) => ({
+        heading: c.name,
+        href: c.href,
+        description: c.description,
+        icon: CATEGORY_ICONS[c.key],
+        items: c.services.map(menuItem),
+      })),
+  },
+  {
+    label: navLabels.caseStudies,
+    href: "/portfolio",
+    menu: {
+      layout: "media",
+      title: sectionsData.caseStudies.title,
+      description: sectionsData.caseStudies.description,
+      cta: { label: "View all case studies", href: "/portfolio" },
+      // The first three case studies; each link opens that project on the Case Studies page.
+      items: projects.slice(0, 3).map((p) => ({
+        label: p.title,
+        href: `/portfolio#${p.slug}`,
+        description: p.excerpt,
+        image: p.image,
+        logo: p.marketplaceLogo,
+        tag: p.category,
+        native: true,
+      })),
+    },
+  },
+  {
+    label: navLabels.blog,
+    href: "/blog",
+    menu: {
+      layout: "cards",
+      title: sectionsData.insights.title,
+      description: sectionsData.insights.description,
+      cta: { label: "View all articles", href: "/blog" },
+      // The first three articles in the CMS list.
+      items: insights
+        .filter((post) => post.slug)
+        .slice(0, 3)
+        .map((post) => ({
+          label: post.title,
+          href: `/blog/${post.slug}`,
+          icon: "lightbulb",
+          image: post.image,
+        })),
+    },
+  },
+  {
+    label: navLabels.about,
+    href: "/about",
+    menu: {
+      layout: "cards",
+      items: [
+        {
+          label: navLabels.about,
+          href: "/about",
+          description: pagesData.about.description,
+          icon: "users-round",
+          image: pagesData.about.image,
+        },
+        {
+          label: sectionsData.whyUs.eyebrow,
+          href: "/about#why-us",
+          description: sectionsData.whyUs.title,
+          icon: "badge-check",
+          image: "/images/hero-marketing.jpg",
+        },
+        {
+          label: sectionsData.testimonials.eyebrow,
+          href: "/about#testimonials",
+          description: sectionsData.testimonials.title,
+          icon: "message-square-quote",
+          image: "/images/case-home.jpg",
+        },
+        {
+          label: sectionsData.process.eyebrow,
+          href: "/#process",
+          description: sectionsData.process.title,
+          icon: "list-checks",
+          image: "/images/hero-software.jpg",
+        },
+      ],
+    },
+  },
+  {
+    label: navLabels.contact,
+    href: "/contact",
+    menu: {
+      layout: "links",
+      title: pagesData.contact.title,
+      description: pagesData.contact.description,
+      cta: { label: homeData.primaryCta.label, href: "/contact" },
+      items: [
+        { label: "Send us a message", href: "/contact", description: "Tell us about your goals", icon: "send" },
+        { label: "Call us", href: `tel:${siteConfig.phoneHref}`, description: siteConfig.phone, icon: "phone" },
+        { label: "Email us", href: `mailto:${siteConfig.email}`, description: siteConfig.email, icon: "mail" },
+        {
+          label: "Office hours",
+          href: "/contact",
+          description: `${siteConfig.officeHours}, ${siteConfig.timezone}`,
+          icon: "clock",
+        },
+      ],
+    },
+  },
+];

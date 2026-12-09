@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { insights, seo, pageCopy } from "@/lib/content";
+import { insights, navLabels, seo, pageCopy } from "@/lib/content";
 import { shareMeta } from "@/lib/og";
 import { Section } from "@/components/shared/section";
 import { RevealGroup, RevealItem } from "@/components/shared/reveal";
@@ -26,7 +26,7 @@ export default function BlogIndexPage() {
         eyebrow={pageCopy.blog.eyebrow}
         title={pageCopy.blog.title}
         description={pageCopy.blog.description}
-        breadcrumbs={[{ label: "Blog" }]}
+        breadcrumbs={[{ label: navLabels.blog }]}
         image={pageCopy.blog.image}
         video="/videos/page-blog.mp4"
         poster="/videos/posters/page-blog.jpg"

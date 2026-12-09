@@ -32,12 +32,31 @@ export function PortfolioGrid({
     return typeof limit === "number" ? matched.slice(0, limit) : matched;
   }, [category, limit]);
 
-  const close = React.useCallback(() => setActiveIndex(null), []);
+  const close = React.useCallback(() => {
+    setActiveIndex(null);
+    // Drop the "#project" part, so the same menu link opens it again.
+    if (window.location.hash) window.history.replaceState(null, "", window.location.pathname + window.location.search);
+  }, []);
   const navigate = React.useCallback(
     (dir: number) =>
       setActiveIndex((i) => (i === null ? i : (i + dir + filtered.length) % filtered.length)),
     [filtered.length]
   );
+
+  // A link such as /portfolio#northwind-home (the menu's case study cards) opens that project.
+  React.useEffect(() => {
+    if (typeof limit === "number") return;
+    const openFromHash = () => {
+      const slug = decodeURIComponent(window.location.hash.slice(1));
+      const index = slug ? projects.findIndex((p) => p.slug === slug) : -1;
+      if (index < 0) return;
+      setCategory("All");
+      setActiveIndex(index);
+    };
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    return () => window.removeEventListener("hashchange", openFromHash);
+  }, [limit]);
 
   // Keyboard controls + body scroll-lock while the lightbox is open.
   React.useEffect(() => {

@@ -20,6 +20,12 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        // The old "What we do" page; the menu of that name now opens the Services page.
+        source: "/what-we-do",
+        destination: "/services",
+        permanent: true,
+      },
+      {
         // Short address for the AEO & GEO page; the page itself lives with the other services.
         source: "/aeo-and-geo-services",
         destination: "/services/aeo-and-geo-services",

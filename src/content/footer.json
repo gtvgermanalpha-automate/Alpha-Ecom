@@ -11,7 +11,7 @@
       "heading": "Company",
       "links": [
         {
-          "label": "About Us",
+          "label": "Our Story",
           "href": "/about"
         },
         {
@@ -19,7 +19,7 @@
           "href": "/portfolio"
         },
         {
-          "label": "Blog",
+          "label": "Knowledge",
           "href": "/blog"
         },
         {

@@ -88,12 +88,11 @@ export const COLLECTION_GUIDES: Record<string, Guide> = {
   },
   capabilities: {
     diagram: "tabs",
-    title: "Capabilities: the \"What we handle\" tabs",
+    title: "Capabilities: the \"What we handle\" cards on the home page",
     steps: [
-      "Label and icon: the tab button.",
-      "Heading shown when the tab is open.",
-      "Description.",
-      "Points: the short list beside it.",
+      "Label: the chip in the corner of the card's photo.",
+      "Description: the line under the photo.",
+      "Icon, heading and points are kept but not shown on the site at the moment.",
     ],
   },
   "case-studies": {

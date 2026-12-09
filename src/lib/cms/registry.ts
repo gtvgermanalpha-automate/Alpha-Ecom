@@ -322,8 +322,8 @@ const defs: Omit<Collection, "validate">[] = [
         fields: [
           { key: "services", label: "Services menu (the dropdown)", type: "string", required: true, max: 30 },
           { key: "caseStudies", label: "Case studies page", type: "string", required: true, max: 30 },
-          { key: "blog", label: "Blog page", type: "string", required: true, max: 30 },
-          { key: "about", label: "About page", type: "string", required: true, max: 30 },
+          { key: "blog", label: "Knowledge page (Blog)", type: "string", required: true, max: 30 },
+          { key: "about", label: "Our Story page (About)", type: "string", required: true, max: 30 },
           { key: "contact", label: "Contact page", type: "string", required: true, max: 30 },
         ],
       },
@@ -410,13 +410,6 @@ const defs: Omit<Collection, "validate">[] = [
         fields: headingFields,
       },
       {
-        key: "capabilities",
-        label: "Capabilities (What we do page)",
-        type: "object",
-        required: true,
-        fields: headingFields,
-      },
-      {
         key: "locations",
         label: "Locations (Contact page)",
         type: "object",
@@ -458,13 +451,6 @@ const defs: Omit<Collection, "validate">[] = [
         fields: seoFields,
       },
       {
-        key: "whatWeDo",
-        label: "What We Do page",
-        type: "object",
-        required: true,
-        fields: seoFields,
-      },
-      {
         key: "caseStudies",
         label: "Case Studies page",
         type: "object",
@@ -473,7 +459,7 @@ const defs: Omit<Collection, "validate">[] = [
       },
       {
         key: "about",
-        label: "About page",
+        label: "Our Story page (About)",
         type: "object",
         required: true,
         fields: seoFields,
@@ -487,7 +473,7 @@ const defs: Omit<Collection, "validate">[] = [
       },
       {
         key: "blog",
-        label: "Blog index page",
+        label: "Knowledge page (Blog index)",
         type: "object",
         required: true,
         fields: seoFields,
@@ -555,13 +541,6 @@ const defs: Omit<Collection, "validate">[] = [
         fields: bannerWithCtaFields,
       },
       {
-        key: "whatWeDo",
-        label: "What We Do page",
-        type: "object",
-        required: true,
-        fields: bannerWithCtaFields,
-      },
-      {
         key: "caseStudies",
         label: "Case Studies page",
         type: "object",
@@ -570,14 +549,14 @@ const defs: Omit<Collection, "validate">[] = [
       },
       {
         key: "about",
-        label: "About page",
+        label: "Our Story page (About)",
         type: "object",
         required: true,
         fields: bannerWithCtaFields,
       },
       {
         key: "blog",
-        label: "Blog page",
+        label: "Knowledge page (Blog)",
         type: "object",
         required: true,
         fields: bannerWithCtaFields,
@@ -718,13 +697,6 @@ const defs: Omit<Collection, "validate">[] = [
         fields: sizeFields,
       },
       {
-        key: "whatWeDo",
-        label: "What We Do page",
-        type: "object",
-        required: true,
-        fields: sizeFields,
-      },
-      {
         key: "caseStudies",
         label: "Case Studies page",
         type: "object",
@@ -733,7 +705,7 @@ const defs: Omit<Collection, "validate">[] = [
       },
       {
         key: "about",
-        label: "About page",
+        label: "Our Story page (About)",
         type: "object",
         required: true,
         fields: sizeFields,
@@ -747,7 +719,7 @@ const defs: Omit<Collection, "validate">[] = [
       },
       {
         key: "blog",
-        label: "Blog page and all articles",
+        label: "Knowledge page and all articles",
         type: "object",
         required: true,
         fields: sizeFields,
@@ -1018,7 +990,7 @@ const defs: Omit<Collection, "validate">[] = [
   {
     id: "capabilities",
     label: "Capabilities",
-    description: '"What we handle" tabs and the capabilities grid.',
+    description: 'The "What we handle" cards on the home page (label and description are shown).',
     file: "src/content/capabilities.json",
     mode: "list",
     titleField: "label",

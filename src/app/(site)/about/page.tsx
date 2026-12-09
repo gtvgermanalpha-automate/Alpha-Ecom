@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { seo, pageCopy } from "@/lib/content";
+import { navLabels, seo, pageCopy } from "@/lib/content";
 import { shareMeta } from "@/lib/og";
 import { PageHero } from "@/components/sections/page-hero";
 import { AboutSection } from "@/components/sections/about-section";
@@ -26,7 +26,7 @@ export default function AboutPage() {
         eyebrow={pageCopy.about.eyebrow}
         title={pageCopy.about.title}
         description={pageCopy.about.description}
-        breadcrumbs={[{ label: "About" }]}
+        breadcrumbs={[{ label: navLabels.about }]}
         image={pageCopy.about.image}
         video="/videos/page-about.mp4"
         poster="/videos/posters/page-about.jpg"

@@ -7,14 +7,6 @@
     "ctaTitle": "Not sure which service you need?",
     "ctaDescription": ""
   },
-  "whatWeDo": {
-    "eyebrow": "What We Do",
-    "title": "Everything your business needs online, handled end to end",
-    "description": "From your first listing to custom software, we run the day-to-day of your online growth so you can focus on the product and the brand.",
-    "image": "/images/case-warehouse.jpg",
-    "ctaTitle": "Not sure where to start?",
-    "ctaDescription": "Tell us your goals and we'll map the exact services your business needs to grow."
-  },
   "caseStudies": {
     "eyebrow": "Case Studies",
     "title": "Stores we've grown",
@@ -24,7 +16,7 @@
     "ctaDescription": ""
   },
   "about": {
-    "eyebrow": "About Alpha",
+    "eyebrow": "Our Story",
     "title": "We help businesses sell, get found and scale",
     "description": "Since 2021 we've helped 1,200+ brands launch and scale on the world's biggest marketplaces.",
     "image": "/images/about-team.jpg",
@@ -32,7 +24,7 @@
     "ctaDescription": ""
   },
   "blog": {
-    "eyebrow": "Blog",
+    "eyebrow": "Knowledge",
     "title": "Growth insights & guides",
     "description": "Practical playbooks from the team that runs stores, campaigns and software projects every day.",
     "image": "/images/insight-amazon.jpg",

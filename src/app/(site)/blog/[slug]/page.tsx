@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, CalendarDays, Check, Clock } from "lucide-react";
 
-import { insights } from "@/lib/content";
+import { insights, navLabels } from "@/lib/content";
 import { shareMeta } from "@/lib/og";
 import { Container } from "@/components/shared/container";
 import { Section } from "@/components/shared/section";
@@ -123,7 +123,7 @@ export default async function BlogPostPage({
         eyebrow={post.category}
         title={post.title}
         description={post.excerpt}
-        breadcrumbs={[{ label: "Blog", href: "/blog" }, { label: post.title }]}
+        breadcrumbs={[{ label: navLabels.blog, href: "/blog" }, { label: post.title }]}
         image={post.image}
       />
 

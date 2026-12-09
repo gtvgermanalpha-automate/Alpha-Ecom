@@ -5,10 +5,20 @@ import { CAPABILITY_IMAGES, capabilities, sectionCopy } from "@/lib/content";
 import { Container } from "@/components/shared/container";
 import { RevealGroup, RevealItem } from "@/components/shared/reveal";
 
+// The service area each capability belongs to; its card opens that group on the Services page.
+const AREA_ANCHORS: Record<string, string> = {
+  stores: "ecommerce",
+  ads: "ecommerce",
+  seo: "digital-marketing",
+  "ai-search": "digital-marketing",
+  "web-apps": "software-development",
+  automation: "software-development",
+};
+
 /**
  * "What we handle": one cream card per capability — a photo with a label chip
  * in its corner and a short line underneath. Each card links to the matching
- * part of the What We Do page.
+ * group on the Services page.
  */
 export function SupportCards() {
   return (
@@ -20,7 +30,7 @@ export function SupportCards() {
           {capabilities.map((cap, i) => (
             <RevealItem as="li" key={cap.key}>
               <Link
-                href={`/what-we-do#${cap.key}`}
+                href={AREA_ANCHORS[cap.key] ? `/services#${AREA_ANCHORS[cap.key]}` : "/services"}
                 className="group block h-full rounded-2xl bg-luster-50 p-2 ring-1 ring-luster-100 transition-[box-shadow,--tw-ring-color] duration-200 ease-out hover:ring-2 hover:ring-habanero"
               >
                 <div className="frame relative aspect-[5/4] overflow-hidden rounded-xl">
