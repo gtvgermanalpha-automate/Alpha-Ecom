@@ -324,7 +324,7 @@ const defs: Omit<Collection, "validate">[] = [
           { key: "caseStudies", label: "Case studies page", type: "string", required: true, max: 30 },
           { key: "blog", label: "Knowledge page (Blog)", type: "string", required: true, max: 30 },
           { key: "about", label: "Our Story page (About)", type: "string", required: true, max: 30 },
-          { key: "contact", label: "Contact page", type: "string", required: true, max: 30 },
+          { key: "contact", label: "Contact page (card in the Our Story menu)", type: "string", required: true, max: 30 },
         ],
       },
       {

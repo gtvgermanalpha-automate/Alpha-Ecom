@@ -390,6 +390,29 @@
   }
 
   /* Header links: an orange bar grows from the left under the active/hovered link */
+  /* Header text: navy on a light page; white while the bar sits clear over a banner. */
+  .site-header {
+    --header-fg: var(--navy);
+  }
+  body:has(main .under-header) .site-header:not([data-scrolled]) {
+    --header-fg: #fff;
+  }
+  /* A soft shade behind the clear bar keeps the menu readable over a bright clip.
+     It fades out below the bar, so there is no edge between the bar and the banner. */
+  .site-header-bar::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 -2rem 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(to bottom, rgba(11, 11, 46, 0.5), rgba(11, 11, 46, 0.22) 55%, rgba(11, 11, 46, 0));
+    transition: opacity 0.3s ease;
+  }
+  body:has(main .under-header) .site-header:not([data-scrolled]) .site-header-bar::before {
+    opacity: 1;
+  }
+
   .nav-link::after {
     content: "";
     position: absolute;

@@ -27,16 +27,16 @@ export function Header() {
 
   return (
     // In the page flow, so pages without a banner start below it. The home hero and the
-    // inner-page banners pull themselves up underneath (see `.under-header`), which is
-    // what the frosted bar blurs.
-    <header className="sticky top-0 z-50 w-full">
-      {/* Frosted glass: no brand colour, just a light blur of whatever is behind */}
+    // inner-page banners pull themselves up underneath (see `.under-header`).
+    <header className="site-header sticky top-0 z-50 w-full" data-scrolled={scrolled ? "" : undefined}>
+      {/* Clear and borderless at the top of the page, so the bar reads as part of the banner.
+          Once the page scrolls it frosts over: a blur of whatever passes behind. */}
       <div
         className={cn(
-          "relative border-b bg-white/65 text-navy backdrop-blur-xl backdrop-saturate-150 transition-[background-color,box-shadow,border-color] duration-300",
+          "site-header-bar relative transition-[background-color,box-shadow,backdrop-filter] duration-300",
           scrolled
-            ? "border-navy/10 bg-white/80 shadow-[0_10px_30px_-22px_rgba(11,11,46,0.55)]"
-            : "border-white/30"
+            ? "bg-white/70 shadow-[0_10px_30px_-22px_rgba(11,11,46,0.55)] backdrop-blur-xl backdrop-saturate-150"
+            : "bg-transparent"
         )}
       >
         <Container className="flex h-16 items-center justify-between gap-4">
@@ -58,7 +58,7 @@ export function Header() {
             type="button"
             onClick={() => setMobileOpen(true)}
             aria-label="Open menu"
-            className="grid size-11 place-items-center rounded-lg text-navy transition-colors hover:bg-navy/10 xl:hidden"
+            className="grid size-11 place-items-center rounded-lg text-[color:var(--header-fg)] transition-colors hover:bg-[color-mix(in_srgb,var(--header-fg)_12%,transparent)] xl:hidden"
           >
             <svg viewBox="0 0 24 24" className="size-6" fill="none" aria-hidden="true">
               <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -82,7 +82,7 @@ function NavLink({ href, active, children }: { href: string; active?: boolean; c
     <Link
       href={href}
       className={cn(
-        "nav-link relative px-4 py-2 text-base font-medium text-navy transition-opacity duration-200",
+        "nav-link relative px-4 py-2 text-base font-medium text-[color:var(--header-fg)] transition-colors duration-300",
         active && "is-active"
       )}
     >
@@ -124,7 +124,7 @@ function NavDropdown({ item, pathname }: { item: NavItem; pathname: string }) {
         aria-haspopup="true"
         aria-expanded={open}
         className={cn(
-          "nav-link relative flex items-center gap-1.5 px-4 py-2 text-base font-medium text-navy transition-opacity duration-200",
+          "nav-link relative flex items-center gap-1.5 px-4 py-2 text-base font-medium text-[color:var(--header-fg)] transition-colors duration-300",
           (isActive(pathname, item.href) || open) && "is-active"
         )}
       >

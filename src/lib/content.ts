@@ -463,11 +463,10 @@ export const mainNav: NavItem[] = [
       items: [
         { label: navLabels.about, href: "/about", image: pagesData.about.image },
         { label: sectionsData.whyUs.eyebrow, href: "/about#why-us", image: "/images/hero-marketing.jpg" },
-        { label: sectionsData.testimonials.eyebrow, href: "/about#testimonials", image: "/images/case-home.jpg" },
         { label: sectionsData.process.eyebrow, href: "/#process", image: "/images/hero-software.jpg" },
+        // Contact has no place of its own in the bar; this card is its way in.
+        { label: navLabels.contact, href: "/contact", image: "/videos/posters/page-contact.jpg" },
       ],
     },
   },
-  // No hover menu: Contact is a plain link.
-  { label: navLabels.contact, href: "/contact" },
 ];
