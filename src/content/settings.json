@@ -17,6 +17,11 @@
   },
   "officeHours": "9am–6pm, Monday to Friday",
   "timezone": "UK time (GMT/BST)",
+  "topBar": {
+    "text": "Not sure where to start? Book a free 60-minute strategy session.",
+    "linkLabel": "Book a session",
+    "linkHref": "/contact"
+  },
   "ogImage": "/og.png",
   "social": {
     "facebook": "https://facebook.com",

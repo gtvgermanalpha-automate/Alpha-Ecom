@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Alpha Digital Solutions">
+  <!-- Symbol of the Alpha wordmark: its lowercase "a" (a ring that runs down into a foot), in white on the brand orange. -->
+  <defs>
+    <linearGradient id="tile" x1="8" y1="2" x2="56" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF9A33"/>
+      <stop offset="0.5" stop-color="#FF7B00"/>
+      <stop offset="1" stop-color="#E56100"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="18" cy="10" r="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="edge" x1="32" y1="0" x2="32" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.55"/>
+      <stop offset="0.6" stop-color="#fff" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#7A2E00" stop-opacity="0.25"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="17" fill="url(#tile)"/>
+  <rect width="64" height="64" rx="17" fill="url(#glow)"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="16.25" fill="none" stroke="url(#edge)" stroke-width="1.5"/>
+  <path fill="#fff" fill-rule="evenodd" d="M48.25 31.25V47.75H41.95V44.22A16.5 16.5 0 1 1 48.25 31.25ZM41.95 31.25a10.2 10.2 0 1 0-20.4 0a10.2 10.2 0 1 0 20.4 0Z"/>
+</svg>

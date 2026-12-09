@@ -14,52 +14,67 @@ export const WORDMARK = {
   height: 1403,
 } as const;
 
-/**
- * Brand wordmark, linking home.
- * `tone` picks the artwork for the background behind it. "auto" is for the site
- * header: it shows the light version while the bar sits clear over a banner and
- * the dark one otherwise (see `.logo-auto` in globals.css).
- */
+/** The symbol: the wordmark's "a" in white on an orange tile (a vector, sharp at any size). */
+export const SYMBOL = "/alpha-symbol.svg";
+
+/** Full brand wordmark, linking home. `tone` picks the artwork for the background behind it. */
 export function Logo({
   tone = "dark",
   priority = false,
   className,
 }: {
-  tone?: "dark" | "light" | "auto";
+  tone?: "dark" | "light";
   priority?: boolean;
   className?: string;
 }) {
-  const image = (src: string, extra?: string, hidden = false) => (
-    <Image
-      src={src}
-      alt={hidden ? "" : siteConfig.legalName}
-      aria-hidden={hidden || undefined}
-      width={WORDMARK.width}
-      height={WORDMARK.height}
-      priority={priority}
-      sizes="180px"
-      className={cn("h-9 w-auto sm:h-10", extra)}
-    />
-  );
-
   return (
     <Link
       href="/"
       aria-label={`${siteConfig.name} — home`}
       className={cn(
-        "relative inline-flex items-center transition-opacity hover:opacity-90",
-        tone === "auto" && "logo-auto",
-        className
+        "inline-flex items-center transition-opacity hover:opacity-90",
+        className,
       )}
     >
-      {tone === "auto" ? (
-        <>
-          {image(WORDMARK.dark, "logo-on-light")}
-          {image(WORDMARK.light, "logo-on-dark absolute inset-0", true)}
-        </>
-      ) : (
-        image(tone === "light" ? WORDMARK.light : WORDMARK.dark)
+      <Image
+        src={tone === "light" ? WORDMARK.light : WORDMARK.dark}
+        alt={siteConfig.legalName}
+        width={WORDMARK.width}
+        height={WORDMARK.height}
+        priority={priority}
+        sizes="180px"
+        className="h-9 w-auto sm:h-10"
+      />
+    </Link>
+  );
+}
+
+/** The symbol alone, linking home: the mark in the site's top bar. */
+export function LogoMark({
+  priority = false,
+  className,
+}: {
+  priority?: boolean;
+  className?: string;
+}) {
+  return (
+    <Link
+      href="/"
+      aria-label={`${siteConfig.name} — home`}
+      className={cn(
+        "group/mark inline-flex shrink-0 rounded-[0.7rem] shadow-[0_8px_18px_-10px_rgba(255,123,0,0.85)] outline-offset-4 transition-transform duration-200 ease-out hover:scale-[1.04] active:scale-[0.97]",
+        className,
       )}
+    >
+      <Image
+        src={SYMBOL}
+        alt={siteConfig.legalName}
+        width={40}
+        height={40}
+        priority={priority}
+        unoptimized
+        className="size-10"
+      />
     </Link>
   );
 }

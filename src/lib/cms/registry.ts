@@ -210,6 +210,16 @@ const defs: Omit<Collection, "validate">[] = [
       },
       { key: "officeHours", type: "string" },
       { key: "timezone", type: "string" },
+      {
+        key: "topBar",
+        label: "Announcement bar (the dark strip above the menu)",
+        type: "object",
+        fields: [
+          { key: "text", label: "Text (leave empty to hide the bar)", type: "string", max: 110 },
+          { key: "linkLabel", label: "Link text", type: "string", max: 40 },
+          { key: "linkHref", label: "Link address, for example /contact", type: "string" },
+        ],
+      },
       { key: "ogImage", type: "string" },
       { key: "social", type: "object", fields: socialFields },
     ],

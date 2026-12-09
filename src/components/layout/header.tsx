@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 import { mainNav, type IconKey, type NavChild, type NavItem, type NavMenu } from "@/lib/content";
 import { Icon } from "@/lib/icons";
 import { Container } from "@/components/shared/container";
-import { Logo } from "@/components/layout/logo";
+import { LogoMark } from "@/components/layout/logo";
 import { MobileNav } from "@/components/layout/mobile-nav";
 
 export function Header() {
@@ -19,7 +19,9 @@ export function Header() {
   const pathname = usePathname();
 
   React.useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    // The announcement bar above scrolls away first; the bar frosts once it is stuck to the top.
+    const onScroll = () =>
+      setScrolled(window.scrollY > (document.getElementById("site-topbar")?.offsetHeight ?? 0) + 8);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -40,7 +42,7 @@ export function Header() {
         )}
       >
         <Container className="flex h-16 items-center justify-between gap-4">
-          <Logo tone="auto" priority />
+          <LogoMark priority />
 
           <nav aria-label="Primary" className="hidden items-center gap-1 xl:flex">
             {mainNav.map((item) =>

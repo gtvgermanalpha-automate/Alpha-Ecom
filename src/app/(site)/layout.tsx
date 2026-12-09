@@ -1,5 +1,6 @@
 import { siteConfig } from "@/lib/site";
 import { Header } from "@/components/layout/header";
+import { TopBar } from "@/components/layout/topbar";
 import { Footer } from "@/components/layout/footer";
 import { ScrollProgress } from "@/components/shared/scroll-progress";
 
@@ -32,6 +33,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         Skip to content
       </a>
       <ScrollProgress />
+      <TopBar />
       <Header />
       {/* overflow-x-clip: slide-in reveals start off to the side and must not widen the page */}
       <main id="main-content" className="overflow-x-clip">
