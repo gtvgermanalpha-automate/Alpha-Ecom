@@ -140,7 +140,7 @@ function NavDropdown({ item, pathname }: { item: NavItem; pathname: string }) {
           role="menu"
           className="max-h-[calc(100dvh-5.5rem)] overflow-y-auto rounded-3xl bg-luster-50 text-navy shadow-[0_30px_60px_-30px_rgba(11,11,46,0.45)] ring-1 ring-luster-100"
         >
-          {item.layout === "cards" ? <CardsMenu item={item} /> : <AreasMenu item={item} />}
+          <AreasMenu item={item} />
         </div>
       </div>
     </div>
@@ -251,7 +251,7 @@ function AreasMenu({ item }: { item: NavItem }) {
       <div className="border-t border-luster-100">
         <Container className="flex items-center justify-between gap-4 py-3.5">
           <span className="text-sm text-navy/60">
-            {total} {item.label.toLowerCase()} across {columns.length} areas
+            {total} services across {columns.length} areas
           </span>
           <Link
             href={item.href}
@@ -266,73 +266,5 @@ function AreasMenu({ item }: { item: NavItem }) {
         </Container>
       </div>
     </>
-  );
-}
-
-/** A headline on the left, then every link as its own photo card. */
-function CardsMenu({ item }: { item: NavItem }) {
-  const items = (item.columns ?? []).flatMap((col) => col.items);
-
-  return (
-    <Container className="grid gap-6 py-6 lg:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] lg:gap-8">
-      <div className="flex flex-col justify-center">
-        <p className="font-display text-2xl font-semibold leading-tight tracking-tight text-navy">
-          {item.intro?.title ?? item.label}
-        </p>
-        {item.intro?.description ? (
-          <p className="mt-2.5 text-sm leading-relaxed text-navy/65">{item.intro.description}</p>
-        ) : null}
-        <Link
-          href={item.href}
-          role="menuitem"
-          className="group mt-5 inline-flex w-fit items-center gap-2.5 rounded-xl bg-habanero py-2.5 pl-4 pr-3 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3)] transition-colors duration-150 hover:bg-habanero-600"
-        >
-          View all
-          <span className="grid size-5 place-items-center rounded-full bg-white text-habanero-600 transition-transform duration-200 group-hover:translate-x-0.5">
-            <ArrowRight className="size-3" aria-hidden />
-          </span>
-        </Link>
-      </div>
-
-      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {items.map((child) => (
-          <li key={child.label} className="min-w-0">
-            <Link
-              href={child.href}
-              role="menuitem"
-              className="group flex h-full flex-col rounded-2xl bg-white p-2 ring-1 ring-luster-100 transition-[box-shadow,--tw-ring-color] duration-200 hover:shadow-[0_18px_36px_-24px_rgba(11,11,46,0.45)] hover:ring-habanero/60 focus-visible:ring-habanero/60"
-            >
-              <span className="flex items-center gap-3 px-1.5 pt-1.5">
-                <AccentChip icon={child.icon} className="size-9 rounded-lg" />
-                <span className="min-w-0 flex-1 text-[0.95rem] font-semibold leading-snug text-navy">{child.label}</span>
-                <ArrowRight
-                  className="size-4 shrink-0 text-habanero-600 transition-transform duration-200 group-hover:translate-x-0.5"
-                  aria-hidden
-                />
-              </span>
-              {child.description ? (
-                <span className="line-clamp-2 px-1.5 pb-3 pt-2 text-sm leading-snug text-navy/60">{child.description}</span>
-              ) : (
-                <span className="pb-3" />
-              )}
-              {child.image ? (
-                <span className="relative mt-auto block h-24 overflow-hidden rounded-xl">
-                  <Image
-                    src={child.image}
-                    alt=""
-                    fill
-                    sizes="20rem"
-                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]"
-                  />
-                  {/* Accent wash rising from the bottom edge */}
-                  <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-habanero/75 via-habanero/15 to-transparent" />
-                  <span aria-hidden className="absolute inset-0 rounded-xl ring-1 ring-inset ring-navy/10" />
-                </span>
-              ) : null}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </Container>
   );
 }

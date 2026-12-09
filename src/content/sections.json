@@ -1,10 +1,10 @@
 {
   "nav": {
-    "services": "Services",
-    "whatWeDo": "What we do",
+    "services": "What we do",
     "caseStudies": "Case Studies",
-    "blog": "Blog",
-    "about": "About"
+    "blog": "Knowledge",
+    "about": "Our Story",
+    "contact": "Contact"
   },
   "categories": {
     "ecommerce": {

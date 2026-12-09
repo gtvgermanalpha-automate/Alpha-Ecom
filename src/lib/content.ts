@@ -166,25 +166,9 @@ export function serviceCopy(m: Marketplace) {
 /* Navigation                                                          */
 /* ------------------------------------------------------------------ */
 
-export type NavChild = {
-  label: string;
-  href: string;
-  description?: string;
-  logo?: string;
-  icon?: IconKey;
-  /** Photo shown on the item's card in the "cards" menu. */
-  image?: string;
-};
+export type NavChild = { label: string; href: string; description?: string; logo?: string; icon?: IconKey };
 export type NavColumn = { heading?: string; href?: string; description?: string; icon?: IconKey; items: NavChild[] };
-export type NavItem = {
-  label: string;
-  href: string;
-  columns?: NavColumn[];
-  /** "areas": one card per column with its links inside. "cards": every link is its own photo card. */
-  layout?: "areas" | "cards";
-  /** Headline beside the cards in the "cards" menu. */
-  intro?: { title: string; description?: string };
-};
+export type NavItem = { label: string; href: string; columns?: NavColumn[] };
 
 /** Icon on each service area's card in the Services menu. */
 const CATEGORY_ICONS: Record<CategoryKey, IconKey> = {
@@ -213,21 +197,11 @@ const menuItem = (m: Marketplace): NavChild => ({
 /** Menu titles, edited under "Section headings" in the CMS. */
 const navLabels = sectionsData.nav;
 
-/** "What we do" menu: one photo card per capability from the CMS. */
-const capabilityLinks: NavChild[] = (capabilitiesData as CapabilityTab[]).map((c, i) => ({
-  label: c.label,
-  href: `/what-we-do#${c.key}`,
-  description: c.heading,
-  icon: c.icon,
-  image: CAPABILITY_IMAGES[i % CAPABILITY_IMAGES.length],
-}));
-
 // No "Home" entry: the logo is the link back to the home page.
 export const mainNav: NavItem[] = [
   {
     label: navLabels.services,
     href: "/services",
-    layout: "areas",
     // One card per service area; each service picks its area in the CMS.
     columns: categories
       .filter((c) => c.services.length > 0)
@@ -239,16 +213,10 @@ export const mainNav: NavItem[] = [
         items: c.services.map(menuItem),
       })),
   },
-  {
-    label: navLabels.whatWeDo,
-    href: "/what-we-do",
-    layout: "cards",
-    intro: { title: sectionsData.capabilities.title, description: sectionsData.capabilities.description },
-    columns: capabilityLinks.length > 0 ? [{ items: capabilityLinks }] : undefined,
-  },
   { label: navLabels.caseStudies, href: "/portfolio" },
   { label: navLabels.blog, href: "/blog" },
   { label: navLabels.about, href: "/about" },
+  { label: navLabels.contact, href: "/contact" },
 ];
 
 /* ------------------------------------------------------------------ */
