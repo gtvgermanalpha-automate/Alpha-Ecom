@@ -397,6 +397,21 @@
   body:has(main .under-header) .site-header:not([data-scrolled]) {
     --header-fg: #fff;
   }
+  /* Header logo: the white-tagline artwork while the bar sits clear over a banner. */
+  .logo-auto .logo-on-light,
+  .logo-auto .logo-on-dark {
+    transition: opacity 0.3s ease;
+  }
+  .logo-auto .logo-on-dark {
+    opacity: 0;
+  }
+  body:has(main .under-header) .site-header:not([data-scrolled]) .logo-auto .logo-on-dark {
+    opacity: 1;
+  }
+  body:has(main .under-header) .site-header:not([data-scrolled]) .logo-auto .logo-on-light {
+    opacity: 0;
+  }
+
   /* A soft shade behind the clear bar keeps the menu readable over a bright clip.
      It fades out below the bar, so there is no edge between the bar and the banner. */
   .site-header-bar::before {

@@ -8,6 +8,7 @@ import { Container } from "@/components/shared/container";
 import { NewsletterForm } from "@/components/layout/newsletter-form";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/lib/icons";
+import { WORDMARK } from "@/components/layout/logo";
 
 const socials = [
   { key: "linkedin", href: siteConfig.social.linkedin, label: "LinkedIn" },
@@ -135,26 +136,17 @@ export function Footer() {
         </ul>
       </Container>
 
-      {/* The brand wordmark, large and in its own colours. The small "DIGITAL SOLUTIONS"
-          line is navy in the artwork, so a white copy of just that strip sits on top. */}
+      {/* The brand wordmark, large: the version with the white "DIGITAL SOLUTIONS" line.
+          The artwork is 3840px wide, so it stays sharp here on any screen. */}
       <Container className="pb-10 pt-2">
-        <Link href="/" aria-label={`${siteConfig.name} — home`} className="relative mx-auto block w-full max-w-3xl">
+        <Link href="/" aria-label={`${siteConfig.name} — home`} className="mx-auto block w-full max-w-3xl">
           <Image
-            src="/alpha-logo-wordmark.png"
+            src={WORDMARK.light}
             alt={siteConfig.legalName}
-            width={600}
-            height={219}
+            width={WORDMARK.width}
+            height={WORDMARK.height}
             sizes="(min-width: 768px) 48rem, 100vw"
             className="h-auto w-full"
-          />
-          <Image
-            src="/alpha-logo-wordmark.png"
-            alt=""
-            aria-hidden
-            width={600}
-            height={219}
-            sizes="(min-width: 768px) 48rem, 100vw"
-            className="absolute inset-0 h-auto w-full brightness-0 invert [clip-path:inset(89.5%_1%_0_38.5%)]"
           />
         </Link>
       </Container>

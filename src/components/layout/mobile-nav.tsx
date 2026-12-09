@@ -6,7 +6,7 @@ import Image from "next/image";
 import { X, Phone, Mail } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { mainNav } from "@/lib/content";
+import { mainNav, navLabels } from "@/lib/content";
 import { siteConfig } from "@/lib/site";
 import { Icon } from "@/lib/icons";
 import { Button } from "@/components/ui/button";
@@ -131,6 +131,17 @@ export function MobileNav({
                 </Link>
               )
             )}
+            {/* Contact has no item in the desktop bar (it sits in the Our Story menu); here it does. */}
+            <Link
+              href="/contact"
+              onClick={onClose}
+              className={cn(
+                "flex items-center border-b border-border px-2 py-5 text-base font-semibold transition-colors",
+                pathname === "/contact" ? "text-aster-700" : "text-navy hover:text-aster-700"
+              )}
+            >
+              {navLabels.contact}
+            </Link>
           </Accordion>
         </nav>
 

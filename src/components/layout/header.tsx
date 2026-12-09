@@ -40,7 +40,7 @@ export function Header() {
         )}
       >
         <Container className="flex h-16 items-center justify-between gap-4">
-          <Logo priority />
+          <Logo tone="auto" priority />
 
           <nav aria-label="Primary" className="hidden items-center gap-1 xl:flex">
             {mainNav.map((item) =>
