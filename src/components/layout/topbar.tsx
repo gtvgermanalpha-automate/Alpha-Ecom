@@ -71,11 +71,6 @@ export function TopBar() {
           <X className="size-4" aria-hidden />
         </button>
       </Container>
-      {/* A hairline of the accent colour closes the bar */}
-      <span
-        aria-hidden
-        className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-habanero/70 to-transparent"
-      />
     </div>
   );
 }
