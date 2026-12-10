@@ -253,7 +253,7 @@ export function Hero() {
         />
       </div>
 
-      <Container className="flex min-h-[min(49rem,calc(100svh-4rem))] flex-col justify-between gap-12 pb-10 pt-[clamp(3.5rem,2rem+8vw,10rem)]">
+      <Container size="wide" className="flex min-h-[min(49rem,calc(100svh-4rem))] flex-col justify-between gap-12 pb-10 pt-[clamp(3.5rem,2rem+8vw,10rem)]">
         <div className="hero-copy max-w-[36rem]">
           <h1 className="hero-title text-white">
             <span className="block">{hero.titleLead}</span>

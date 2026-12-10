@@ -563,3 +563,11 @@
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
   }
 }
+
+/* The cards of a menu area fade up as the area is pointed at. */
+@keyframes menu-cards {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}

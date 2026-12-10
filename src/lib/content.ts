@@ -206,11 +206,36 @@ export const CAPABILITY_IMAGES = [
   "/images/service-automation-workflows.jpg",
 ];
 
+/** Photo on a service's card in the menu. */
+const SERVICE_CARD_IMAGES: Record<string, string> = {
+  amazon: "/videos/posters/service-amazon.jpg",
+  ebay: "/videos/posters/service-ebay.jpg",
+  etsy: "/videos/posters/service-etsy.jpg",
+  onbuy: "/videos/posters/service-onbuy.jpg",
+  "tiktok-shop": "/videos/posters/service-tiktok-shop.jpg",
+  shopify: "/videos/posters/service-shopify.jpg",
+  "seo-services-for-ecommerce": "/images/hero-marketing.jpg",
+  "seo-services-for-shopify": "/images/insight-amazon.jpg",
+  "aeo-and-geo-services": "/images/about-team.jpg",
+  "automation-workflows": "/images/service-automation-workflows.jpg",
+  "web-development": "/images/service-web-development.jpg",
+  "ai-agents": "/images/service-ai-agents.jpg",
+  "mobile-app-development": "/images/service-mobile-app-development.jpg",
+  "custom-software": "/images/service-custom-software.jpg",
+};
+/** Services without a photo of their own (new ones added in the CMS) use their area's. */
+const AREA_CARD_IMAGES: Record<CategoryKey, string> = {
+  ecommerce: "/images/case-warehouse.jpg",
+  marketing: "/images/hero-marketing.jpg",
+  software: "/images/hero-software.jpg",
+};
+
 const menuItem = (m: Marketplace): NavChild => ({
   label: m.name,
   href: `/services/${m.slug}`,
   description: m.blurb,
   logo: m.logo,
+  image: SERVICE_CARD_IMAGES[m.slug] ?? AREA_CARD_IMAGES[categoryOf(m)],
 });
 
 /** Menu titles, edited under "Section headings" in the CMS. Page breadcrumbs use them too. */
@@ -407,7 +432,8 @@ export const mainNav: NavItem[] = [
   {
     label: navLabels.services,
     href: "/services",
-    // One card per service area; each service picks its area in the CMS.
+    // The areas are listed on the left; pointing at one shows its services as cards.
+    // Each service picks its area in the CMS.
     columns: categories
       .filter((c) => c.services.length > 0)
       .map((c) => ({

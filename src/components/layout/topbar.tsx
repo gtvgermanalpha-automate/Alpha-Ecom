@@ -45,7 +45,7 @@ export function TopBar() {
 
   return (
     <div id="site-topbar" className="on-dark relative bg-navy-900 text-white">
-      <Container className="relative flex min-h-10 items-center justify-center py-2 text-center text-xs leading-snug sm:text-[0.8125rem]">
+      <Container size="wide" className="relative flex min-h-10 items-center justify-center py-2 text-center text-xs leading-snug sm:text-[0.8125rem]">
         {/* Plain running text, so on a phone it wraps to two short lines instead of stacking */}
         <p className="text-balance px-9">
           <span
@@ -66,7 +66,7 @@ export function TopBar() {
           type="button"
           onClick={close}
           aria-label="Close announcement"
-          className="absolute right-2 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-md text-white/70 transition-colors hover:bg-white/10 hover:text-white sm:right-4"
+          className="absolute right-2 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-md text-white/70 transition-colors hover:bg-white/10 hover:text-white sm:right-6 lg:right-10"
         >
           <X className="size-4" aria-hidden />
         </button>

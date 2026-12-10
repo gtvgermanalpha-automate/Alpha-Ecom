@@ -73,7 +73,7 @@ export function PageHero({
         />
       ) : null}
 
-      <Container className="flex min-h-[clamp(26rem,20rem+26vw,40rem)] flex-col pb-12 pt-8">
+      <Container size="wide" className="flex min-h-[clamp(26rem,20rem+26vw,40rem)] flex-col pb-12 pt-8">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-white/75">
             <li>
