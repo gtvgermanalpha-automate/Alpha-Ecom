@@ -14,8 +14,12 @@ export const WORDMARK = {
   height: 1403,
 } as const;
 
-/** The symbol: the wordmark's "a" in white on an orange tile (a vector, sharp at any size). */
-export const SYMBOL = "/alpha-symbol.svg";
+/** The "alpha" lettering on its own, cut from the same artwork: the logo without its "DIGITAL SOLUTIONS" line. */
+export const LETTERING = {
+  src: "/alpha-logo-mark.png",
+  width: 3835,
+  height: 1366,
+} as const;
 
 /** Full brand wordmark, linking home. `tone` picks the artwork for the background behind it. */
 export function Logo({
@@ -49,7 +53,7 @@ export function Logo({
   );
 }
 
-/** The symbol alone, linking home: the mark in the site's top bar. */
+/** The "alpha" lettering alone, linking home: the logo in the site's header bar. */
 export function LogoMark({
   priority = false,
   className,
@@ -62,18 +66,18 @@ export function LogoMark({
       href="/"
       aria-label={`${siteConfig.name} — home`}
       className={cn(
-        "group/mark inline-flex shrink-0 rounded-[0.7rem] shadow-[0_8px_18px_-10px_rgba(255,123,0,0.85)] outline-offset-4 transition-transform duration-200 ease-out hover:scale-[1.04] active:scale-[0.97]",
+        "inline-flex shrink-0 items-center outline-offset-4 transition-opacity duration-200 hover:opacity-85",
         className,
       )}
     >
       <Image
-        src={SYMBOL}
+        src={LETTERING.src}
         alt={siteConfig.legalName}
-        width={40}
-        height={40}
+        width={LETTERING.width}
+        height={LETTERING.height}
         priority={priority}
-        unoptimized
-        className="size-10"
+        sizes="160px"
+        className="h-9 w-auto sm:h-10"
       />
     </Link>
   );

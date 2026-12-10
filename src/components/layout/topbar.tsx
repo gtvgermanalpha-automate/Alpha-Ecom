@@ -1,13 +1,11 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { X } from "lucide-react";
 
 import { siteConfig } from "@/lib/site";
 import { Container } from "@/components/shared/container";
-import { SYMBOL } from "@/components/layout/logo";
 
 const KEY = "alpha-topbar-closed";
 const EVENT = "alpha-topbar";
@@ -50,13 +48,9 @@ export function TopBar() {
       <Container className="relative flex min-h-10 items-center justify-center py-2 text-center text-xs leading-snug sm:text-[0.8125rem]">
         {/* Plain running text, so on a phone it wraps to two short lines instead of stacking */}
         <p className="text-balance px-9">
-          <Image
-            src={SYMBOL}
-            alt=""
-            width={18}
-            height={18}
-            unoptimized
-            className="mr-2.5 hidden size-[1.125rem] align-[-0.25em] sm:inline-block"
+          <span
+            aria-hidden
+            className="mr-2.5 hidden size-1.5 rounded-full bg-habanero align-[0.15em] sm:inline-block"
           />
           <span className="text-white/85">{text}</span>{" "}
           {linkLabel.trim() && linkHref.trim() ? (
