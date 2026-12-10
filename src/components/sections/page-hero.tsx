@@ -2,7 +2,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 
-import { Container } from "@/components/shared/container";
 import { BackdropClip } from "@/components/shared/backdrop-clip";
 import { Icon } from "@/lib/icons";
 import { StepsArt } from "@/components/visuals/steps-art";
@@ -73,7 +72,7 @@ export function PageHero({
         />
       ) : null}
 
-      <Container size="wide" className="flex min-h-[clamp(26rem,20rem+26vw,40rem)] flex-col pb-12 pt-8">
+      <div className="hero-frame flex min-h-[clamp(26rem,20rem+26vw,40rem)] flex-col pb-12 pt-8">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-white/75">
             <li>
@@ -118,7 +117,7 @@ export function PageHero({
             </Link>
           </div>
         </div>
-      </Container>
+      </div>
     </section>
   );
 }

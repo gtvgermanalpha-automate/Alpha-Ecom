@@ -270,10 +270,11 @@
     font-weight: 600;
   }
   /* Home headline: sized so the longest rotating name still fits on one line */
+  /* The reference's banner headline: 32px on a phone, 46.7px on a 1366 laptop, 48px from 1440 up. */
   .hero-title {
-    font-size: calc(clamp(2.125rem, 1.55rem + 1.9vw, 3rem) * var(--heading-scale, 1));
+    font-size: calc(clamp(2rem, 1.64rem + 1.5vw, 3rem) * var(--heading-scale, 1));
     line-height: 1.09;
-    letter-spacing: -0.042em;
+    letter-spacing: -2px;
     font-weight: 600;
   }
   .display-2 {
@@ -515,6 +516,13 @@
 /* Hero copy sits straight on the footage, so give it a soft shadow instead of a tint */
 .hero-copy {
   text-shadow: 0 1px 22px rgba(11, 11, 46, 0.45);
+}
+
+/* Banner content sits where the reference's does: further in from the window's edges
+   than the header (148px on a 1366 laptop), and never wider than 70rem. */
+.hero-frame {
+  width: min(70rem, 100% - 2 * clamp(1.25rem, 13.5vw - 2.25rem, 12.5rem));
+  margin-inline: auto;
 }
 
 /* The header is a frosted bar that stays in the page flow. A page's first banner

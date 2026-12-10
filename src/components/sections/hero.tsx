@@ -8,7 +8,6 @@ import { ArrowRight, ChevronRight, Code2, Megaphone, Pause, Play, ShoppingCart, 
 
 import { cn } from "@/lib/utils";
 import { categories, hero, type CategoryKey } from "@/lib/content";
-import { Container } from "@/components/shared/container";
 
 // Background clip (720p, muted), its still frame and the tile icon for each service area.
 const MEDIA: Record<CategoryKey, { video: string; poster: string; icon: LucideIcon }> = {
@@ -253,8 +252,11 @@ export function Hero() {
         />
       </div>
 
-      <Container size="wide" className="flex min-h-[min(49rem,calc(100svh-4rem))] flex-col justify-between gap-12 pb-10 pt-[clamp(3.5rem,2rem+8vw,10rem)]">
-        <div className="hero-copy max-w-[36rem]">
+      {/* Laid out like the reference: the banner ends at the bottom of the window (2.5rem is
+          the announcement bar above), the copy is centred between the header and the tiles,
+          and on a desktop the tiles stand 6rem above the banner's foot. */}
+      <div className="hero-frame flex min-h-[min(68rem,calc(100svh-var(--header-h)-2.5rem))] flex-col pb-10 lg:pb-24">
+        <div className="hero-copy flex max-w-[36rem] flex-1 flex-col justify-center pb-10 pt-[2.875rem]">
           <h1 className="hero-title text-white">
             <span className="block">{hero.titleLead}</span>
             <span className="block overflow-hidden">
@@ -281,7 +283,7 @@ export function Hero() {
           <AnimatePresence mode="wait" initial={false}>
             <motion.p
               key={active.key}
-              className="mt-5 max-w-[30rem] text-lg font-medium leading-[1.35] tracking-[-0.02em] text-white"
+              className="mt-[1.125rem] max-w-[28.5rem] text-lg font-medium leading-[1.3333] tracking-[-0.5px] text-white"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0, transition: { duration: 0.12 } }}
@@ -314,8 +316,8 @@ export function Hero() {
         </div>
 
         {/* Slide tiles */}
-        <div className="flex items-end gap-3">
-          <div role="tablist" aria-label="Choose a service area" className="grid flex-1 grid-cols-3 gap-2 xl:flex xl:max-w-[46rem]">
+        <div className="flex items-center justify-between gap-3">
+          <div role="tablist" aria-label="Choose a service area" className="grid flex-1 grid-cols-3 gap-2 xl:flex xl:max-w-[46rem] xl:gap-4">
             {slides.map((slide, i) => {
               const selected = i === index;
               const TileIcon = MEDIA[slide.key].icon;
@@ -381,7 +383,7 @@ export function Hero() {
             {playing ? <Pause className="size-4" aria-hidden /> : <Play className="size-4 translate-x-px" aria-hidden />}
           </button>
         </div>
-      </Container>
+      </div>
     </section>
   );
 }
