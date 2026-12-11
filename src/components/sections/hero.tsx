@@ -352,7 +352,15 @@ export function Hero() {
                       aria-hidden
                     />
                   </span>
-                  <span className="mt-2 text-sm leading-tight sm:text-base">{slide.name}</span>
+                  {/* Each word stays whole, so "E-Commerce" never splits at its hyphen on a narrow tile. */}
+                  <span className="mt-2 text-[0.8125rem] leading-tight sm:text-base">
+                    {slide.name.split(" ").map((word, w) => (
+                      <React.Fragment key={word}>
+                        {w ? " " : null}
+                        <span className="whitespace-nowrap">{word}</span>
+                      </React.Fragment>
+                    ))}
+                  </span>
                 </button>
               );
             })}
