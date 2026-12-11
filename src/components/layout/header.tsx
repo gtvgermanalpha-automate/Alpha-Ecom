@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 import { mainNav, type NavChild, type NavItem, type NavMenu } from "@/lib/content";
 import { Icon } from "@/lib/icons";
 import { Container } from "@/components/shared/container";
-import { LogoMark } from "@/components/layout/logo";
+import { Logo } from "@/components/layout/logo";
 import { MobileNav } from "@/components/layout/mobile-nav";
 
 export function Header() {
@@ -42,7 +42,7 @@ export function Header() {
         )}
       >
         <Container size="wide" className="flex h-16 items-center justify-between gap-4">
-          <LogoMark priority />
+          <Logo ground="auto" priority />
 
           {/* -mr-4: the last item's own padding, so its text ends on the same line as the page's right edge */}
           <nav aria-label="Primary" className="-mr-4 hidden items-center gap-1 xl:flex">
@@ -157,7 +157,7 @@ function NavDropdown({ item, pathname }: { item: NavItem; pathname: string }) {
   );
 }
 
-/** Orange button that closes a menu's left column. */
+/** Accent button that closes a menu's left column. */
 function MenuCta({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <Link
@@ -236,7 +236,7 @@ function AreasMenu({ item, showImages }: { item: NavItem; showImages: boolean })
                   className={cn(
                     "grid size-10 shrink-0 place-items-center rounded-xl transition-colors duration-150",
                     on
-                      ? "bg-habanero text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_6px_14px_-6px_rgba(249,133,19,0.75)]"
+                      ? "bg-habanero text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_6px_14px_-6px_rgba(14,158,145,0.75)]"
                       : "bg-habanero-50 text-habanero-600 ring-1 ring-habanero-100"
                   )}
                 >
@@ -397,7 +397,7 @@ function MediaCard({
           <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden />
         </span>
       </span>
-      <span className="block [text-shadow:0_1px_3px_rgba(60,25,0,0.55)]">
+      <span className="block [text-shadow:0_1px_3px_rgba(0,40,36,0.55)]">
         <span className="line-clamp-2 text-lg font-semibold leading-snug text-white">{child.label}</span>
         {child.description && !compact ? (
           <span className="mt-1 line-clamp-2 text-sm leading-snug text-white/90">{child.description}</span>

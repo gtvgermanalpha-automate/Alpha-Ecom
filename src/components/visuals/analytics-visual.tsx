@@ -1,6 +1,6 @@
 const NAVY = "#111144";
-const ORANGE = "#f98513";
-const ORANGE_TINT = "#fff4e8";
+const ACCENT = "#0e9e91";
+const ACCENT_TINT = "#ebfaf7";
 const ASTER = "#9bacd8";
 const ASTER_MID = "#5b6fa6";
 const LINE = "#e7ecf6";
@@ -24,7 +24,7 @@ const polyline = (ys: number[], x0: number, y0: number, step: number) =>
   ys.map((y, i) => `${x0 + i * step},${y0 + y}`).join(" ");
 
 const METRICS = [
-  { label: "Sales", value: 76, spark: [16, 12, 14, 8, 10, 4, 6, 0], color: ORANGE },
+  { label: "Sales", value: 76, spark: [16, 12, 14, 8, 10, 4, 6, 0], color: ACCENT },
   { label: "Orders", value: 60, spark: [14, 15, 10, 12, 7, 8, 3, 2], color: ASTER_MID },
   { label: "Conversion", value: 68, spark: [15, 11, 13, 9, 10, 6, 4, 1], color: ASTER_MID },
 ];
@@ -43,17 +43,17 @@ const BARS = [18, 26, 22, 32, 28, 38, 44, 50];
 const RING = 2 * Math.PI * 22;
 const SEGMENTS = [
   { share: 0.5, color: NAVY, legend: 72 },
-  { share: 0.3, color: ORANGE, legend: 56 },
+  { share: 0.3, color: ACCENT, legend: 56 },
   { share: 0.2, color: ASTER, legend: 64 },
 ];
 
 const REPORTS = [
-  { bar: 84, color: ORANGE, spark: [14, 10, 12, 6, 8, 2] },
+  { bar: 84, color: ACCENT, spark: [14, 10, 12, 6, 8, 2] },
   { bar: 68, color: NAVY, spark: [12, 13, 8, 9, 5, 4] },
   { bar: 76, color: ASTER, spark: [8, 12, 6, 10, 4, 6] },
   { bar: 60, color: NAVY, spark: [15, 11, 12, 7, 6, 2] },
   { bar: 88, color: ASTER, spark: [10, 8, 11, 6, 7, 3] },
-  { bar: 72, color: ORANGE, spark: [13, 12, 9, 10, 5, 3] },
+  { bar: 72, color: ACCENT, spark: [13, 12, 9, 10, 5, 3] },
 ];
 
 export function AnalyticsVisual({ className }: { className?: string }) {
@@ -81,8 +81,8 @@ export function AnalyticsVisual({ className }: { className?: string }) {
           <feDropShadow dx="0" dy="6" stdDeviation="9" floodColor={ASTER} floodOpacity="0.3" />
         </filter>
         <linearGradient id="ana-area-fill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor={ORANGE} stopOpacity="0.28" />
-          <stop offset="1" stopColor={ORANGE} stopOpacity="0" />
+          <stop offset="0" stopColor={ACCENT} stopOpacity="0.28" />
+          <stop offset="1" stopColor={ACCENT} stopOpacity="0" />
         </linearGradient>
       </defs>
 
@@ -110,11 +110,11 @@ export function AnalyticsVisual({ className }: { className?: string }) {
             </text>
             <rect x={x + 14} y="114" width={m.value} height="12" rx="6" fill={NAVY} />
             <rect x={x + 14} y="133" width="40" height="4" rx="2" fill={BORDER} />
-            <rect x={x + 168} y="94" width="28" height="16" rx="8" fill={ORANGE_TINT} />
+            <rect x={x + 168} y="94" width="28" height="16" rx="8" fill={ACCENT_TINT} />
             <path
               d={`M${x + 178.5} ${105.5}l7-7m-5 0h5v5`}
               fill="none"
-              stroke={ORANGE}
+              stroke={ACCENT}
               strokeWidth="1.5"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -137,7 +137,7 @@ export function AnalyticsVisual({ className }: { className?: string }) {
         Conversion trend
       </text>
       {[
-        { x: 372, color: ORANGE },
+        { x: 372, color: ACCENT },
         { x: 422, color: ASTER },
       ].map((l) => (
         <g key={l.x}>
@@ -165,13 +165,13 @@ export function AnalyticsVisual({ className }: { className?: string }) {
       })}
       <path d={`${trendPath} L${PLOT_END} ${PLOT.base} L${PLOT.x} ${PLOT.base} Z`} fill="url(#ana-area-fill)" />
       <path d={curve(BASELINE, PLOT.x, PLOT.step)} fill="none" stroke={ASTER} strokeWidth="1.5" strokeDasharray="4 4" strokeLinecap="round" />
-      <path d={trendPath} fill="none" stroke={ORANGE} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-      <path d={`M${PEAK_X} ${TREND[PEAK] + 7}V${PLOT.base}`} stroke={ORANGE} strokeDasharray="2 3" />
-      <circle cx={PEAK_X} cy={TREND[PEAK]} r="5" fill="#ffffff" stroke={ORANGE} strokeWidth="2.5" />
+      <path d={trendPath} fill="none" stroke={ACCENT} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={`M${PEAK_X} ${TREND[PEAK] + 7}V${PLOT.base}`} stroke={ACCENT} strokeDasharray="2 3" />
+      <circle cx={PEAK_X} cy={TREND[PEAK]} r="5" fill="#ffffff" stroke={ACCENT} strokeWidth="2.5" />
       {/* Tooltip */}
       <path d={`M${PEAK_X - 5} 219h10l-5 5z`} fill={NAVY} />
       <rect x={PEAK_X - 32} y="196" width="64" height="24" rx="6" fill={NAVY} />
-      <circle cx={PEAK_X - 21} cy="208" r="3" fill={ORANGE} />
+      <circle cx={PEAK_X - 21} cy="208" r="3" fill={ACCENT} />
       <rect x={PEAK_X - 13} y="205.5" width="34" height="5" rx="2.5" fill="#ffffff" />
 
       {/* Bar chart widget */}
@@ -188,7 +188,7 @@ export function AnalyticsVisual({ className }: { className?: string }) {
           width="14"
           height={h}
           rx="3"
-          fill={i >= BARS.length - 2 ? ORANGE : i % 2 ? ASTER : BORDER}
+          fill={i >= BARS.length - 2 ? ACCENT : i % 2 ? ASTER : BORDER}
         />
       ))}
 

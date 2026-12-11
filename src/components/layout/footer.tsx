@@ -8,7 +8,7 @@ import { Container } from "@/components/shared/container";
 import { NewsletterForm } from "@/components/layout/newsletter-form";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/lib/icons";
-import { WORDMARK } from "@/components/layout/logo";
+import { LOGO } from "@/components/layout/logo";
 
 const socials = [
   { key: "linkedin", href: siteConfig.social.linkedin, label: "LinkedIn" },
@@ -136,16 +136,15 @@ export function Footer() {
         </ul>
       </Container>
 
-      {/* The brand wordmark, large: the version with the white "DIGITAL SOLUTIONS" line.
-          The artwork is 3840px wide, so it stays sharp here on any screen. */}
-      <Container className="pb-10 pt-2">
-        <Link href="/" aria-label={`${siteConfig.name} — home`} className="mx-auto block w-full max-w-3xl">
+      {/* The logo, large: the white-and-teal artwork for this dark ground */}
+      <Container className="pb-12 pt-4">
+        <Link href="/" aria-label={`${siteConfig.name} — home`} className="mx-auto block w-full max-w-[17rem]">
           <Image
-            src={WORDMARK.light}
+            src={LOGO.onDark}
             alt={siteConfig.legalName}
-            width={WORDMARK.width}
-            height={WORDMARK.height}
-            sizes="(min-width: 768px) 48rem, 100vw"
+            width={LOGO.width}
+            height={LOGO.height}
+            sizes="17rem"
             className="h-auto w-full"
           />
         </Link>

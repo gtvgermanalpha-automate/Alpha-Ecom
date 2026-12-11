@@ -9,7 +9,7 @@
   Navy Blue   #111144  → headings, dark sections, body text
   Aster Blue  #9BACD8  → hovers, focus, soft accents
   Luster White#DAD1C8  → section backgrounds
-  Habanero    #F98513  → buttons / primary accents
+  Accent      #0E9E91  → buttons / primary accents
   (white is the neutral base/card colour)
 */
 
@@ -31,11 +31,13 @@
   --navy-600: #2a2a78;
 
   /* Habanero scale */
-  --habanero: #f98513;
-  --habanero-600: #e5740a;
-  --habanero-700: #c66109;
-  --habanero-100: #ffe6cc;
-  --habanero-50: #fff4e8;
+  /* The accent. The token keeps its first name (it was an orange); the colour is teal. */
+  --habanero: #0e9e91;
+  --habanero-300: #2dd4bf;
+  --habanero-600: #0b857a;
+  --habanero-700: #096860;
+  --habanero-100: #ccf2ec;
+  --habanero-50: #ebfaf7;
 
   /* Aster scale (light tints for surfaces, deep shades for legible accents) */
   --aster: #9bacd8;
@@ -61,7 +63,7 @@
   --popover: #ffffff;
   --popover-foreground: #15153f;
 
-  --primary: #f98513;
+  --primary: #0e9e91;
   --primary-foreground: #ffffff;
 
   --secondary: #9bacd8;
@@ -114,6 +116,7 @@
   --color-navy-700: var(--navy-700);
   --color-navy-600: var(--navy-600);
   --color-habanero: var(--habanero);
+  --color-habanero-300: var(--habanero-300);
   --color-habanero-600: var(--habanero-600);
   --color-habanero-700: var(--habanero-700);
   --color-habanero-100: var(--habanero-100);
@@ -170,9 +173,9 @@
   50% { background-position: 100% 50%; }
 }
 @keyframes pulse-ring {
-  0% { box-shadow: 0 0 0 0 rgba(249, 133, 19, 0.45); }
-  70% { box-shadow: 0 0 0 18px rgba(249, 133, 19, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(249, 133, 19, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(14, 158, 145, 0.45); }
+  70% { box-shadow: 0 0 0 18px rgba(14, 158, 145, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(14, 158, 145, 0); }
 }
 @keyframes caret-blink {
   0%, 50% { opacity: 1; }
@@ -229,7 +232,7 @@
 /* ─── Component helpers ─────────────────────────────────── */
 @layer components {
   .text-gradient {
-    background: linear-gradient(96deg, var(--habanero) 0%, #ffb15c 50%, var(--habanero) 100%);
+    background: linear-gradient(96deg, var(--habanero) 0%, #5eead4 50%, var(--habanero) 100%);
     background-size: 200% auto;
     -webkit-background-clip: text;
     background-clip: text;
@@ -303,9 +306,10 @@
   .tone-accent {
     color: var(--habanero-600);
   }
+  /* On a dark ground the accent is its brighter step, so it carries over a photo */
   .on-dark .tone-accent,
   .tone-accent-dark {
-    color: var(--habanero);
+    color: var(--habanero-300);
   }
 
   /* Hairline surfaces: flat cards separated by borders, not heavy shadows */
@@ -366,7 +370,7 @@
     box-shadow: 0 1px 3px rgba(17, 17, 68, 0.05), 0 18px 44px -24px rgba(17, 17, 68, 0.24);
   }
   .shadow-glow {
-    box-shadow: 0 10px 26px -14px rgba(249, 133, 19, 0.55);
+    box-shadow: 0 10px 26px -14px rgba(14, 158, 145, 0.55);
   }
 
   /* Animated underline for nav links */
@@ -390,7 +394,7 @@
     transform-origin: left;
   }
 
-  /* Header links: an orange bar grows from the left under the active/hovered link */
+  /* Header links: an accent bar grows from the left under the active/hovered link */
   /* Header text: navy on a light page; white while the bar sits clear over a banner. */
   .site-header {
     --header-fg: var(--navy);
@@ -578,4 +582,20 @@
     opacity: 0;
     transform: translateY(6px);
   }
+}
+
+/* Header logo: the white-and-teal artwork while the bar is clear over a banner,
+   the navy-and-teal artwork once the bar frosts or on a page without a banner. */
+.logo-auto .logo-on-dark,
+.logo-auto .logo-on-light {
+  transition: opacity 0.3s ease;
+}
+.logo-auto .logo-on-dark {
+  opacity: 0;
+}
+body:has(main .under-header) .site-header:not([data-scrolled]) .logo-auto .logo-on-dark {
+  opacity: 1;
+}
+body:has(main .under-header) .site-header:not([data-scrolled]) .logo-auto .logo-on-light {
+  opacity: 0;
 }

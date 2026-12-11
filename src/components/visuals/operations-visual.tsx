@@ -1,7 +1,7 @@
 const NAVY = "#111144";
-const ORANGE = "#f98513";
-const ORANGE_DARK = "#c66109";
-const ORANGE_TINT = "#fff4e8";
+const ACCENT = "#0e9e91";
+const ACCENT_DARK = "#096860";
+const ACCENT_TINT = "#ebfaf7";
 const ASTER = "#9bacd8";
 const ASTER_DARK = "#3f5489";
 const LINE = "#e7ecf6";
@@ -10,13 +10,13 @@ const SURFACE = "#f2f5fb";
 const MUTED = "#5a5a78";
 
 const CHIP = {
-  Packed: { bg: ORANGE_TINT, fg: ORANGE_DARK },
+  Packed: { bg: ACCENT_TINT, fg: ACCENT_DARK },
   Shipped: { bg: LINE, fg: ASTER_DARK },
   Delivered: { bg: NAVY, fg: "#ffffff" },
 } as const;
 
 const ORDERS: { status: keyof typeof CHIP; id: number; name: number; thumb: string }[] = [
-  { status: "Packed", id: 44, name: 92, thumb: "#ffe6cc" },
+  { status: "Packed", id: 44, name: 92, thumb: "#ccf2ec" },
   { status: "Shipped", id: 52, name: 76, thumb: BORDER },
   { status: "Delivered", id: 40, name: 100, thumb: LINE },
   { status: "Shipped", id: 48, name: 68, thumb: "#b4c1e2" },
@@ -24,7 +24,7 @@ const ORDERS: { status: keyof typeof CHIP; id: number; name: number; thumb: stri
 ];
 
 const LISTINGS = [
-  { live: true, title: 76, tint: "#ffe6cc", mark: ORANGE },
+  { live: true, title: 76, tint: "#ccf2ec", mark: ACCENT },
   { live: true, title: 60, tint: LINE, mark: ASTER },
   { live: false, title: 68, tint: SURFACE, mark: BORDER },
 ];
@@ -76,7 +76,7 @@ export function OperationsVisual({ className }: { className?: string }) {
       {/* Top bar */}
       <path d="M24.5 60V32A11.5 11.5 0 0 1 36 20.5h616A11.5 11.5 0 0 1 663.5 32v28z" fill={SURFACE} />
       <path d="M24 60h640" stroke={BORDER} />
-      <circle cx="44" cy="40" r="4" fill={ORANGE} />
+      <circle cx="44" cy="40" r="4" fill={ACCENT} />
       <circle cx="58" cy="40" r="4" fill={ASTER} />
       <circle cx="72" cy="40" r="4" fill={BORDER} />
       <rect x="232" y="30" width="224" height="20" rx="10" fill="#ffffff" stroke={BORDER} />
@@ -92,11 +92,11 @@ export function OperationsVisual({ className }: { className?: string }) {
         const active = i === NAV_ACTIVE;
         return (
           <g key={d} transform={`translate(36 ${76 + i * 40})`}>
-            {active && <rect width="32" height="32" rx="8" fill={ORANGE_TINT} />}
+            {active && <rect width="32" height="32" rx="8" fill={ACCENT_TINT} />}
             <path
               d={d}
               fill="none"
-              stroke={active ? ORANGE : ASTER}
+              stroke={active ? ACCENT : ASTER}
               strokeWidth="1.5"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -112,7 +112,7 @@ export function OperationsVisual({ className }: { className?: string }) {
       </text>
       <rect x="508" y="72" width="64" height="20" rx="6" fill="#ffffff" stroke={BORDER} />
       <rect x="524" y="79.5" width="32" height="5" rx="2.5" fill={ASTER} />
-      <rect x="584" y="72" width="64" height="20" rx="6" fill={ORANGE} />
+      <rect x="584" y="72" width="64" height="20" rx="6" fill={ACCENT} />
       <rect x="600" y="79.5" width="32" height="5" rx="2.5" fill="#ffffff" />
 
       {/* Orders table */}
@@ -170,14 +170,14 @@ export function OperationsVisual({ className }: { className?: string }) {
             <rect x={x + 52} y={y + 11} width={p.title} height="6" rx="3" fill={NAVY} />
             <rect x={x + 52} y={y + 22} width={p.title - 28} height="4" rx="2" fill={BORDER} />
             <rect x={x + 52} y={y + 32} width="32" height="10" rx="5" fill={LINE} />
-            <rect x={x + 136} y={y + 8} width="32" height="16" rx="8" fill={p.live ? ORANGE_TINT : LINE} />
+            <rect x={x + 136} y={y + 8} width="32" height="16" rx="8" fill={p.live ? ACCENT_TINT : LINE} />
             <text
               x={x + 152}
               y={y + 19.5}
               fontSize="9"
               fontWeight="600"
               textAnchor="middle"
-              fill={p.live ? ORANGE_DARK : ASTER_DARK}
+              fill={p.live ? ACCENT_DARK : ASTER_DARK}
             >
               {p.live ? "Live" : "Draft"}
             </text>
@@ -205,12 +205,12 @@ export function OperationsVisual({ className }: { className?: string }) {
       })}
       {STEPS.map((s) => (
         <g key={s.label}>
-          {s.state === "active" && <circle cx={s.x} cy={FLOW.cy} r="17" fill={ORANGE} opacity="0.16" />}
+          {s.state === "active" && <circle cx={s.x} cy={FLOW.cy} r="17" fill={ACCENT} opacity="0.16" />}
           <circle
             cx={s.x}
             cy={FLOW.cy}
             r="12"
-            fill={s.state === "done" ? NAVY : s.state === "active" ? ORANGE : "#ffffff"}
+            fill={s.state === "done" ? NAVY : s.state === "active" ? ACCENT : "#ffffff"}
             stroke={s.state === "todo" ? BORDER : "none"}
             strokeWidth="1.5"
           />
@@ -232,7 +232,7 @@ export function OperationsVisual({ className }: { className?: string }) {
             fontSize="10"
             fontWeight={s.state === "active" ? 600 : 500}
             textAnchor="middle"
-            fill={s.state === "active" ? ORANGE_DARK : s.state === "todo" ? MUTED : NAVY}
+            fill={s.state === "active" ? ACCENT_DARK : s.state === "todo" ? MUTED : NAVY}
           >
             {s.label}
           </text>
@@ -242,11 +242,11 @@ export function OperationsVisual({ className }: { className?: string }) {
       {/* Floating parcel card */}
       <g className="animate-float-slow" style={{ transformBox: "fill-box", transformOrigin: "center" }}>
         <rect x="540" y="428" width="164" height="80" rx="12" fill="#ffffff" stroke={BORDER} filter="url(#ops-card-shadow)" />
-        <rect x="552" y="440" width="32" height="32" rx="8" fill={ORANGE_TINT} />
+        <rect x="552" y="440" width="32" height="32" rx="8" fill={ACCENT_TINT} />
         <path
           d="M559 452l9-4.5 9 4.5v9l-9 4.5-9-4.5zM559 452l9 4.5 9-4.5M568 456.5v9"
           fill="none"
-          stroke={ORANGE}
+          stroke={ACCENT}
           strokeWidth="1.5"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -256,8 +256,8 @@ export function OperationsVisual({ className }: { className?: string }) {
         </text>
         <rect x="594" y="461" width="56" height="5" rx="2.5" fill={BORDER} />
         <rect x="552" y="486" width="140" height="6" rx="3" fill={LINE} />
-        <rect x="552" y="486" width="92" height="6" rx="3" fill={ORANGE} />
-        <circle cx="644" cy="489" r="5" fill="#ffffff" stroke={ORANGE} strokeWidth="2" />
+        <rect x="552" y="486" width="92" height="6" rx="3" fill={ACCENT} />
+        <circle cx="644" cy="489" r="5" fill="#ffffff" stroke={ACCENT} strokeWidth="2" />
       </g>
     </svg>
   );

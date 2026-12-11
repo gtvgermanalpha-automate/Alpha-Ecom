@@ -860,7 +860,7 @@ const defs: Omit<Collection, "validate">[] = [
             "Add one entry per section. They appear on the page in the same order.",
             "Pick a layout for each: Cards (grid), List (heading on the left, points on the right), Steps (numbered), Table (comparison table) or Text (paragraphs only).",
             "Each point gets an icon. Leave it on Default to pick one from the point title, or choose one.",
-            "Fill in Button text to show an orange button in that section.",
+            "Fill in Button text to show a teal button in that section.",
           ],
         },
         label: "Service page: content sections (shown in this order)",

@@ -29,7 +29,7 @@ export function GET() {
             width: 360,
             height: 360,
             borderRadius: 9999,
-            background: "#F98513",
+            background: "#0e9e91",
             opacity: 0.35,
             display: "flex",
           }}
@@ -42,7 +42,7 @@ export function GET() {
               width: 72,
               height: 72,
               borderRadius: 18,
-              background: "#F98513",
+              background: "#0e9e91",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",

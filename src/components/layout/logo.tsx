@@ -4,81 +4,54 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { siteConfig } from "@/lib/site";
 
-/** The wordmark artwork: 3840px wide, so it stays sharp at any size it is shown. */
-export const WORDMARK = {
-  /** Orange "alpha" with the dark "DIGITAL SOLUTIONS" line: for light backgrounds. */
-  dark: "/alpha-logo-wordmark.png",
-  /** The same with a white "DIGITAL SOLUTIONS" line: for dark backgrounds. */
-  light: "/alpha-logo-wordmark-light.png",
-  width: 3840,
-  height: 1403,
+/** The "AD" logo, 1920px wide, so it stays sharp at any size it is shown. */
+export const LOGO = {
+  /** White "A" with the teal "D": for dark backgrounds. */
+  onDark: "/alpha-logo-on-dark.png",
+  /** Navy "A" with the teal "D": for light backgrounds. */
+  onLight: "/alpha-logo-on-light.png",
+  width: 1920,
+  height: 1063,
 } as const;
 
-/** The "alpha" lettering on its own, cut from the same artwork: the logo without its "DIGITAL SOLUTIONS" line. */
-export const LETTERING = {
-  src: "/alpha-logo-mark.png",
-  width: 3835,
-  height: 1366,
-} as const;
-
-/** Full brand wordmark, linking home. `tone` picks the artwork for the background behind it. */
+/**
+ * The logo, linking home. `ground` is what it sits on: "light", "dark", or "auto" for
+ * the header bar, which is clear over a dark banner and frosted white once the page scrolls.
+ */
 export function Logo({
-  tone = "dark",
+  ground = "light",
   priority = false,
   className,
 }: {
-  tone?: "dark" | "light";
+  ground?: "light" | "dark" | "auto";
   priority?: boolean;
   className?: string;
 }) {
+  const img = "h-9 w-auto sm:h-10";
+  const shared = { width: LOGO.width, height: LOGO.height, priority, sizes: "96px" } as const;
   return (
     <Link
       href="/"
       aria-label={`${siteConfig.name} — home`}
       className={cn(
-        "inline-flex items-center transition-opacity hover:opacity-90",
-        className,
+        "relative inline-flex shrink-0 items-center outline-offset-4 transition-opacity duration-200 hover:opacity-85",
+        ground === "auto" && "logo-auto",
+        className
       )}
     >
-      <Image
-        src={tone === "light" ? WORDMARK.light : WORDMARK.dark}
-        alt={siteConfig.legalName}
-        width={WORDMARK.width}
-        height={WORDMARK.height}
-        priority={priority}
-        sizes="180px"
-        className="h-9 w-auto sm:h-10"
-      />
-    </Link>
-  );
-}
-
-/** The "alpha" lettering alone, linking home: the logo in the site's header bar. */
-export function LogoMark({
-  priority = false,
-  className,
-}: {
-  priority?: boolean;
-  className?: string;
-}) {
-  return (
-    <Link
-      href="/"
-      aria-label={`${siteConfig.name} — home`}
-      className={cn(
-        "inline-flex shrink-0 items-center outline-offset-4 transition-opacity duration-200 hover:opacity-85",
-        className,
+      {ground === "auto" ? (
+        <>
+          <Image src={LOGO.onLight} alt={siteConfig.legalName} {...shared} className={cn(img, "logo-on-light")} />
+          <Image src={LOGO.onDark} alt="" aria-hidden {...shared} className={cn(img, "logo-on-dark absolute inset-0")} />
+        </>
+      ) : (
+        <Image
+          src={ground === "dark" ? LOGO.onDark : LOGO.onLight}
+          alt={siteConfig.legalName}
+          {...shared}
+          className={img}
+        />
       )}
-    >
-      <Image
-        src={LETTERING.src}
-        alt={siteConfig.legalName}
-        width={LETTERING.width}
-        height={LETTERING.height}
-        priority={priority}
-        sizes="160px"
-        className="h-9 w-auto sm:h-10"
-      />
     </Link>
   );
 }
