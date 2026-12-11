@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 
@@ -8,7 +7,7 @@ import { Container } from "@/components/shared/container";
 import { NewsletterForm } from "@/components/layout/newsletter-form";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/lib/icons";
-import { LOGO } from "@/components/layout/logo";
+import { LogoFull } from "@/components/layout/logo";
 
 const socials = [
   { key: "linkedin", href: siteConfig.social.linkedin, label: "LinkedIn" },
@@ -50,7 +49,9 @@ export function Footer() {
       <Container className="py-14 lg:py-20">
         <div className="grid gap-x-10 gap-y-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <p className="max-w-sm text-[0.95rem] leading-relaxed text-white/65">{siteConfig.description}</p>
+            {/* The full logo: the mark with the company name, above the links */}
+            <LogoFull />
+            <p className="mt-7 max-w-sm text-[0.95rem] leading-relaxed text-white/65">{siteConfig.description}</p>
             <NewsletterForm />
           </div>
 
@@ -134,20 +135,6 @@ export function Footer() {
             </li>
           ))}
         </ul>
-      </Container>
-
-      {/* The logo, large: the white-and-teal artwork for this dark ground */}
-      <Container className="pb-12 pt-4">
-        <Link href="/" aria-label={`${siteConfig.name} — home`} className="mx-auto block w-full max-w-[17rem]">
-          <Image
-            src={LOGO.onDark}
-            alt={siteConfig.legalName}
-            width={LOGO.width}
-            height={LOGO.height}
-            sizes="17rem"
-            className="h-auto w-full"
-          />
-        </Link>
       </Container>
 
       <div className="border-t border-white/10">
