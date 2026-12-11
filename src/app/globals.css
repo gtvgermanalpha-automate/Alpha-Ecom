@@ -800,9 +800,9 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-auto .logo-
   /* Lines the first card up with the page's content column. */
   --gutter: max(1.25rem, calc((100% - 72.5rem) / 2 + 1.5rem));
   display: flex;
-  gap: 1.75rem;
+  gap: 1.5rem;
   overflow-x: auto;
-  padding: 2.5rem var(--gutter) 3rem;
+  padding: 2.25rem var(--gutter) 2.75rem;
   scrollbar-width: none;
   overscroll-behavior-x: contain;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 2.5%, #000 95%, transparent);
@@ -812,7 +812,7 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-auto .logo-
   display: none;
 }
 .carousel-slide {
-  flex: 0 0 min(21.5rem, 80vw);
+  flex: 0 0 min(19.5rem, 78vw);
 }
 .carousel-btn {
   display: grid;

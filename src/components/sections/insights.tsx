@@ -34,7 +34,7 @@ export function Insights() {
       <Reveal className="mt-4">
         <Carousel label={sectionCopy.insights.title}>
           {insights.map((post) => (
-            <BlogCard key={post.slug} post={post} badges={false} />
+            <BlogCard key={post.slug} post={post} compact />
           ))}
         </Carousel>
       </Reveal>

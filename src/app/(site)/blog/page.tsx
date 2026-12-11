@@ -37,13 +37,13 @@ export default function BlogIndexPage() {
       <Section tone="white" className="deco-field">
         {lead ? (
           <Reveal className="mb-12">
-            <BlogCard post={lead} index={1} featured />
+            <BlogCard post={lead} featured />
           </Reveal>
         ) : null}
         <RevealGroup className="grid gap-x-7 gap-y-10 md:grid-cols-2 lg:grid-cols-3" stagger={0.08}>
-          {rest.map((post, i) => (
+          {rest.map((post) => (
             <RevealItem key={post.slug}>
-              <BlogCard post={post} index={i + 2} />
+              <BlogCard post={post} />
             </RevealItem>
           ))}
         </RevealGroup>

@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 export function Carousel({
   label,
   children,
-  speed = 38,
+  speed = 62,
   className,
 }: {
   /** Names the carousel for screen readers, e.g. "Latest articles". */
