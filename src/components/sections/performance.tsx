@@ -9,17 +9,17 @@ import { TwoTone } from "@/components/shared/section-heading";
 import { AnalyticsVisual } from "@/components/visuals/analytics-visual";
 
 /**
- * Performance and expertise: the analytics dashboard illustration rises out of
- * a cream panel, then a gradient brand panel carries the headline, two buttons
+ * Performance and expertise: the analytics dashboard illustration, on a light
+ * cream sheet of its own, stands on the white page; then a gradient brand panel carries the headline, two buttons
  * and the company's own figures as a row of tiles.
  */
 export function Performance() {
   return (
     <section className="bg-background pb-[clamp(3rem,2rem+4vw,6rem)] pt-[clamp(2rem,1.5rem+2vw,3.5rem)]">
       <Container>
-        {/* Dashboard on cream */}
+        {/* Dashboard, straight on the page */}
         <Reveal>
-          <figure className="rounded-t-[2rem] border border-b-0 border-luster-100 bg-gradient-to-b from-luster to-luster-50 px-4 pt-8 sm:px-10 sm:pt-12">
+          <figure className="px-0 pt-2 sm:px-10 sm:pt-4">
             <AnalyticsVisual className="mx-auto block w-full max-w-4xl" />
             <figcaption className="sr-only">
               Illustration of a reporting dashboard. The chart data is a visual example, not client results.
@@ -28,7 +28,7 @@ export function Performance() {
         </Reveal>
 
         {/* Gradient brand panel */}
-        <div className="edge-dark on-dark relative isolate overflow-hidden rounded-b-[2rem] rounded-t-none bg-navy-600 px-5 pb-6 pt-14 text-center text-white sm:px-8 sm:pt-16">
+        <div className="edge-dark on-dark relative isolate overflow-hidden rounded-[2rem] bg-navy-600 px-5 pb-6 pt-14 text-center text-white sm:px-8 sm:pt-16">
           <div
             className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(120%_90%_at_50%_0%,var(--aster)_0%,transparent_55%),radial-gradient(90%_70%_at_50%_115%,var(--habanero)_0%,transparent_60%)] opacity-70"
             aria-hidden

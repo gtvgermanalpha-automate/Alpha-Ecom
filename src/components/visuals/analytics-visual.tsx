@@ -7,6 +7,9 @@ const LINE = "#e7ecf6";
 const BORDER = "#cdd7ec";
 const SURFACE = "#f2f5fb";
 const MUTED = "#5a5a78";
+// The sheet the dashboard sits on: light cream with a slightly deeper edge.
+const SHEET = "#f5f1ec";
+const SHEET_EDGE = "#e2d9ce";
 
 /** Smooth left-to-right curve through evenly spaced points. */
 function curve(ys: number[], x0: number, step: number) {
@@ -87,7 +90,7 @@ export function AnalyticsVisual({ className }: { className?: string }) {
       </defs>
 
       {/* Panel */}
-      <rect x="28" y="24" width="704" height="468" rx="16" fill="#ffffff" filter="url(#ana-panel-glow)" />
+      <rect x="28" y="24" width="704" height="468" rx="16" fill={SHEET} stroke={SHEET_EDGE} filter="url(#ana-panel-glow)" />
 
       {/* Header */}
       <text x="48" y="63" fontSize="13" fontWeight="600" fill={NAVY}>
