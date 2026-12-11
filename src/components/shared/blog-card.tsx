@@ -10,11 +10,26 @@ import { cn } from "@/lib/utils";
  *
  * - `index` shows the card's number in a small chip on the picture.
  * - `featured` lays it out wide, picture beside the text, for the lead article.
+ * - `badges={false}` leaves the picture clear: no category label, no number.
+ * - `tabIndex` lets a carousel keep its repeated copies out of the Tab order.
  */
-export function BlogCard({ post, index, featured = false }: { post: Insight; index?: number; featured?: boolean }) {
+export function BlogCard({
+  post,
+  index,
+  featured = false,
+  badges = true,
+  tabIndex,
+}: {
+  post: Insight;
+  index?: number;
+  featured?: boolean;
+  badges?: boolean;
+  tabIndex?: number;
+}) {
   return (
     <Link
       href={`/blog/${post.slug}`}
+      tabIndex={tabIndex}
       className={cn(
         "surface surface-hover card-navy card-lift group flex h-full flex-col overflow-hidden",
         featured && "md:flex-row"
@@ -36,8 +51,8 @@ export function BlogCard({ post, index, featured = false }: { post: Insight; ind
           className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
         />
         <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-midnight/55 via-transparent to-transparent" aria-hidden />
-        <span className="card-chip absolute left-4 top-4">{post.category}</span>
-        {index !== undefined ? (
+        {badges ? <span className="card-chip absolute left-4 top-4">{post.category}</span> : null}
+        {badges && index !== undefined ? (
           <span className="card-no absolute right-4 top-4" aria-hidden>
             {String(index).padStart(2, "0")}
           </span>

@@ -803,8 +803,6 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-auto .logo-
   gap: 1.75rem;
   overflow-x: auto;
   padding: 2.5rem var(--gutter) 3rem;
-  scroll-padding-inline: var(--gutter);
-  scroll-snap-type: x mandatory;
   scrollbar-width: none;
   overscroll-behavior-x: contain;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 2.5%, #000 95%, transparent);
@@ -815,7 +813,6 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-auto .logo-
 }
 .carousel-slide {
   flex: 0 0 min(21.5rem, 80vw);
-  scroll-snap-align: start;
 }
 .carousel-btn {
   display: grid;
