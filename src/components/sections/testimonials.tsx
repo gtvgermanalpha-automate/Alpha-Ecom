@@ -86,7 +86,7 @@ export function Testimonials() {
                 className="w-full shrink-0 px-1"
                 aria-hidden={i !== index}
               >
-                <div className="relative overflow-hidden rounded-3xl border border-border bg-white p-8 shadow-soft sm:p-12">
+                <div className="relative overflow-hidden card-navy rounded-3xl border border-border bg-surface p-8 shadow-soft sm:p-12">
                   <Quote
                     className="pointer-events-none absolute right-6 top-6 size-16 text-aster/10 sm:size-20"
                     aria-hidden="true"
@@ -111,7 +111,7 @@ export function Testimonials() {
                   </blockquote>
 
                   <figcaption className="mt-8 flex items-center gap-4">
-                    <span className="grid size-12 shrink-0 place-items-center rounded-full bg-navy font-bold text-white">
+                    <span className="grid size-12 shrink-0 place-items-center rounded-full bg-midnight font-bold text-white">
                       {t.initials}
                     </span>
                     <span className="flex flex-col">
@@ -133,7 +133,7 @@ export function Testimonials() {
             type="button"
             onClick={prev}
             aria-label="Previous testimonial"
-            className="grid size-11 place-items-center rounded-full border border-border bg-white text-navy transition-colors duration-200 hover:border-aster hover:text-aster-700"
+            className="grid size-11 place-items-center rounded-full border border-border bg-surface text-navy transition-colors duration-200 hover:border-aster hover:text-aster-700"
           >
             <ChevronLeft className="size-5" aria-hidden="true" />
           </button>
@@ -158,7 +158,7 @@ export function Testimonials() {
             type="button"
             onClick={next}
             aria-label="Next testimonial"
-            className="grid size-11 place-items-center rounded-full border border-border bg-white text-navy transition-colors duration-200 hover:border-aster hover:text-aster-700"
+            className="grid size-11 place-items-center rounded-full border border-border bg-surface text-navy transition-colors duration-200 hover:border-aster hover:text-aster-700"
           >
             <ChevronRight className="size-5" aria-hidden="true" />
           </button>

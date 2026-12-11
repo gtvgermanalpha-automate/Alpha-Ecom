@@ -66,7 +66,7 @@ export function PageHero({
           className="pointer-events-none absolute inset-0 -z-10"
           style={{
             backgroundImage:
-              "linear-gradient(90deg, rgba(11,11,46,0.66) 0%, rgba(11,11,46,0.3) 50%, rgba(11,11,46,0) 78%), linear-gradient(0deg, rgba(11,11,46,0.55) 0%, rgba(11,11,46,0) 50%)",
+              "linear-gradient(rgba(42,42,120,0.2), rgba(42,42,120,0.2)), linear-gradient(90deg, rgba(11,11,46,0.66) 0%, rgba(11,11,46,0.3) 50%, rgba(11,11,46,0) 78%), linear-gradient(0deg, rgba(11,11,46,0.55) 0%, rgba(11,11,46,0) 50%)",
           }}
           aria-hidden
         />
@@ -108,7 +108,7 @@ export function PageHero({
           <div>
             <Link
               href="/contact"
-              className="group mt-9 inline-flex h-14 items-center gap-3 key-light rounded-xl bg-white pl-5 pr-4 text-base font-medium text-navy transition-[background-color,transform] duration-200 ease-out [text-shadow:none] hover:bg-luster-50 active:scale-[0.97]"
+              className="group mt-9 inline-flex h-14 items-center gap-3 key-light rounded-xl bg-white pl-5 pr-4 text-base font-medium text-midnight transition-[background-color,transform] duration-200 ease-out [text-shadow:none] hover:bg-white/90 active:scale-[0.97]"
             >
               Get a Free Quote
               <span className="arrow-badge bg-habanero text-white">

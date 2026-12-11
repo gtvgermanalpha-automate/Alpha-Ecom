@@ -127,7 +127,7 @@ export default async function BlogPostPage({
         image={post.image}
       />
 
-      <article className="bg-white py-16 lg:py-24">
+      <article className="bg-background py-16 lg:py-24">
         <Container className="max-w-3xl">
           {/* byline */}
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-border pb-6 text-sm text-muted-foreground">
@@ -140,7 +140,7 @@ export default async function BlogPostPage({
               </span>
             ) : null}
             <span className="inline-flex items-center gap-2">
-              <span className="grid size-6 place-items-center rounded-full bg-navy text-[0.6rem] font-bold text-white">
+              <span className="grid size-6 place-items-center rounded-full bg-midnight text-[0.6rem] font-bold text-white">
                 A
               </span>
               By the Alpha Digital Solutions team

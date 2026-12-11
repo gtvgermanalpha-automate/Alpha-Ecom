@@ -48,7 +48,7 @@ export function MobileNav({
       <div
         onClick={onClose}
         className={cn(
-          "fixed inset-0 z-50 bg-navy/50 backdrop-blur-sm transition-opacity duration-300",
+          "fixed inset-0 z-50 bg-midnight/50 backdrop-blur-sm transition-opacity duration-300",
           open ? "opacity-100" : "opacity-0"
         )}
       />
@@ -58,7 +58,7 @@ export function MobileNav({
         aria-modal="true"
         aria-label="Site menu"
         className={cn(
-          "fixed inset-y-0 right-0 z-50 flex w-[min(22rem,90vw)] flex-col bg-white shadow-2xl transition-transform duration-300 ease-out",
+          "fixed inset-y-0 right-0 z-50 flex w-[min(22rem,90vw)] flex-col bg-background shadow-2xl transition-transform duration-300 ease-out",
           open ? "translate-x-0" : "translate-x-full"
         )}
       >

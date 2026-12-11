@@ -108,7 +108,7 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={s.label}
-                    className="grid size-10 place-items-center rounded-lg border border-white/15 text-white/75 transition-colors duration-200 hover:border-white hover:bg-white hover:text-navy"
+                    className="grid size-10 place-items-center rounded-lg border border-white/15 text-white/75 transition-colors duration-200 hover:border-white hover:bg-white hover:text-midnight"
                   >
                     <Icon name={s.key} className="size-4.5" />
                   </a>

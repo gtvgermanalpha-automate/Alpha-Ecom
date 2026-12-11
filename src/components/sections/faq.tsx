@@ -22,7 +22,7 @@ export function FAQ() {
         <Accordion
           type="single"
           collapsible
-          className="rounded-2xl border border-border bg-white px-6"
+          className="rounded-2xl border border-border bg-surface px-6"
         >
           {faqs.map((faq) => (
             <AccordionItem key={faq.question} value={faq.question}>

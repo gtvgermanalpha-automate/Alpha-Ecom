@@ -58,11 +58,11 @@ export function LegalPage({ banner, doc }: { banner: LegalBanner; doc: LegalDoc 
         image={banner.image}
       />
 
-      <section className="bg-white py-16 lg:py-24">
+      <section className="bg-background py-16 lg:py-24">
         <Container className="grid gap-12 lg:grid-cols-12">
           {/* Table of contents */}
           <aside className="lg:col-span-4">
-            <div className="rounded-2xl border border-border bg-white p-6 lg:sticky lg:top-28">
+            <div className="rounded-2xl border border-border bg-surface p-6 lg:sticky lg:top-28">
               <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 Last updated
               </p>
@@ -100,7 +100,7 @@ export function LegalPage({ banner, doc }: { banner: LegalBanner; doc: LegalDoc 
           </aside>
 
           {/* Body */}
-          <article className="rounded-3xl border border-border bg-white p-7 sm:p-10 lg:col-span-8">
+          <article className="rounded-3xl border border-border bg-surface p-7 sm:p-10 lg:col-span-8">
             {sections.map((s, i) => (
               <Reveal key={s.id} as="section" className={i === 0 ? "" : "mt-12"}>
                 <h2 id={s.id} className="scroll-mt-32 text-2xl font-bold text-navy">

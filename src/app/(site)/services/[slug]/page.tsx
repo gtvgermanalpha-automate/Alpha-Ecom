@@ -183,7 +183,7 @@ export default async function ServiceDetailPage({
             <div className="grid gap-6 sm:grid-cols-2">
               {m.features.map((f, i) => (
                 <Reveal key={f} direction="up" delay={i}>
-                  <div className="flex h-full items-start gap-4 rounded-2xl border border-border bg-white p-6 shadow-soft">
+                  <div className="flex h-full items-start gap-4 tilt rounded-2xl border border-border bg-surface p-6 shadow-soft">
                     <span className="mt-0.5 grid size-10 shrink-0 place-items-center rounded-xl bg-aster-100 text-aster-700 ring-1 ring-aster-200">
                       <Check className="size-5" strokeWidth={3} />
                     </span>

@@ -23,7 +23,7 @@ export function CTA({
     <section className="bg-luster-50 py-10">
       <Container>
         <Reveal>
-          <div className="rounded-3xl bg-white p-3 ring-1 ring-luster-100 sm:p-9">
+          <div className="rounded-3xl bg-surface p-3 ring-1 ring-luster-100 sm:p-9">
             <div className="edge-dark on-dark relative isolate grid items-center gap-8 overflow-hidden rounded-2xl bg-navy-600 px-6 py-10 sm:px-10 lg:grid-cols-12 lg:py-12">
               <div
                 className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(80%_120%_at_100%_0%,var(--aster-700)_0%,transparent_60%)] opacity-80"
@@ -36,7 +36,7 @@ export function CTA({
                 <div className="mt-8 flex flex-wrap items-center gap-3">
                   <Link
                     href="/contact"
-                    className="group inline-flex h-14 items-center gap-3 key-light rounded-xl bg-white pl-5 pr-4 text-base font-medium text-navy transition-[background-color,transform] duration-200 ease-out hover:bg-luster-50 active:scale-[0.97]"
+                    className="group inline-flex h-14 items-center gap-3 key-light rounded-xl bg-white pl-5 pr-4 text-base font-medium text-midnight transition-[background-color,transform] duration-200 ease-out hover:bg-white/90 active:scale-[0.97]"
                   >
                     Get a Free Quote
                     <span className="arrow-badge bg-habanero text-white">

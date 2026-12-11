@@ -15,7 +15,7 @@ import { AnalyticsVisual } from "@/components/visuals/analytics-visual";
  */
 export function Performance() {
   return (
-    <section className="bg-white pb-[clamp(3rem,2rem+4vw,6rem)] pt-[clamp(2rem,1.5rem+2vw,3.5rem)]">
+    <section className="bg-background pb-[clamp(3rem,2rem+4vw,6rem)] pt-[clamp(2rem,1.5rem+2vw,3.5rem)]">
       <Container>
         {/* Dashboard on cream */}
         <Reveal>
@@ -33,7 +33,7 @@ export function Performance() {
             className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(120%_90%_at_50%_0%,var(--aster)_0%,transparent_55%),radial-gradient(90%_70%_at_50%_115%,var(--habanero)_0%,transparent_60%)] opacity-70"
             aria-hidden
           />
-          <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-transparent via-navy-600/40 to-navy/80" aria-hidden />
+          <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-transparent via-navy-600/40 to-midnight/80" aria-hidden />
 
           <Reveal>
             <p className="text-sm font-medium text-white/75">{sectionCopy.performance.eyebrow}</p>
@@ -45,7 +45,7 @@ export function Performance() {
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <Link
                 href="/contact"
-                className="group inline-flex h-12 items-center gap-2.5 key-light rounded-lg bg-white pl-5 pr-3 text-[0.95rem] font-semibold text-navy transition-[background-color,transform] duration-200 ease-out hover:bg-luster-50 active:scale-[0.97]"
+                className="group inline-flex h-12 items-center gap-2.5 key-light rounded-lg bg-white pl-5 pr-3 text-[0.95rem] font-semibold text-midnight transition-[background-color,transform] duration-200 ease-out hover:bg-white/90 active:scale-[0.97]"
               >
                 Get a Free Quote
                 <span className="arrow-badge bg-habanero text-white">
@@ -54,10 +54,10 @@ export function Performance() {
               </Link>
               <Link
                 href="/about"
-                className="group inline-flex h-12 items-center gap-2.5 glass-edge rounded-lg bg-navy pl-5 pr-3 text-[0.95rem] font-semibold text-white transition-[background-color,transform] duration-200 ease-out hover:bg-navy-900 active:scale-[0.97]"
+                className="group inline-flex h-12 items-center gap-2.5 glass-edge rounded-lg bg-midnight pl-5 pr-3 text-[0.95rem] font-semibold text-white transition-[background-color,transform] duration-200 ease-out hover:bg-navy-900 active:scale-[0.97]"
               >
                 About Alpha
-                <span className="arrow-badge bg-white text-navy">
+                <span className="arrow-badge bg-white text-midnight">
                   <ArrowRight className="size-3.5" />
                 </span>
               </Link>
@@ -67,7 +67,7 @@ export function Performance() {
           <RevealGroup as="ul" className="mt-12 grid grid-cols-2 gap-2 text-left lg:grid-cols-4" stagger={0.06}>
             {stats.map((stat) => (
               <RevealItem as="li" key={stat.label}>
-                <div className="flex h-full min-h-[9.5rem] flex-col justify-between rounded-2xl border border-white/15 bg-navy/45 p-5 backdrop-blur-sm">
+                <div className="flex h-full min-h-[9.5rem] flex-col justify-between rounded-2xl border border-white/15 bg-midnight/45 p-5 backdrop-blur-sm">
                   <p className="text-right text-[clamp(1.9rem,1.4rem+1.8vw,3rem)] font-semibold leading-none tracking-tight text-white tabular-nums">
                     <Counter value={stat.value} prefix={stat.prefix} suffix={stat.suffix} />
                   </p>

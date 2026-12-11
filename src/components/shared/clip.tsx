@@ -82,7 +82,7 @@ export function Clip({
         onClick={toggle}
         aria-label={playing ? "Pause video" : "Play video"}
         className={cn(
-          "absolute grid cursor-pointer place-items-center rounded-full bg-white text-navy shadow-card transition-transform duration-200 ease-out hover:scale-105 active:scale-95",
+          "absolute grid cursor-pointer place-items-center rounded-full bg-white text-midnight shadow-card transition-transform duration-200 ease-out hover:scale-105 active:scale-95",
           controlClassName ?? "left-1/2 top-1/2 size-16 -translate-x-1/2 -translate-y-1/2"
         )}
       >

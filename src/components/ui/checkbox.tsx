@@ -14,7 +14,7 @@ function Checkbox({
     <CheckboxPrimitive.Root
       data-slot="checkbox"
       className={cn(
-        "peer size-5 shrink-0 rounded-md border border-input bg-white shadow-sm outline-none transition-shadow",
+        "peer size-5 shrink-0 rounded-md border border-input bg-surface shadow-sm outline-none transition-shadow",
         "focus-visible:border-primary focus-visible:ring-[3px] focus-visible:ring-primary/20",
         "data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground",
         "aria-invalid:border-destructive disabled:cursor-not-allowed disabled:opacity-50",

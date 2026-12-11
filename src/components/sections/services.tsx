@@ -99,7 +99,7 @@ export function ServicesGrid({
 /** Home page: one service area with the services inside it. */
 function AreaCard({ area, index }: { area: Category; index: number }) {
   return (
-    <article className="flex h-full flex-col rounded-2xl bg-luster-50 p-2 ring-1 ring-luster-100 transition-[box-shadow] duration-200 ease-out hover:ring-navy/20">
+    <article className="flex h-full flex-col tilt rounded-2xl bg-surface p-2 ring-1 ring-luster-100 transition-[box-shadow] duration-200 ease-out hover:ring-navy/20">
       <Link
         href={area.href}
         aria-label={`${area.name}: view services`}
@@ -150,7 +150,7 @@ function AreaCard({ area, index }: { area: Category; index: number }) {
 function ServiceCard({ marketplace: m, index }: { marketplace: Marketplace; index: number }) {
   const points = m.features.slice(0, 3);
   return (
-    <article className="group flex h-full flex-col rounded-2xl bg-white p-2 ring-1 ring-luster-100 transition-[box-shadow] duration-200 ease-out hover:ring-navy/20">
+    <article className="group flex h-full flex-col tilt rounded-2xl bg-surface p-2 ring-1 ring-luster-100 transition-[box-shadow] duration-200 ease-out hover:ring-navy/20">
       <Link
         href={`/services/${m.slug}`}
         aria-label={`${m.name}: view service`}

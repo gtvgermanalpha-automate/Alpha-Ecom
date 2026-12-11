@@ -66,7 +66,7 @@ export function AboutSection() {
             </div>
 
             {/* Floating stat card */}
-            <div className="absolute right-3 -top-5 rounded-xl border border-aster-200 bg-white p-4 shadow-card sm:-right-5">
+            <div className="absolute right-3 -top-5 rounded-xl border border-aster-200 bg-surface p-4 shadow-card sm:-right-5">
               <div className="flex items-center gap-3">
                 <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-aster-100">
                   <TrendingUp className="size-5 text-aster-700" />

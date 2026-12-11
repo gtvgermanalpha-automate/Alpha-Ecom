@@ -10,7 +10,7 @@ export function BlogCard({ post }: { post: Insight }) {
   return (
     <Link
       href={`/blog/${post.slug}`}
-      className="surface surface-hover group flex h-full flex-col overflow-hidden"
+      className="surface surface-hover tilt group flex h-full flex-col overflow-hidden"
     >
       <div className="relative aspect-[16/10] overflow-hidden border-b border-luster-100">
         <Image

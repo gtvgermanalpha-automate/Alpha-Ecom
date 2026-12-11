@@ -8,7 +8,7 @@ import { Reveal } from "@/components/shared/reveal";
  */
 export function HomeShowcase() {
   return (
-    <section className="bg-white pb-[clamp(2.5rem,2rem+3vw,5rem)] pt-4">
+    <section className="bg-background pb-[clamp(2.5rem,2rem+3vw,5rem)] pt-4">
       <Container>
         <Reveal>
           <Clip

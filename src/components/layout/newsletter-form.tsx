@@ -55,7 +55,7 @@ export function NewsletterForm() {
           aria-label="Subscribe"
           disabled={status === "loading"}
           className={cn(
-            "grid size-11 shrink-0 place-items-center rounded-full bg-habanero text-white transition-all hover:bg-aster hover:text-navy disabled:opacity-70",
+            "grid size-11 shrink-0 place-items-center rounded-full bg-habanero text-white transition-all hover:bg-aster hover:text-midnight disabled:opacity-70",
             !valid && status !== "loading" && "opacity-60"
           )}
         >

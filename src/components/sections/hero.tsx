@@ -247,7 +247,7 @@ export function Hero() {
           className="absolute inset-0"
           style={{
             backgroundImage:
-              "linear-gradient(90deg, rgba(11,11,46,0.54) 0%, rgba(11,11,46,0.16) 48%, rgba(11,11,46,0) 72%), linear-gradient(0deg, rgba(11,11,46,0.72) 0%, rgba(11,11,46,0) 54%)",
+              "linear-gradient(rgba(42,42,120,0.2), rgba(42,42,120,0.2)), linear-gradient(90deg, rgba(11,11,46,0.54) 0%, rgba(11,11,46,0.16) 48%, rgba(11,11,46,0) 72%), linear-gradient(0deg, rgba(11,11,46,0.72) 0%, rgba(11,11,46,0) 54%)",
           }}
         />
       </div>
@@ -296,7 +296,7 @@ export function Hero() {
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <Link
               href={hero.primaryCta.href}
-              className="group inline-flex h-14 items-center gap-3 key-light rounded-xl bg-white pl-5 pr-4 text-base font-medium text-navy transition-[background-color,transform] duration-200 ease-out hover:bg-luster-50 active:scale-[0.97]"
+              className="group inline-flex h-14 items-center gap-3 key-light rounded-xl bg-white pl-5 pr-4 text-base font-medium text-midnight transition-[background-color,transform] duration-200 ease-out hover:bg-white/90 active:scale-[0.97]"
             >
               {hero.primaryCta.label}
               <span className="arrow-badge bg-habanero text-white">
@@ -339,7 +339,7 @@ export function Hero() {
                     <span
                       className={cn(
                         "grid size-7 shrink-0 place-items-center rounded-md bg-white transition-colors duration-300",
-                        selected ? "text-habanero-600" : "text-navy"
+                        selected ? "text-habanero" : "text-midnight"
                       )}
                     >
                       <TileIcon className="size-4" aria-hidden />

@@ -22,7 +22,7 @@ const AREA_ANCHORS: Record<string, string> = {
  */
 export function SupportCards() {
   return (
-    <section id="capabilities" className="scroll-mt-40 bg-white py-[clamp(3.5rem,2.5rem+4vw,6rem)]">
+    <section id="capabilities" className="scroll-mt-40 bg-background py-[clamp(3.5rem,2.5rem+4vw,6rem)]">
       <Container>
         <h2 className="display-3 max-w-xl text-navy">{sectionCopy.platformTabs.title}</h2>
 
@@ -31,7 +31,7 @@ export function SupportCards() {
             <RevealItem as="li" key={cap.key}>
               <Link
                 href={AREA_ANCHORS[cap.key] ? `/services#${AREA_ANCHORS[cap.key]}` : "/services"}
-                className="group block h-full rounded-2xl bg-luster-50 p-2 ring-1 ring-luster-100 transition-[box-shadow,--tw-ring-color] duration-200 ease-out hover:ring-2 hover:ring-habanero"
+                className="group block h-full tilt rounded-2xl bg-surface p-2 ring-1 ring-luster-100 transition-[box-shadow,--tw-ring-color] duration-200 ease-out hover:ring-2 hover:ring-habanero"
               >
                 <div className="frame relative aspect-[5/4] overflow-hidden rounded-xl">
                   <Image

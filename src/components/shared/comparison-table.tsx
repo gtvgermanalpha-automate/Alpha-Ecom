@@ -24,7 +24,7 @@ export function ComparisonTable({
   if (!valueColumns.length || !rows.length) return null;
 
   return (
-    <div className={cn("overflow-hidden rounded-2xl border border-border bg-white shadow-soft", className)}>
+    <div className={cn("overflow-hidden rounded-2xl border border-border bg-surface shadow-soft", className)}>
       <table className="w-full border-collapse text-left">
         {caption ? <caption className="sr-only">{caption}</caption> : null}
         <thead className="max-md:sr-only">

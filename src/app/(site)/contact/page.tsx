@@ -74,13 +74,13 @@ export default function ContactPage() {
       />
 
       {/* Consultation + form */}
-      <section className="bg-white py-20 lg:py-28">
+      <section className="bg-background py-20 lg:py-28">
         <Container>
           <div className="grid gap-10 lg:grid-cols-5">
             {/* LEFT — consultation card + contact methods */}
             <div className="lg:col-span-2">
               <Reveal direction="left">
-                <div className="relative overflow-hidden rounded-3xl bg-navy p-8 text-white shadow-card ring-1 ring-inset ring-white/10">
+                <div className="relative overflow-hidden rounded-3xl bg-midnight p-8 text-white shadow-card ring-1 ring-inset ring-white/10">
                   <div
                     className="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-aster/30 blur-3xl"
                     aria-hidden
@@ -117,7 +117,7 @@ export default function ContactPage() {
                 {contactMethods.map((method, i) => {
                   const MethodIcon = method.icon;
                   const inner = (
-                    <div className="flex items-start gap-4 rounded-2xl border border-border bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-aster hover:shadow-card">
+                    <div className="flex items-start gap-4 tilt rounded-2xl border border-border bg-surface p-5 transition-all duration-300 hover:-translate-y-1 hover:border-aster hover:shadow-card">
                       <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-aster-100 text-aster-700 ring-1 ring-aster-200">
                         <MethodIcon className="size-5" />
                       </span>
@@ -173,7 +173,7 @@ export default function ContactPage() {
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {offices.map((office, i) => (
               <Reveal key={office.country} direction="up" delay={i + 1}>
-                <article className="h-full rounded-2xl border border-border bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-aster hover:shadow-card">
+                <article className="h-full tilt rounded-2xl border border-border bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-aster hover:shadow-card">
                   <div className="flex items-center justify-between">
                     <span className="text-3xl leading-none" aria-hidden>
                       {office.flag}

@@ -19,7 +19,7 @@ export function FeaturedCase() {
     <section className="bg-luster-50 py-[clamp(3.5rem,2.5rem+4vw,6rem)]">
       <Container>
         <Reveal>
-          <article className="grid overflow-hidden rounded-2xl bg-white p-2 ring-1 ring-luster-100 lg:grid-cols-2">
+          <article className="grid overflow-hidden rounded-2xl bg-surface p-2 ring-1 ring-luster-100 lg:grid-cols-2">
             <div className="frame relative aspect-[4/3] overflow-hidden rounded-xl lg:aspect-auto lg:min-h-[24rem]">
               <Image
                 src={project.image}
@@ -43,10 +43,10 @@ export function FeaturedCase() {
               <p className="mt-4 max-w-md leading-relaxed text-muted-foreground">{project.description}</p>
               <Link
                 href="/portfolio"
-                className="group mt-8 inline-flex h-12 items-center gap-2.5 self-start rounded-lg bg-habanero pl-5 pr-3 text-[0.95rem] font-semibold text-white transition-[background-color,transform] duration-200 ease-out hover:bg-habanero-600 active:scale-[0.97]"
+                className="group mt-8 inline-flex h-12 items-center gap-2.5 self-start rounded-lg bg-habanero pl-5 pr-3 text-[0.95rem] font-semibold text-white transition-[background-color,transform] duration-200 ease-out hover:bg-habanero-700 active:scale-[0.97]"
               >
                 Read case study
-                <span className="arrow-badge bg-white text-habanero-600">
+                <span className="arrow-badge bg-white text-habanero">
                   <ArrowRight className="size-3.5" />
                 </span>
               </Link>
@@ -57,7 +57,7 @@ export function FeaturedCase() {
         <RevealGroup as="ul" className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" stagger={0.06}>
           {project.results.slice(0, 3).map((result) => (
             <RevealItem as="li" key={result.label}>
-              <div className="flex h-full min-h-[9.5rem] flex-col justify-between rounded-2xl bg-white p-5 ring-1 ring-luster-100">
+              <div className="flex h-full min-h-[9.5rem] flex-col justify-between tilt rounded-2xl bg-surface p-5 ring-1 ring-luster-100">
                 <div className="flex items-start justify-between">
                   <p className="text-[clamp(2rem,1.5rem+1.6vw,2.75rem)] font-semibold leading-none tracking-tight text-habanero-600 tabular-nums">
                     {result.value}

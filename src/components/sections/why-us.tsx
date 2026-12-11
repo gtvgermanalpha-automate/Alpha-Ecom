@@ -34,7 +34,7 @@ export function WhyUs() {
                 </span>
               </Link>
             </Button>
-            <div className="edge-dark mt-10 hidden overflow-hidden rounded-2xl bg-navy lg:block">
+            <div className="edge-dark mt-10 hidden overflow-hidden rounded-2xl bg-midnight lg:block">
               <EcosystemVisual className="w-full" />
             </div>
           </div>
@@ -44,7 +44,7 @@ export function WhyUs() {
           {whyUs.map((feature) => (
             <RevealItem as="li" key={feature.title} className="border-b border-navy/12">
               <div className="group grid grid-cols-[auto_1fr] gap-x-5 py-7 sm:gap-x-7">
-                <span className="grid size-12 place-items-center rounded-lg bg-white text-habanero-600 ring-1 ring-luster-100 transition-colors duration-200 group-hover:bg-habanero group-hover:text-white">
+                <span className="grid size-12 place-items-center rounded-lg bg-surface text-habanero-600 ring-1 ring-luster-100 transition-colors duration-200 group-hover:bg-habanero group-hover:text-white">
                   <Icon name={feature.icon} className="size-5.5" aria-hidden />
                 </span>
                 <div>

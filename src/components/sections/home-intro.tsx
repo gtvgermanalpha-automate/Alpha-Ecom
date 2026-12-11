@@ -17,7 +17,7 @@ const TABS = [
 /** Big centred two-tone statement that opens the page body. */
 export function HomeIntro() {
   return (
-    <section className="bg-white pb-6 pt-[clamp(4rem,3rem+5vw,7rem)]">
+    <section className="bg-background pb-6 pt-[clamp(4rem,3rem+5vw,7rem)]">
       <Container className="text-center">
         <h2 className="display-2 mx-auto max-w-4xl text-navy">
           <TwoTone text={sectionCopy.services.title} />

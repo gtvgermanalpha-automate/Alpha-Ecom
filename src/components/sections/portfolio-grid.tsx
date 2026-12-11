@@ -80,7 +80,7 @@ export function PortfolioGrid({
   return (
     <section
       id="case-studies"
-      className="scroll-mt-40 bg-white py-[clamp(3.5rem,2.5rem+4vw,6rem)]"
+      className="scroll-mt-40 bg-background py-[clamp(3.5rem,2.5rem+4vw,6rem)]"
     >
       <div className="mx-auto w-full max-w-[72.5rem] px-5 sm:px-6">
         {heading ? (
@@ -116,8 +116,8 @@ export function PortfolioGrid({
                   className={cn(
                     "cursor-pointer rounded-lg px-4 py-2 text-sm font-semibold transition-colors duration-200",
                     isActive
-                      ? "bg-navy text-white"
-                      : "border border-aster-200 bg-white text-navy hover:border-navy"
+                      ? "bg-midnight text-white"
+                      : "border border-aster-200 bg-surface text-navy hover:border-navy"
                   )}
                 >
                   {cat}
@@ -140,7 +140,7 @@ export function PortfolioGrid({
                 exit={{ opacity: 0, scale: 0.94 }}
                 transition={{ duration: 0.35, ease: EASE }}
                 aria-label={`View ${project.title} case study`}
-                className="surface surface-hover group flex cursor-pointer flex-col overflow-hidden text-left"
+                className="surface surface-hover tilt group flex cursor-pointer flex-col overflow-hidden text-left"
               >
                 <div className="relative aspect-[16/10] overflow-hidden border-b border-luster-100">
                   <Image
@@ -166,7 +166,7 @@ export function PortfolioGrid({
                       alt={`${project.category} logo`}
                       width={150}
                       height={44}
-                      className="h-6 w-auto max-w-[6.5rem] object-contain"
+                      className="h-8 w-auto max-w-[7rem] rounded-md bg-white object-contain px-2 py-1.5"
                     />
                     <ul className="flex flex-wrap gap-2">
                       {project.tags.slice(0, 3).map((tag) => (
@@ -201,11 +201,11 @@ export function PortfolioGrid({
               type="button"
               aria-label="Close case study"
               onClick={close}
-              className="absolute inset-0 bg-navy/70 backdrop-blur-sm"
+              className="absolute inset-0 bg-midnight/70 backdrop-blur-sm"
             />
 
             <motion.div
-              className="relative z-10 w-full max-w-4xl overflow-hidden rounded-3xl bg-white shadow-card ring-1 ring-navy/10"
+              className="relative z-10 w-full max-w-4xl overflow-hidden rounded-3xl bg-surface shadow-card ring-1 ring-navy/10"
               initial={{ opacity: 0, scale: 0.95, y: 14 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
@@ -216,7 +216,7 @@ export function PortfolioGrid({
                 type="button"
                 onClick={close}
                 aria-label="Close case study"
-                className="absolute right-4 top-4 z-20 grid size-10 place-items-center rounded-full bg-white/90 text-navy ring-1 ring-border backdrop-blur transition-colors hover:bg-aster hover:text-navy"
+                className="absolute right-4 top-4 z-20 grid size-10 place-items-center rounded-full bg-white/90 text-midnight ring-1 ring-border backdrop-blur transition-colors hover:bg-aster hover:text-midnight"
               >
                 <Icon name="x" className="size-5" />
               </button>
@@ -228,7 +228,7 @@ export function PortfolioGrid({
                     type="button"
                     onClick={() => navigate(-1)}
                     aria-label="Previous case study"
-                    className="absolute left-3 top-[calc(25%-1.25rem)] z-20 grid size-10 place-items-center rounded-full bg-white/90 text-navy ring-1 ring-border backdrop-blur transition-colors hover:bg-aster hover:text-navy lg:top-1/2 lg:-translate-y-1/2"
+                    className="absolute left-3 top-[calc(25%-1.25rem)] z-20 grid size-10 place-items-center rounded-full bg-white/90 text-midnight ring-1 ring-border backdrop-blur transition-colors hover:bg-aster hover:text-midnight lg:top-1/2 lg:-translate-y-1/2"
                   >
                     <Icon name="chevron-left" className="size-5" />
                   </button>
@@ -236,7 +236,7 @@ export function PortfolioGrid({
                     type="button"
                     onClick={() => navigate(1)}
                     aria-label="Next case study"
-                    className="absolute right-3 top-[calc(25%-1.25rem)] z-20 grid size-10 place-items-center rounded-full bg-white/90 text-navy ring-1 ring-border backdrop-blur transition-colors hover:bg-aster hover:text-navy lg:top-1/2 lg:-translate-y-1/2"
+                    className="absolute right-3 top-[calc(25%-1.25rem)] z-20 grid size-10 place-items-center rounded-full bg-white/90 text-midnight ring-1 ring-border backdrop-blur transition-colors hover:bg-aster hover:text-midnight lg:top-1/2 lg:-translate-y-1/2"
                   >
                     <Icon name="chevron-right" className="size-5" />
                   </button>

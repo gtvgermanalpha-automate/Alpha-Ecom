@@ -84,7 +84,7 @@ export function RevealCard({
   minHeight?: string;
 }) {
   const cls = cn(
-    "group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-card",
+    "group relative flex h-full flex-col overflow-hidden tilt rounded-2xl border border-border shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-card",
     minHeight,
     className
   );
@@ -106,7 +106,7 @@ export function RevealCard({
         className="object-cover"
         aria-hidden
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-navy/85 via-navy/55 to-navy/95" aria-hidden />
+      <div className="absolute inset-0 bg-gradient-to-b from-midnight/85 via-midnight/55 to-midnight/95" aria-hidden />
 
       <div className="relative z-0 flex h-full flex-col p-7 text-white">
         <div className="flex items-start justify-between gap-4">

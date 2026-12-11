@@ -9,7 +9,7 @@ import { awards } from "@/lib/content";
 
 export function Awards() {
   return (
-    <section className="bg-white py-12 lg:py-14">
+    <section className="bg-background py-12 lg:py-14">
       <Container>
         <SectionHeading
           eyebrow="Recognition"
@@ -22,7 +22,7 @@ export function Awards() {
             {awards.map((a) => (
               <div
                 key={a.title}
-                className="flex shrink-0 items-center gap-4 rounded-2xl border border-border bg-white px-6 py-4 shadow-soft transition-colors duration-300 hover:border-aster"
+                className="flex shrink-0 items-center gap-4 tilt rounded-2xl border border-border bg-surface px-6 py-4 shadow-soft transition-colors duration-300 hover:border-aster"
               >
                 {a.logo ? (
                   <Image

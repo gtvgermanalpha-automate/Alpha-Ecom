@@ -7,10 +7,10 @@ type Tone = "white" | "luster" | "luster-strong" | "navy";
 
 const toneClass: Record<Tone, string> = {
   // The page alternates plain white with the brand's warm cream (Luster).
-  white: "bg-white text-foreground",
+  white: "bg-background text-foreground",
   luster: "border-y border-luster-100 bg-luster-50 text-foreground",
   "luster-strong": "border-y border-luster-100 bg-luster-50 text-navy",
-  navy: "bg-navy text-white",
+  navy: "bg-midnight text-white",
 };
 
 /**

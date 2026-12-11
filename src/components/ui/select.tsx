@@ -19,7 +19,7 @@ function SelectTrigger({
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
       className={cn(
-        "flex h-12 w-full items-center justify-between gap-2 rounded-xl border border-input bg-white px-4 py-2 text-base text-foreground shadow-sm outline-none transition-[color,box-shadow]",
+        "flex h-12 w-full items-center justify-between gap-2 rounded-xl border border-input bg-surface px-4 py-2 text-base text-foreground shadow-sm outline-none transition-[color,box-shadow]",
         "data-[placeholder]:text-muted-foreground/70",
         "focus-visible:border-primary focus-visible:ring-[3px] focus-visible:ring-primary/20",
         "aria-invalid:border-destructive aria-invalid:ring-destructive/20",

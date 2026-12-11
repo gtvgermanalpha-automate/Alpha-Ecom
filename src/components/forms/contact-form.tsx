@@ -89,7 +89,7 @@ export function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="flex flex-col items-center rounded-3xl border border-border bg-white p-10 text-center shadow-soft">
+      <div className="flex flex-col items-center rounded-3xl border border-border bg-surface p-10 text-center shadow-soft">
         <span className="grid size-16 place-items-center rounded-full bg-aster-100 text-aster-700">
           <CheckCircle2 className="size-8" />
         </span>
@@ -109,7 +109,7 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="rounded-3xl border border-border bg-white p-6 shadow-soft sm:p-8"
+      className="rounded-3xl border border-border bg-surface p-6 shadow-soft sm:p-8"
     >
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Full name" htmlFor="name" required error={errors.name?.message}>
@@ -234,7 +234,7 @@ export function ContactForm() {
           <label
             htmlFor="file"
             className={cn(
-              "mt-2 flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-input bg-white px-4 py-3.5 text-sm transition-colors hover:border-aster hover:bg-aster-50",
+              "mt-2 flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-input bg-surface px-4 py-3.5 text-sm transition-colors hover:border-aster hover:bg-aster-50",
               fileError && "border-destructive"
             )}
           >

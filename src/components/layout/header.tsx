@@ -37,7 +37,7 @@ export function Header() {
         className={cn(
           "site-header-bar relative transition-[background-color,box-shadow,backdrop-filter] duration-300",
           scrolled
-            ? "bg-white/70 shadow-[0_10px_30px_-22px_rgba(11,11,46,0.55)] backdrop-blur-xl backdrop-saturate-150"
+            ? "bg-background/70 shadow-[0_10px_30px_-22px_rgba(11,11,46,0.55)] backdrop-blur-xl backdrop-saturate-150"
             : "bg-transparent"
         )}
       >
@@ -163,10 +163,10 @@ function MenuCta({ href, children }: { href: string; children: React.ReactNode }
     <Link
       href={href}
       role="menuitem"
-      className="group inline-flex w-fit items-center gap-2.5 rounded-xl bg-habanero py-2.5 pl-4 pr-3 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3)] transition-colors duration-150 hover:bg-habanero-600"
+      className="group inline-flex w-fit items-center gap-2.5 rounded-xl bg-habanero py-2.5 pl-4 pr-3 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3)] transition-colors duration-150 hover:bg-habanero-700"
     >
       {children}
-      <span className="grid size-5 place-items-center rounded-full bg-white text-habanero-600 transition-transform duration-200 group-hover:translate-x-0.5">
+      <span className="grid size-5 place-items-center rounded-full bg-white text-habanero transition-transform duration-200 group-hover:translate-x-0.5">
         <ArrowRight className="size-3" aria-hidden />
       </span>
     </Link>
@@ -228,8 +228,8 @@ function AreasMenu({ item, showImages }: { item: NavItem; showImages: boolean })
                 className={cn(
                   "group/area col-start-1 mb-1.5 flex items-center gap-3 rounded-xl px-2.5 py-2.5 ring-1 transition-[background-color,box-shadow,--tw-ring-color] duration-150",
                   on
-                    ? "bg-white shadow-[0_14px_28px_-22px_rgba(11,11,46,0.5)] ring-luster-100"
-                    : "ring-transparent hover:bg-white/60"
+                    ? "bg-surface shadow-[0_14px_28px_-22px_rgba(11,11,46,0.5)] ring-luster-100"
+                    : "ring-transparent hover:bg-surface/60"
                 )}
               >
                 <span
@@ -378,7 +378,7 @@ function MediaCard({
       />
       <span className="flex items-start justify-between gap-3">
         {child.tag ? (
-          <span className="inline-flex w-fit items-center gap-1.5 rounded-lg bg-white/95 px-2.5 py-1 text-xs font-semibold text-navy shadow-sm">
+          <span className="inline-flex w-fit items-center gap-1.5 rounded-lg bg-white/95 px-2.5 py-1 text-xs font-semibold text-midnight shadow-sm">
             {child.logo ? (
               <Image src={child.logo} alt="" width={20} height={20} className="-ml-1 size-5 object-contain" />
             ) : null}

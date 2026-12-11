@@ -53,6 +53,10 @@
   --luster-100: #e8e1d9;
   --luster-50: #f5f1ec;
 
+  /* Card fill, and the brand navy as a fixed colour (text-navy follows the theme; this does not) */
+  --surface: #ffffff;
+  --midnight: #111144;
+
   /* shadcn semantic tokens mapped to the strict palette */
   --background: #ffffff;
   --foreground: #15153f;
@@ -110,6 +114,8 @@
   --color-ring: var(--ring);
 
   /* Brand colours as first-class utilities */
+  --color-surface: var(--surface);
+  --color-midnight: var(--midnight);
   --color-navy: var(--navy);
   --color-navy-900: var(--navy-900);
   --color-navy-800: var(--navy-800);
@@ -314,7 +320,7 @@
 
   /* Hairline surfaces: flat cards separated by borders, not heavy shadows */
   .surface {
-    @apply rounded-2xl border border-luster-100 bg-white;
+    @apply rounded-2xl border border-luster-100 bg-surface;
   }
   /* Cream card used on white sections */
   .surface-cream {
@@ -598,4 +604,65 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-auto .logo-
 }
 body:has(main .under-header) .site-header:not([data-scrolled]) .logo-auto .logo-on-light {
   opacity: 0;
+}
+
+/* ─── Navy cards ─────────────────────────────────────────────
+   Pages stay white and cream; cards take the lighter navy of the figures panel.
+   Inside a card "navy" is the ink, so text and hairlines set in it turn light,
+   while solid navy fills use the fixed "midnight". */
+.tilt,
+.card-navy {
+  --surface: #2a2a78;
+  --background: #2a2a78;
+  --foreground: #f3f5ff;
+  --card: #2a2a78;
+  --card-foreground: #f3f5ff;
+  --muted: rgba(255, 255, 255, 0.06);
+  --muted-foreground: #c3cae8;
+  --accent: rgba(255, 255, 255, 0.1);
+  --accent-foreground: #ffffff;
+  --border: rgba(255, 255, 255, 0.2);
+  --input: rgba(255, 255, 255, 0.26);
+
+  --navy: #f3f5ff;
+  --luster: #3c3c9c;
+  --luster-100: rgba(255, 255, 255, 0.2);
+  --luster-50: #232368;
+  --aster-50: rgba(255, 255, 255, 0.06);
+  --aster-100: rgba(255, 255, 255, 0.12);
+  --aster-200: rgba(255, 255, 255, 0.22);
+  --aster-600: #b4c1e2;
+  --aster-700: #cbd5f1;
+  --habanero-50: rgba(45, 212, 191, 0.12);
+  --habanero-100: rgba(45, 212, 191, 0.28);
+  --habanero-600: #37d8c5;
+
+  background-color: var(--surface);
+  color: var(--foreground);
+  border: 1.5px solid rgba(155, 172, 216, 0.55);
+}
+
+/* Cards sit a little off the level, each a touch differently, and straighten when pointed at. */
+.tilt {
+  rotate: -1.1deg;
+  transition-property: rotate, translate, transform, box-shadow, border-color, background-color, --tw-ring-color;
+  transition-duration: 0.35s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+:nth-child(even) > .tilt,
+.tilt:nth-child(even) {
+  rotate: 1deg;
+}
+:nth-child(3n) > .tilt {
+  rotate: -0.6deg;
+}
+.tilt:hover,
+.tilt:focus-within {
+  rotate: 0deg;
+  border-color: var(--habanero-300);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tilt {
+    transition: none;
+  }
 }
