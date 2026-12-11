@@ -84,7 +84,7 @@ export function RevealCard({
   minHeight?: string;
 }) {
   const cls = cn(
-    "group relative flex h-full flex-col overflow-hidden tilt rounded-2xl border border-border shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-card",
+    "group relative flex h-full flex-col overflow-hidden card-navy card-lift rounded-2xl border border-border shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-card",
     minHeight,
     className
   );

@@ -117,7 +117,7 @@ export default function ContactPage() {
                 {contactMethods.map((method, i) => {
                   const MethodIcon = method.icon;
                   const inner = (
-                    <div className="flex items-start gap-4 tilt rounded-2xl border border-border bg-surface p-5 transition-all duration-300 hover:-translate-y-1 hover:border-aster hover:shadow-card">
+                    <div className="flex items-start gap-4 card-navy card-lift rounded-2xl border border-border bg-surface p-5 transition-all duration-300 hover:-translate-y-1 hover:border-aster hover:shadow-card">
                       <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-aster-100 text-aster-700 ring-1 ring-aster-200">
                         <MethodIcon className="size-5" />
                       </span>
@@ -173,7 +173,7 @@ export default function ContactPage() {
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {offices.map((office, i) => (
               <Reveal key={office.country} direction="up" delay={i + 1}>
-                <article className="h-full tilt rounded-2xl border border-border bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-aster hover:shadow-card">
+                <article className="h-full card-navy card-lift rounded-2xl border border-border bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-aster hover:shadow-card">
                   <div className="flex items-center justify-between">
                     <span className="text-3xl leading-none" aria-hidden>
                       {office.flag}

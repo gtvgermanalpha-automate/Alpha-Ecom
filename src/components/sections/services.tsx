@@ -31,7 +31,7 @@ export function ServicesGrid({
 }) {
   const areas = categories.filter((c) => c.services.length > 0);
   return (
-    <Section id="services" tone={tone} className={compactHeading ? "scroll-mt-40 !pt-8 !pb-[clamp(3rem,2rem+3vw,5rem)]" : "scroll-mt-28"}>
+    <Section id="services" tone={tone} className={compactHeading ? "scroll-mt-40 !pt-8 !pb-[clamp(3rem,2rem+3vw,5rem)]" : "deco-field scroll-mt-28"}>
       {heading ? (
         <div className="mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           {compactHeading ? (
@@ -76,14 +76,19 @@ export function ServicesGrid({
             const offset = areas.slice(0, a).reduce((n, c) => n + c.services.length, 0);
             return (
               <div key={area.key} id={area.anchor} className="scroll-mt-28">
-                <div className="mb-8 flex flex-col gap-2 border-b border-luster-100 pb-6 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
-                  <h3 className="display-3 text-navy">{area.name}</h3>
+                <div className="mb-9 flex flex-col gap-2 border-b border-luster-100 pb-6 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
+                  <h3 className="display-3 flex items-center gap-4 text-navy">
+                    <span className="area-no" aria-hidden>
+                      {String(a + 1).padStart(2, "0")}
+                    </span>
+                    {area.name}
+                  </h3>
                   <p className="max-w-xl leading-relaxed text-muted-foreground sm:text-right">{area.description}</p>
                 </div>
-                <RevealGroup as="ul" className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3" stagger={0.05}>
+                <RevealGroup as="ul" className="grid gap-x-7 gap-y-11 sm:grid-cols-2 lg:grid-cols-3" stagger={0.05}>
                   {area.services.map((m, i) => (
                     <RevealItem as="li" key={m.slug} id={m.slug} className="scroll-mt-28">
-                      <ServiceCard marketplace={m} index={offset + i} />
+                      <ServiceCard marketplace={m} index={offset + i} number={i + 1} />
                     </RevealItem>
                   ))}
                 </RevealGroup>
@@ -99,7 +104,7 @@ export function ServicesGrid({
 /** Home page: one service area with the services inside it. */
 function AreaCard({ area, index }: { area: Category; index: number }) {
   return (
-    <article className="flex h-full flex-col tilt rounded-2xl bg-surface p-2 ring-1 ring-luster-100 transition-[box-shadow] duration-200 ease-out hover:ring-navy/20">
+    <article className="flex h-full flex-col card-navy card-lift rounded-2xl bg-surface p-2 ring-1 ring-luster-100 transition-[box-shadow] duration-200 ease-out hover:ring-navy/20">
       <Link
         href={area.href}
         aria-label={`${area.name}: view services`}
@@ -147,10 +152,10 @@ function AreaCard({ area, index }: { area: Category; index: number }) {
   );
 }
 
-function ServiceCard({ marketplace: m, index }: { marketplace: Marketplace; index: number }) {
+function ServiceCard({ marketplace: m, index, number }: { marketplace: Marketplace; index: number; number: number }) {
   const points = m.features.slice(0, 3);
   return (
-    <article className="group flex h-full flex-col tilt rounded-2xl bg-surface p-2 ring-1 ring-luster-100 transition-[box-shadow] duration-200 ease-out hover:ring-navy/20">
+    <article className="group flex h-full flex-col card-navy card-lift rounded-2xl bg-surface p-2 ring-1 ring-luster-100 transition-[box-shadow] duration-200 ease-out hover:ring-navy/20">
       <Link
         href={`/services/${m.slug}`}
         aria-label={`${m.name}: view service`}
@@ -167,6 +172,9 @@ function ServiceCard({ marketplace: m, index }: { marketplace: Marketplace; inde
         <h3 className="absolute inset-y-0 left-6 flex max-w-[75%] items-center text-[clamp(1.4rem,1.1rem+1vw,1.9rem)] font-semibold leading-[1.1] tracking-tight text-white [text-shadow:0_1px_12px_rgba(11,11,46,0.45)]">
           {m.name}
         </h3>
+        <span className="card-no absolute right-3 top-3" aria-hidden>
+          {String(number).padStart(2, "0")}
+        </span>
       </Link>
 
       <p className="mt-5 px-4 text-[0.95rem] leading-relaxed text-muted-foreground">{m.blurb}</p>

@@ -57,7 +57,7 @@ export function FeaturedCase() {
         <RevealGroup as="ul" className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" stagger={0.06}>
           {project.results.slice(0, 3).map((result) => (
             <RevealItem as="li" key={result.label}>
-              <div className="flex h-full min-h-[9.5rem] flex-col justify-between tilt rounded-2xl bg-surface p-5 ring-1 ring-luster-100">
+              <div className="flex h-full min-h-[9.5rem] flex-col justify-between card-navy card-lift rounded-2xl bg-surface p-5 ring-1 ring-luster-100">
                 <div className="flex items-start justify-between">
                   <p className="text-[clamp(2rem,1.5rem+1.6vw,2.75rem)] font-semibold leading-none tracking-tight text-habanero-600 tabular-nums">
                     {result.value}

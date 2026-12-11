@@ -72,7 +72,7 @@ function CardsSection({ section, tone }: { section: ServiceSection; tone: Tone }
       >
         {items.map((item, i) => (
           <Reveal key={item.title} direction="up" delay={i % 3}>
-            <div className="h-full tilt rounded-2xl border border-border bg-surface p-6 shadow-soft">
+            <div className="h-full card-navy card-lift rounded-2xl border border-border bg-surface p-6 shadow-soft">
               <span className="grid size-10 place-items-center rounded-xl bg-aster-100 text-aster-700 ring-1 ring-aster-200">
                 <ItemIcon item={item} />
               </span>
@@ -113,7 +113,7 @@ function ListSection({ section, tone }: { section: ServiceSection; tone: Tone })
         <ul className="space-y-4 lg:col-span-7">
           {(section.items ?? []).map((item, i) => (
             <Reveal key={item.title} as="li" direction="up" delay={i % 3}>
-              <div className="flex items-start gap-4 tilt rounded-2xl border border-border bg-surface p-6 shadow-soft">
+              <div className="flex items-start gap-4 card-navy card-lift rounded-2xl border border-border bg-surface p-6 shadow-soft">
                 <span className="mt-0.5 grid size-10 shrink-0 place-items-center rounded-xl bg-aster-100 text-aster-700 ring-1 ring-aster-200">
                   <ItemIcon item={item} />
                 </span>
@@ -150,7 +150,7 @@ function StepsSection({ section, tone }: { section: ServiceSection; tone: Tone }
       >
         {items.map((item, i) => (
           <Reveal key={item.title} as="li" direction="up" delay={i % 4}>
-            <div className="h-full tilt rounded-2xl border border-border bg-surface p-6 shadow-soft">
+            <div className="h-full card-navy card-lift rounded-2xl border border-border bg-surface p-6 shadow-soft">
               <span className="grid size-11 place-items-center rounded-full bg-midnight font-display text-lg font-extrabold text-white">
                 {i + 1}
               </span>

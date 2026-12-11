@@ -22,7 +22,7 @@ export function Awards() {
             {awards.map((a) => (
               <div
                 key={a.title}
-                className="flex shrink-0 items-center gap-4 tilt rounded-2xl border border-border bg-surface px-6 py-4 shadow-soft transition-colors duration-300 hover:border-aster"
+                className="flex shrink-0 items-center gap-4 card-navy card-lift rounded-2xl border border-border bg-surface px-6 py-4 shadow-soft transition-colors duration-300 hover:border-aster"
               >
                 {a.logo ? (
                   <Image

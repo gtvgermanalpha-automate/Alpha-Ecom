@@ -3,36 +3,41 @@ import { ArrowRight } from "lucide-react";
 
 import { insights, sectionCopy } from "@/lib/content";
 import { Section } from "@/components/shared/section";
+import { Container } from "@/components/shared/container";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { RevealGroup, RevealItem } from "@/components/shared/reveal";
+import { Reveal } from "@/components/shared/reveal";
 import { BlogCard } from "@/components/shared/blog-card";
+import { Carousel } from "@/components/shared/carousel";
 import { Button } from "@/components/ui/button";
 
+/** Home page: the articles as a carousel that runs off the right edge of the page. */
 export function Insights() {
   return (
-    <Section tone="luster">
-      <SectionHeading
-        eyebrow={sectionCopy.insights.eyebrow}
-        title={sectionCopy.insights.title}
-        description={sectionCopy.insights.description}
-        className="mb-14"
-      />
+    <Section tone="luster" bare className="deco-field overflow-x-clip">
+      <Container>
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <SectionHeading
+            align="left"
+            eyebrow={sectionCopy.insights.eyebrow}
+            title={sectionCopy.insights.title}
+            description={sectionCopy.insights.description}
+            className="max-w-2xl"
+          />
+          <Button asChild variant="outline" className="shrink-0 self-start sm:self-auto">
+            <Link href="/blog">
+              View all articles <ArrowRight className="size-4" />
+            </Link>
+          </Button>
+        </div>
+      </Container>
 
-      <RevealGroup className="grid gap-6 md:grid-cols-3" stagger={0.08}>
-        {insights.map((post) => (
-          <RevealItem key={post.slug}>
-            <BlogCard post={post} />
-          </RevealItem>
-        ))}
-      </RevealGroup>
-
-      <div className="mt-12 flex justify-center">
-        <Button asChild variant="outline">
-          <Link href="/blog">
-            View all articles <ArrowRight className="size-4" />
-          </Link>
-        </Button>
-      </div>
+      <Reveal className="mt-4">
+        <Carousel label={sectionCopy.insights.title}>
+          {insights.map((post, i) => (
+            <BlogCard key={post.slug} post={post} index={i + 1} />
+          ))}
+        </Carousel>
+      </Reveal>
     </Section>
   );
 }

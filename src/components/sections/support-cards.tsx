@@ -31,7 +31,7 @@ export function SupportCards() {
             <RevealItem as="li" key={cap.key}>
               <Link
                 href={AREA_ANCHORS[cap.key] ? `/services#${AREA_ANCHORS[cap.key]}` : "/services"}
-                className="group block h-full tilt rounded-2xl bg-surface p-2 ring-1 ring-luster-100 transition-[box-shadow,--tw-ring-color] duration-200 ease-out hover:ring-2 hover:ring-habanero"
+                className="group block h-full card-navy card-lift rounded-2xl bg-surface p-2 ring-1 ring-luster-100 transition-[box-shadow,--tw-ring-color] duration-200 ease-out hover:ring-2 hover:ring-habanero"
               >
                 <div className="frame relative aspect-[5/4] overflow-hidden rounded-xl">
                   <Image

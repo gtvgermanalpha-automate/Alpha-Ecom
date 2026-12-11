@@ -80,7 +80,7 @@ export function PortfolioGrid({
   return (
     <section
       id="case-studies"
-      className="scroll-mt-40 bg-background py-[clamp(3.5rem,2.5rem+4vw,6rem)]"
+      className={cn("scroll-mt-40 bg-background py-[clamp(3.5rem,2.5rem+4vw,6rem)]", showFilters && "deco-field")}
     >
       <div className="mx-auto w-full max-w-[72.5rem] px-5 sm:px-6">
         {heading ? (
@@ -127,7 +127,7 @@ export function PortfolioGrid({
           </div>
         ) : null}
 
-        <motion.div layout className="grid gap-x-6 gap-y-8 md:grid-cols-2">
+        <motion.div layout className="grid gap-x-8 gap-y-11 md:grid-cols-2">
           <AnimatePresence mode="popLayout">
             {filtered.map((project, i) => (
               <motion.button
@@ -140,7 +140,7 @@ export function PortfolioGrid({
                 exit={{ opacity: 0, scale: 0.94 }}
                 transition={{ duration: 0.35, ease: EASE }}
                 aria-label={`View ${project.title} case study`}
-                className="surface surface-hover tilt group flex cursor-pointer flex-col overflow-hidden text-left"
+                className="surface surface-hover card-navy card-lift group flex cursor-pointer flex-col overflow-hidden text-left"
               >
                 <div className="relative aspect-[16/10] overflow-hidden border-b border-luster-100">
                   <Image
@@ -150,6 +150,17 @@ export function PortfolioGrid({
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                   />
+                  <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-midnight/60 via-transparent to-transparent" aria-hidden />
+                  <span className="card-chip absolute left-4 top-4">{project.category}</span>
+                  <span className="card-no absolute right-4 top-4" aria-hidden>
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  {project.results[0] ? (
+                    <span className="card-stat absolute bottom-4 right-4">
+                      <strong>{project.results[0].value}</strong>
+                      {project.results[0].label}
+                    </span>
+                  ) : null}
                 </div>
 
                 <div className="flex flex-1 flex-col p-6 sm:p-7">

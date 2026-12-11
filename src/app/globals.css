@@ -610,7 +610,6 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-auto .logo-
    Pages stay white and cream; cards take the lighter navy of the figures panel.
    Inside a card "navy" is the ink, so text and hairlines set in it turn light,
    while solid navy fills use the fixed "midnight". */
-.tilt,
 .card-navy {
   --surface: #2a2a78;
   --background: #2a2a78;
@@ -637,32 +636,215 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-auto .logo-
   --habanero-100: rgba(45, 212, 191, 0.28);
   --habanero-600: #37d8c5;
 
-  background-color: var(--surface);
+  /* Navy that deepens toward the bottom, a teal glow in the top corner, and an edge
+     that runs from teal through periwinkle. */
+  --card-fill:
+    radial-gradient(
+      circle at 100% 100%,
+      transparent 0 58px,
+      rgba(255, 255, 255, 0.08) 58px 59.5px,
+      transparent 59.5px 92px,
+      rgba(255, 255, 255, 0.06) 92px 93.5px,
+      transparent 93.5px 126px,
+      rgba(255, 255, 255, 0.04) 126px 127.5px,
+      transparent 127.5px
+    ),
+    radial-gradient(90% 55% at 0% 0%, rgba(45, 212, 191, 0.2) 0%, transparent 60%),
+    radial-gradient(70% 45% at 100% 100%, rgba(155, 172, 216, 0.16) 0%, transparent 65%),
+    linear-gradient(165deg, #34348e 0%, #2a2a78 46%, #20205f 100%);
+  --card-edge: linear-gradient(140deg, #2dd4bf 0%, rgba(155, 172, 216, 0.75) 38%, rgba(155, 172, 216, 0.3) 100%);
+  background: var(--card-fill) padding-box, var(--card-edge) border-box;
   color: var(--foreground);
-  border: 1.5px solid rgba(155, 172, 216, 0.55);
+  border: 1.5px solid transparent;
+  /* A pale teal sheet shows behind the card's lower right corner. */
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    10px 12px 0 -1px rgba(14, 158, 145, 0.26),
+    0 30px 50px -26px rgba(17, 17, 68, 0.55);
 }
 
-/* Cards sit a little off the level, each a touch differently, and straighten when pointed at. */
-.tilt {
-  rotate: -1.1deg;
-  transition-property: rotate, translate, transform, box-shadow, border-color, background-color, --tw-ring-color;
-  transition-duration: 0.35s;
+/* Cards sit level, and lift a little when pointed at. */
+.card-lift {
+  transition-property: translate, box-shadow;
+  transition-duration: 0.4s;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
-:nth-child(even) > .tilt,
-.tilt:nth-child(even) {
-  rotate: 1deg;
-}
-:nth-child(3n) > .tilt {
-  rotate: -0.6deg;
-}
-.tilt:hover,
-.tilt:focus-within {
-  rotate: 0deg;
-  border-color: var(--habanero-300);
+.card-lift:hover,
+.card-lift:focus-within {
+  translate: 0 -6px;
+  --card-edge: linear-gradient(140deg, #2dd4bf 0%, #5eead4 50%, #2dd4bf 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    14px 16px 0 -1px rgba(14, 158, 145, 0.4),
+    0 36px 60px -28px rgba(17, 17, 68, 0.6);
 }
 @media (prefers-reduced-motion: reduce) {
-  .tilt {
+  .card-lift {
     transition: none;
   }
+}
+
+/* ─── Card details ─────────────────────────────────────────── */
+/* Label on a card's picture */
+.card-chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  background: rgba(17, 17, 68, 0.62);
+  padding: 0.3rem 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1;
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+}
+/* The card's number */
+.card-no {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  background: rgba(17, 17, 68, 0.62);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(8px);
+}
+/* Small teal tag in a card's text */
+.card-tag {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  background: rgba(45, 212, 191, 0.16);
+  padding: 0.3rem 0.7rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #5eead4;
+  box-shadow: inset 0 0 0 1px rgba(45, 212, 191, 0.4);
+}
+/* Headline figure on a case study's picture */
+.card-stat {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  border-radius: 0.875rem;
+  background: #0e9e91;
+  padding: 0.6rem 0.9rem 0.65rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.88);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 12px 24px -12px rgba(11, 11, 46, 0.7);
+}
+.card-stat strong {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+/* Number beside a service area's name */
+.area-no {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  border-radius: 0.875rem;
+  background: linear-gradient(150deg, #34348e, #20205f);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #5eead4;
+  box-shadow: 4px 5px 0 -1px rgba(14, 158, 145, 0.3);
+}
+
+/* ─── Decorated ground behind a set of cards ───────────────────
+   A fine dot grid with a teal glow in the top right and a periwinkle one in
+   the bottom left, fading out toward the top and bottom of the section. */
+.deco-field {
+  position: relative;
+  isolation: isolate;
+}
+.deco-field::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(40rem 28rem at 94% 8%, rgba(45, 212, 191, 0.17), transparent 70%),
+    radial-gradient(36rem 26rem at 2% 90%, rgba(155, 172, 216, 0.26), transparent 70%),
+    radial-gradient(circle, rgba(17, 17, 68, 0.14) 1px, transparent 1.6px) 0 0 / 22px 22px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+}
+
+/* ─── Carousel ─────────────────────────────────────────────── */
+.carousel-track {
+  /* Lines the first card up with the page's content column. */
+  --gutter: max(1.25rem, calc((100% - 72.5rem) / 2 + 1.5rem));
+  display: flex;
+  gap: 1.75rem;
+  overflow-x: auto;
+  padding: 2.5rem var(--gutter) 3rem;
+  scroll-padding-inline: var(--gutter);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 2.5%, #000 95%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 2.5%, #000 95%, transparent);
+}
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+.carousel-slide {
+  flex: 0 0 min(21.5rem, 80vw);
+  scroll-snap-align: start;
+}
+.carousel-btn {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  cursor: pointer;
+  border-radius: 999px;
+  border: 1.5px solid rgba(17, 17, 68, 0.18);
+  background: #fff;
+  color: #111144;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    scale 0.2s ease;
+}
+.carousel-btn:hover:not(:disabled) {
+  border-color: #111144;
+  background: #111144;
+  color: #fff;
+}
+.carousel-btn:active:not(:disabled) {
+  scale: 0.94;
+}
+.carousel-btn:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+.carousel-btn-main {
+  border-color: #0e9e91;
+  background: #0e9e91;
+  color: #fff;
+}
+.carousel-btn-main:hover:not(:disabled) {
+  border-color: #096860;
+  background: #096860;
 }
