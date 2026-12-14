@@ -48,5 +48,23 @@
     "title": "Terms & Conditions",
     "description": "The terms that govern your use of our website and our services.",
     "image": "/images/about-team.jpg"
+  },
+  "contactContent": {
+    "eyebrow": "Free consultation",
+    "title": "Book a 60-minute strategy session",
+    "text": "Hop on a call with one of our specialists and walk away with a plan you can act on — whether you work with us or not.",
+    "points": [
+      "A clear review of where your store, marketing or systems stand today",
+      "Honest advice on scope, pricing and the fastest path to growth",
+      "A clear next step — no pressure, no jargon, no obligation"
+    ],
+    "emailLabel": "Email us",
+    "emailHint": "We reply within one business day",
+    "phoneLabel": "Call us",
+    "phoneHint": "Mon–Fri, for a quick chat",
+    "hoursLabel": "Office hours",
+    "officeLabel": "Head office",
+    "officeHint": "Visits by appointment",
+    "countryLine": "Marketplace store creation & management"
   }
 }

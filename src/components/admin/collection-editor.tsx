@@ -3,12 +3,13 @@
 import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Check, Loader2, Pencil, Plus, Trash2, AlertCircle } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowUp, ArrowUpToLine, Check, Loader2, Pencil, Plus, Trash2, AlertCircle } from "lucide-react";
 
 import {
   createEntry,
   deleteEntry,
   getContent,
+  moveEntry,
   saveEntry,
   saveObject,
   type CollectionMeta,
@@ -154,6 +155,20 @@ export function CollectionIndex({ id }: { id: string }) {
     }
   }
 
+  async function onMove(slug: string, move: "up" | "down" | "top") {
+    setBusy(true);
+    setError(null);
+    try {
+      await moveEntry(id, slug, move);
+      refresh();
+      load();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Move failed");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   if (error && !meta) return <Notice kind="error">{error}</Notice>;
   if (!meta) return <Loading />;
 
@@ -166,7 +181,9 @@ export function CollectionIndex({ id }: { id: string }) {
       <div className="mb-6 flex items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-navy">{meta.label}</h1>
-          <p className="text-sm text-muted-foreground">{entries.length} entries</p>
+          <p className="text-sm text-muted-foreground">
+            {entries.length} entries. The site shows them in this order; use the arrows to move one.
+          </p>
         </div>
         <button
           type="button"
@@ -187,8 +204,10 @@ export function CollectionIndex({ id }: { id: string }) {
       {error ? <Notice kind="error" className="mb-4">{error}</Notice> : null}
 
       <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-white">
-        {entries.map((e) => {
+        {entries.map((e, i) => {
           const slug = String(e[idField]);
+          const moveCls =
+            "grid size-9 place-items-center rounded-lg border border-border text-navy transition-colors hover:border-aster hover:text-aster-700 disabled:pointer-events-none disabled:opacity-35";
           return (
             <li key={slug} className="flex items-center justify-between gap-3 px-4 py-3">
               <div className="min-w-0">
@@ -196,6 +215,36 @@ export function CollectionIndex({ id }: { id: string }) {
                 <p className="truncate text-xs text-muted-foreground">{slug}</p>
               </div>
               <div className="flex shrink-0 items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => onMove(slug, "top")}
+                  disabled={busy || i === 0}
+                  className={moveCls}
+                  aria-label="Move to the top"
+                  title="Move to the top"
+                >
+                  <ArrowUpToLine className="size-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onMove(slug, "up")}
+                  disabled={busy || i === 0}
+                  className={moveCls}
+                  aria-label="Move up"
+                  title="Move up"
+                >
+                  <ArrowUp className="size-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onMove(slug, "down")}
+                  disabled={busy || i === entries.length - 1}
+                  className={moveCls}
+                  aria-label="Move down"
+                  title="Move down"
+                >
+                  <ArrowDown className="size-4" />
+                </button>
                 <Link
                   href={`/admin/${id}/${slug}`}
                   className="grid size-9 place-items-center rounded-lg border border-border text-navy transition-colors hover:border-aster hover:text-aster-700"

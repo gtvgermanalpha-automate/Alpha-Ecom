@@ -1,15 +1,51 @@
 {
-  "badge": "E-commerce, digital marketing and software development",
   "titleLead": "Grow faster with expert",
   "titleTail": "",
-  "subtitle": "At Alpha Digital Solutions, one team runs your marketplace stores, grows your visibility in search and builds the software behind your business, so you sell more and manage less.",
   "primaryCta": {
     "label": "Get a Free Quote",
     "href": "/contact"
   },
-  "secondaryCta": {
-    "label": "View Case Studies",
-    "href": "/portfolio"
+  "exploreLabel": "Explore services",
+  "showcaseLabel": "Two people packing an order into a box",
+  "stats": [
+    {
+      "prefix": "",
+      "value": 1200,
+      "suffix": "+",
+      "label": "Stores launched"
+    },
+    {
+      "prefix": "$",
+      "value": 9,
+      "suffix": "M+",
+      "label": "Monthly sales managed"
+    },
+    {
+      "prefix": "",
+      "value": 6,
+      "suffix": "",
+      "label": "Marketplaces mastered"
+    },
+    {
+      "prefix": "",
+      "value": 98,
+      "suffix": "%",
+      "label": "Client retention"
+    }
+  ],
+  "performanceCtas": {
+    "primary": {
+      "label": "Get a Free Quote",
+      "href": "/contact"
+    },
+    "secondary": {
+      "label": "About Alpha",
+      "href": "/about"
+    }
+  },
+  "processCta": {
+    "label": "Start with a free consultation",
+    "href": "/contact"
   },
   "interestOptions": [
     "E-commerce / marketplace stores",

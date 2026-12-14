@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-import { whyUs, sectionCopy } from "@/lib/content";
+import { buttonLabels, whyUs, sectionCopy } from "@/lib/content";
 import { Icon } from "@/lib/icons";
 import { Section } from "@/components/shared/section";
 import { SectionHeading } from "@/components/shared/section-heading";
@@ -28,7 +28,7 @@ export function WhyUs() {
             />
             <Button asChild size="lg" className="mt-9">
               <Link href="/contact">
-                Talk to us
+                {buttonLabels.talkToUs}
                 <span className="arrow-badge bg-white/20">
                   <ArrowRight className="size-3.5" />
                 </span>

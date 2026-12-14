@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ExternalLink, LogOut, Loader2, UploadCloud, Undo2, FileText, Database, AlertTriangle } from "lucide-react";
+import { Archive, ExternalLink, LogOut, Loader2, UploadCloud, Undo2, FileText, Database, AlertTriangle } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import {
@@ -14,7 +14,7 @@ import {
   type StatusInfo,
 } from "@/components/admin/cms-client";
 
-type NavItem = { id: string; label: string; mode: "object" | "list" };
+type NavItem = { id: string; label: string; mode: "object" | "list"; unused?: boolean };
 
 type Ctx = { status: StatusInfo | null; refresh: () => void };
 const StatusContext = React.createContext<Ctx>({ status: null, refresh: () => {} });
@@ -38,8 +38,10 @@ export function AdminShell({ nav, children }: { nav: NavItem[]; children: React.
   // The login page renders without the admin chrome.
   if (pathname === "/admin/login") return <>{children}</>;
 
-  const objects = nav.filter((n) => n.mode === "object");
-  const lists = nav.filter((n) => n.mode === "list");
+  const objects = nav.filter((n) => n.mode === "object" && !n.unused);
+  const lists = nav.filter((n) => n.mode === "list" && !n.unused);
+  // Kept for later, but no page shows them.
+  const parked = nav.filter((n) => n.unused);
 
   return (
     <StatusContext.Provider value={{ status, refresh }}>
@@ -88,6 +90,9 @@ export function AdminShell({ nav, children }: { nav: NavItem[]; children: React.
               </Link>
               <NavGroup title="Site" icon={<FileText className="size-3.5" />} items={objects} pathname={pathname} />
               <NavGroup title="Collections" icon={<Database className="size-3.5" />} items={lists} pathname={pathname} />
+              {parked.length ? (
+                <NavGroup title="Not on the site" icon={<Archive className="size-3.5" />} items={parked} pathname={pathname} />
+              ) : null}
             </nav>
           </aside>
 

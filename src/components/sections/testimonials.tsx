@@ -51,7 +51,9 @@ export function Testimonials() {
               <Star key={i} className="size-5 fill-current" aria-hidden="true" />
             ))}
           </div>
-          <span className="text-sm font-semibold text-navy">5.0 · Based on 120+ reviews</span>
+          {sectionCopy.testimonials.ratingLine ? (
+            <span className="text-sm font-semibold text-navy">{sectionCopy.testimonials.ratingLine}</span>
+          ) : null}
         </Reveal>
 
         <Reveal direction="up">

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-import { processSteps, sectionCopy } from "@/lib/content";
+import { homeContent, processSteps, sectionCopy } from "@/lib/content";
 import { Section } from "@/components/shared/section";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { Reveal, RevealGroup, RevealItem } from "@/components/shared/reveal";
@@ -48,8 +48,8 @@ export function Process() {
 
           <Reveal className="mt-9">
             <Button asChild variant="navy" size="lg">
-              <Link href="/contact">
-                Start with a free consultation
+              <Link href={homeContent.processCta.href}>
+                {homeContent.processCta.label}
                 <span className="arrow-badge bg-white/15">
                   <ArrowRight className="size-3.5" />
                 </span>

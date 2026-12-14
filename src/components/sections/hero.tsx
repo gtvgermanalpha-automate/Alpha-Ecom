@@ -307,7 +307,7 @@ export function Hero() {
               href={active.href}
               className="group inline-flex h-14 items-center gap-3 glass-edge rounded-xl bg-navy-900/70 pl-5 pr-4 text-base font-medium text-white backdrop-blur-sm transition-[background-color,transform] duration-200 ease-out hover:bg-navy-900 active:scale-[0.97]"
             >
-              Explore services
+              {hero.exploreLabel}
               <span className="arrow-badge bg-habanero text-white">
                 <ArrowRight className="size-3.5" />
               </span>

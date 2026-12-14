@@ -126,6 +126,36 @@ export async function POST(req: Request, { params }: Params) {
   }
 }
 
+/** Move one entry of a list up, down or to the top. Pages show entries in list order. */
+export async function PATCH(req: Request, { params }: Params) {
+  const col = getCollection((await params).file);
+  if (!col || col.mode !== "list") return json({ error: "unsupported" }, 400);
+  const body = (await req.json().catch(() => null)) as { slug?: unknown; move?: unknown } | null;
+  const slug = typeof body?.slug === "string" ? body.slug : "";
+  const move = body?.move;
+  if (!slug || (move !== "up" && move !== "down" && move !== "top")) return json({ error: "invalid_move" }, 400);
+  const idField = col.idField ?? "slug";
+
+  try {
+    const { data } = await readCollection<Record<string, unknown>[]>(col.file);
+    const arr = Array.isArray(data) ? data.slice() : [];
+    const from = arr.findIndex((e) => e?.[idField] === slug);
+    if (from < 0) return json({ error: "unknown_entry" }, 404);
+    const to = move === "top" ? 0 : move === "up" ? from - 1 : from + 1;
+    // Already first or last: nothing to write.
+    if (to < 0 || to >= arr.length || to === from) return json({ ok: true });
+
+    const [entry] = arr.splice(from, 1);
+    arr.splice(to, 0, entry);
+    const v = col.validate(arr);
+    if (!v.ok) return json({ errors: v.errors }, 422);
+    await writeCollection(col.file, arr, null, `CMS: reorder ${col.label}/${slug}`);
+    return json({ ok: true });
+  } catch (e) {
+    return handle(e);
+  }
+}
+
 export async function DELETE(req: Request, { params }: Params) {
   const col = getCollection((await params).file);
   if (!col || col.mode !== "list") return json({ error: "unsupported" }, 400);

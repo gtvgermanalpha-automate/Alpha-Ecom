@@ -63,6 +63,14 @@ export const createEntry = (id: string, title: string): Promise<{ slug: string }
     body: JSON.stringify({ title }),
   }).then(parse);
 
+/** Move a list entry up, down or to the top; pages show entries in list order. */
+export const moveEntry = (id: string, slug: string, move: "up" | "down" | "top") =>
+  fetch(`/api/admin/content/${id}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ slug, move }),
+  }).then(parse);
+
 export const deleteEntry = (id: string, slug: string) =>
   fetch(`/api/admin/content/${id}?slug=${encodeURIComponent(slug)}`, { method: "DELETE" }).then(parse);
 

@@ -4,11 +4,10 @@ import * as React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { ArrowRight, ChevronDown, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { mainNav, type NavChild, type NavItem, type NavMenu } from "@/lib/content";
-import { Icon } from "@/lib/icons";
+import { buttonLabels, mainNav, type NavChild, type NavItem, type NavMenu } from "@/lib/content";
 import { Container } from "@/components/shared/container";
 import { Logo } from "@/components/layout/logo";
 import { MobileNav } from "@/components/layout/mobile-nav";
@@ -135,7 +134,7 @@ function NavDropdown({ item, pathname }: { item: NavItem; pathname: string }) {
         <ChevronDown className={cn("size-3.5 transition-transform duration-200", open && "rotate-180")} aria-hidden />
       </Link>
 
-      {/* Full-width cream panel under the bar */}
+      {/* Full-width white panel under the bar */}
       <div
         className={cn(
           "absolute inset-x-2 top-full z-50 origin-top pt-2 transition-[opacity,transform,visibility] ease-out",
@@ -144,7 +143,7 @@ function NavDropdown({ item, pathname }: { item: NavItem; pathname: string }) {
       >
         <div
           role="menu"
-          className="max-h-[calc(100dvh-5.5rem)] overflow-y-auto rounded-3xl bg-luster-50 text-navy shadow-[0_30px_60px_-30px_rgba(11,11,46,0.45)] ring-1 ring-luster-100"
+          className="max-h-[calc(100dvh-5.5rem)] overflow-y-auto rounded-3xl bg-white text-navy shadow-[0_30px_60px_-30px_rgba(11,11,46,0.45)] ring-1 ring-luster-100"
         >
           {item.columns ? (
             <AreasMenu item={item} showImages={seen} />
@@ -157,16 +156,16 @@ function NavDropdown({ item, pathname }: { item: NavItem; pathname: string }) {
   );
 }
 
-/** Accent button that closes a menu's left column. */
+/** Navy button that closes a menu's left column. */
 function MenuCta({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <Link
       href={href}
       role="menuitem"
-      className="group inline-flex w-fit items-center gap-2.5 rounded-xl bg-habanero py-2.5 pl-4 pr-3 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3)] transition-colors duration-150 hover:bg-habanero-700"
+      className="group inline-flex w-fit items-center gap-2.5 rounded-xl bg-midnight py-2.5 pl-4 pr-3 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] transition-colors duration-150 hover:bg-navy-900"
     >
       {children}
-      <span className="grid size-5 place-items-center rounded-full bg-white text-habanero transition-transform duration-200 group-hover:translate-x-0.5">
+      <span className="grid size-5 place-items-center rounded-full bg-white text-midnight transition-transform duration-200 group-hover:translate-x-0.5">
         <ArrowRight className="size-3" aria-hidden />
       </span>
     </Link>
@@ -226,32 +225,17 @@ function AreasMenu({ item, showImages }: { item: NavItem; showImages: boolean })
                 onFocus={() => show(i)}
                 style={{ gridRowStart: i + 2 }}
                 className={cn(
-                  "group/area col-start-1 mb-1.5 flex items-center gap-3 rounded-xl px-2.5 py-2.5 ring-1 transition-[background-color,box-shadow,--tw-ring-color] duration-150",
+                  "group/area col-start-1 mb-2 flex items-center justify-between gap-3 rounded-xl px-4 py-3 font-semibold leading-snug ring-1 transition-[background-color,color,box-shadow,--tw-ring-color] duration-150",
                   on
-                    ? "bg-surface shadow-[0_14px_28px_-22px_rgba(11,11,46,0.5)] ring-luster-100"
-                    : "ring-transparent hover:bg-surface/60"
+                    ? "bg-midnight text-white shadow-[0_14px_28px_-20px_rgba(11,11,46,0.7)] ring-midnight"
+                    : "bg-white text-navy ring-luster-100 hover:ring-navy/35"
                 )}
               >
-                <span
-                  className={cn(
-                    "grid size-10 shrink-0 place-items-center rounded-xl transition-colors duration-150",
-                    on
-                      ? "bg-habanero text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_6px_14px_-6px_rgba(14,158,145,0.75)]"
-                      : "bg-habanero-50 text-habanero-600 ring-1 ring-habanero-100"
-                  )}
-                >
-                  {col.icon ? <Icon name={col.icon} className="size-5" /> : <ArrowRight className="size-5" aria-hidden />}
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block font-semibold leading-snug text-navy">{col.heading}</span>
-                  <span className="block text-sm text-navy/60">
-                    {count} {count === 1 ? "service" : "services"}
-                  </span>
-                </span>
-                <ChevronRight
+                {col.heading}
+                <ArrowRight
                   className={cn(
                     "size-4 shrink-0 transition-[color,transform] duration-150",
-                    on ? "translate-x-0.5 text-habanero-600" : "text-navy/30"
+                    on ? "translate-x-0.5 text-white" : "text-navy/45"
                   )}
                   aria-hidden
                 />
@@ -281,7 +265,7 @@ function AreasMenu({ item, showImages }: { item: NavItem; showImages: boolean })
         })}
 
         <div className="col-start-1 self-end pt-3.5" style={{ gridRowStart: columns.length + 2 }}>
-          <MenuCta href={item.href}>View all services</MenuCta>
+          <MenuCta href={item.href}>{buttonLabels.viewAllServices}</MenuCta>
         </div>
       </div>
     </Container>
@@ -343,7 +327,7 @@ function MenuPanel({ menu, showImages }: { menu: NavMenu; showImages: boolean })
   );
 }
 
-/** A full photo with an accent wash; a label on top, the title along the bottom. */
+/** A full photo with a navy wash; a label on top, the title along the bottom. */
 function MediaCard({
   child,
   showImage,
@@ -374,7 +358,7 @@ function MediaCard({
       ) : null}
       <span
         aria-hidden
-        className="absolute inset-0 -z-10 bg-gradient-to-t from-habanero-700 from-5% via-habanero/40 via-40% to-transparent to-70%"
+        className="absolute inset-0 -z-10 bg-gradient-to-t from-midnight from-5% via-midnight/45 via-40% to-transparent to-70%"
       />
       <span className="flex items-start justify-between gap-3">
         {child.tag ? (
@@ -397,7 +381,7 @@ function MediaCard({
           <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden />
         </span>
       </span>
-      <span className="block [text-shadow:0_1px_3px_rgba(0,40,36,0.55)]">
+      <span className="block [text-shadow:0_1px_3px_rgba(11,11,46,0.6)]">
         <span className="line-clamp-2 text-lg font-semibold leading-snug text-white">{child.label}</span>
         {child.description && !compact ? (
           <span className="mt-1 line-clamp-2 text-sm leading-snug text-white/90">{child.description}</span>

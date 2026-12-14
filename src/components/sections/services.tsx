@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 
-import { categories, type Category, type Marketplace, sectionCopy } from "@/lib/content";
+import { buttonLabels, categories, type Category, type Marketplace, sectionCopy } from "@/lib/content";
 import { Section } from "@/components/shared/section";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { RevealGroup, RevealItem } from "@/components/shared/reveal";
@@ -51,7 +51,7 @@ export function ServicesGrid({
           {allLink ? (
             <Button asChild variant="outline" size="lg" className="shrink-0 self-start lg:self-auto">
               <Link href="/services">
-                All services
+                {buttonLabels.allServices}
                 <span className="arrow-badge bg-navy/10 group-hover/btn:bg-white/20">
                   <ArrowRight className="size-3.5" />
                 </span>
@@ -143,7 +143,7 @@ function AreaCard({ area, index }: { area: Category; index: number }) {
         <div className="mt-auto pt-6">
           <Button asChild variant="outline" size="sm">
             <Link href={area.href}>
-              Explore {area.name} <ArrowRight className="size-3.5" aria-hidden />
+              {buttonLabels.exploreArea} {area.name} <ArrowRight className="size-3.5" aria-hidden />
             </Link>
           </Button>
         </div>
@@ -195,7 +195,7 @@ function ServiceCard({ marketplace: m, index, number }: { marketplace: Marketpla
       <div className="mt-auto px-4 pb-4 pt-6">
         <Button asChild variant="outline" size="sm">
           <Link href={`/services/${m.slug}`}>
-            Learn more <ArrowRight className="size-3.5" aria-hidden />
+            {buttonLabels.learnMore} <ArrowRight className="size-3.5" aria-hidden />
           </Link>
         </Button>
       </div>

@@ -9,6 +9,6 @@ export const metadata: Metadata = {
 };
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
-  const nav = collections.map((c) => ({ id: c.id, label: c.label, mode: c.mode }));
+  const nav = collections.map((c) => ({ id: c.id, label: c.label, mode: c.mode, unused: c.unused }));
   return <AdminShell nav={nav}>{children}</AdminShell>;
 }

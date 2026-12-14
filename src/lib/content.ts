@@ -246,12 +246,21 @@ export const navLabels = sectionsData.nav;
 /* ------------------------------------------------------------------ */
 
 export const hero = {
-  badge: homeData.badge,
   titleLead: homeData.titleLead,
   titleTail: homeData.titleTail,
-  subtitle: homeData.subtitle,
   primaryCta: homeData.primaryCta,
-  secondaryCta: homeData.secondaryCta,
+  /** Text of the second button; it always opens the service area on show. */
+  exploreLabel: homeData.exploreLabel,
+};
+
+/** Home page pieces edited under "Home page" in the CMS. */
+export const homeContent = {
+  /** Description of the wide clip under the opening statement (read by screen readers). */
+  showcaseLabel: homeData.showcaseLabel,
+  /** The two buttons on the navy figures panel. */
+  performanceCtas: homeData.performanceCtas,
+  /** Button under the "How we work" steps. */
+  processCta: homeData.processCta,
 };
 
 /* ------------------------------------------------------------------ */
@@ -266,14 +275,10 @@ export const awards = awardsData as Award[];
 /* Stats / counters                                                    */
 /* ------------------------------------------------------------------ */
 
-export type Stat = { value: number; suffix?: string; prefix?: string; label: string; icon: IconKey };
+export type Stat = { value: number; suffix?: string; prefix?: string; label: string };
 
-export const stats: Stat[] = [
-  { value: 1200, suffix: "+", label: "Stores launched", icon: "store" },
-  { value: 9, prefix: "$", suffix: "M+", label: "Monthly sales managed", icon: "trending-up" },
-  { value: 6, label: "Marketplaces mastered", icon: "globe" },
-  { value: 98, suffix: "%", label: "Client retention", icon: "smile" },
-];
+/** The figures on the navy panel of the home page, edited under "Home page" in the CMS. */
+export const stats: Stat[] = homeData.stats;
 
 /* ------------------------------------------------------------------ */
 /* Why choose us (differentiators)                                     */
@@ -315,6 +320,8 @@ export type Project = {
   excerpt: string;
   description: string;
   image: string;
+  /** Optional description of the photo (alt text). Empty = built from the title and marketplace. */
+  imageAlt?: string;
   results: { label: string; value: string }[];
 };
 
@@ -339,6 +346,8 @@ export type Insight = {
   readingTime: string;
   excerpt: string;
   image: string;
+  /** Optional description of the image (alt text). Empty = the article title. */
+  imageAlt?: string;
   date?: string;
   /** Article body as an ordered list of blocks: "## …" = heading, "- …" = bullet, else paragraph. */
   body?: string[];
@@ -406,6 +415,9 @@ export const aboutContent = aboutData;
 /** Eyebrow / title / intro line for each section, edited under "Section headings" in the CMS. */
 export const sectionCopy = sectionsData;
 
+/** Wording of the buttons and small labels used across the site, also under "Section headings". */
+export const buttonLabels = sectionsData.buttons;
+
 /* ------------------------------------------------------------------ */
 /* SEO titles + meta descriptions (CMS-editable)                       */
 /* ------------------------------------------------------------------ */
@@ -450,7 +462,7 @@ export const mainNav: NavItem[] = [
     menu: {
       title: sectionsData.caseStudies.title,
       description: sectionsData.caseStudies.description,
-      cta: { label: "View all case studies", href: "/portfolio" },
+      cta: { label: sectionsData.buttons.viewAllCaseStudies, href: "/portfolio" },
       // The first three case studies; each link opens that project on the Case Studies page.
       items: projects.slice(0, 3).map((p) => ({
         label: p.title,
@@ -469,7 +481,7 @@ export const mainNav: NavItem[] = [
     menu: {
       title: sectionsData.insights.title,
       description: sectionsData.insights.description,
-      cta: { label: "View all articles", href: "/blog" },
+      cta: { label: sectionsData.buttons.viewAllArticles, href: "/blog" },
       // The first three articles in the CMS list.
       items: insights
         .filter((post) => post.slug)

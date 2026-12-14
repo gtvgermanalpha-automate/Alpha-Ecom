@@ -1,3 +1,4 @@
+import { homeContent } from "@/lib/content";
 import { Container } from "@/components/shared/container";
 import { Clip } from "@/components/shared/clip";
 import { Reveal } from "@/components/shared/reveal";
@@ -14,7 +15,7 @@ export function HomeShowcase() {
           <Clip
             src="/videos/home-showcase.mp4"
             poster="/videos/posters/home-showcase.jpg"
-            label="Two people packing an order into a box"
+            label={homeContent.showcaseLabel}
             className="frame aspect-[2/1] w-full rounded-3xl shadow-[0_30px_60px_-40px_rgba(17,17,68,0.45)]"
           />
         </Reveal>

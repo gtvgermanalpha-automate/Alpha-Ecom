@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Clock } from "lucide-react";
 
-import { type Insight } from "@/lib/content";
+import { buttonLabels, type Insight } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 /**
@@ -43,7 +43,7 @@ export function BlogCard({
       >
         <Image
           src={post.image}
-          alt={post.title}
+          alt={post.imageAlt?.trim() || post.title}
           fill
           sizes={featured ? "(max-width: 768px) 100vw, 56vw" : "(max-width: 768px) 100vw, 33vw"}
           className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
@@ -53,7 +53,7 @@ export function BlogCard({
 
       <div className={cn("flex flex-1 flex-col", compact ? "p-5" : "p-6", featured && "justify-center md:p-9")}>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          {featured ? <span className="card-tag">Featured</span> : null}
+          {featured ? <span className="card-tag">{buttonLabels.featured}</span> : null}
           <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
             <Clock className="size-3.5" />
             {post.readingTime}
@@ -81,7 +81,7 @@ export function BlogCard({
           {post.excerpt}
         </p>
         <span className={cn("inline-flex items-center gap-2 text-sm font-semibold text-navy", featured ? "mt-7" : compact ? "mt-4" : "mt-5")}>
-          Read more
+          {buttonLabels.readMore}
           <span className="arrow-badge bg-habanero text-white transition-transform duration-200 group-hover:translate-x-1">
             <ArrowRight className="size-3.5" />
           </span>

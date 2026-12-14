@@ -44,7 +44,8 @@
   "testimonials": {
     "eyebrow": "Client love",
     "title": "Businesses grow with Alpha",
-    "description": "Founders and business owners on what it's like to work with us."
+    "description": "Founders and business owners on what it's like to work with us.",
+    "ratingLine": "5.0 · Based on 120+ reviews"
   },
   "insights": {
     "eyebrow": "Insights",
@@ -63,7 +64,9 @@
   },
   "cta": {
     "title": "Ready to grow your business online?",
-    "description": "Book a free 60-minute consultation. We'll review your goals, pick the right mix of services and show you the fastest path to growth."
+    "description": "Book a free 60-minute consultation. We'll review your goals, pick the right mix of services and show you the fastest path to growth.",
+    "buttonLabel": "Get a Free Quote",
+    "emailLabel": "Email Us"
   },
   "process": {
     "eyebrow": "How we work",
@@ -74,5 +77,16 @@
     "eyebrow": "Performance and expertise",
     "title": "Experience you can measure",
     "description": "A snapshot of the work our team handles across e-commerce, marketing and software."
+  },
+  "buttons": {
+    "allServices": "All services",
+    "exploreArea": "Explore",
+    "learnMore": "Learn more",
+    "viewAllServices": "View all services",
+    "viewAllCaseStudies": "View all case studies",
+    "viewAllArticles": "View all articles",
+    "readMore": "Read more",
+    "featured": "Featured",
+    "talkToUs": "Talk to us"
   }
 }

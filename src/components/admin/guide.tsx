@@ -229,24 +229,41 @@ const DIAGRAMS: Record<string, React.ReactNode> = {
     <>
       <Chrome />
       <rect x="0" y="16" width="320" height="164" fill={DARK} />
-      <rect x={24} y={34} width={70} height={12} rx="6" fill="none" stroke={HOT} strokeWidth="1.5" />
-      <Line x={24} y={58} w={150} h={10} />
-      <Line x={24} y={74} w={110} h={10} hot />
-      <Line x={24} y={98} w={160} h={4} />
-      <Line x={24} y={107} w={130} h={4} />
-      <rect x={24} y={126} width={64} height={18} rx="9" fill={HOT} />
-      <rect x={96} y={126} width={64} height={18} rx="9" fill="none" stroke="#fff" />
-      <Box x={212} y={36} w={88} h={124} />
-      <Line x={222} y={48} w={50} h={5} />
+      <Line x={24} y={40} w={150} h={10} />
+      <Line x={24} y={56} w={104} h={10} hot />
+      <Line x={24} y={80} w={160} h={4} />
+      <Line x={24} y={89} w={130} h={4} />
+      <rect x={24} y={106} width={64} height={18} rx="5" fill="#fff" />
+      <rect x={96} y={106} width={64} height={18} rx="5" fill="none" stroke="#fff" />
       {[0, 1, 2].map((i) => (
-        <rect key={i} x={222} y={62 + i * 22} width={68} height={14} rx="4" fill="none" stroke={i ? HOT : BLOCK} strokeWidth="1.5" />
+        <rect key={i} x={24 + i * 66} y={142} width={60} height={24} rx="5" fill={i ? "none" : HOT} stroke={i ? BLOCK : HOT} strokeWidth="1.5" />
       ))}
-      <rect x={222} y={132} width={68} height={16} rx="8" fill={HOT} />
-      <Marker x={106} y={40} n={1} />
-      <Marker x={190} y={70} n={2} />
-      <Marker x={198} y={103} n={3} />
-      <Marker x={174} y={135} n={4} />
-      <Marker x={302} y={92} n={5} />
+      <Marker x={190} y={50} n={1} />
+      <Marker x={200} y={85} n={2} />
+      <Marker x={174} y={115} n={3} />
+      <Marker x={236} y={154} n={4} />
+    </>
+  ),
+  // Figures panel: dashboard picture, then the navy block with heading, buttons and four numbers
+  stats: (
+    <>
+      <Chrome />
+      <Box x={96} y={24} w={128} h={34} fill="#f5f1ec" />
+      <rect x="20" y="64" width="280" height="108" rx="10" fill={DARK} />
+      <Line x={138} y={74} w={44} h={4} />
+      <Line x={100} y={84} w={120} h={9} />
+      <rect x={104} y={102} width={52} height={14} rx="4" fill="#fff" />
+      <rect x={164} y={102} width={52} height={14} rx="4" fill="none" stroke="#fff" />
+      {[0, 1, 2, 3].map((i) => (
+        <g key={i}>
+          <rect x={30 + i * 66} y={126} width={60} height={38} rx="5" fill="none" stroke={HOT} strokeWidth="1.5" />
+          <Line x={56 + i * 66} y={133} w={28} h={8} hot />
+          <Line x={36 + i * 66} y={152} w={36} h={4} />
+        </g>
+      ))}
+      <Marker x={86} y={86} n={1} />
+      <Marker x={230} y={109} n={2} />
+      <Marker x={160} y={145} n={3} />
     </>
   ),
   // About block: image left, text right

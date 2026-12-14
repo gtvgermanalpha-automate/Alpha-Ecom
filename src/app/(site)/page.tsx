@@ -7,7 +7,6 @@ import { HomeIntro } from "@/components/sections/home-intro";
 import { HomeShowcase } from "@/components/sections/home-showcase";
 import { ServicesGrid } from "@/components/sections/services";
 import { Performance } from "@/components/sections/performance";
-import { HomeAbout } from "@/components/sections/home-about";
 import { Process } from "@/components/sections/process";
 import { Testimonials } from "@/components/sections/testimonials";
 import { Insights } from "@/components/sections/insights";
@@ -28,7 +27,6 @@ export default function HomePage() {
       <HomeShowcase />
       <ServicesGrid compactHeading />
       <Performance />
-      <HomeAbout />
       <Process />
       <Testimonials />
       <Insights />

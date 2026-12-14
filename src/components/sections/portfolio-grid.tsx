@@ -145,7 +145,7 @@ export function PortfolioGrid({
                 <div className="relative aspect-[16/10] overflow-hidden border-b border-luster-100">
                   <Image
                     src={project.image}
-                    alt={`${project.title} — ${project.category} project`}
+                    alt={project.imageAlt?.trim() || `${project.title} — ${project.category} project`}
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
@@ -259,7 +259,7 @@ export function PortfolioGrid({
                 <div className="relative aspect-[4/3] lg:aspect-auto">
                   <Image
                     src={active.image}
-                    alt={`${active.title} — ${active.category} project`}
+                    alt={active.imageAlt?.trim() || `${active.title} — ${active.category} project`}
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover"

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-import { sectionCopy, stats } from "@/lib/content";
+import { homeContent, sectionCopy, stats } from "@/lib/content";
 import { Container } from "@/components/shared/container";
 import { Counter } from "@/components/shared/counter";
 import { Reveal, RevealGroup, RevealItem } from "@/components/shared/reveal";
@@ -14,6 +14,7 @@ import { AnalyticsVisual } from "@/components/visuals/analytics-visual";
  * and the company's own figures as a row of tiles.
  */
 export function Performance() {
+  const { primary, secondary } = homeContent.performanceCtas;
   return (
     <section className="bg-background pb-[clamp(3rem,2rem+4vw,6rem)] pt-[clamp(2rem,1.5rem+2vw,3.5rem)]">
       <Container>
@@ -44,19 +45,19 @@ export function Performance() {
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <Link
-                href="/contact"
+                href={primary.href}
                 className="group inline-flex h-12 items-center gap-2.5 key-light rounded-lg bg-white pl-5 pr-3 text-[0.95rem] font-semibold text-midnight transition-[background-color,transform] duration-200 ease-out hover:bg-white/90 active:scale-[0.97]"
               >
-                Get a Free Quote
+                {primary.label}
                 <span className="arrow-badge bg-habanero text-white">
                   <ArrowRight className="size-3.5" />
                 </span>
               </Link>
               <Link
-                href="/about"
+                href={secondary.href}
                 className="group inline-flex h-12 items-center gap-2.5 glass-edge rounded-lg bg-midnight pl-5 pr-3 text-[0.95rem] font-semibold text-white transition-[background-color,transform] duration-200 ease-out hover:bg-navy-900 active:scale-[0.97]"
               >
-                About Alpha
+                {secondary.label}
                 <span className="arrow-badge bg-white text-midnight">
                   <ArrowRight className="size-3.5" />
                 </span>

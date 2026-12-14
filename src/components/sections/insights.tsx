@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-import { insights, sectionCopy } from "@/lib/content";
+import { buttonLabels, insights, sectionCopy } from "@/lib/content";
 import { Section } from "@/components/shared/section";
 import { Container } from "@/components/shared/container";
 import { SectionHeading } from "@/components/shared/section-heading";
@@ -25,7 +25,7 @@ export function Insights() {
           />
           <Button asChild variant="outline" className="shrink-0 self-start sm:self-auto">
             <Link href="/blog">
-              View all articles <ArrowRight className="size-4" />
+              {buttonLabels.viewAllArticles} <ArrowRight className="size-4" />
             </Link>
           </Button>
         </div>

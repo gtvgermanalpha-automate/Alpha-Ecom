@@ -22,39 +22,36 @@ export const metadata: Metadata = {
   ...shareMeta("/contact", title, description),
 };
 
-const consultationPoints = [
-  "A clear review of where your store, marketing or systems stand today",
-  "Honest advice on scope, pricing and the fastest path to growth",
-  "A clear next step — no pressure, no jargon, no obligation",
-];
+// Wording of the consultation card and the contact cards, edited under "Page banners" in the CMS.
+const copy = pageCopy.contactContent;
 
 const contactMethods = [
   {
     icon: Mail,
-    label: "Email us",
+    label: copy.emailLabel,
     value: siteConfig.email,
-    hint: "We reply within one business day",
+    hint: copy.emailHint,
     href: `mailto:${siteConfig.email}`,
   },
   {
     icon: Phone,
-    label: "Call us",
+    label: copy.phoneLabel,
     value: siteConfig.phone,
-    hint: "Mon–Fri, for a quick chat",
+    hint: copy.phoneHint,
     href: `tel:${siteConfig.phoneHref}`,
   },
   {
     icon: Clock,
-    label: "Office hours",
+    label: copy.hoursLabel,
     value: siteConfig.officeHours,
     hint: siteConfig.timezone,
     href: undefined,
   },
   {
     icon: MapPin,
-    label: "Head office",
+    label: copy.officeLabel,
     value: fullAddress,
-    hint: "Visits by appointment",
+    hint: copy.officeHint,
     href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`,
     external: true,
   },
@@ -88,18 +85,15 @@ export default function ContactPage() {
                   <div className="relative">
                     <span className="eyebrow text-aster-700">
                       <span className="h-px w-6 bg-aster" aria-hidden />
-                      Free consultation
+                      {copy.eyebrow}
                     </span>
                     <h2 className="mt-4 text-2xl font-extrabold leading-tight text-white sm:text-3xl">
-                      Book a 60-minute strategy session
+                      {copy.title}
                     </h2>
-                    <p className="mt-3 leading-relaxed text-white/70">
-                      Hop on a call with one of our specialists and walk away with a plan you can
-                      act on — whether you work with us or not.
-                    </p>
+                    <p className="mt-3 leading-relaxed text-white/70">{copy.text}</p>
 
                     <ul className="mt-7 space-y-4">
-                      {consultationPoints.map((point) => (
+                      {copy.points.map((point) => (
                         <li key={point} className="flex items-start gap-3">
                           <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-aster-100 text-aster">
                             <Check className="size-3.5" strokeWidth={3} />
@@ -183,7 +177,7 @@ export default function ContactPage() {
                     </span>
                   </div>
                   <h3 className="mt-5 text-lg font-bold text-navy">{office.country}</h3>
-                  <p className="text-sm font-semibold text-aster-700">Marketplace store creation &amp; management</p>
+                  {copy.countryLine ? <p className="text-sm font-semibold text-aster-700">{copy.countryLine}</p> : null}
                 </article>
               </Reveal>
             ))}
