@@ -2042,10 +2042,10 @@
   },
   {
     "slug": "web-development",
-    "name": "Web Development",
+    "name": "Web Design and Development Services",
     "category": "Software Development",
     "logo": "/images/service-web-development.svg",
-    "blurb": "Fast, search-friendly websites and online stores, designed around your brand and built to turn visitors into customers.",
+    "blurb": "Our web design and development services give your business a fast, modern website that brings in customers.",
     "description": "We design and build business websites, landing pages and online stores that load quickly, work on every screen and are easy for your team to update.",
     "features": [
       "Custom website design",
@@ -2061,80 +2061,46 @@
     "textSize": "",
     "overviewTitle": "Web Development for Websites That Win Customers",
     "intro": [
-      "Your website is often the first thing a customer sees. If it is slow, hard to use or out of date, they leave before they read a word.",
-      "Alpha Digital Solutions designs and builds websites that load quickly, look right on every screen and make the next step obvious, whether that is a purchase, a booking or an enquiry.",
-      "Because our SEO team works alongside our developers, your site is built to be found from the first day."
+      "Your website should do more than look good. It should explain what you offer and make it easy for visitors to take action.",
+      "At Alpha Digital Solutions, our web design and development services handle the design, the build and the technical setup, so you work with one team from the first sketch to launch."
     ],
     "ctaLabel": "Book a Free Consultation",
     "sections": [
       {
         "style": "Cards",
         "eyebrow": "",
-        "title": "What We Build",
-        "intro": "From a single landing page to a full online store, each build is planned around what you need the site to do.",
+        "title": "What Our Web Design and Development Services Include",
+        "intro": "Our web design and development services build websites from the ground up rather than forcing your business into rigid, bloated templates. ",
         "items": [
           {
-            "title": "Business Websites",
-            "text": "Clear, professional sites that explain what you do and bring in enquiries.",
+            "title": "Custom UI/UX Website Design",
+            "text": "Clean and modern layouts tailored to your brand identity, built to guide visitors smoothly toward booking a call or placing an order.",
             "icon": "building-2"
           },
           {
-            "title": "Online Stores",
-            "text": "Shopify and custom stores with product pages, checkout and payments set up properly.",
+            "title": "Full-Stack Front-End and Back-End Development",
+            "text": "Fast, secure, well-structured code built for stability, smooth navigation, and easy updates as your business grows.",
             "icon": "shopping-cart"
           },
           {
-            "title": "Landing Pages",
-            "text": "Focused pages for campaigns and launches, built to convert paid and organic traffic.",
+            "title": "Mobile-First Responsive Builds",
+            "text": "Every page is tested across phones, tablets, and desktops so your layout, forms, and checkout flow work cleanly on every screen size.",
             "icon": "target"
           },
           {
-            "title": "Website Redesigns",
-            "text": "A new design and structure for a site that no longer reflects your business, without losing your search rankings.",
+            "title": "Website Redesign and Speed OptimizationWebsite Redesign and Speed Optimization",
+            "text": "We rebuild outdated, slow websites to improve Core Web Vitals, cut load times, and fix broken user journeys.",
             "icon": "palette"
           },
           {
-            "title": "Content Management",
-            "text": "An editing setup your team can use to update pages, products and blog posts without a developer.",
+            "title": "SEO-Ready Architecture and Schema Setup",
+            "text": "We pair web development and SEO services from day one, setting up clean URLs, fast page speeds, proper heading hierarchy, and structured data so search engines index your site properly.",
             "icon": "pencil-ruler"
           },
           {
-            "title": "Speed and Technical SEO",
-            "text": "Clean code, optimised images and structured data, so pages load fast and search engines understand them.",
+            "title": "Third-Party Integrations and Automations",
+            "text": "We connect your website directly to your CRM, payment gateways, booking tools, email marketing, and inventory systems.",
             "icon": "trending-up"
-          }
-        ],
-        "tableColumns": [],
-        "tableRows": [],
-        "outro": "",
-        "ctaLabel": "",
-        "ctaHref": ""
-      },
-      {
-        "style": "Steps",
-        "eyebrow": "",
-        "title": "How a Website Project Runs",
-        "intro": "Every project follows the same four stages, so you always know what is being worked on and what comes next.",
-        "items": [
-          {
-            "title": "Discovery",
-            "text": "We learn about your business, your customers and what the site needs to achieve.",
-            "icon": "search"
-          },
-          {
-            "title": "Design",
-            "text": "You see the structure and the design of the key pages, and give feedback before anything is built.",
-            "icon": "palette"
-          },
-          {
-            "title": "Build",
-            "text": "We develop the site, add your content and test it on phones, tablets and desktops.",
-            "icon": "settings"
-          },
-          {
-            "title": "Launch and Support",
-            "text": "We handle the launch, redirects and tracking, then stay available for updates and improvements.",
-            "icon": "rocket"
           }
         ],
         "tableColumns": [],
@@ -2146,27 +2112,60 @@
       {
         "style": "List",
         "eyebrow": "",
-        "title": "Why Businesses Choose Alpha for Web Development",
-        "intro": "",
+        "title": "Web Design and Development Services for Every Type of Business",
+        "intro": "Different business models need different technical setups. Alongside our core website design & development services, we offer specialized builds tailored to your platform and goals:",
         "items": [
           {
-            "title": "Design and SEO in One Team",
-            "text": "Your site is planned with search in mind from the start, not fixed afterwards.",
+            "title": "eCommerce Website Design & Development",
+            "text": "High-converting online stores built on Shopify, WooCommerce, and custom platforms. We structure product catalogs, filters, and checkout flows to maximize sales.",
+            "icon": "search"
+          },
+          {
+            "title": "WordPress Web Development Services",
+            "text": "Flexible, easy-to-manage WordPress websites with custom themes, lightweight plugins, and strong security for service businesses and content-heavy brands.",
+            "icon": "palette"
+          },
+          {
+            "title": "Corporate and B2B Websites",
+            "text": "Credible, fast-loading company websites designed to showcase case studies, explain complex services clearly, and capture qualified leads.",
+            "icon": "settings"
+          },
+          {
+            "title": "Small Business Websites",
+            "text": "Practical, focused website designers for small business owners who need a professional online presence without unnecessary bloat or confusing tech.",
+            "icon": "rocket"
+          }
+        ],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Cards",
+        "eyebrow": "",
+        "title": "Why Businesses Choose Alpha for Web Development",
+        "intro": "When you work with our web designers and developers, you get a team that builds websites to bring in business, not only to look nice. Here is what you can expect:",
+        "items": [
+          {
+            "title": "Design and Development Under One Roof",
+            "text": " One team handles both, so nothing gets lost between the designer and the developer.",
             "icon": ""
           },
           {
-            "title": "Built for Speed",
-            "text": "We keep pages light, because slow pages lose visitors and rankings.",
+            "title": "SEO Built In",
+            "text": "We plan your structure, speed and content for search from the start, and our team also offers SEO if you want to keep growing after launch.",
             "icon": ""
           },
           {
-            "title": "You Stay in Control",
-            "text": "You own the site, the code and the accounts, and your team can edit content without us.",
+            "title": "Built Around Your Business",
+            "text": "We research your customers, competitors and goals before we design anything.",
             "icon": ""
           },
           {
-            "title": "Clear Scope and Timeline",
-            "text": "You know what will be delivered, when and at what cost before the project begins.",
+            "title": "Clear Priorities and Updates",
+            "text": "We agree the scope, timeline and price up front, and keep you informed at every stage.",
             "icon": ""
           }
         ],
@@ -2175,29 +2174,62 @@
         "outro": "",
         "ctaLabel": "Plan Your Website",
         "ctaHref": ""
+      },
+      {
+        "style": "Steps",
+        "eyebrow": "",
+        "title": "How Does Our Web Design and Development Process Work?",
+        "intro": "For our web design and development services, we follow a straightforward process.",
+        "items": [
+          {
+            "title": "Free Consultation",
+            "text": "We talk through your business, goals and current website, so you know what is possible.",
+            "icon": ""
+          },
+          {
+            "title": "Planning and Design",
+            "text": "You get a written plan with pages, timeline and price. Then we design your key pages and refine them with your feedback.",
+            "icon": ""
+          },
+          {
+            "title": "Development and Testing",
+            "text": "We build your site, add your content and set up forms and tracking. Then we test it on different devices.",
+            "icon": ""
+          },
+          {
+            "title": "Launch and Support",
+            "text": "We launch your site and stay available for updates. If you want to keep growing, we help with SEO and content too.",
+            "icon": ""
+          }
+        ],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
       }
     ],
     "faqTitle": "Web Development: Frequently Asked Questions",
     "faqs": [
       {
-        "question": "Which platforms do you build on?",
-        "answer": "We choose the platform that fits the project. Online stores are often built on Shopify. Business sites use a modern framework or a content management system, depending on how you want to edit the site."
+        "question": "What is included in website design and development services?",
+        "answer": "Website design and development services can include website planning, page layouts, visual design, responsive development, navigation, functionality and pre-launch testing. The exact scope depends on your business requirements and project."
       },
       {
         "question": "How long does a new website take?",
         "answer": "A landing page is a short project. A full business website or online store takes longer, depending on the number of pages and features. You get a clear timeline before we start."
       },
       {
-        "question": "Will I be able to update the site myself?",
-        "answer": "Yes. We set up content editing for your pages, products and blog, and show your team how to use it."
+        "question": "What should a good business website include?",
+        "answer": "A good business website has a clear message, simple navigation, a mobile-friendly design, fast loading pages, easy ways to contact you and trust signals like reviews or case studies. It should also have SEO basics in place, such as clear page titles, headings and a logical structure."
       },
       {
-        "question": "Can you redesign my site without losing search rankings?",
-        "answer": "Yes. We map your existing pages, set up redirects and carry over the SEO work already done, so the new site keeps the visibility the old one earned."
+        "question": "Do you redesign existing websites or only build new ones?",
+        "answer": "We do both. If your current website looks outdated, loads slowly, or struggles to convert visitors, we can audit what is holding it back, preserve your existing search rankings, and rebuild it on a faster, cleaner foundation."
       },
       {
-        "question": "Do you provide hosting and maintenance?",
-        "answer": "We set up hosting on a reliable provider in your own account and offer ongoing maintenance for updates, backups and improvements."
+        "question": "Will I be able to update the website myself after it launches?",
+        "answer": "Yes. We build websites with user-friendly content management systems so your team can easily edit text, swap images, add blog posts, or update products without needing a developer for everyday changes."
       }
     ],
     "ctaTitle": "Ready to Build a Better Website?",
