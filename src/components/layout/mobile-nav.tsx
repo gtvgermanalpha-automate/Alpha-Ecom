@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { X, Phone, Mail } from "lucide-react";
+import { ArrowRight, X, Phone, Mail } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { mainNav, navLabels } from "@/lib/content";
@@ -86,19 +86,22 @@ export function MobileNav({
                       {item.columns.map((col, i) => (
                         <div key={col.heading ?? i} className="flex flex-col gap-1">
                           {col.heading ? (
-                            <p className="mb-1 flex items-center gap-2.5 rounded-xl bg-habanero-50 px-2 py-2 text-sm font-semibold text-navy ring-1 ring-habanero-100">
-                              <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-habanero text-white">
-                                {col.icon ? <Icon name={col.icon} className="size-4" /> : null}
-                              </span>
+                            // As in the desktop menu: a plain navy button with an arrow, no icon.
+                            <Link
+                              href={col.href ?? item.href}
+                              onClick={onClose}
+                              className="mb-1 flex items-center justify-between gap-3 rounded-xl bg-midnight px-4 py-3 text-sm font-semibold text-white transition-colors active:bg-navy-900"
+                            >
                               {col.heading}
-                            </p>
+                              <ArrowRight className="size-4 shrink-0" aria-hidden />
+                            </Link>
                           ) : null}
                           {col.items.map((child) => (
                             <Link
                               key={child.label}
                               href={child.href}
                               onClick={onClose}
-                              className="flex items-center gap-3 rounded-xl px-2 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-habanero-50 hover:text-navy"
+                              className="flex items-center gap-3 rounded-xl px-2 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-luster-50 hover:text-navy"
                             >
                               {child.logo ? (
                                 <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-white p-1 ring-1 ring-border">
