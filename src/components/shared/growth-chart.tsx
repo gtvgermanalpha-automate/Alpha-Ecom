@@ -27,20 +27,20 @@ export function GrowthChart({ className }: { className?: string }) {
         />
       ))}
       {/* trend line */}
-      <path d={line} fill="none" className="stroke-habanero" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={line} fill="none" className="stroke-habanero-600" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
       {points.map(([x, y], i) => (
-        <circle key={i} cx={x} cy={y} r="4.5" className="fill-white stroke-habanero" strokeWidth="3" />
+        <circle key={i} cx={x} cy={y} r="4.5" className="fill-white stroke-habanero-600" strokeWidth="3" />
       ))}
       {/* arrow head */}
       <path
         d={`M${lx + 6} ${ly - 20} l16 -4 l-4 16`}
         fill="none"
-        className="stroke-habanero"
+        className="stroke-habanero-600"
         strokeWidth="3.5"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <path d={`M${lx + 4} ${ly - 6} L${lx + 20} ${ly - 22}`} className="stroke-habanero" strokeWidth="3.5" strokeLinecap="round" />
+      <path d={`M${lx + 4} ${ly - 6} L${lx + 20} ${ly - 22}`} className="stroke-habanero-600" strokeWidth="3.5" strokeLinecap="round" />
     </svg>
   );
 }

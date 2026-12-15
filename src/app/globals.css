@@ -31,13 +31,20 @@
   --navy-600: #2a2a78;
 
   /* Habanero scale */
-  /* The accent. The token keeps its first name (it was an orange); the colour is teal. */
-  --habanero: #0e9e91;
-  --habanero-300: #2dd4bf;
-  --habanero-600: #0b857a;
-  --habanero-700: #096860;
-  --habanero-100: #ccf2ec;
-  --habanero-50: #ebfaf7;
+  /* The accent: cyan, with a deep petrol it fades from. The token keeps its first name.
+     Text on a cyan fill is navy (white on cyan is unreadable); accent TEXT on a light
+     ground uses the deeper -600 step. */
+  --habanero: #1cdee1;
+  --habanero-300: #1cdee1; /* accent on a dark ground */
+  --habanero-600: #0a7c84; /* accent text on white or cream */
+  --habanero-700: #13c4c9; /* a cyan fill when pointed at */
+  --habanero-100: #c4f5f6;
+  --habanero-50: #e8fbfc;
+  --petrol: #062836;
+  /* The cyan gradient: deep petrol to cyan, for washes and decorative marks */
+  --accent-gradient: linear-gradient(60deg, #062836 0%, #1cdee1 100%);
+  /* The same cyan in a light range, for fills that carry navy text */
+  --accent-fill: linear-gradient(60deg, #13c4c9 0%, #1cdee1 50%, #7eeff0 100%);
 
   /* Aster scale (light tints for surfaces, deep shades for legible accents) */
   --aster: #9bacd8;
@@ -67,8 +74,8 @@
   --popover: #ffffff;
   --popover-foreground: #15153f;
 
-  --primary: #0e9e91;
-  --primary-foreground: #ffffff;
+  --primary: #1cdee1;
+  --primary-foreground: #111144;
 
   --secondary: #9bacd8;
   --secondary-foreground: #111144;
@@ -179,9 +186,9 @@
   50% { background-position: 100% 50%; }
 }
 @keyframes pulse-ring {
-  0% { box-shadow: 0 0 0 0 rgba(14, 158, 145, 0.45); }
-  70% { box-shadow: 0 0 0 18px rgba(14, 158, 145, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(14, 158, 145, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(28, 222, 225, 0.5); }
+  70% { box-shadow: 0 0 0 18px rgba(28, 222, 225, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(28, 222, 225, 0); }
 }
 @keyframes caret-blink {
   0%, 50% { opacity: 1; }
@@ -216,11 +223,11 @@
 
   ::selection {
     background-color: var(--habanero);
-    color: #fff;
+    color: #111144;
   }
 
   :focus-visible {
-    outline: 2px solid var(--habanero);
+    outline: 2px solid var(--habanero-600);
     outline-offset: 3px;
     border-radius: 4px;
   }
@@ -238,7 +245,7 @@
 /* ─── Component helpers ─────────────────────────────────── */
 @layer components {
   .text-gradient {
-    background: linear-gradient(96deg, var(--habanero) 0%, #5eead4 50%, var(--habanero) 100%);
+    background: linear-gradient(96deg, var(--habanero-600) 0%, #13c4c9 50%, var(--habanero-600) 100%);
     background-size: 200% auto;
     -webkit-background-clip: text;
     background-clip: text;
@@ -264,7 +271,7 @@
     width: 0.5rem;
     height: 0.5rem;
     border-radius: 2px;
-    background: var(--habanero);
+    background: var(--accent-gradient);
     flex: none;
   }
   .eyebrow-light {
@@ -376,7 +383,7 @@
     box-shadow: 0 1px 3px rgba(17, 17, 68, 0.05), 0 18px 44px -24px rgba(17, 17, 68, 0.24);
   }
   .shadow-glow {
-    box-shadow: 0 10px 26px -14px rgba(14, 158, 145, 0.55);
+    box-shadow: 0 10px 26px -12px rgba(28, 222, 225, 0.7);
   }
 
   /* Animated underline for nav links */
@@ -432,7 +439,7 @@
     bottom: -0.1rem;
     height: 2px;
     border-radius: 2px;
-    background: var(--habanero);
+    background: var(--accent-gradient);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform var(--dur-base) var(--ease-out);
@@ -447,6 +454,25 @@
     -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
     mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
   }
+}
+
+/* Cyan fill in its light gradient range (navy text sits on it). Pointing at it slides
+   the gradient toward its lighter end. */
+@utility bg-accent-fill {
+  background-color: var(--habanero);
+  background-image: var(--accent-fill);
+  background-size: 200% 100%;
+  background-position: 0% 0%;
+  transition-property: background-position, box-shadow, color, border-color, translate, scale;
+  transition-duration: 0.35s;
+  &:hover,
+  :where(.group):hover & {
+    background-position: 100% 0%;
+  }
+}
+/* The reference's petrol-to-cyan gradient, for decorative panels */
+@utility bg-accent-gradient {
+  background-image: var(--accent-gradient);
 }
 
 @utility container-page {
@@ -632,12 +658,12 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-auto .logo-
   --aster-200: rgba(255, 255, 255, 0.22);
   --aster-600: #b4c1e2;
   --aster-700: #cbd5f1;
-  --habanero-50: rgba(45, 212, 191, 0.12);
-  --habanero-100: rgba(45, 212, 191, 0.28);
-  --habanero-600: #37d8c5;
+  --habanero-50: rgba(28, 222, 225, 0.12);
+  --habanero-100: rgba(28, 222, 225, 0.28);
+  --habanero-600: #1cdee1;
 
-  /* Navy that deepens toward the bottom, a teal glow in the top corner, and an edge
-     that runs from teal through periwinkle. */
+  /* Navy that deepens toward the bottom, a cyan glow in the top corner, and an edge
+     that runs from cyan through periwinkle. */
   --card-fill:
     radial-gradient(
       circle at 100% 100%,
@@ -649,10 +675,10 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-auto .logo-
       rgba(255, 255, 255, 0.04) 126px 127.5px,
       transparent 127.5px
     ),
-    radial-gradient(90% 55% at 0% 0%, rgba(45, 212, 191, 0.2) 0%, transparent 60%),
+    radial-gradient(90% 55% at 0% 0%, rgba(28, 222, 225, 0.2) 0%, transparent 60%),
     radial-gradient(70% 45% at 100% 100%, rgba(155, 172, 216, 0.16) 0%, transparent 65%),
     linear-gradient(165deg, #34348e 0%, #2a2a78 46%, #20205f 100%);
-  --card-edge: linear-gradient(140deg, #2dd4bf 0%, rgba(155, 172, 216, 0.75) 38%, rgba(155, 172, 216, 0.3) 100%);
+  --card-edge: linear-gradient(140deg, #1cdee1 0%, rgba(155, 172, 216, 0.75) 38%, rgba(155, 172, 216, 0.3) 100%);
   background: var(--card-fill) padding-box, var(--card-edge) border-box;
   color: var(--foreground);
   border: 1.5px solid transparent;
@@ -660,12 +686,12 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-auto .logo-
     inset 0 1px 0 rgba(255, 255, 255, 0.14),
     0 30px 50px -26px rgba(17, 17, 68, 0.55);
 }
-/* Free-standing cards also show a pale teal sheet behind the lower right corner.
+/* Free-standing cards also show a pale cyan sheet behind the lower right corner.
    (A card inside a clipping frame, like the testimonial slider, would have it cut off.) */
 .card-navy.card-lift {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    10px 12px 0 -1px rgba(14, 158, 145, 0.26),
+    10px 12px 0 -1px rgba(28, 222, 225, 0.3),
     0 30px 50px -26px rgba(17, 17, 68, 0.55);
 }
 
@@ -678,10 +704,10 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-auto .logo-
 .card-navy.card-lift:hover,
 .card-navy.card-lift:focus-within {
   translate: 0 -6px;
-  --card-edge: linear-gradient(140deg, #2dd4bf 0%, #5eead4 50%, #2dd4bf 100%);
+  --card-edge: linear-gradient(140deg, #1cdee1 0%, #8ff3f4 50%, #1cdee1 100%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    14px 16px 0 -1px rgba(14, 158, 145, 0.4),
+    14px 16px 0 -1px rgba(28, 222, 225, 0.45),
     0 36px 60px -28px rgba(17, 17, 68, 0.6);
 }
 @media (prefers-reduced-motion: reduce) {
@@ -721,20 +747,20 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-auto .logo-
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4);
   backdrop-filter: blur(8px);
 }
-/* Small teal tag in a card's text */
+/* Small cyan tag in a card's text */
 .card-tag {
   display: inline-flex;
   align-items: center;
   border-radius: 999px;
-  background: rgba(45, 212, 191, 0.16);
+  background: rgba(28, 222, 225, 0.14);
   padding: 0.3rem 0.7rem;
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   line-height: 1;
   text-transform: uppercase;
-  color: #5eead4;
-  box-shadow: inset 0 0 0 1px rgba(45, 212, 191, 0.4);
+  color: #1cdee1;
+  box-shadow: inset 0 0 0 1px rgba(28, 222, 225, 0.4);
 }
 /* Headline figure on a case study's picture */
 .card-stat {
@@ -742,12 +768,12 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-auto .logo-
   flex-direction: column;
   gap: 0.2rem;
   border-radius: 0.875rem;
-  background: #0e9e91;
+  background: #1cdee1 var(--accent-fill);
   padding: 0.6rem 0.9rem 0.65rem;
   font-size: 0.7rem;
   font-weight: 600;
   line-height: 1;
-  color: rgba(255, 255, 255, 0.88);
+  color: rgba(17, 17, 68, 0.8);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.3),
     0 12px 24px -12px rgba(11, 11, 46, 0.7);
@@ -756,7 +782,7 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-auto .logo-
   font-size: 1.35rem;
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: #fff;
+  color: #111144;
 }
 /* Number beside a service area's name */
 .area-no {
@@ -770,12 +796,12 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-auto .logo-
   font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.06em;
-  color: #5eead4;
-  box-shadow: 4px 5px 0 -1px rgba(14, 158, 145, 0.3);
+  color: #1cdee1;
+  box-shadow: 4px 5px 0 -1px rgba(28, 222, 225, 0.35);
 }
 
 /* ─── Decorated ground behind a set of cards ───────────────────
-   A fine dot grid with a teal glow in the top right and a periwinkle one in
+   A fine dot grid with a cyan glow in the top right and a periwinkle one in
    the bottom left, fading out toward the top and bottom of the section. */
 .deco-field {
   position: relative;
@@ -788,7 +814,7 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-auto .logo-
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(40rem 28rem at 94% 8%, rgba(45, 212, 191, 0.17), transparent 70%),
+    radial-gradient(40rem 28rem at 94% 8%, rgba(28, 222, 225, 0.18), transparent 70%),
     radial-gradient(36rem 26rem at 2% 90%, rgba(155, 172, 216, 0.26), transparent 70%),
     radial-gradient(circle, rgba(17, 17, 68, 0.14) 1px, transparent 1.6px) 0 0 / 22px 22px;
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
@@ -843,11 +869,11 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-auto .logo-
   opacity: 0.35;
 }
 .carousel-btn-main {
-  border-color: #0e9e91;
-  background: #0e9e91;
-  color: #fff;
+  border-color: #13c4c9;
+  background: #1cdee1;
+  color: #111144;
 }
 .carousel-btn-main:hover:not(:disabled) {
-  border-color: #096860;
-  background: #096860;
+  border-color: #13c4c9;
+  background: #13c4c9;
 }

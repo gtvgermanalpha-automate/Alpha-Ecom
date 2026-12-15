@@ -1,12 +1,12 @@
 import type { ReactNode } from "react";
 
-const ACCENT = "#0e9e91";
+const ACCENT = "#13c4c9";
 const ASTER = "#9bacd8";
 const HALF = 38; // half-width of each isometric bar
 
 /** Extruded bars rising left to right along the isometric axis (drawn back to front). */
 const BARS = [
-  { cx: 426, base: 282, h: 190, top: "url(#grw-top-accent)", left: "#0b857a", right: "#096860" },
+  { cx: 426, base: 282, h: 190, top: "url(#grw-top-accent)", left: "#0fb3b9", right: "#0a7c84" },
   { cx: 334, base: 328, h: 140, top: "#e7ecf6", left: ASTER, right: "#5b6fa6" },
   { cx: 242, base: 374, h: 100, top: "#cdd7ec", left: ASTER, right: "#5b6fa6" },
   { cx: 150, base: 420, h: 60, top: "#b4c1e2", left: "#5b6fa6", right: "#3f5489" },
@@ -84,9 +84,9 @@ export function GrowthVisual({ className }: { className?: string }) {
       <title>Marketplace expansion and digital growth illustration</title>
       <defs>
         <linearGradient id="grw-trail-accent" x1="10" y1="400" x2="620" y2="50" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#0e9e91" stopOpacity="0" />
-          <stop offset="0.55" stopColor="#0b857a" stopOpacity="0.7" />
-          <stop offset="1" stopColor="#0e9e91" />
+          <stop offset="0" stopColor="#13c4c9" stopOpacity="0" />
+          <stop offset="0.55" stopColor="#0fb3b9" stopOpacity="0.7" />
+          <stop offset="1" stopColor="#13c4c9" />
         </linearGradient>
         <linearGradient id="grw-trail-aster" x1="40" y1="440" x2="620" y2="60" gradientUnits="userSpaceOnUse">
           <stop offset="0" stopColor="#9bacd8" stopOpacity="0" />
@@ -94,16 +94,16 @@ export function GrowthVisual({ className }: { className?: string }) {
           <stop offset="1" stopColor="#cdd7ec" />
         </linearGradient>
         <linearGradient id="grw-top-accent" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#ccf2ec" />
-          <stop offset="1" stopColor="#0e9e91" />
+          <stop offset="0" stopColor="#c4f5f6" />
+          <stop offset="1" stopColor="#13c4c9" />
         </linearGradient>
         <linearGradient id="grw-slab-top" x1="56" y1="420" x2="544" y2="230" gradientUnits="userSpaceOnUse">
           <stop offset="0" stopColor="#1d1d5e" />
           <stop offset="1" stopColor="#2a2a78" />
         </linearGradient>
         <radialGradient id="grw-glow" cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0" stopColor="#0e9e91" stopOpacity="0.45" />
-          <stop offset="1" stopColor="#0e9e91" stopOpacity="0" />
+          <stop offset="0" stopColor="#13c4c9" stopOpacity="0.45" />
+          <stop offset="1" stopColor="#13c4c9" stopOpacity="0" />
         </radialGradient>
         <filter id="grw-shadow" x="-40%" y="-40%" width="180%" height="190%">
           <feDropShadow dx="0" dy="8" stdDeviation="8" floodColor="#0b0b2e" floodOpacity="0.5" />

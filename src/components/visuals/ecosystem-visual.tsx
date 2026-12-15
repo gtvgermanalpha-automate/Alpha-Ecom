@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 const NAVY = "#111144";
-const ACCENT = "#0e9e91";
+const ACCENT = "#13c4c9";
 const ASTER = "#9bacd8";
 
 /** Broad flowing bands — closed cubic-bezier shapes, drawn back to front. */
@@ -40,7 +40,7 @@ export function EcosystemVisual({ className }: { className?: string }) {
       viewBox="0 0 640 560"
       className={className}
       role="img"
-      aria-label="Abstract e-commerce ecosystem: flowing navy, blue and teal ribbons weaving between floating marketplace interface cards for a product listing, an order, customer reviews, search and a shopping cart"
+      aria-label="Abstract e-commerce ecosystem: flowing navy, blue and cyan ribbons weaving between floating marketplace interface cards for a product listing, an order, customer reviews, search and a shopping cart"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
     >
@@ -57,9 +57,9 @@ export function EcosystemVisual({ className }: { className?: string }) {
           <stop offset="1" stopColor="#b4c1e2" />
         </linearGradient>
         <linearGradient id="eco-rib-accent" x1="60" y1="130" x2="630" y2="370" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#096860" stopOpacity="0.15" />
-          <stop offset="0.4" stopColor="#0b857a" />
-          <stop offset="1" stopColor="#0e9e91" />
+          <stop offset="0" stopColor="#0a7c84" stopOpacity="0.15" />
+          <stop offset="0.4" stopColor="#0fb3b9" />
+          <stop offset="1" stopColor="#13c4c9" />
         </linearGradient>
         <linearGradient id="eco-rib-pale" x1="40" y1="320" x2="610" y2="450" gradientUnits="userSpaceOnUse">
           <stop offset="0" stopColor="#9bacd8" stopOpacity="0.1" />
@@ -113,9 +113,9 @@ export function EcosystemVisual({ className }: { className?: string }) {
         <path d="M34 23 L44 28 V40 L34 45 L24 40 V28 Z M24 28 L34 33 L44 28 M34 33 V45" stroke="#3f5489" strokeWidth="1.5" strokeLinejoin="round" />
         <rect x="64" y="18" width="84" height="10" rx="5" fill={NAVY} />
         <rect x="64" y="36" width="56" height="8" rx="4" fill="#b4c1e2" />
-        <rect x="14" y="66" width="74" height="20" rx="10" fill="#ccf2ec" />
+        <rect x="14" y="66" width="74" height="20" rx="10" fill="#c4f5f6" />
         <circle cx="26" cy="76" r="4" fill={ACCENT} />
-        <rect x="36" y="72" width="40" height="8" rx="4" fill="#096860" />
+        <rect x="36" y="72" width="40" height="8" rx="4" fill="#0a7c84" />
         <rect x="122" y="72" width="36" height="8" rx="4" fill="#cdd7ec" />
       </Card>
 
@@ -124,7 +124,7 @@ export function EcosystemVisual({ className }: { className?: string }) {
         <rect width="190" height="226" rx="18" fill="#ffffff" stroke={NAVY} strokeOpacity="0.12" strokeWidth="1.5" />
         <rect x="14" y="14" width="162" height="104" rx="12" fill="url(#eco-image)" />
         <g clipPath="url(#eco-image-clip)">
-          <circle cx="140" cy="44" r="16" fill="#ccf2ec" />
+          <circle cx="140" cy="44" r="16" fill="#c4f5f6" />
           <path d="M14 118 L62 64 L96 98 L122 76 L176 118 Z" fill={ASTER} />
           <path d="M14 118 L62 64 L84 118 Z" fill="#5b6fa6" />
         </g>

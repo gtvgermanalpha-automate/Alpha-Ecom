@@ -39,7 +39,7 @@ export function CTA({
                     className="group inline-flex h-14 items-center gap-3 key-light rounded-xl bg-white pl-5 pr-4 text-base font-medium text-midnight transition-[background-color,transform] duration-200 ease-out hover:bg-white/90 active:scale-[0.97]"
                   >
                     {sectionCopy.cta.buttonLabel}
-                    <span className="arrow-badge bg-habanero text-white">
+                    <span className="arrow-badge bg-habanero text-midnight">
                       <ArrowRight className="size-3.5" />
                     </span>
                   </Link>

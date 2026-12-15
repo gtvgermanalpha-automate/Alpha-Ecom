@@ -141,7 +141,7 @@ export const COLLECTION_GUIDES: Record<string, Guide> = {
   },
   offices: {
     diagram: "flags",
-    title: "Offices: the \"Serving brands in\" country pills",
+    title: "Offices: the country cards on the Contact page",
     steps: ["Flag: the two-letter country code (US, GB, AE).", "Country name."],
   },
   "why-us": {

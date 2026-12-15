@@ -49,7 +49,7 @@ export function Performance() {
                 className="group inline-flex h-12 items-center gap-2.5 key-light rounded-lg bg-white pl-5 pr-3 text-[0.95rem] font-semibold text-midnight transition-[background-color,transform] duration-200 ease-out hover:bg-white/90 active:scale-[0.97]"
               >
                 {primary.label}
-                <span className="arrow-badge bg-habanero text-white">
+                <span className="arrow-badge bg-habanero text-midnight">
                   <ArrowRight className="size-3.5" />
                 </span>
               </Link>

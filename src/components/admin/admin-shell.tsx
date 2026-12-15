@@ -48,7 +48,7 @@ export function AdminShell({ nav, children }: { nav: NavItem[]; children: React.
       <div className="min-h-dvh bg-aster-50">
         <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-border bg-white px-4 sm:px-6">
           <Link href="/admin" className="flex items-center gap-2 font-display font-extrabold text-navy">
-            Alpha<span className="text-habanero">.</span>
+            Alpha<span className="text-habanero-600">.</span>
             <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">CMS</span>
           </Link>
           <div className="flex items-center gap-2 text-sm">
@@ -191,7 +191,7 @@ function PublishBar() {
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-white/95 backdrop-blur">
       <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-3 px-4 py-3 sm:flex-row sm:items-center sm:px-6">
         <p className="text-sm text-navy">
-          <span className="font-bold text-habanero">{status.pending}</span> unpublished change
+          <span className="font-bold text-habanero-600">{status.pending}</span> unpublished change
           {status.pending === 1 ? "" : "s"}
           {msg ? <span className="ml-2 text-muted-foreground">· {msg}</span> : null}
         </p>
@@ -208,7 +208,7 @@ function PublishBar() {
             type="button"
             onClick={() => run("publish")}
             disabled={busy !== null}
-            className="inline-flex items-center gap-1.5 rounded-full bg-habanero px-5 py-2 text-sm font-semibold text-white shadow-glow hover:bg-aster hover:text-navy disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 rounded-full bg-habanero px-5 py-2 text-sm font-semibold text-midnight shadow-glow hover:bg-aster hover:text-navy disabled:opacity-60"
           >
             {busy === "publish" ? <Loader2 className="size-4 animate-spin" /> : <UploadCloud className="size-4" />}
             Publish {status.pending}

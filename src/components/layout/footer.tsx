@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 
-import { footerColumns, offices, footerContent } from "@/lib/content";
+import { footerColumns, footerContent } from "@/lib/content";
 import { siteConfig, fullAddress, socialLinks } from "@/lib/site";
 import { Container } from "@/components/shared/container";
 import { NewsletterForm } from "@/components/layout/newsletter-form";
@@ -112,24 +112,6 @@ export function Footer() {
             ) : null}
           </div>
         </div>
-
-        <ul
-          className="mt-14 flex flex-wrap items-center gap-x-3 gap-y-3 border-t border-white/10 pt-8"
-          aria-label="Serving brands in"
-        >
-          <li className="mr-2 text-sm font-semibold text-white">Serving brands in</li>
-          {offices.map((office) => (
-            <li
-              key={office.country}
-              className="flex items-center gap-2 rounded-lg border border-white/15 px-3.5 py-2 text-sm font-medium text-white/80"
-            >
-              <span className="text-lg leading-none" aria-hidden>
-                {office.flag}
-              </span>
-              {office.country}
-            </li>
-          ))}
-        </ul>
       </Container>
 
       <div className="border-t border-white/10">

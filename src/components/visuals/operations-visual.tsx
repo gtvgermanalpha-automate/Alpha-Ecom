@@ -1,7 +1,7 @@
 const NAVY = "#111144";
-const ACCENT = "#0e9e91";
-const ACCENT_DARK = "#096860";
-const ACCENT_TINT = "#ebfaf7";
+const ACCENT = "#13c4c9";
+const ACCENT_DARK = "#0a7c84";
+const ACCENT_TINT = "#e8fbfc";
 const ASTER = "#9bacd8";
 const ASTER_DARK = "#3f5489";
 const LINE = "#e7ecf6";
@@ -16,7 +16,7 @@ const CHIP = {
 } as const;
 
 const ORDERS: { status: keyof typeof CHIP; id: number; name: number; thumb: string }[] = [
-  { status: "Packed", id: 44, name: 92, thumb: "#ccf2ec" },
+  { status: "Packed", id: 44, name: 92, thumb: "#c4f5f6" },
   { status: "Shipped", id: 52, name: 76, thumb: BORDER },
   { status: "Delivered", id: 40, name: 100, thumb: LINE },
   { status: "Shipped", id: 48, name: 68, thumb: "#b4c1e2" },
@@ -24,7 +24,7 @@ const ORDERS: { status: keyof typeof CHIP; id: number; name: number; thumb: stri
 ];
 
 const LISTINGS = [
-  { live: true, title: 76, tint: "#ccf2ec", mark: ACCENT },
+  { live: true, title: 76, tint: "#c4f5f6", mark: ACCENT },
   { live: true, title: 60, tint: LINE, mark: ASTER },
   { live: false, title: 68, tint: SURFACE, mark: BORDER },
 ];

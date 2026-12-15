@@ -65,16 +65,16 @@ export function RibbonArt({
     >
       <defs>
         <linearGradient id={`${id}-bg`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#0e9e91" />
-          <stop offset="1" stopColor="#0b857a" />
+          <stop offset="0" stopColor="#13c4c9" />
+          <stop offset="1" stopColor="#0fb3b9" />
         </linearGradient>
         <linearGradient id={`${id}-aster`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#5eead4" />
-          <stop offset="1" stopColor="#ccf2ec" />
+          <stop offset="0" stopColor="#7eeff0" />
+          <stop offset="1" stopColor="#c4f5f6" />
         </linearGradient>
         <linearGradient id={`${id}-light`} x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="#ffffff" stopOpacity="0.95" />
-          <stop offset="1" stopColor="#ebfaf7" />
+          <stop offset="1" stopColor="#e8fbfc" />
         </linearGradient>
         <linearGradient id={`${id}-deep`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#111144" />

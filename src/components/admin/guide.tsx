@@ -10,7 +10,7 @@ export type FieldGuide = { diagram: string; title: string; steps: string[] };
 const BG = "#f4f6fd";
 const BLOCK = "#d9dff2";
 const DARK = "#111144";
-const HOT = "#0e9e91";
+const HOT = "#0a7c84";
 
 function Marker({ x, y, n }: { x: number; y: number; n: number }) {
   return (
@@ -559,7 +559,7 @@ export function GuidePanel({ guide }: { guide: FieldGuide }) {
         <ol className="mt-2 space-y-1.5 text-sm text-navy/80">
           {guide.steps.map((s, i) => (
             <li key={i} className="flex gap-2">
-              <span className="grid size-5 shrink-0 place-items-center rounded-full bg-habanero text-[11px] font-bold text-white">
+              <span className="grid size-5 shrink-0 place-items-center rounded-full bg-habanero-600 text-[11px] font-bold text-white">
                 {i + 1}
               </span>
               <span>{s}</span>

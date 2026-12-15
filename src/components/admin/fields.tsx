@@ -31,7 +31,7 @@ function FieldShell({
       <span className="mb-1.5 flex items-center justify-between gap-2">
         <span className="text-sm font-semibold capitalize text-navy">
           {label}
-          {field.required ? <span className="text-habanero"> *</span> : null}
+          {field.required ? <span className="text-habanero-600"> *</span> : null}
         </span>
         {len !== null && (field.type === "string" || field.type === "text") ? (
           <span className={cn("text-xs", len > max ? "text-destructive" : "text-muted-foreground")}>
@@ -113,7 +113,7 @@ export function FieldInput({
         <label className="flex items-center gap-2 py-1">
           <input
             type="checkbox"
-            className="size-4 accent-[var(--habanero)]"
+            className="size-4 accent-[var(--habanero-600)]"
             checked={Boolean(value)}
             onChange={(e) => onChange(e.target.checked)}
           />

@@ -15,7 +15,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "border border-habanero-700 bg-habanero text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] hover:bg-habanero-700 hover:shadow-glow",
+          "border border-habanero-700 bg-accent-fill text-midnight shadow-[inset_0_1px_0_rgba(255,255,255,0.45)] hover:shadow-glow",
         navy: "border border-navy-900 bg-midnight text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] hover:bg-navy-700",
         outline:
           "border border-navy/20 bg-transparent text-navy hover:border-navy hover:bg-navy hover:text-background",

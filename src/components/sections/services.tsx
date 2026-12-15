@@ -112,7 +112,7 @@ function AreaCard({ area, index }: { area: Category; index: number }) {
       >
         <RibbonArt variant={index} className="transition-transform duration-500 ease-out group-hover:scale-[1.04]" />
         <span
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-habanero-700/85 via-habanero-600/40 to-transparent"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(60deg,rgba(6,40,54,0.92)_0%,rgba(6,40,54,0.6)_42%,rgba(28,222,225,0.12)_100%)]"
           aria-hidden
         />
         <h3 className="absolute inset-y-0 left-6 flex max-w-[62%] items-center text-[clamp(1.4rem,1.1rem+1vw,1.9rem)] font-semibold leading-[1.1] tracking-tight text-white [text-shadow:0_1px_12px_rgba(11,11,46,0.45)]">
@@ -166,7 +166,7 @@ function ServiceCard({ marketplace: m, index, number }: { marketplace: Marketpla
           className="transition-transform duration-500 ease-out group-hover:scale-[1.04]"
         />
         <span
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-habanero-700/85 via-habanero-600/40 to-transparent"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(60deg,rgba(6,40,54,0.92)_0%,rgba(6,40,54,0.6)_42%,rgba(28,222,225,0.12)_100%)]"
           aria-hidden
         />
         <h3 className="absolute inset-y-0 left-6 flex max-w-[75%] items-center text-[clamp(1.4rem,1.1rem+1vw,1.9rem)] font-semibold leading-[1.1] tracking-tight text-white [text-shadow:0_1px_12px_rgba(11,11,46,0.45)]">
@@ -183,7 +183,7 @@ function ServiceCard({ marketplace: m, index, number }: { marketplace: Marketpla
         <ul className="mt-4 space-y-2.5 border-t border-luster-100 px-4 pt-4">
           {points.map((point) => (
             <li key={point} className="flex items-start gap-2.5 text-sm font-medium text-navy">
-              <span className="mt-0.5 grid size-4.5 shrink-0 place-items-center rounded-full border border-habanero text-habanero-600">
+              <span className="mt-0.5 grid size-4.5 shrink-0 place-items-center rounded-full border border-habanero-600/60 text-habanero-600">
                 <Check className="size-3" strokeWidth={3} aria-hidden />
               </span>
               {point}
