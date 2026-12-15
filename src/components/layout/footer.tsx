@@ -2,20 +2,12 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 
 import { footerColumns, offices, footerContent } from "@/lib/content";
-import { siteConfig, fullAddress } from "@/lib/site";
+import { siteConfig, fullAddress, socialLinks } from "@/lib/site";
 import { Container } from "@/components/shared/container";
 import { NewsletterForm } from "@/components/layout/newsletter-form";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/lib/icons";
 import { LogoFull } from "@/components/layout/logo";
-
-const socials = [
-  { key: "linkedin", href: siteConfig.social.linkedin, label: "LinkedIn" },
-  { key: "twitter", href: siteConfig.social.twitter, label: "Twitter / X" },
-  { key: "instagram", href: siteConfig.social.instagram, label: "Instagram" },
-  { key: "facebook", href: siteConfig.social.facebook, label: "Facebook" },
-  { key: "youtube", href: siteConfig.social.youtube, label: "YouTube" },
-];
 
 const footerLink =
   "text-[0.95rem] text-white/65 transition-colors duration-200 hover:text-white focus-visible:text-white";
@@ -100,21 +92,24 @@ export function Footer() {
               </li>
             </ul>
 
+            {/* Added, removed and ordered under Site settings > Social links in the dashboard. */}
+            {socialLinks.length ? (
             <ul className="mt-7 flex flex-wrap gap-2" aria-label="Social media">
-              {socials.map((s) => (
-                <li key={s.key}>
+              {socialLinks.map((s) => (
+                <li key={s.platform + s.url}>
                   <a
-                    href={s.href}
+                    href={s.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={s.label}
+                    aria-label={s.platform}
                     className="grid size-10 place-items-center rounded-lg border border-white/15 text-white/75 transition-colors duration-200 hover:border-white hover:bg-white hover:text-midnight"
                   >
-                    <Icon name={s.key} className="size-4.5" />
+                    <Icon name={s.icon} className="size-4.5" />
                   </a>
                 </li>
               ))}
             </ul>
+            ) : null}
           </div>
         </div>
 

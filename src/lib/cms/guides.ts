@@ -14,7 +14,7 @@ export const COLLECTION_GUIDES: Record<string, Guide> = {
     steps: [
       "Phone and email: the Contact page, the mobile menu and the footer.",
       "Address, office hours and time zone: the footer and the Contact page.",
-      "Social links: the round icons in the footer.",
+      "Social links: the round icons in the footer. Use Add for a new network, the bin to remove one, and the arrows to change the order. Pick the network and paste the full page address.",
       "Announcement bar: the dark strip above the menu on every page. Empty its text to hide it.",
       "Name is the brand name used in page titles and the copyright line. Url is the live site address; do not change it unless the domain changes.",
     ],

@@ -23,11 +23,14 @@
     "linkHref": "/contact"
   },
   "ogImage": "/og.png",
-  "social": {
-    "facebook": "https://facebook.com",
-    "linkedin": "https://www.linkedin.com/company/alpha-digital-inc/",
-    "instagram": "https://instagram.com",
-    "twitter": "https://twitter.com",
-    "youtube": "https://youtube.com"
-  }
+  "social": [
+    {
+      "platform": "Facebook",
+      "url": "https://facebook.com"
+    },
+    {
+      "platform": "LinkedIn",
+      "url": "https://www.linkedin.com/company/alpha-digital-inc/"
+    }
+  ]
 }

@@ -212,15 +212,39 @@ function ObjectArray({
     Object.fromEntries(
       fields.map((f) => [
         f.key,
-        f.type === "string[]" || f.type === "object[]" ? [] : f.type === "object" ? {} : "",
+        f.type === "string[]" || f.type === "object[]"
+          ? []
+          : f.type === "object"
+            ? {}
+            : // A required dropdown shows its first choice, so store that rather than "".
+              f.enum && f.required
+              ? f.enum[0]
+              : "",
       ])
     );
   const setItem = (i: number, v: Record<string, unknown>) => onChange(items.map((x, j) => (j === i ? v : x)));
+  const move = (from: number, to: number) => {
+    if (to < 0 || to >= items.length) return;
+    const next = items.slice();
+    const [item] = next.splice(from, 1);
+    next.splice(to, 0, item);
+    onChange(next);
+  };
   return (
     <div className="space-y-3">
       {items.map((item, i) => (
         <div key={i} className="rounded-xl border border-border bg-white p-3">
-          <div className="mb-2 flex justify-end">
+          <div className="mb-2 flex justify-end gap-1.5">
+            {i > 0 ? (
+              <IconBtn onClick={() => move(i, i - 1)} title="Move up">
+                <ArrowUp className="size-4" />
+              </IconBtn>
+            ) : null}
+            {i < items.length - 1 ? (
+              <IconBtn onClick={() => move(i, i + 1)} title="Move down">
+                <ArrowDown className="size-4" />
+              </IconBtn>
+            ) : null}
             <IconBtn onClick={() => onChange(items.filter((_, j) => j !== i))} title="Remove" danger>
               <Trash2 className="size-4" />
             </IconBtn>

@@ -1,4 +1,4 @@
-import { siteConfig } from "@/lib/site";
+import { siteConfig, socialLinks } from "@/lib/site";
 import { Header } from "@/components/layout/header";
 import { TopBar } from "@/components/layout/topbar";
 import { Footer } from "@/components/layout/footer";
@@ -21,7 +21,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       addressLocality: siteConfig.address.city,
       addressCountry: siteConfig.address.countryCode,
     },
-    sameAs: Object.values(siteConfig.social),
+    sameAs: socialLinks.map((s) => s.url),
   };
 
   return (

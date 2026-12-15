@@ -141,13 +141,8 @@ const legalDocFields: FieldSpec[] = [
   },
 ];
 
-const socialFields: FieldSpec[] = [
-  { key: "facebook", type: "string", format: "url" },
-  { key: "linkedin", type: "string", format: "url" },
-  { key: "instagram", type: "string", format: "url" },
-  { key: "twitter", type: "string", format: "url" },
-  { key: "youtube", type: "string", format: "url" },
-];
+// Keep in step with SOCIAL_PLATFORMS in src/lib/site.ts (each needs an icon there).
+const SOCIAL_PLATFORM_NAMES = ["Facebook", "LinkedIn", "Instagram", "X (Twitter)", "YouTube"] as const;
 
 const TEXT_SIZES = ["Small", "Medium", "Large"] as const;
 // "Right" first: it is what a newly created service starts with.
@@ -222,7 +217,22 @@ const defs: Omit<Collection, "validate">[] = [
         ],
       },
       { key: "ogImage", type: "string" },
-      { key: "social", type: "object", fields: socialFields },
+      {
+        key: "social",
+        label: "Social links: the round icons in the footer, in this order. Add or remove as needed",
+        type: "object[]",
+        itemLabel: "Social link",
+        fields: [
+          { key: "platform", label: "Network", type: "string", required: true, enum: SOCIAL_PLATFORM_NAMES },
+          {
+            key: "url",
+            label: "Page address (the full link, starting with https://)",
+            type: "string",
+            format: "url",
+            required: true,
+          },
+        ],
+      },
     ],
   },
   {
