@@ -141,7 +141,8 @@ function AreaCard({ area, index }: { area: Category; index: number }) {
         </ul>
 
         <div className="mt-auto pt-6">
-          <Button asChild variant="outline" size="sm">
+          {/* Long area names wrap rather than widen the card on a phone. */}
+          <Button asChild variant="outline" size="sm" className="h-auto min-h-9 max-w-full whitespace-normal py-2 text-left">
             <Link href={area.href}>
               {buttonLabels.exploreArea} {area.name} <ArrowRight className="size-3.5" aria-hidden />
             </Link>

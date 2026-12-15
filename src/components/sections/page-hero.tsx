@@ -111,7 +111,7 @@ export function PageHero({
               className="group mt-9 inline-flex h-14 items-center gap-3 key-light rounded-xl bg-white pl-5 pr-4 text-base font-medium text-midnight transition-[background-color,transform] duration-200 ease-out [text-shadow:none] hover:bg-white/90 active:scale-[0.97]"
             >
               Get a Free Quote
-              <span className="arrow-badge bg-habanero text-midnight">
+              <span className="arrow-badge bg-accent-fill text-white">
                 <ArrowRight className="size-3.5" />
               </span>
             </Link>

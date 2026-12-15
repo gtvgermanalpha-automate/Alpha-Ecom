@@ -42,11 +42,11 @@ export function GET() {
               width: 72,
               height: 72,
               borderRadius: 18,
-              background: "linear-gradient(60deg, #13c4c9 0%, #1cdee1 50%, #7eeff0 100%)",
+              background: "linear-gradient(60deg, #062836 0%, #0a5e67 55%, #1cdee1 100%)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              color: "#111144",
+              color: "white",
               fontSize: 44,
               fontWeight: 800,
             }}

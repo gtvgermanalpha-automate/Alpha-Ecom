@@ -1,7 +1,7 @@
 /**
  * Single source of truth for site content.
  * Alpha Digital Solutions works in three service areas: e-commerce (marketplace
- * stores), digital marketing and software development. Every service belongs to one.
+ * stores), digital marketing and website design & development. Every service belongs to one.
  * Icons are string keys resolved through `@/lib/icons`.
  *
  * Data now lives in JSON files under `@/content` (a git-backed JSON CMS).
@@ -46,7 +46,7 @@ export type Marketplace = {
   seoTitle?: string;
   seoDescription?: string;
   /* Optional long-form content for the /services/[slug] page (all editable in the CMS). */
-  /** Service area: "E-Commerce", "Digital Marketing" or "Software Development" (empty = Digital Marketing). */
+  /** Service area: "E-Commerce", "Digital Marketing" or "Website Design & Development" (empty = Digital Marketing). */
   category?: string;
   /** Older entries stored a menu column instead of a service area ("Left" = a selling platform). */
   menuColumn?: string;
@@ -98,6 +98,8 @@ const CATEGORY_KEYS: CategoryKey[] = ["ecommerce", "marketing", "software"];
 const CATEGORY_BY_LABEL: Record<string, CategoryKey> = {
   "E-Commerce": "ecommerce",
   "Digital Marketing": "marketing",
+  "Website Design & Development": "software",
+  // Older saved value for the same area
   "Software Development": "software",
 };
 

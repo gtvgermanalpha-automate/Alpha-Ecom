@@ -39,7 +39,7 @@ export function HomeAbout() {
           <p className="lead mx-auto mt-6 max-w-2xl text-muted-foreground">{aboutContent.paragraphs[0]}</p>
           <Link
             href={aboutContent.cta.href}
-            className="group mt-8 inline-flex h-12 items-center gap-2.5 rounded-lg bg-habanero pl-5 pr-3 text-[0.95rem] font-semibold text-midnight transition-[background-color,transform] duration-200 ease-out hover:bg-habanero-700 active:scale-[0.97]"
+            className="group mt-8 inline-flex h-12 items-center gap-2.5 rounded-lg bg-accent-fill pl-5 pr-3 text-[0.95rem] font-semibold text-white transition-[background-color,transform] duration-200 ease-out hover:bg-habanero-700 active:scale-[0.97]"
           >
             {aboutContent.cta.label}
             <span className="arrow-badge bg-white text-midnight">

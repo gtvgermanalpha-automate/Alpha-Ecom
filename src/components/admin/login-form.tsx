@@ -29,7 +29,7 @@ export function LoginForm() {
   return (
     <div className="grid min-h-dvh place-items-center bg-aster-50 px-4">
       <form onSubmit={onSubmit} className="w-full max-w-sm rounded-3xl border border-border bg-white p-8 shadow-card">
-        <span className="grid size-12 place-items-center rounded-2xl bg-habanero text-midnight">
+        <span className="grid size-12 place-items-center rounded-2xl bg-accent-fill text-white">
           <Lock className="size-6" />
         </span>
         <h1 className="mt-5 font-display text-2xl font-extrabold text-navy">
@@ -53,7 +53,7 @@ export function LoginForm() {
         <button
           type="submit"
           disabled={busy || !password}
-          className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-habanero px-6 py-2.5 text-sm font-semibold text-midnight shadow-glow transition-colors hover:bg-aster hover:text-navy disabled:opacity-60"
+          className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent-fill px-6 py-2.5 text-sm font-semibold text-white shadow-glow transition-colors hover:bg-aster hover:text-navy disabled:opacity-60"
         >
           {busy ? <Loader2 className="size-4 animate-spin" /> : null}
           Sign in

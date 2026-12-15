@@ -299,7 +299,7 @@ export function Hero() {
               className="group inline-flex h-14 items-center gap-3 key-light rounded-xl bg-white pl-5 pr-4 text-base font-medium text-midnight transition-[background-color,transform] duration-200 ease-out hover:bg-white/90 active:scale-[0.97]"
             >
               {hero.primaryCta.label}
-              <span className="arrow-badge bg-habanero text-midnight">
+              <span className="arrow-badge bg-accent-fill text-white">
                 <ArrowRight className="size-3.5" />
               </span>
             </Link>
@@ -308,7 +308,7 @@ export function Hero() {
               className="group inline-flex h-14 items-center gap-3 glass-edge rounded-xl bg-navy-900/70 pl-5 pr-4 text-base font-medium text-white backdrop-blur-sm transition-[background-color,transform] duration-200 ease-out hover:bg-navy-900 active:scale-[0.97]"
             >
               {hero.exploreLabel}
-              <span className="arrow-badge bg-habanero text-midnight">
+              <span className="arrow-badge bg-accent-fill text-white">
                 <ArrowRight className="size-3.5" />
               </span>
             </Link>
@@ -331,7 +331,7 @@ export function Hero() {
                   className={cn(
                     "hero-tile group relative flex min-h-[5.5rem] min-w-0 cursor-pointer flex-col justify-between overflow-hidden rounded-lg border p-2.5 text-left sm:p-3.5 xl:basis-0",
                     selected
-                      ? "border-habanero bg-accent-fill text-midnight xl:grow-[1.45]"
+                      ? "border-habanero/70 bg-accent-fill text-white xl:grow-[1.45]"
                       : "border-white/20 bg-navy-900/60 text-white backdrop-blur-md hover:border-white/35 hover:bg-navy-900/75 xl:grow"
                   )}
                 >
@@ -347,7 +347,7 @@ export function Hero() {
                     <ChevronRight
                       className={cn(
                         "size-4 transition-transform duration-200 group-hover:translate-x-0.5",
-                        selected ? "text-midnight" : "text-white/50"
+                        selected ? "text-white" : "text-white/50"
                       )}
                       aria-hidden
                     />

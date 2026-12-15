@@ -1880,7 +1880,7 @@
   {
     "slug": "automation-workflows",
     "name": "Automation Workflows",
-    "category": "Software Development",
+    "category": "Website Design & Development",
     "logo": "/images/service-automation-workflows.svg",
     "blurb": "We connect your tools and automate the repetitive work between them, so orders, leads and reports move on their own.",
     "description": "We map the manual steps in your business, then build automation workflows that move data between your store, CRM, inbox, spreadsheets and accounting tools without anyone copying and pasting.",
@@ -2043,7 +2043,7 @@
   {
     "slug": "web-development",
     "name": "Web Design and Development Services",
-    "category": "Software Development",
+    "category": "Website Design & Development",
     "logo": "/images/service-web-development.svg",
     "blurb": "Our web design and development services give your business a fast, modern website that brings in customers.",
     "description": "We design and build business websites, landing pages and online stores that load quickly, work on every screen and are easy for your team to update.",
@@ -2238,7 +2238,7 @@
   {
     "slug": "ai-agents",
     "name": "AI Agents",
-    "category": "Software Development",
+    "category": "Website Design & Development",
     "logo": "/images/service-ai-agents.svg",
     "blurb": "Custom AI agents that answer customers, qualify leads and handle routine tasks using your own business knowledge.",
     "description": "We design and build AI agents trained on your products, policies and processes. They answer questions, complete routine tasks and hand over to your team when a person is needed.",
@@ -2401,7 +2401,7 @@
   {
     "slug": "mobile-app-development",
     "name": "Mobile App Development",
-    "category": "Software Development",
+    "category": "Website Design & Development",
     "logo": "/images/service-mobile-app-development.svg",
     "blurb": "iOS and Android apps for your customers or your team, designed to be simple to use and reliable to run.",
     "description": "We design, build and launch mobile apps for iOS and Android, from customer shopping apps to internal tools for staff, with the backend and app store release handled for you.",
@@ -2564,7 +2564,7 @@
   {
     "slug": "custom-software",
     "name": "Custom Software & Integrations",
-    "category": "Software Development",
+    "category": "Website Design & Development",
     "logo": "/images/service-custom-software.svg",
     "blurb": "Dashboards, internal tools and integrations built for the way your business works, when off-the-shelf software falls short.",
     "description": "We build custom software for businesses that have outgrown spreadsheets and generic tools: dashboards, internal systems, customer portals and the integrations that connect them.",

@@ -82,7 +82,7 @@ export function BlogCard({
         </p>
         <span className={cn("inline-flex items-center gap-2 text-sm font-semibold text-navy", featured ? "mt-7" : compact ? "mt-4" : "mt-5")}>
           {buttonLabels.readMore}
-          <span className="arrow-badge bg-habanero text-midnight transition-transform duration-200 group-hover:translate-x-1">
+          <span className="arrow-badge bg-accent-fill text-white transition-transform duration-200 group-hover:translate-x-1">
             <ArrowRight className="size-3.5" />
           </span>
         </span>

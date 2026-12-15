@@ -166,7 +166,7 @@ export function PortfolioGrid({
                 <div className="flex flex-1 flex-col p-6 sm:p-7">
                   <div className="flex items-start justify-between gap-4">
                     <h3 className="display-3 text-navy">{project.title}</h3>
-                    <span className="arrow-badge mt-1 size-9 border border-navy/15 text-navy transition-colors duration-200 group-hover:border-habanero group-hover:bg-habanero group-hover:text-midnight">
+                    <span className="arrow-badge mt-1 size-9 border border-navy/15 text-navy transition-colors duration-200 group-hover:border-[#0a5e67] group-hover:bg-(image:--accent-fill) group-hover:text-white">
                       <Icon name="arrow-up-right" className="size-4" />
                     </span>
                   </div>

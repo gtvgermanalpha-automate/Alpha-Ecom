@@ -146,7 +146,7 @@ const SOCIAL_PLATFORM_NAMES = ["Facebook", "LinkedIn", "Instagram", "X (Twitter)
 
 const TEXT_SIZES = ["Small", "Medium", "Large"] as const;
 // "Right" first: it is what a newly created service starts with.
-const SERVICE_AREAS = ["E-Commerce", "Digital Marketing", "Software Development"] as const;
+const SERVICE_AREAS = ["E-Commerce", "Digital Marketing", "Website Design & Development"] as const;
 const SECTION_STYLES = ["Cards", "List", "Steps", "Table", "Text"] as const;
 const sizeFields: FieldSpec[] = [
   {
@@ -412,7 +412,7 @@ const defs: Omit<Collection, "validate">[] = [
         fields: [
           { key: "ecommerce", label: "Area 1: e-commerce (marketplaces)", type: "object", required: true, fields: areaFields },
           { key: "marketing", label: "Area 2: digital marketing", type: "object", required: true, fields: areaFields },
-          { key: "software", label: "Area 3: software development", type: "object", required: true, fields: areaFields },
+          { key: "software", label: "Area 3: website design & development", type: "object", required: true, fields: areaFields },
         ],
       },
       {
@@ -890,7 +890,7 @@ const defs: Omit<Collection, "validate">[] = [
     id: "marketplaces",
     label: "Services",
     description:
-      "Every service shown across the site, in three areas: e-commerce, digital marketing and software development. Each entry also holds the content of its own service page: sections, FAQs and buttons.",
+      "Every service shown across the site, in three areas: e-commerce, digital marketing and website design & development. Each entry also holds the content of its own service page: sections, FAQs and buttons.",
     file: "src/content/marketplaces.json",
     mode: "list",
     titleField: "name",

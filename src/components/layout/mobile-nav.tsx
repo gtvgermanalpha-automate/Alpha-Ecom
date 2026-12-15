@@ -108,7 +108,7 @@ export function MobileNav({
                                   <Image src={child.logo} alt="" width={32} height={32} className="size-full object-contain" />
                                 </span>
                               ) : child.icon ? (
-                                <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-habanero text-midnight">
+                                <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-accent-fill text-white">
                                   <Icon name={child.icon} className="size-4" />
                                 </span>
                               ) : null}

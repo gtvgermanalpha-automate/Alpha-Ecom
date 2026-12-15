@@ -67,7 +67,7 @@ export function HomeSectionNav() {
               aria-current={active ? "true" : undefined}
               className={cn(
                 "flex shrink-0 items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-semibold transition-colors duration-200 sm:px-4",
-                active ? "bg-accent-fill text-midnight" : "bg-luster-50 text-navy/60 hover:text-navy"
+                active ? "bg-accent-fill text-white" : "bg-luster-50 text-navy/60 hover:text-navy"
               )}
             >
               <span

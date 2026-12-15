@@ -43,7 +43,7 @@ export function FeaturedCase() {
               <p className="mt-4 max-w-md leading-relaxed text-muted-foreground">{project.description}</p>
               <Link
                 href="/portfolio"
-                className="group mt-8 inline-flex h-12 items-center gap-2.5 self-start rounded-lg bg-habanero pl-5 pr-3 text-[0.95rem] font-semibold text-midnight transition-[background-color,transform] duration-200 ease-out hover:bg-habanero-700 active:scale-[0.97]"
+                className="group mt-8 inline-flex h-12 items-center gap-2.5 self-start rounded-lg bg-accent-fill pl-5 pr-3 text-[0.95rem] font-semibold text-white transition-[background-color,transform] duration-200 ease-out hover:bg-habanero-700 active:scale-[0.97]"
               >
                 Read case study
                 <span className="arrow-badge bg-white text-midnight">

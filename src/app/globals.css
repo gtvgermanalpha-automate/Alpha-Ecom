@@ -31,20 +31,21 @@
   --navy-600: #2a2a78;
 
   /* Habanero scale */
-  /* The accent: cyan, with a deep petrol it fades from. The token keeps its first name.
-     Text on a cyan fill is navy (white on cyan is unreadable); accent TEXT on a light
-     ground uses the deeper -600 step. */
+  /* The accent: cyan, with a deep petrol it rises from (as on the reference site).
+     The token keeps its first name. Fills use the petrol-to-cyan gradient with white
+     text; accent TEXT on a light ground uses the deeper -600 step. */
   --habanero: #1cdee1;
   --habanero-300: #1cdee1; /* accent on a dark ground */
   --habanero-600: #0a7c84; /* accent text on white or cream */
-  --habanero-700: #13c4c9; /* a cyan fill when pointed at */
+  --habanero-700: #13c4c9; /* a solid cyan border or hover */
   --habanero-100: #c4f5f6;
   --habanero-50: #e8fbfc;
   --petrol: #062836;
   /* The cyan gradient: deep petrol to cyan, for washes and decorative marks */
   --accent-gradient: linear-gradient(60deg, #062836 0%, #1cdee1 100%);
-  /* The same cyan in a light range, for fills that carry navy text */
-  --accent-fill: linear-gradient(60deg, #13c4c9 0%, #1cdee1 50%, #7eeff0 100%);
+  /* The fill version: petrol holds longer so white text stays readable, and the
+     bright cyan arrives at the far end (under a button's arrow). */
+  --accent-fill: linear-gradient(60deg, #062836 0%, #0a5e67 55%, #1cdee1 100%);
 
   /* Aster scale (light tints for surfaces, deep shades for legible accents) */
   --aster: #9bacd8;
@@ -456,18 +457,15 @@
   }
 }
 
-/* Cyan fill in its light gradient range (navy text sits on it). Pointing at it slides
-   the gradient toward its lighter end. */
+/* Petrol-to-cyan fill (white text sits on it). It brightens a little when pointed at. */
 @utility bg-accent-fill {
-  background-color: var(--habanero);
+  background-color: #0a5e67;
   background-image: var(--accent-fill);
-  background-size: 200% 100%;
-  background-position: 0% 0%;
-  transition-property: background-position, box-shadow, color, border-color, translate, scale;
-  transition-duration: 0.35s;
+  transition-property: filter, box-shadow, color, border-color, translate, scale;
+  transition-duration: 0.3s;
   &:hover,
   :where(.group):hover & {
-    background-position: 100% 0%;
+    filter: brightness(1.12);
   }
 }
 /* The reference's petrol-to-cyan gradient, for decorative panels */
@@ -768,12 +766,12 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-auto .logo-
   flex-direction: column;
   gap: 0.2rem;
   border-radius: 0.875rem;
-  background: #1cdee1 var(--accent-fill);
+  background: #0a5e67 var(--accent-fill);
   padding: 0.6rem 0.9rem 0.65rem;
   font-size: 0.7rem;
   font-weight: 600;
   line-height: 1;
-  color: rgba(17, 17, 68, 0.8);
+  color: rgba(255, 255, 255, 0.85);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.3),
     0 12px 24px -12px rgba(11, 11, 46, 0.7);
@@ -782,7 +780,7 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-auto .logo-
   font-size: 1.35rem;
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: #111144;
+  color: #fff;
 }
 /* Number beside a service area's name */
 .area-no {
@@ -869,11 +867,11 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-auto .logo-
   opacity: 0.35;
 }
 .carousel-btn-main {
-  border-color: #13c4c9;
-  background: #1cdee1;
-  color: #111144;
+  border-color: #0a5e67;
+  background: #0a5e67 linear-gradient(60deg, #062836 0%, #0a5e67 55%, #1cdee1 100%);
+  color: #fff;
 }
 .carousel-btn-main:hover:not(:disabled) {
   border-color: #13c4c9;
-  background: #13c4c9;
+  filter: brightness(1.12);
 }
