@@ -140,19 +140,27 @@ export function Testimonials() {
             <ChevronLeft className="size-5" aria-hidden="true" />
           </button>
 
-          <div className="flex items-center gap-2" aria-label="Choose testimonial">
+          <div className="flex items-center" aria-label="Choose testimonial">
             {testimonials.map((t, i) => (
+              // The dot stays small; the button around it is a full 44px-tall, 24px-plus-wide tap target.
               <button
                 key={t.name}
                 type="button"
                 onClick={() => goTo(i)}
                 aria-label={`Go to testimonial ${i + 1}`}
                 aria-current={i === index}
-                className={cn(
-                  "h-2.5 rounded-full transition-all duration-300",
-                  i === index ? "w-7 bg-aster" : "w-2.5 bg-navy/20 hover:bg-navy/40"
-                )}
-              />
+                className="group grid h-11 min-w-6 cursor-pointer place-items-center px-[7px]"
+              >
+                <span
+                  aria-hidden
+                  className={cn(
+                    "block h-2.5 rounded-full transition-all duration-300",
+                    i === index
+                      ? "w-7 bg-[linear-gradient(90deg,#0a5e67,#1cdee1)]"
+                      : "w-2.5 bg-navy/20 group-hover:bg-navy/40"
+                  )}
+                />
+              </button>
             ))}
           </div>
 
