@@ -1,6 +1,7 @@
 const NAVY = "#111144";
 const ACCENT = "#13c4c9";
 const ACCENT_TINT = "#e8fbfc";
+const ACCENT_FILL = "url(#ana-accent)";
 const ASTER = "#9bacd8";
 const ASTER_MID = "#5b6fa6";
 const LINE = "#e7ecf6";
@@ -80,12 +81,18 @@ export function AnalyticsVisual({ className }: { className?: string }) {
     >
       <title>Illustrative performance dashboard</title>
       <defs>
+        {/* The brand's petrol-to-cyan gradient, rising toward the upper right */}
+        <linearGradient id="ana-accent" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stopColor="#062836" />
+          <stop offset="0.55" stopColor="#0a5e67" />
+          <stop offset="1" stopColor="#1cdee1" />
+        </linearGradient>
         <filter id="ana-panel-glow" x="-10%" y="-10%" width="120%" height="125%">
           <feDropShadow dx="0" dy="6" stdDeviation="9" floodColor={ASTER} floodOpacity="0.3" />
         </filter>
         <linearGradient id="ana-area-fill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor={ACCENT} stopOpacity="0.28" />
-          <stop offset="1" stopColor={ACCENT} stopOpacity="0" />
+          <stop offset="0" stopColor="#1cdee1" stopOpacity="0.3" />
+          <stop offset="1" stopColor="#0a5e67" stopOpacity="0" />
         </linearGradient>
       </defs>
 
@@ -168,13 +175,13 @@ export function AnalyticsVisual({ className }: { className?: string }) {
       })}
       <path d={`${trendPath} L${PLOT_END} ${PLOT.base} L${PLOT.x} ${PLOT.base} Z`} fill="url(#ana-area-fill)" />
       <path d={curve(BASELINE, PLOT.x, PLOT.step)} fill="none" stroke={ASTER} strokeWidth="1.5" strokeDasharray="4 4" strokeLinecap="round" />
-      <path d={trendPath} fill="none" stroke={ACCENT} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={trendPath} fill="none" stroke={ACCENT_FILL} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
       <path d={`M${PEAK_X} ${TREND[PEAK] + 7}V${PLOT.base}`} stroke={ACCENT} strokeDasharray="2 3" />
       <circle cx={PEAK_X} cy={TREND[PEAK]} r="5" fill="#ffffff" stroke={ACCENT} strokeWidth="2.5" />
       {/* Tooltip */}
       <path d={`M${PEAK_X - 5} 219h10l-5 5z`} fill={NAVY} />
       <rect x={PEAK_X - 32} y="196" width="64" height="24" rx="6" fill={NAVY} />
-      <circle cx={PEAK_X - 21} cy="208" r="3" fill={ACCENT} />
+      <circle cx={PEAK_X - 21} cy="208" r="3" fill={ACCENT_FILL} />
       <rect x={PEAK_X - 13} y="205.5" width="34" height="5" rx="2.5" fill="#ffffff" />
 
       {/* Bar chart widget */}
@@ -191,7 +198,7 @@ export function AnalyticsVisual({ className }: { className?: string }) {
           width="14"
           height={h}
           rx="3"
-          fill={i >= BARS.length - 2 ? ACCENT : i % 2 ? ASTER : BORDER}
+          fill={i >= BARS.length - 2 ? ACCENT_FILL : i % 2 ? ASTER : BORDER}
         />
       ))}
 

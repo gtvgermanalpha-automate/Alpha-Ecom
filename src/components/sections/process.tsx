@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { OperationsVisual } from "@/components/visuals/operations-visual";
 
 /**
- * "How Alpha works": the numbered process on the left, the operations
+ * "How Alpha works": the process steps on the left, the operations
  * dashboard illustration pinned on the right while the steps scroll.
  */
 export function Process() {
@@ -28,13 +28,8 @@ export function Process() {
           <RevealGroup as="ul" className="mt-10 border-t border-navy/12" stagger={0.06}>
             {processSteps.map((step) => (
               <RevealItem as="li" key={step.title} className="border-b border-navy/12">
-                <div className="grid grid-cols-[3.25rem_1fr] gap-x-4 py-6">
-                  <span
-                    className="font-display text-2xl font-extrabold leading-none tracking-tight text-aster-600"
-                    aria-hidden
-                  >
-                    {step.number}
-                  </span>
+                <div className="grid grid-cols-[0.25rem_1fr] gap-x-5 py-6">
+                  <span className="mt-1 h-10 w-1 rounded-full bg-accent-gradient" aria-hidden />
                   <div>
                     <h3 className="text-lg font-bold leading-snug text-navy">{step.title}</h3>
                     <p className="mt-1.5 text-[0.95rem] leading-relaxed text-muted-foreground">

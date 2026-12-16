@@ -16,7 +16,9 @@ export function Footer() {
   const year = 2026;
 
   return (
-    <footer className="on-dark relative isolate overflow-hidden bg-navy-900 text-white">
+    <footer className="footer-ground on-dark relative isolate overflow-hidden text-white">
+      {/* Hairline in the brand gradient along the top edge */}
+      <span className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,#0a5e67_20%,#1cdee1_55%,transparent)]" aria-hidden />
       {/* Final call to action */}
       <div className="border-b border-white/10">
         <Container className="flex flex-col gap-8 py-14 lg:flex-row lg:items-end lg:justify-between lg:py-20">
@@ -51,7 +53,7 @@ export function Footer() {
           <div className="grid grid-cols-2 gap-x-8 gap-y-10 border-white/10 md:grid-cols-4 lg:order-3 lg:col-span-12 lg:border-t lg:pt-12">
             {footerColumns.map((col) => (
               <nav key={col.heading} aria-label={col.heading}>
-                <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-white/45">{col.heading}</h3>
+                <h3 className="tone-accent-dark self-start text-xs font-semibold uppercase tracking-[0.16em]">{col.heading}</h3>
                 <ul className="mt-5 space-y-3">
                   {col.links.map((link) => (
                     <li key={link.label}>
@@ -66,7 +68,7 @@ export function Footer() {
           </div>
 
           <div className="lg:order-2 lg:col-span-4 lg:col-start-9">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-white/45">Contact</h3>
+            <h3 className="tone-accent-dark inline-block text-xs font-semibold uppercase tracking-[0.16em]">Contact</h3>
             <ul className="mt-5 space-y-4 text-[0.95rem]">
               <li>
                 <a href={`mailto:${siteConfig.email}`} className={`${footerLink} flex items-start gap-3`}>
@@ -102,7 +104,7 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={s.platform}
-                    className="grid size-10 place-items-center rounded-lg border border-white/15 text-white/75 transition-colors duration-200 hover:border-white hover:bg-white hover:text-midnight"
+                    className="grid size-10 place-items-center rounded-lg border border-white/15 text-white/75 transition-colors duration-200 hover:border-[#0a5e67] hover:bg-(image:--accent-fill) hover:text-white"
                   >
                     <Icon name={s.icon} className="size-4.5" />
                   </a>

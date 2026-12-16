@@ -68,19 +68,18 @@ export function LegalPage({ banner, doc }: { banner: LegalBanner; doc: LegalDoc 
               </p>
               <p className="mt-1 font-semibold text-navy">{doc.updated}</p>
               <nav aria-label="On this page" className="mt-6">
-                <ol className="space-y-2 text-sm">
-                  {sections.map((s, i) => (
+                <ul className="space-y-2 text-sm">
+                  {sections.map((s) => (
                     <li key={s.id}>
                       <a
                         href={`#${s.id}`}
                         className="flex gap-2 text-muted-foreground transition-colors hover:text-aster-700"
                       >
-                        <span className="w-5 shrink-0 font-semibold text-aster-700">{i + 1}.</span>
                         {s.title}
                       </a>
                     </li>
                   ))}
-                </ol>
+                </ul>
               </nav>
               <div className="mt-6 border-t border-border pt-5 text-sm text-muted-foreground">
                 Questions? Email{" "}
@@ -104,7 +103,6 @@ export function LegalPage({ banner, doc }: { banner: LegalBanner; doc: LegalDoc 
             {sections.map((s, i) => (
               <Reveal key={s.id} as="section" className={i === 0 ? "" : "mt-12"}>
                 <h2 id={s.id} className="scroll-mt-32 text-2xl font-bold text-navy">
-                  <span className="mr-2 text-aster-700">{i + 1}.</span>
                   {s.title}
                 </h2>
                 <LegalBody blocks={s.body} />

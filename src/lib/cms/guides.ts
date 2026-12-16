@@ -151,7 +151,7 @@ export const COLLECTION_GUIDES: Record<string, Guide> = {
   },
   process: {
     diagram: "steps",
-    title: "Process steps: the numbered \"How we work\" steps on the home page",
+    title: "Process steps: the \"How we work\" steps on the home page",
     steps: [
       "Number.",
       "Title.",

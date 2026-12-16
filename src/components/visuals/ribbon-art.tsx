@@ -64,13 +64,15 @@ export function RibbonArt({
       focusable="false"
     >
       <defs>
-        <linearGradient id={`${id}-bg`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#13c4c9" />
-          <stop offset="1" stopColor="#0fb3b9" />
+        {/* Ground: the brand's petrol-to-cyan gradient, rising toward the upper right */}
+        <linearGradient id={`${id}-bg`} x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stopColor="#062836" />
+          <stop offset="0.55" stopColor="#0a5e67" />
+          <stop offset="1" stopColor="#1cdee1" />
         </linearGradient>
-        <linearGradient id={`${id}-aster`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#7eeff0" />
-          <stop offset="1" stopColor="#c4f5f6" />
+        <linearGradient id={`${id}-aster`} x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stopColor="#0a7c84" />
+          <stop offset="1" stopColor="#1cdee1" />
         </linearGradient>
         <linearGradient id={`${id}-light`} x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="#ffffff" stopOpacity="0.95" />

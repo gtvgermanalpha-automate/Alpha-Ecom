@@ -46,6 +46,12 @@ export function EcosystemVisual({ className }: { className?: string }) {
     >
       <title>Connected marketplace ecosystem illustration</title>
       <defs>
+        {/* The brand's petrol-to-cyan gradient, rising toward the upper right */}
+        <linearGradient id="eco-accent" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stopColor="#062836" />
+          <stop offset="0.55" stopColor="#0a5e67" />
+          <stop offset="1" stopColor="#1cdee1" />
+        </linearGradient>
         <linearGradient id="eco-rib-deep" x1="150" y1="30" x2="620" y2="140" gradientUnits="userSpaceOnUse">
           <stop offset="0" stopColor="#2a2a78" stopOpacity="0" />
           <stop offset="0.45" stopColor="#3f5489" />
@@ -57,9 +63,9 @@ export function EcosystemVisual({ className }: { className?: string }) {
           <stop offset="1" stopColor="#b4c1e2" />
         </linearGradient>
         <linearGradient id="eco-rib-accent" x1="60" y1="130" x2="630" y2="370" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#0a7c84" stopOpacity="0.15" />
-          <stop offset="0.4" stopColor="#0fb3b9" />
-          <stop offset="1" stopColor="#13c4c9" />
+          <stop offset="0" stopColor="#062836" stopOpacity="0.2" />
+          <stop offset="0.45" stopColor="#0a5e67" />
+          <stop offset="1" stopColor="#1cdee1" />
         </linearGradient>
         <linearGradient id="eco-rib-pale" x1="40" y1="320" x2="610" y2="450" gradientUnits="userSpaceOnUse">
           <stop offset="0" stopColor="#9bacd8" stopOpacity="0.1" />
@@ -102,7 +108,7 @@ export function EcosystemVisual({ className }: { className?: string }) {
         <circle cx="27" cy="22" r="7" stroke="#3f5489" strokeWidth="2" />
         <path d="M32 27 L37 32" stroke="#3f5489" strokeWidth="2" strokeLinecap="round" />
         <rect x="50" y="18" width="92" height="10" rx="5" fill="#cdd7ec" />
-        <circle cx="213" cy="23" r="15" fill={ACCENT} />
+        <circle cx="213" cy="23" r="15" fill="url(#eco-accent)" />
         <path d="M207 23 H219 M214 18 L219 23 L214 28" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
       </Card>
 
@@ -130,7 +136,7 @@ export function EcosystemVisual({ className }: { className?: string }) {
         </g>
         <rect x="14" y="132" width="116" height="10" rx="5" fill={NAVY} />
         <rect x="14" y="150" width="78" height="8" rx="4" fill="#b4c1e2" />
-        <rect x="14" y="180" width="68" height="30" rx="15" fill={ACCENT} />
+        <rect x="14" y="180" width="68" height="30" rx="15" fill="url(#eco-accent)" />
         <rect x="28" y="191" width="40" height="8" rx="4" fill="#ffffff" />
         <circle cx="160" cy="195" r="15" fill={NAVY} />
         <path d="M154 195 H166 M160 189 V201" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" />

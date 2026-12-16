@@ -2,6 +2,7 @@ const NAVY = "#111144";
 const ACCENT = "#13c4c9";
 const ACCENT_DARK = "#0a7c84";
 const ACCENT_TINT = "#e8fbfc";
+const ACCENT_FILL = "url(#ops-accent)";
 const ASTER = "#9bacd8";
 const ASTER_DARK = "#3f5489";
 const LINE = "#e7ecf6";
@@ -62,6 +63,12 @@ export function OperationsVisual({ className }: { className?: string }) {
     >
       <title>Order management dashboard illustration</title>
       <defs>
+        {/* The brand's petrol-to-cyan gradient, rising toward the upper right */}
+        <linearGradient id="ops-accent" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stopColor="#062836" />
+          <stop offset="0.55" stopColor="#0a5e67" />
+          <stop offset="1" stopColor="#1cdee1" />
+        </linearGradient>
         <filter id="ops-window-shadow" x="-10%" y="-10%" width="120%" height="130%">
           <feDropShadow dx="0" dy="14" stdDeviation="14" floodColor={NAVY} floodOpacity="0.12" />
         </filter>
@@ -76,7 +83,7 @@ export function OperationsVisual({ className }: { className?: string }) {
       {/* Top bar */}
       <path d="M24.5 60V32A11.5 11.5 0 0 1 36 20.5h616A11.5 11.5 0 0 1 663.5 32v28z" fill={SURFACE} />
       <path d="M24 60h640" stroke={BORDER} />
-      <circle cx="44" cy="40" r="4" fill={ACCENT} />
+      <circle cx="44" cy="40" r="4" fill={ACCENT_FILL} />
       <circle cx="58" cy="40" r="4" fill={ASTER} />
       <circle cx="72" cy="40" r="4" fill={BORDER} />
       <rect x="232" y="30" width="224" height="20" rx="10" fill="#ffffff" stroke={BORDER} />
@@ -112,7 +119,7 @@ export function OperationsVisual({ className }: { className?: string }) {
       </text>
       <rect x="508" y="72" width="64" height="20" rx="6" fill="#ffffff" stroke={BORDER} />
       <rect x="524" y="79.5" width="32" height="5" rx="2.5" fill={ASTER} />
-      <rect x="584" y="72" width="64" height="20" rx="6" fill={ACCENT} />
+      <rect x="584" y="72" width="64" height="20" rx="6" fill={ACCENT_FILL} />
       <rect x="600" y="79.5" width="32" height="5" rx="2.5" fill="#ffffff" />
 
       {/* Orders table */}
@@ -210,7 +217,7 @@ export function OperationsVisual({ className }: { className?: string }) {
             cx={s.x}
             cy={FLOW.cy}
             r="12"
-            fill={s.state === "done" ? NAVY : s.state === "active" ? ACCENT : "#ffffff"}
+            fill={s.state === "done" ? NAVY : s.state === "active" ? ACCENT_FILL : "#ffffff"}
             stroke={s.state === "todo" ? BORDER : "none"}
             strokeWidth="1.5"
           />
@@ -256,7 +263,7 @@ export function OperationsVisual({ className }: { className?: string }) {
         </text>
         <rect x="594" y="461" width="56" height="5" rx="2.5" fill={BORDER} />
         <rect x="552" y="486" width="140" height="6" rx="3" fill={LINE} />
-        <rect x="552" y="486" width="92" height="6" rx="3" fill={ACCENT} />
+        <rect x="552" y="486" width="92" height="6" rx="3" fill={ACCENT_FILL} />
         <circle cx="644" cy="489" r="5" fill="#ffffff" stroke={ACCENT} strokeWidth="2" />
       </g>
     </svg>

@@ -1302,7 +1302,7 @@ const defs: Omit<Collection, "validate">[] = [
     titleField: "title",
     fields: [
       { key: "slug", type: "string", format: "slug", required: true },
-      { key: "number", label: "Number (for example 01)", type: "string", required: true },
+      { key: "number", label: "Number (kept for ordering notes; not shown on the site)", type: "string" },
       { key: "title", type: "string", required: true },
       { key: "description", type: "text", required: true },
       { key: "icon", label: "Icon (kept, but not shown at present)", type: "string", required: true },

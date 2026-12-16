@@ -151,9 +151,7 @@ function StepsSection({ section, tone }: { section: ServiceSection; tone: Tone }
         {items.map((item, i) => (
           <Reveal key={item.title} as="li" direction="up" delay={i % 4}>
             <div className="h-full card-navy card-lift rounded-2xl border border-border bg-surface p-6 shadow-soft">
-              <span className="grid size-11 place-items-center rounded-full bg-midnight font-display text-lg font-extrabold text-white">
-                {i + 1}
-              </span>
+              <span className="block h-1.5 w-12 rounded-full bg-accent-gradient" aria-hidden />
               <h3 className="mt-4 text-lg font-bold leading-snug text-navy">{item.title}</h3>
               {item.text?.trim() ? (
                 <p className="mt-2 leading-relaxed text-muted-foreground">{item.text}</p>
