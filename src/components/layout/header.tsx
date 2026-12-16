@@ -162,10 +162,10 @@ function MenuCta({ href, children }: { href: string; children: React.ReactNode }
     <Link
       href={href}
       role="menuitem"
-      className="group inline-flex w-fit items-center gap-2.5 rounded-xl bg-midnight py-2.5 pl-4 pr-3 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] transition-colors duration-150 hover:bg-navy-900"
+      className="group inline-flex w-fit items-center gap-2.5 rounded-xl bg-accent-fill py-2.5 pl-4 pr-3 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] transition-colors duration-150 hover:bg-navy-900"
     >
       {children}
-      <span className="grid size-5 place-items-center rounded-full bg-white text-midnight transition-transform duration-200 group-hover:translate-x-0.5">
+      <span className="grid size-5 place-items-center rounded-full bg-white text-petrol-800 transition-transform duration-200 group-hover:translate-x-0.5">
         <ArrowRight className="size-3" aria-hidden />
       </span>
     </Link>
@@ -227,7 +227,7 @@ function AreasMenu({ item, showImages }: { item: NavItem; showImages: boolean })
                 className={cn(
                   "group/area col-start-1 mb-2 flex items-center justify-between gap-3 rounded-xl px-4 py-3 font-semibold leading-snug ring-1 transition-[background-color,color,box-shadow,--tw-ring-color] duration-150",
                   on
-                    ? "bg-midnight text-white shadow-[0_14px_28px_-20px_rgba(11,11,46,0.7)] ring-midnight"
+                    ? "bg-accent-fill text-white shadow-[0_14px_28px_-20px_rgba(4,29,39,0.7)] ring-[#0a5e67]"
                     : "bg-white text-navy ring-luster-100 hover:ring-navy/35"
                 )}
               >

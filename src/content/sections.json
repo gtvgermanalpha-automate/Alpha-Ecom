@@ -23,7 +23,7 @@
   "marqueeLine": "Three service areas, one team behind your growth",
   "services": {
     "eyebrow": "What we offer",
-    "title": "E-commerce, marketing and software. One expert team.",
+    "title": "E-commerce, marketing and website design & development. One expert team.",
     "description": "We run your marketplace stores, grow your visibility in search and build the software behind your business, so you can focus on what you do best."
   },
   "whyUs": {
@@ -56,11 +56,6 @@
     "eyebrow": "FAQ",
     "title": "Questions, answered",
     "description": "Everything you need to know before getting started."
-  },
-  "locations": {
-    "eyebrow": "Where we work",
-    "title": "Serving brands around the world",
-    "description": "Our head office runs on UK hours, and we work with businesses across three regions, so there's always a team awake and working on your account."
   },
   "cta": {
     "title": "Ready to grow your business online?",

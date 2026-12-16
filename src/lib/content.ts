@@ -15,7 +15,6 @@ import caseStudiesData from "@/content/case-studies.json";
 import testimonialsData from "@/content/testimonials.json";
 import insightsData from "@/content/insights.json";
 import faqsData from "@/content/faqs.json";
-import officesData from "@/content/offices.json";
 import whyUsData from "@/content/why-us.json";
 import processData from "@/content/process.json";
 import awardsData from "@/content/awards.json";
@@ -370,9 +369,7 @@ export const insights = (insightsData as Insight[]).map((post) => ({
 /* Offices                                                             */
 /* ------------------------------------------------------------------ */
 
-export type Office = { slug?: string; country: string; flag: string };
 
-export const offices = officesData as Office[];
 
 /* ------------------------------------------------------------------ */
 /* FAQ                                                                 */

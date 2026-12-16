@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import { Mail, Phone, Clock, Check, MapPin } from "lucide-react";
 
-import { navLabels, offices, sectionCopy, seo, pageCopy } from "@/lib/content";
+import { navLabels, seo, pageCopy } from "@/lib/content";
 import { siteConfig, fullAddress } from "@/lib/site";
 import { shareMeta } from "@/lib/og";
 import { Container } from "@/components/shared/container";
 import { Reveal } from "@/components/shared/reveal";
-import { SectionHeading } from "@/components/shared/section-heading";
 import { PageHero } from "@/components/sections/page-hero";
 import { FAQ } from "@/components/sections/faq";
 import { ContactForm } from "@/components/forms/contact-form";
@@ -151,36 +150,6 @@ export default function ContactPage() {
                 <ContactForm />
               </Reveal>
             </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* Offices */}
-      <section className="bg-luster-50 py-20 lg:py-28">
-        <Container>
-          <SectionHeading
-            eyebrow={sectionCopy.locations.eyebrow}
-            title={sectionCopy.locations.title}
-            description={sectionCopy.locations.description}
-            className="mb-14"
-          />
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {offices.map((office, i) => (
-              <Reveal key={office.country} direction="up" delay={i + 1}>
-                <article className="h-full card-navy card-lift rounded-2xl border border-border bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-aster hover:shadow-card">
-                  <div className="flex items-center justify-between">
-                    <span className="text-3xl leading-none" aria-hidden>
-                      {office.flag}
-                    </span>
-                    <span className="grid size-9 place-items-center rounded-lg bg-aster-100 text-aster-700">
-                      <MapPin className="size-4" />
-                    </span>
-                  </div>
-                  <h3 className="mt-5 text-lg font-bold text-navy">{office.country}</h3>
-                  {copy.countryLine ? <p className="text-sm font-semibold text-aster-700">{copy.countryLine}</p> : null}
-                </article>
-              </Reveal>
-            ))}
           </div>
         </Container>
       </section>

@@ -86,11 +86,11 @@ export function MobileNav({
                       {item.columns.map((col, i) => (
                         <div key={col.heading ?? i} className="flex flex-col gap-1">
                           {col.heading ? (
-                            // As in the desktop menu: a plain navy button with an arrow, no icon.
+                            // As in the desktop menu: a petrol-to-cyan button with an arrow, no icon.
                             <Link
                               href={col.href ?? item.href}
                               onClick={onClose}
-                              className="mb-1 flex items-center justify-between gap-3 rounded-xl bg-midnight px-4 py-3 text-sm font-semibold text-white transition-colors active:bg-navy-900"
+                              className="mb-1 flex items-center justify-between gap-3 rounded-xl bg-accent-fill px-4 py-3 text-sm font-semibold text-white transition-[filter] active:brightness-90"
                             >
                               {col.heading}
                               <ArrowRight className="size-4 shrink-0" aria-hidden />

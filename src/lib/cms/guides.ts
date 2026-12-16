@@ -139,11 +139,6 @@ export const COLLECTION_GUIDES: Record<string, Guide> = {
       "Question and answer. One entry per question, shown in the order of this list.",
     ],
   },
-  offices: {
-    diagram: "flags",
-    title: "Offices: the country cards on the Contact page",
-    steps: ["Flag: the two-letter country code (US, GB, AE).", "Country name."],
-  },
   "why-us": {
     diagram: "featureCards",
     title: "Why-us points: the reasons listed on the Our Story page",

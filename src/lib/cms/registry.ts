@@ -500,13 +500,6 @@ const defs: Omit<Collection, "validate">[] = [
         fields: headingFields,
       },
       {
-        key: "locations",
-        label: "Locations (Contact page)",
-        type: "object",
-        required: true,
-        fields: headingFields,
-      },
-      {
         key: "buttons",
         label: "Buttons and small labels used across the site",
         type: "object",
@@ -713,12 +706,6 @@ const defs: Omit<Collection, "validate">[] = [
           },
           { key: "officeLabel", label: "Address card: label", type: "string", required: true, max: 30 },
           { key: "officeHint", label: "Address card: small line under the address", type: "string", max: 80 },
-          {
-            key: "countryLine",
-            label: "Country cards: line under each country name (empty hides it)",
-            type: "string",
-            max: 80,
-          },
         ],
       },
       {
@@ -1263,20 +1250,6 @@ const defs: Omit<Collection, "validate">[] = [
       { key: "slug", type: "string", format: "slug", required: true },
       { key: "question", type: "string", required: true },
       { key: "answer", type: "text", required: true },
-    ],
-  },
-  {
-    id: "offices",
-    label: "Offices",
-    description:
-      "Countries we operate in (flag + name), shown as cards in the \"Where we work\" section of the Contact page.",
-    file: "src/content/offices.json",
-    mode: "list",
-    titleField: "country",
-    fields: [
-      { key: "slug", type: "string", format: "slug", required: true },
-      { key: "country", type: "string", required: true },
-      { key: "flag", type: "string", required: true },
     ],
   },
   {
