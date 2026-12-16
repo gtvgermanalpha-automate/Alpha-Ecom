@@ -53,12 +53,12 @@ export function EcosystemVisual({ className }: { className?: string }) {
           <stop offset="1" stopColor="#1cdee1" />
         </linearGradient>
         <linearGradient id="eco-rib-deep" x1="150" y1="30" x2="620" y2="140" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#2a2a78" stopOpacity="0" />
-          <stop offset="0.45" stopColor="#3f5489" />
+          <stop offset="0" stopColor="#0b4b56" stopOpacity="0" />
+          <stop offset="0.45" stopColor="#0f6570" />
           <stop offset="1" stopColor="#5b6fa6" />
         </linearGradient>
         <linearGradient id="eco-rib-aster" x1="20" y1="470" x2="620" y2="200" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#2a2a78" />
+          <stop offset="0" stopColor="#0b4b56" />
           <stop offset="0.5" stopColor="#5b6fa6" />
           <stop offset="1" stopColor="#b4c1e2" />
         </linearGradient>
@@ -73,7 +73,7 @@ export function EcosystemVisual({ className }: { className?: string }) {
           <stop offset="1" stopColor="#e7ecf6" />
         </linearGradient>
         <linearGradient id="eco-plate" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#2a2a78" />
+          <stop offset="0" stopColor="#0b4b56" />
           <stop offset="1" stopColor="#15153f" />
         </linearGradient>
         <linearGradient id="eco-image" x1="0" y1="0" x2="1" y2="1">
@@ -93,7 +93,7 @@ export function EcosystemVisual({ className }: { className?: string }) {
       <circle cx="350" cy="276" r="176" stroke={ASTER} strokeOpacity="0.14" strokeWidth="1.5" strokeDasharray="2 10" strokeLinecap="round" />
       <rect x="214" y="108" width="280" height="300" rx="36" transform="rotate(12 354 258)" fill="url(#eco-plate)" opacity="0.8" />
       <rect x="250" y="140" width="280" height="300" rx="36" transform="rotate(-8 390 290)" stroke={ASTER} strokeOpacity="0.3" strokeWidth="1.5" />
-      <circle cx="578" cy="168" r="30" fill="#1d1d5e" stroke={ACCENT} strokeOpacity="0.7" strokeWidth="1.5" />
+      <circle cx="578" cy="168" r="30" fill="#083a46" stroke={ACCENT} strokeOpacity="0.7" strokeWidth="1.5" />
 
       {RIBBONS.map((r) => (
         <path key={r.d} d={r.d} fill={r.fill} opacity={r.opacity} />
@@ -105,8 +105,8 @@ export function EcosystemVisual({ className }: { className?: string }) {
       {/* Search bar */}
       <Card x={296} y={66} rotate={-3}>
         <rect width="236" height="46" rx="23" fill="#ffffff" stroke={NAVY} strokeOpacity="0.12" strokeWidth="1.5" />
-        <circle cx="27" cy="22" r="7" stroke="#3f5489" strokeWidth="2" />
-        <path d="M32 27 L37 32" stroke="#3f5489" strokeWidth="2" strokeLinecap="round" />
+        <circle cx="27" cy="22" r="7" stroke="#0f6570" strokeWidth="2" />
+        <path d="M32 27 L37 32" stroke="#0f6570" strokeWidth="2" strokeLinecap="round" />
         <rect x="50" y="18" width="92" height="10" rx="5" fill="#cdd7ec" />
         <circle cx="213" cy="23" r="15" fill="url(#eco-accent)" />
         <path d="M207 23 H219 M214 18 L219 23 L214 28" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -116,7 +116,7 @@ export function EcosystemVisual({ className }: { className?: string }) {
       <Card x={44} y={232} rotate={4}>
         <rect width="172" height="98" rx="16" fill="#f2f5fb" stroke={NAVY} strokeOpacity="0.12" strokeWidth="1.5" />
         <rect x="14" y="14" width="40" height="40" rx="10" fill="#e7ecf6" />
-        <path d="M34 23 L44 28 V40 L34 45 L24 40 V28 Z M24 28 L34 33 L44 28 M34 33 V45" stroke="#3f5489" strokeWidth="1.5" strokeLinejoin="round" />
+        <path d="M34 23 L44 28 V40 L34 45 L24 40 V28 Z M24 28 L34 33 L44 28 M34 33 V45" stroke="#0f6570" strokeWidth="1.5" strokeLinejoin="round" />
         <rect x="64" y="18" width="84" height="10" rx="5" fill={NAVY} />
         <rect x="64" y="36" width="56" height="8" rx="4" fill="#b4c1e2" />
         <rect x="14" y="66" width="74" height="20" rx="10" fill="#c4f5f6" />

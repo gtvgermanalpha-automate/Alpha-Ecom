@@ -10,7 +10,7 @@ const toneClass: Record<Tone, string> = {
   white: "bg-background text-foreground",
   luster: "border-y border-luster-100 bg-luster-50 text-foreground",
   "luster-strong": "border-y border-luster-100 bg-luster-50 text-navy",
-  navy: "bg-midnight text-white",
+  navy: "bg-petrol-800 text-white",
 };
 
 /**

@@ -41,6 +41,11 @@
   --habanero-100: #c4f5f6;
   --habanero-50: #e8fbfc;
   --petrol: #062836;
+  /* Petrol scale for dark cards, banners and photo shading (replaces the navy-blue there) */
+  --petrol-900: #041d27;
+  --petrol-800: #062836;
+  --petrol-700: #0a3a46;
+  --petrol-600: #0b4b56;
   /* The cyan gradient: deep petrol to cyan, for washes and decorative marks */
   --accent-gradient: linear-gradient(60deg, #062836 0%, #1cdee1 100%);
   /* The fill version: petrol holds longer so white text stays readable, and the
@@ -134,6 +139,10 @@
   --color-navy-800: var(--navy-800);
   --color-navy-700: var(--navy-700);
   --color-navy-600: var(--navy-600);
+  --color-petrol-900: var(--petrol-900);
+  --color-petrol-800: var(--petrol-800);
+  --color-petrol-700: var(--petrol-700);
+  --color-petrol-600: var(--petrol-600);
   --color-habanero: var(--habanero);
   --color-habanero-300: var(--habanero-300);
   --color-habanero-600: var(--habanero-600);
@@ -667,33 +676,33 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-auto .logo-
    Inside a card "navy" is the ink, so text and hairlines set in it turn light,
    while solid navy fills use the fixed "midnight". */
 .card-navy {
-  --surface: #2a2a78;
-  --background: #2a2a78;
-  --foreground: #f3f5ff;
-  --card: #2a2a78;
-  --card-foreground: #f3f5ff;
+  --surface: #0a3a46;
+  --background: #0a3a46;
+  --foreground: #f2fbfc;
+  --card: #0a3a46;
+  --card-foreground: #f2fbfc;
   --muted: rgba(255, 255, 255, 0.06);
-  --muted-foreground: #c3cae8;
+  --muted-foreground: #b9e0e3;
   --accent: rgba(255, 255, 255, 0.1);
   --accent-foreground: #ffffff;
   --border: rgba(255, 255, 255, 0.2);
   --input: rgba(255, 255, 255, 0.26);
 
-  --navy: #f3f5ff;
-  --luster: #3c3c9c;
+  --navy: #f2fbfc;
+  --luster: #0e5a66;
   --luster-100: rgba(255, 255, 255, 0.2);
-  --luster-50: #232368;
+  --luster-50: #083240;
   --aster-50: rgba(255, 255, 255, 0.06);
   --aster-100: rgba(255, 255, 255, 0.12);
   --aster-200: rgba(255, 255, 255, 0.22);
-  --aster-600: #b4c1e2;
-  --aster-700: #cbd5f1;
+  --aster-600: #9ed8dc;
+  --aster-700: #c2ecee;
   --habanero-50: rgba(28, 222, 225, 0.12);
   --habanero-100: rgba(28, 222, 225, 0.28);
   --habanero-600: #1cdee1;
 
-  /* Navy that deepens toward the bottom, a cyan glow in the top corner, and an edge
-     that runs from cyan through periwinkle. */
+  /* The petrol-to-cyan combo: deep petrol rising toward teal-cyan at the upper right,
+     a cyan glow in the top corner, and an edge that runs from cyan and fades out. */
   --card-fill:
     radial-gradient(
       circle at 100% 100%,
@@ -705,16 +714,16 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-auto .logo-
       rgba(255, 255, 255, 0.04) 126px 127.5px,
       transparent 127.5px
     ),
-    radial-gradient(90% 55% at 0% 0%, rgba(28, 222, 225, 0.2) 0%, transparent 60%),
-    radial-gradient(70% 45% at 100% 100%, rgba(155, 172, 216, 0.16) 0%, transparent 65%),
-    linear-gradient(165deg, #34348e 0%, #2a2a78 46%, #20205f 100%);
-  --card-edge: linear-gradient(140deg, #1cdee1 0%, rgba(155, 172, 216, 0.75) 38%, rgba(155, 172, 216, 0.3) 100%);
+    radial-gradient(90% 55% at 100% 0%, rgba(28, 222, 225, 0.22) 0%, transparent 60%),
+    radial-gradient(70% 45% at 0% 100%, rgba(4, 29, 39, 0.5) 0%, transparent 65%),
+    linear-gradient(60deg, #062836 0%, #0a4f5a 60%, #0f7f88 100%);
+  --card-edge: linear-gradient(140deg, #1cdee1 0%, rgba(28, 222, 225, 0.5) 38%, rgba(28, 222, 225, 0.16) 100%);
   background: var(--card-fill) padding-box, var(--card-edge) border-box;
   color: var(--foreground);
   border: 1.5px solid transparent;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 30px 50px -26px rgba(17, 17, 68, 0.55);
+    0 30px 50px -26px rgba(4, 29, 39, 0.6);
 }
 /* Free-standing cards also show a pale cyan sheet behind the lower right corner.
    (A card inside a clipping frame, like the testimonial slider, would have it cut off.) */
@@ -722,7 +731,7 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-auto .logo-
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.14),
     10px 12px 0 -1px rgba(28, 222, 225, 0.3),
-    0 30px 50px -26px rgba(17, 17, 68, 0.55);
+    0 30px 50px -26px rgba(4, 29, 39, 0.6);
 }
 
 /* Cards sit level, and lift a little when pointed at. */
@@ -738,7 +747,7 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-auto .logo-
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.18),
     14px 16px 0 -1px rgba(28, 222, 225, 0.45),
-    0 36px 60px -28px rgba(17, 17, 68, 0.6);
+    0 36px 60px -28px rgba(4, 29, 39, 0.65);
 }
 @media (prefers-reduced-motion: reduce) {
   .card-lift {
@@ -746,13 +755,13 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-auto .logo-
   }
 }
 
-/* Footer ground: navy at the top settling into deep petrol, with a cyan glow rising
+/* Footer ground: deep petrol settling darker toward the foot, with a cyan glow rising
    from the bottom edge (after the reference site's footer). */
 .footer-ground {
   background:
     radial-gradient(70% 55% at 50% 118%, rgba(28, 222, 225, 0.2) 0%, transparent 70%),
     radial-gradient(40% 40% at 100% 0%, rgba(28, 222, 225, 0.07) 0%, transparent 70%),
-    linear-gradient(172deg, #0b0b2e 0%, #0a1638 45%, #062836 100%);
+    linear-gradient(172deg, #062836 0%, #052430 45%, #041d27 100%);
 }
 
 /* ─── Card details ─────────────────────────────────────────── */
@@ -822,7 +831,7 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-auto .logo-
   pointer-events: none;
   background:
     radial-gradient(40rem 28rem at 94% 8%, rgba(28, 222, 225, 0.18), transparent 70%),
-    radial-gradient(36rem 26rem at 2% 90%, rgba(155, 172, 216, 0.26), transparent 70%),
+    radial-gradient(36rem 26rem at 2% 90%, rgba(10, 94, 103, 0.14), transparent 70%),
     radial-gradient(circle, rgba(17, 17, 68, 0.14) 1px, transparent 1.6px) 0 0 / 22px 22px;
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
   mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);

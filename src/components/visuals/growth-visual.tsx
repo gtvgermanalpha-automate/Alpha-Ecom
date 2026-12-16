@@ -9,7 +9,7 @@ const BARS = [
   { cx: 426, base: 282, h: 190, top: "url(#grw-top-accent)", left: "url(#grw-face-accent)", right: "#062836" },
   { cx: 334, base: 328, h: 140, top: "#e7ecf6", left: ASTER, right: "#5b6fa6" },
   { cx: 242, base: 374, h: 100, top: "#cdd7ec", left: ASTER, right: "#5b6fa6" },
-  { cx: 150, base: 420, h: 60, top: "#b4c1e2", left: "#5b6fa6", right: "#3f5489" },
+  { cx: 150, base: 420, h: 60, top: "#b4c1e2", left: "#5b6fa6", right: "#0f6570" },
 ];
 
 /** Tapered motion trails sweeping upward — start as a point, widen toward the tip. */
@@ -104,8 +104,8 @@ export function GrowthVisual({ className }: { className?: string }) {
           <stop offset="1" stopColor="#1cdee1" />
         </linearGradient>
         <linearGradient id="grw-slab-top" x1="56" y1="420" x2="544" y2="230" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#1d1d5e" />
-          <stop offset="1" stopColor="#2a2a78" />
+          <stop offset="0" stopColor="#083a46" />
+          <stop offset="1" stopColor="#0b4b56" />
         </linearGradient>
         <radialGradient id="grw-glow" cx="0.5" cy="0.5" r="0.5">
           <stop offset="0" stopColor="#13c4c9" stopOpacity="0.45" />

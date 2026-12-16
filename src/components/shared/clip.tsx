@@ -62,7 +62,7 @@ export function Clip({
   };
 
   return (
-    <div className={cn("relative isolate overflow-hidden bg-navy-900", className)}>
+    <div className={cn("relative isolate overflow-hidden bg-petrol-900", className)}>
       <video
         ref={ref}
         className="absolute inset-0 -z-10 size-full object-cover"

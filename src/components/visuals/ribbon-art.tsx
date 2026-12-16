@@ -79,8 +79,8 @@ export function RibbonArt({
           <stop offset="1" stopColor="#e8fbfc" />
         </linearGradient>
         <linearGradient id={`${id}-deep`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#111144" />
-          <stop offset="1" stopColor="#2a2a78" />
+          <stop offset="0" stopColor="#041d27" />
+          <stop offset="1" stopColor="#0b4b56" />
         </linearGradient>
       </defs>
       <rect width="400" height="220" fill={`url(#${id}-bg)`} />

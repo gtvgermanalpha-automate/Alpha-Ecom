@@ -77,9 +77,9 @@ export default function ContactPage() {
             {/* LEFT — consultation card + contact methods */}
             <div className="lg:col-span-2">
               <Reveal direction="left">
-                <div className="relative overflow-hidden rounded-3xl bg-midnight p-8 text-white shadow-card ring-1 ring-inset ring-white/10">
+                <div className="relative overflow-hidden rounded-3xl bg-petrol-800 bg-[linear-gradient(60deg,#062836_0%,#0a4f5a_60%,#0f7f88_100%)] p-8 text-white shadow-card ring-1 ring-inset ring-white/10">
                   <div
-                    className="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-aster/30 blur-3xl"
+                    className="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-habanero/30 blur-3xl"
                     aria-hidden
                   />
                   <div className="relative">

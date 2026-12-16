@@ -41,7 +41,7 @@ export function SupportCards() {
                     sizes="(min-width: 1024px) 24rem, (min-width: 640px) 50vw, 100vw"
                     className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                   />
-                  <span className="absolute bottom-3 right-3 rounded-lg bg-navy-900/85 px-3 py-1.5 text-sm font-medium text-white backdrop-blur-sm">
+                  <span className="absolute bottom-3 right-3 rounded-lg bg-petrol-900/85 px-3 py-1.5 text-sm font-medium text-white backdrop-blur-sm">
                     {cap.label}
                   </span>
                 </div>

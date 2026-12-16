@@ -44,7 +44,7 @@ export function TopBar() {
   };
 
   return (
-    <div id="site-topbar" className="on-dark relative bg-navy-900 text-white">
+    <div id="site-topbar" className="on-dark relative bg-petrol-900 text-white">
       <Container size="wide" className="relative flex min-h-10 items-center justify-center py-2 text-center text-xs leading-snug sm:text-[0.8125rem]">
         {/* Plain running text, so on a phone it wraps to two short lines instead of stacking */}
         <p className="text-balance px-9">

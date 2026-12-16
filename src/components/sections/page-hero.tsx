@@ -41,7 +41,7 @@ export function PageHero({
 }) {
   const hasMedia = Boolean(video || image);
   return (
-    <section className="under-header on-dark relative isolate overflow-hidden border-b border-navy/10 bg-navy-600 text-white">
+    <section className="under-header on-dark relative isolate overflow-hidden border-b border-navy/10 bg-petrol-700 text-white">
       {video ? (
         <BackdropClip src={video} poster={poster ?? image} label={mediaCaption ?? title} />
       ) : image ? (
@@ -54,7 +54,7 @@ export function PageHero({
           </div>
           {/* Keeps the copy clear of the artwork on narrow screens */}
           <div
-            className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-navy-600 via-navy-600/80 to-transparent lg:hidden"
+            className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-petrol-700 via-petrol-700/80 to-transparent lg:hidden"
             aria-hidden
           />
         </>
@@ -66,7 +66,7 @@ export function PageHero({
           className="pointer-events-none absolute inset-0 -z-10"
           style={{
             backgroundImage:
-              "linear-gradient(rgba(42,42,120,0.2), rgba(42,42,120,0.2)), linear-gradient(90deg, rgba(11,11,46,0.66) 0%, rgba(11,11,46,0.3) 50%, rgba(11,11,46,0) 78%), linear-gradient(0deg, rgba(11,11,46,0.55) 0%, rgba(11,11,46,0) 50%)",
+              "linear-gradient(rgba(10,94,103,0.18), rgba(10,94,103,0.18)), linear-gradient(90deg, rgba(4,29,39,0.66) 0%, rgba(4,29,39,0.3) 50%, rgba(4,29,39,0) 78%), linear-gradient(0deg, rgba(4,29,39,0.55) 0%, rgba(4,29,39,0) 50%)",
           }}
           aria-hidden
         />

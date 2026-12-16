@@ -24,13 +24,13 @@ export function StepsArt({ className }: { className?: string }) {
     >
       <defs>
         <linearGradient id="steps-top" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#3f5489" />
-          <stop offset="0.55" stopColor="#2a2a78" />
-          <stop offset="1" stopColor="#1d1d5e" />
+          <stop offset="0" stopColor="#0f6570" />
+          <stop offset="0.55" stopColor="#0b4b56" />
+          <stop offset="1" stopColor="#083a46" />
         </linearGradient>
         <linearGradient id="steps-front" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#1d1d5e" />
-          <stop offset="1" stopColor="#111144" />
+          <stop offset="0" stopColor="#083a46" />
+          <stop offset="1" stopColor="#041d27" />
         </linearGradient>
         <linearGradient id="steps-edge" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="#ffffff" stopOpacity="0" />
