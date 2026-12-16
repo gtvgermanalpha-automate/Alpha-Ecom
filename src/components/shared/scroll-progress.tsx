@@ -15,7 +15,7 @@ export function ScrollProgress() {
     <motion.div
       style={{ scaleX }}
       aria-hidden
-      className="fixed inset-x-0 top-0 z-[70] h-1 origin-left bg-gradient-to-r from-habanero via-aster to-habanero"
+      className="fixed inset-x-0 top-0 z-[70] h-1 origin-left bg-[linear-gradient(90deg,#0a5e67,#1cdee1)]"
     />
   );
 }

@@ -46,6 +46,11 @@
   /* The fill version: petrol holds longer so white text stays readable, and the
      bright cyan arrives at the far end (under a button's arrow). */
   --accent-fill: linear-gradient(60deg, #062836 0%, #0a5e67 55%, #1cdee1 100%);
+  /* Gradient for accent WORDS. On a light ground it stays in the deep range (each
+     end at least 3.4:1 on white or cream, for headline sizes); on a dark ground it
+     runs from a mid cyan to the bright one. */
+  --accent-text: linear-gradient(60deg, #062836 0%, #0a7c84 55%, #0a8f97 100%);
+  --accent-text-dark: linear-gradient(60deg, #14a5ab 0%, #1cdee1 70%);
 
   /* Aster scale (light tints for surfaces, deep shades for legible accents) */
   --aster: #9bacd8;
@@ -246,7 +251,7 @@
 /* ─── Component helpers ─────────────────────────────────── */
 @layer components {
   .text-gradient {
-    background: linear-gradient(96deg, var(--habanero-600) 0%, #13c4c9 50%, var(--habanero-600) 100%);
+    background: linear-gradient(96deg, #062836 0%, #0a8f97 50%, #062836 100%);
     background-size: 200% auto;
     -webkit-background-clip: text;
     background-clip: text;
@@ -317,13 +322,40 @@
     letter-spacing: -0.012em;
   }
   /* Second tone of a two-tone headline */
+  /* Accent words are painted with the cyan gradient. The solid colour stays as the
+     fallback (and as currentColor), and a little bottom padding keeps descenders inside
+     the painted box. */
+  .tone-accent,
+  .tone-accent-dark {
+    padding-bottom: 0.1em;
+    margin-bottom: -0.1em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
   .tone-accent {
     color: var(--habanero-600);
   }
-  /* On a dark ground the accent is its brighter step, so it carries over a photo */
+  /* On a dark ground the accent is its brighter range, so it carries over a photo */
   .on-dark .tone-accent,
   .tone-accent-dark {
     color: var(--habanero-300);
+  }
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .tone-accent {
+      background-image: var(--accent-text);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .on-dark .tone-accent,
+    .tone-accent-dark {
+      background-image: var(--accent-text-dark);
+    }
+    .tone-accent-dark {
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
   }
 
   /* Hairline surfaces: flat cards separated by borders, not heavy shadows */
@@ -614,8 +646,8 @@
   }
 }
 
-/* Header logo: the white-and-teal artwork while the bar is clear over a banner,
-   the navy-and-teal artwork once the bar frosts or on a page without a banner. */
+/* Header logo: the white-and-cyan artwork while the bar is clear over a banner,
+   the navy-and-cyan artwork once the bar frosts or on a page without a banner. */
 .logo-auto .logo-on-dark,
 .logo-auto .logo-on-light {
   transition: opacity 0.3s ease;

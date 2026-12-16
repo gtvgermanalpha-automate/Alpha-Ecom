@@ -6,9 +6,9 @@ import { siteConfig } from "@/lib/site";
 
 /** The "AD" logo, 1920px wide, so it stays sharp at any size it is shown. */
 export const LOGO = {
-  /** White "A" with the teal "D": for dark backgrounds. */
+  /** White "A" with the cyan-gradient "D": for dark backgrounds. */
   onDark: "/alpha-logo-on-dark.png",
-  /** Navy "A" with the teal "D": for light backgrounds. */
+  /** Navy "A" with the petrol-to-cyan "D": for light backgrounds. */
   onLight: "/alpha-logo-on-light.png",
   width: 1920,
   height: 1063,
@@ -84,7 +84,7 @@ export function LogoFull({ className }: { className?: string }) {
           {first}
         </span>
         {rest.length ? (
-          <span className="mt-2 text-[0.6875rem] font-semibold uppercase leading-none tracking-[0.3em] text-habanero-300 sm:text-xs">
+          <span className="mt-2 text-[0.6875rem] font-semibold uppercase leading-none tracking-[0.3em] tone-accent-dark sm:text-xs">
             {rest.join(" ")}
           </span>
         ) : null}
