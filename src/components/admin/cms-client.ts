@@ -6,7 +6,7 @@ export type FieldSpec = {
   label?: string;
   type: "string" | "text" | "string[]" | "number" | "boolean" | "object" | "object[]";
   required?: boolean;
-  format?: "email" | "url" | "slug" | "hex";
+  format?: "email" | "url" | "slug" | "hex" | "path";
   max?: number;
   enum?: string[];
   fields?: FieldSpec[];
@@ -20,6 +20,8 @@ export type CollectionMeta = {
   sha: string | null;
   mode: "object" | "list";
   idField?: string;
+  pagePath?: string;
+  pageRedirects?: boolean;
   fields: FieldSpec[];
   label: string;
   guide?: FieldSpec["guide"];
@@ -49,11 +51,17 @@ export const saveObject = (id: string, data: unknown, sha: string | null) =>
     body: JSON.stringify({ data, sha }),
   }).then(parse);
 
-export const saveEntry = (id: string, entry: Record<string, unknown>, sha: string | null) =>
+/** Save one entry. `originalSlug` is the slug it was opened with, so a changed slug renames it. */
+export const saveEntry = (
+  id: string,
+  entry: Record<string, unknown>,
+  sha: string | null,
+  originalSlug?: string
+): Promise<{ ok: true; updated?: string[] }> =>
   fetch(`/api/admin/content/${id}`, {
     method: "PUT",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ entry, sha }),
+    body: JSON.stringify({ entry, sha, originalSlug }),
   }).then(parse);
 
 export const createEntry = (id: string, title: string): Promise<{ slug: string }> =>

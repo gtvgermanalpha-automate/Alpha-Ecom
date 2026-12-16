@@ -50,6 +50,8 @@ export const limitFor = (key: string) => TEXT_LIMITS[key] ?? 400;
 export const isEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 export const isUrl = (v: string) => /^https?:\/\/\S+$/.test(v);
 export const isSlug = (v: string) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(v);
+/** A site address such as /services/amazon: lower-case letters, digits, hyphens and slashes. */
+export const isPath = (v: string) => /^\/(?:[a-z0-9-]+(?:\/[a-z0-9-]+)*\/?)?$/.test(v);
 export const isHexColor = (v: string) => /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(v);
 
 /** Make a URL-safe slug from arbitrary text. */

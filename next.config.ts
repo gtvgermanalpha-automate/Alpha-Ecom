@@ -1,4 +1,46 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import type { NextConfig } from "next";
+
+const readJson = (file: string): unknown => {
+  try {
+    return JSON.parse(readFileSync(path.join(process.cwd(), file), "utf8"));
+  } catch {
+    return null;
+  }
+};
+
+const PATH = /^\/(?:[a-z0-9-]+(?:\/[a-z0-9-]+)*\/?)?$/;
+
+/**
+ * Redirects kept in the dashboard (src/content/redirects.json). One is added there when the
+ * slug of a service or an article changes, so the old address forwards to the new page.
+ * Unsafe entries are skipped: the home page, and any address that is a live page again.
+ */
+function dashboardRedirects() {
+  const list = readJson("src/content/redirects.json");
+  if (!Array.isArray(list)) return [];
+  const live = new Set<string>();
+  for (const [file, prefix] of [
+    ["src/content/marketplaces.json", "/services/"],
+    ["src/content/insights.json", "/blog/"],
+  ] as const) {
+    const entries = readJson(file);
+    if (Array.isArray(entries)) for (const e of entries) if (e?.slug) live.add(`${prefix}${e.slug}`);
+  }
+  return list
+    .filter(
+      (r): r is { from: string; to: string } =>
+        typeof r?.from === "string" &&
+        typeof r?.to === "string" &&
+        PATH.test(r.from) &&
+        PATH.test(r.to) &&
+        r.from !== "/" &&
+        r.from !== r.to &&
+        !live.has(r.from)
+    )
+    .map((r) => ({ source: r.from, destination: r.to, permanent: true }));
+}
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -31,6 +73,7 @@ const nextConfig: NextConfig = {
         destination: "/services/aeo-and-geo-services",
         permanent: true,
       },
+      ...dashboardRedirects(),
     ];
   },
   async headers() {

@@ -15,6 +15,10 @@ export type Collection = {
   file: string; // repo-relative path
   mode: CollectionMode;
   idField?: string; // list entries are addressed by this field (default "slug")
+  /** Where an entry's page lives: its address is this followed by the slug. */
+  pagePath?: string;
+  /** The page path is a real page, so a changed slug leaves a redirect from the old address. */
+  pageRedirects?: boolean;
   titleField?: string; // which field to show as an entry's title in lists
   fields: FieldSpec[];
   guide?: FieldSpec["guide"]; // picture + directions shown at the top of the section
@@ -880,6 +884,8 @@ const defs: Omit<Collection, "validate">[] = [
       "Every service shown across the site, in three areas: e-commerce, digital marketing and website design & development. Each entry also holds the content of its own service page: sections, FAQs and buttons.",
     file: "src/content/marketplaces.json",
     mode: "list",
+    pagePath: "/services/",
+    pageRedirects: true,
     titleField: "name",
     fields: [
       { key: "slug", type: "string", format: "slug", required: true },
@@ -1152,6 +1158,7 @@ const defs: Omit<Collection, "validate">[] = [
       "The project cards on the Case Studies page. The first three also appear in the Case Studies menu.",
     file: "src/content/case-studies.json",
     mode: "list",
+    pagePath: "/portfolio#",
     titleField: "title",
     fields: [
       { key: "slug", type: "string", format: "slug", required: true },
@@ -1210,6 +1217,8 @@ const defs: Omit<Collection, "validate">[] = [
       "Blog articles. They show in list order: the moving row on the home page, the Knowledge page (the first is the large featured card) and the Knowledge menu (the first three).",
     file: "src/content/insights.json",
     mode: "list",
+    pagePath: "/blog/",
+    pageRedirects: true,
     titleField: "title",
     fields: [
       { key: "slug", type: "string", format: "slug", required: true },
@@ -1295,6 +1304,20 @@ const defs: Omit<Collection, "validate">[] = [
       { key: "subtitle", type: "string", required: true },
       { key: "icon", type: "string", required: true },
       { key: "logo", type: "string" },
+    ],
+  },
+  {
+    id: "redirects",
+    label: "Redirects",
+    description:
+      "Old page addresses that forward to new ones. One is added for you when you change the slug of a service or an article; remove one only if the old address should stop working.",
+    file: "src/content/redirects.json",
+    mode: "list",
+    idField: "from",
+    titleField: "from",
+    fields: [
+      { key: "from", label: "Old address (for example /services/old-name)", type: "string", format: "path", required: true, max: 200 },
+      { key: "to", label: "New address (for example /services/new-name)", type: "string", format: "path", required: true, max: 200 },
     ],
   },
 ];

@@ -1,4 +1,4 @@
-import { isEmail, isHexColor, isSlug, isUrl, limitFor } from "@/lib/cms/limits";
+import { isEmail, isHexColor, isPath, isSlug, isUrl, limitFor } from "@/lib/cms/limits";
 
 export type FieldType =
   | "string"
@@ -14,7 +14,7 @@ export type FieldSpec = {
   label?: string;
   type: FieldType;
   required?: boolean;
-  format?: "email" | "url" | "slug" | "hex";
+  format?: "email" | "url" | "slug" | "hex" | "path";
   max?: number;
   enum?: readonly string[];
   fields?: FieldSpec[]; // for object / object[]
@@ -31,6 +31,7 @@ function checkFormat(value: string, format: FieldSpec["format"]): string | null 
   if (format === "url" && !isUrl(value)) return "must be a URL (http/https)";
   if (format === "slug" && !isSlug(value)) return "must be a slug (a-z, 0-9, hyphens)";
   if (format === "hex" && !isHexColor(value)) return "must be a hex colour (#rgb or #rrggbb)";
+  if (format === "path" && !isPath(value)) return "must be a site address starting with / (a-z, 0-9, hyphens and /)";
   return null;
 }
 

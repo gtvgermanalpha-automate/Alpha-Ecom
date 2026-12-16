@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowDown, ArrowLeft, ArrowUp, ArrowUpToLine, Check, Loader2, Pencil, Plus, Trash2, AlertCircle } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowUp, ArrowUpToLine, Check, Loader2, Pencil, Plus, Trash2, AlertCircle, Link2, RotateCcw } from "lucide-react";
 
 import {
   createEntry,
@@ -17,12 +17,15 @@ import {
 import { ObjectForm } from "@/components/admin/fields";
 import { GuidePanel } from "@/components/admin/guide";
 import { useCmsStatus } from "@/components/admin/admin-shell";
+import { siteConfig } from "@/lib/site";
 
 type Save = "idle" | "saving" | "saved" | "error";
 
 /** Edits an object collection, or a single entry of a list collection (when `slug` is given). */
 export function CollectionEditor({ id, slug }: { id: string; slug?: string }) {
+  const router = useRouter();
   const { refresh } = useCmsStatus();
+  const [notice, setNotice] = React.useState<string | null>(null);
   const [meta, setMeta] = React.useState<CollectionMeta | null>(null);
   const [value, setValue] = React.useState<Record<string, unknown>>({});
   const [save, setSave] = React.useState<Save>("idle");
@@ -52,9 +55,28 @@ export function CollectionEditor({ id, slug }: { id: string; slug?: string }) {
     if (!meta) return;
     setSave("saving");
     setError(null);
+    setNotice(null);
     try {
+      const idKey = meta.idField ?? "slug";
+      const newId = String(value[idKey] ?? "").replace(/^-+|-+$/g, "");
+      const renamed = meta.mode === "list" && !!slug && newId !== slug;
       if (meta.mode === "object") await saveObject(id, value, meta.sha);
-      else await saveEntry(id, value, meta.sha);
+      else {
+        const res = await saveEntry(id, { ...value, [idKey]: newId }, meta.sha, slug);
+        if (renamed) {
+          // The entry now lives under its new slug: open it there.
+          const others = (res.updated ?? []).length;
+          setNotice(
+            meta.pageRedirects
+              ? `Slug changed. The page moves to ${meta.pagePath}${newId} when you publish, the old address will forward to it${others ? ", and links to it on the site were updated" : ""}.`
+              : `Slug changed${others ? ", and links to it on the site were updated" : ""}.`
+          );
+          refresh();
+          router.replace(`/admin/${id}/${encodeURIComponent(newId)}`);
+          setSave("saved");
+          return;
+        }
+      }
       // refresh sha so subsequent saves don't 409
       const fresh = await getContent(id);
       setMeta(fresh);
@@ -72,6 +94,8 @@ export function CollectionEditor({ id, slug }: { id: string; slug?: string }) {
 
   const idField = meta.idField ?? "slug";
   const isList = meta.mode === "list";
+  // A slug-style id gets its own box above the form; an address-style id (Redirects) stays in the form.
+  const slugEditable = isList && meta.fields.find((f) => f.key === idField)?.format !== "path";
 
   return (
     <div className="mx-auto max-w-3xl">
@@ -90,6 +114,7 @@ export function CollectionEditor({ id, slug }: { id: string; slug?: string }) {
       </div>
 
       {error ? <Notice kind="error" className="mb-4">{error}</Notice> : null}
+      {notice ? <Notice kind="ok" className="mb-4">{notice}</Notice> : null}
 
       {meta.guide ? (
         <div className="mb-4">
@@ -97,12 +122,22 @@ export function CollectionEditor({ id, slug }: { id: string; slug?: string }) {
         </div>
       ) : null}
 
+      {slugEditable ? (
+        <SlugField
+          value={String(value[idField] ?? "")}
+          original={slug ?? ""}
+          pagePath={meta.pagePath}
+          pageRedirects={meta.pageRedirects}
+          onChange={(v) => setValue({ ...value, [idField]: v })}
+        />
+      ) : null}
+
       <div className="rounded-2xl border border-border bg-white p-6 shadow-soft">
         <ObjectForm
           fields={meta.fields}
           value={value}
           onChange={setValue}
-          hiddenKeys={isList ? [idField] : []}
+          hiddenKeys={slugEditable ? [idField] : []}
         />
       </div>
 
@@ -136,7 +171,7 @@ export function CollectionIndex({ id }: { id: string }) {
       if (!title) return;
       const { slug } = await createEntry(id, title);
       refresh();
-      router.push(`/admin/${id}/${slug}`);
+      router.push(`/admin/${id}/${encodeURIComponent(slug)}`);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Create failed");
     } finally {
@@ -246,7 +281,7 @@ export function CollectionIndex({ id }: { id: string }) {
                   <ArrowDown className="size-4" />
                 </button>
                 <Link
-                  href={`/admin/${id}/${slug}`}
+                  href={`/admin/${id}/${encodeURIComponent(slug)}`}
                   className="grid size-9 place-items-center rounded-lg border border-border text-navy transition-colors hover:border-aster hover:text-aster-700"
                   aria-label="Edit"
                 >
@@ -292,10 +327,23 @@ function SaveButton({ state, onClick }: { state: Save; onClick: () => void }) {
   );
 }
 
-function Notice({ children, className }: { kind?: "error"; children: React.ReactNode; className?: string }) {
+function Notice({
+  kind = "error",
+  children,
+  className,
+}: {
+  kind?: "error" | "ok";
+  children: React.ReactNode;
+  className?: string;
+}) {
+  const tone = kind === "ok" ? "bg-habanero-50 text-navy" : "bg-destructive/10 text-destructive";
   return (
-    <div className={`flex items-start gap-2 rounded-xl bg-destructive/10 px-4 py-3 text-sm text-destructive ${className ?? ""}`}>
-      <AlertCircle className="mt-0.5 size-4 shrink-0" />
+    <div className={`flex items-start gap-2 rounded-xl px-4 py-3 text-sm ${tone} ${className ?? ""}`}>
+      {kind === "ok" ? (
+        <Check className="mt-0.5 size-4 shrink-0 text-habanero-600" />
+      ) : (
+        <AlertCircle className="mt-0.5 size-4 shrink-0" />
+      )}
       <pre className="whitespace-pre-wrap font-sans">{children}</pre>
     </div>
   );
@@ -305,6 +353,82 @@ function Loading() {
   return (
     <div className="grid place-items-center py-20 text-muted-foreground">
       <Loader2 className="size-6 animate-spin" />
+    </div>
+  );
+}
+
+/** Lower-case letters, digits and single hyphens, as the slug is typed. */
+const cleanSlug = (v: string) =>
+  v
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+/, "")
+    .slice(0, 80);
+
+/** The entry's slug: its page address for services and articles, its id elsewhere. */
+function SlugField({
+  value,
+  original,
+  pagePath,
+  pageRedirects,
+  onChange,
+}: {
+  value: string;
+  original: string;
+  pagePath?: string;
+  pageRedirects?: boolean;
+  onChange: (v: string) => void;
+}) {
+  const changed = value.replace(/-+$/, "") !== original;
+  const host = siteConfig.url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  return (
+    <div className="mb-4 rounded-2xl border border-border bg-white p-6 shadow-soft">
+      <label htmlFor="entry-slug" className="flex items-center gap-2 text-sm font-semibold text-navy">
+        <Link2 className="size-4 text-habanero-600" aria-hidden />
+        {pagePath ? "Page address (slug)" : "Slug (this entry's id)"}
+      </label>
+      <div className="mt-2 flex flex-wrap items-center gap-2">
+        <input
+          id="entry-slug"
+          value={value}
+          onChange={(e) => onChange(cleanSlug(e.target.value))}
+          onBlur={() => onChange(value.replace(/-+$/, ""))}
+          spellCheck={false}
+          autoComplete="off"
+          className="h-10 min-w-0 flex-1 rounded-lg border border-input bg-white px-3 font-mono text-sm text-navy outline-none focus:border-habanero-600 focus:ring-2 focus:ring-habanero-600/20"
+        />
+        {changed && original ? (
+          <button
+            type="button"
+            onClick={() => onChange(original)}
+            className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-border px-3 text-sm font-medium text-muted-foreground hover:text-navy"
+          >
+            <RotateCcw className="size-3.5" aria-hidden /> Undo
+          </button>
+        ) : null}
+      </div>
+      <p className="mt-2 text-xs text-muted-foreground">
+        Lower-case letters, numbers and hyphens only.
+        {pagePath ? (
+          <>
+            {" "}Address:{" "}
+            <span className="break-all font-mono text-navy">
+              {host}
+              {pagePath}
+              {value || "…"}
+            </span>
+          </>
+        ) : null}
+      </p>
+      {changed && original ? (
+        <p className="mt-3 rounded-lg bg-habanero-50 px-3 py-2 text-xs leading-relaxed text-navy">
+          {pageRedirects
+            ? `When you save, this page moves to the new address. The old address (${pagePath}${original}) will forward to it, and links to it elsewhere on the site are updated.`
+            : pagePath
+              ? "When you save, links to this entry elsewhere on the site are updated."
+              : "This id is only used inside the dashboard; changing it does not change the site."}
+        </p>
+      ) : null}
     </div>
   );
 }

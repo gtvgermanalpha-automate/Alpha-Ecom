@@ -4,6 +4,7 @@ import { getCollection } from "@/lib/cms/registry";
 import { type FieldSpec } from "@/lib/cms/validate";
 import { readCollection, writeCollection } from "@/lib/cms/store";
 import { slugify } from "@/lib/cms/limits";
+import { applyRename, linkPattern, rewriteLinks } from "@/lib/cms/rename";
 import { GitHubConfigError, GitHubConflictError } from "@/lib/github";
 
 export const runtime = "nodejs";
@@ -33,6 +34,7 @@ function defaultValue(f: FieldSpec): unknown {
       if (f.format === "hex") return "#111144";
       if (f.format === "slug") return "new-entry";
       if (f.format === "email" || f.format === "url") return "";
+      if (f.format === "path") return "/";
       return f.enum ? f.enum[0] : f.required ? "Untitled" : "";
     case "number":
       return 0;
@@ -54,7 +56,17 @@ export async function GET(_req: Request, { params }: Params) {
   if (!col) return json({ error: "unknown_collection" }, 404);
   try {
     const { data, sha } = await readCollection(col.file);
-    return json({ data, sha, mode: col.mode, idField: col.idField, fields: col.fields, label: col.label, guide: col.guide });
+    return json({
+      data,
+      sha,
+      mode: col.mode,
+      idField: col.idField,
+      pagePath: col.pagePath,
+      pageRedirects: col.pageRedirects,
+      fields: col.fields,
+      label: col.label,
+      guide: col.guide,
+    });
   } catch (e) {
     return handle(e);
   }
@@ -79,16 +91,46 @@ export async function PUT(req: Request, { params }: Params) {
     const entry = body.entry as Record<string, unknown> | undefined;
     if (!entry || typeof entry[idField] !== "string") return json({ error: "missing_entry" }, 400);
 
+    const newId = String(entry[idField]).trim();
+    entry[idField] = newId;
+    // The id the entry was opened with; when it differs from the saved one, the entry is renamed.
+    const original = typeof body.originalSlug === "string" && body.originalSlug ? body.originalSlug : newId;
+
     const { data } = await readCollection<Record<string, unknown>[]>(col.file);
-    const arr = Array.isArray(data) ? data.slice() : [];
-    const idx = arr.findIndex((e) => e?.[idField] === entry[idField]);
+    let arr = Array.isArray(data) ? data.slice() : [];
+    const idx = arr.findIndex((e) => e?.[idField] === original);
+    const renamed = idx >= 0 && original !== newId;
+    if (renamed && arr.some((e, i) => i !== idx && e?.[idField] === newId)) {
+      return json({ errors: [`The slug "${newId}" is already used by another entry. Choose a different one.`] }, 422);
+    }
     if (idx >= 0) arr[idx] = entry;
     else arr.push(entry);
 
     const v = col.validate(arr);
     if (!v.ok) return json({ errors: v.errors }, 422);
-    await writeCollection(col.file, arr, body.sha ?? null, `CMS: update ${col.label}/${entry[idField]}`);
-    return json({ ok: true });
+
+    // Links between entries of this same file (an article linking another) move with it.
+    if (renamed && col.pagePath && linkPattern(col.pagePath, original).test(JSON.stringify(arr))) {
+      arr = rewriteLinks(arr, col.pagePath, original, newId).value;
+    }
+    await writeCollection(
+      col.file,
+      arr,
+      body.sha ?? null,
+      renamed ? `CMS: rename ${col.label}/${original} to ${newId}` : `CMS: update ${col.label}/${newId}`
+    );
+
+    let updated: string[] = [];
+    if (renamed && col.pagePath) {
+      updated = await applyRename({
+        skipFile: col.file,
+        prefix: col.pagePath,
+        redirect: Boolean(col.pageRedirects),
+        from: original,
+        to: newId,
+      });
+    }
+    return json({ ok: true, updated });
   } catch (e) {
     return handle(e);
   }
@@ -106,7 +148,9 @@ export async function POST(req: Request, { params }: Params) {
     const arr = Array.isArray(data) ? data.slice() : [];
 
     // server owns the unique slug
-    const base = slugify(title) || "entry";
+    // An address-style id (the Redirects list) starts with a slash.
+    const lead = col.fields.find((f) => f.key === idField)?.format === "path" ? "/" : "";
+    const base = `${lead}${slugify(title) || "entry"}`;
     let slug = base;
     let n = 1;
     while (arr.some((e) => e?.[idField] === slug)) slug = `${base}-${++n}`;
