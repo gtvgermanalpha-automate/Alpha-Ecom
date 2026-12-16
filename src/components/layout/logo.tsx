@@ -27,7 +27,7 @@ export function Logo({
   priority?: boolean;
   className?: string;
 }) {
-  const img = "h-9 w-auto sm:h-10";
+  const img = "h-8 w-auto sm:h-10";
   const shared = { width: LOGO.width, height: LOGO.height, priority, sizes: "96px" } as const;
   return (
     <Link
@@ -67,7 +67,7 @@ export function LogoFull({ className }: { className?: string }) {
       href="/"
       aria-label={`${siteConfig.name} — home`}
       className={cn(
-        "inline-flex items-center gap-4 outline-offset-4 transition-opacity duration-200 hover:opacity-85",
+        "inline-flex items-center gap-3 outline-offset-4 sm:gap-4 transition-opacity duration-200 hover:opacity-85",
         className
       )}
     >
@@ -77,14 +77,14 @@ export function LogoFull({ className }: { className?: string }) {
         width={LOGO.width}
         height={LOGO.height}
         sizes="128px"
-        className="h-14 w-auto sm:h-16"
+        className="h-11 w-auto sm:h-16"
       />
-      <span className="flex flex-col">
-        <span className="text-[2rem] font-semibold leading-none tracking-[-0.03em] text-white sm:text-[2.375rem]">
+      <span className="flex min-w-0 flex-col">
+        <span className="text-[1.625rem] font-semibold leading-none tracking-[-0.03em] text-white sm:text-[2.375rem]">
           {first}
         </span>
         {rest.length ? (
-          <span className="mt-2 text-[0.6875rem] font-semibold uppercase leading-none tracking-[0.3em] tone-accent-dark sm:text-xs">
+          <span className="mt-1.5 whitespace-nowrap text-[0.625rem] font-semibold uppercase leading-none tracking-[0.22em] tone-accent-dark sm:mt-2 sm:text-xs sm:tracking-[0.3em]">
             {rest.join(" ")}
           </span>
         ) : null}
