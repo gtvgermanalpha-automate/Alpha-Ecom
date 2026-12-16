@@ -327,7 +327,7 @@ function MenuPanel({ menu, showImages }: { menu: NavMenu; showImages: boolean })
   );
 }
 
-/** A full photo with a navy wash; a label on top, the title along the bottom. */
+/** A full photo with a petrol-to-cyan wash; a label on top, the title along the bottom. */
 function MediaCard({
   child,
   showImage,
@@ -343,7 +343,7 @@ function MediaCard({
       child={child}
       // As tall as the reference's menu cards; shorter on a low window so the menu still fits.
       className={cn(
-        "group relative isolate flex flex-col justify-between overflow-hidden rounded-2xl bg-navy-800 p-3.5 ring-1 ring-luster-100 transition-shadow duration-200 hover:shadow-[0_18px_36px_-22px_rgba(11,11,46,0.55)]",
+        "group relative isolate flex flex-col justify-between overflow-hidden rounded-2xl bg-petrol-800 p-3.5 ring-1 ring-luster-100 transition-shadow duration-200 hover:shadow-[0_18px_36px_-22px_rgba(11,11,46,0.55)]",
         compact ? "h-[calc((clamp(13rem,44vh,22rem)-0.75rem)/2)]" : "h-[clamp(13rem,44vh,22rem)]"
       )}
     >
@@ -358,7 +358,7 @@ function MediaCard({
       ) : null}
       <span
         aria-hidden
-        className="absolute inset-0 -z-10 bg-gradient-to-t from-midnight from-5% via-midnight/45 via-40% to-transparent to-70%"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(4,29,39,0.95)_5%,rgba(6,40,54,0.5)_40%,transparent_70%),linear-gradient(60deg,rgba(6,40,54,0.35)_0%,transparent_55%,rgba(28,222,225,0.18)_100%)]"
       />
       <span className="flex items-start justify-between gap-3">
         {child.tag ? (
@@ -373,7 +373,7 @@ function MediaCard({
         )}
         <span
           className={cn(
-            "inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-navy-900/85 py-1 text-xs font-semibold text-white backdrop-blur-sm transition-colors duration-150 group-hover:bg-navy-900",
+            "inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-petrol-900/85 py-1 text-xs font-semibold text-white backdrop-blur-sm transition-colors duration-150 group-hover:bg-petrol-900",
             compact ? "px-1.5" : "pl-2.5 pr-2"
           )}
         >
@@ -381,7 +381,7 @@ function MediaCard({
           <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden />
         </span>
       </span>
-      <span className="block [text-shadow:0_1px_3px_rgba(11,11,46,0.6)]">
+      <span className="block [text-shadow:0_1px_3px_rgba(4,29,39,0.6)]">
         <span className="line-clamp-2 text-lg font-semibold leading-snug text-white">{child.label}</span>
         {child.description && !compact ? (
           <span className="mt-1 line-clamp-2 text-sm leading-snug text-white/90">{child.description}</span>
