@@ -30,6 +30,8 @@
         "eyebrow": "",
         "title": "What Our Amazon Account Management Service Covers",
         "intro": "Our Amazon seller account management service covers the daily running of your Seller Central account. Your account manager looks after the following.",
+        "image": "/images/screenshots/amazon-ads.jpg",
+        "imageAlt": "The Amazon Ads site — the advertising platform we run campaigns on for sellers",
         "items": [
           {
             "title": "Listing Setup and Optimisation",
@@ -86,6 +88,8 @@
         "eyebrow": "",
         "title": "Amazon Account Management Services for New and Established Sellers",
         "intro": "Sellers come to us at very different stages, so the support changes with them.",
+        "image": "/images/screenshots/amazon-fba.jpg",
+        "imageAlt": "Amazon FBA on the Sell on Amazon site: parcels moving through a fulfilment centre",
         "items": [
           {
             "title": "New Amazon Sellers",
@@ -232,6 +236,8 @@
         "eyebrow": "What's included",
         "title": "What Our eBay Account Management Services Include",
         "intro": "Our eBay account management services cover the whole of running your store, from the first listing to the last customer message. Here’s what your dedicated account manager looks after day to day.",
+        "image": "/images/screenshots/ebay-listings.jpg",
+        "imageAlt": "The eBay Seller Center guide to creating great listings",
         "items": [
           {
             "title": "Store Setup and Branding",
@@ -279,6 +285,8 @@
         "eyebrow": "Who we help",
         "title": "eBay Account Management Services for New and Established Sellers",
         "intro": "Different sellers need different levels of marketplace support. Some require help launching their first store, while others already have an established catalogue but need assistance managing daily operations. Our eBay management services can support:",
+        "image": "/images/screenshots/ebay-growth.jpg",
+        "imageAlt": "The eBay Seller Center growth section: tools to grow your sales",
         "items": [
           {
             "title": "New eBay sellers",
@@ -411,6 +419,8 @@
         "eyebrow": "",
         "title": "What Do Our Etsy Account Management Services Include?",
         "intro": "An Etsy shop needs regular attention, from the way products are presented to how listings are maintained. Our Etsy account management services cover different parts of the setup and management process.",
+        "image": "/images/insight-etsy.jpg",
+        "imageAlt": "A maker packing orders in a handmade-goods studio",
         "items": [
           {
             "title": "Shop Setup and Branding",
@@ -498,6 +508,8 @@
         "eyebrow": "",
         "title": "Why Choose Alpha Digital for Etsy Shop Management?",
         "intro": "Here is what you get when you work with us:",
+        "image": "/images/about-team.jpg",
+        "imageAlt": "A team working through a store review together",
         "items": [
           {
             "title": "Support From Setup to Management",
@@ -667,6 +679,8 @@
         "eyebrow": "",
         "title": "OnBuy Account Management Services for New and Established Sellers",
         "intro": "Every seller starts from a different place. Some are new to OnBuy and don’t know where to begin. Others already sell there and just need a hand with the daily work.\n\nOur OnBuy management services can support:\n",
+        "image": "/images/insight-amazon.jpg",
+        "imageAlt": "Managing a marketplace dashboard on a laptop",
         "items": [
           {
             "title": "New OnBuy sellers",
@@ -811,6 +825,8 @@
         "eyebrow": "",
         "title": "What Our TikTok Shop Management Services Include?",
         "intro": "Our TikTok Shop management services cover the work of running your shop, from setup to daily operations. Here's what your dedicated account manager looks after.\n",
+        "image": "/images/screenshots/tiktok-brands.jpg",
+        "imageAlt": "TikTok for Business case studies: brands running TikTok campaigns",
         "items": [
           {
             "title": "Product Research",
@@ -867,6 +883,8 @@
         "eyebrow": "",
         "title": "Who Our TikTok Shop Management Service Is For",
         "intro": "Our TikTok Shop management suits sellers at different stages, from first-time sellers to established brands. If one of these sounds like you, we can definitely help.",
+        "image": "/images/insight-tiktok.jpg",
+        "imageAlt": "A creator filming short-form video content",
         "items": [
           {
             "title": "New TikTok Shop Sellers",
@@ -1016,6 +1034,8 @@
         "eyebrow": "",
         "title": "What Our Shopify Store Development and Management Service Covers ",
         "intro": "Our Shopify management services cover both the technical build of your site and the ongoing work required to keep it fast and profitable. ",
+        "image": "/images/screenshots/shopify-sidekick.jpg",
+        "imageAlt": "Shopify's built-in commerce AI and analytics, on the Shopify site",
         "items": [
           {
             "title": "Custom Store Design and Theme Development",
@@ -1214,6 +1234,8 @@
         "eyebrow": "",
         "title": "What Our SEO Services for Ecommerce Include",
         "intro": "Our SEO services for ecommerce cover your site's technical setup and the on-page signals Google uses to rank your pages.\n",
+        "image": "/images/screenshots/pagespeed.jpg",
+        "imageAlt": "Google PageSpeed Insights on our own site: 94 performance, 100 for Best Practices and SEO",
         "items": [
           {
             "title": "Store Audit",
@@ -1301,6 +1323,8 @@
         "eyebrow": "",
         "title": "Why Choose Alpha Digital as Your Ecommerce SEO Agency?",
         "intro": "When you work with our ecommerce SEO experts, you get a team that manages online stores every day rather than applying generic blog SEO tactics to a retail site. Here's what you can expect when working with us:",
+        "image": "/images/hero-marketing.jpg",
+        "imageAlt": "A marketing team reviewing performance together",
         "items": [
           {
             "title": "Hands-On Ecommerce Experience",
@@ -1423,6 +1447,8 @@
         "eyebrow": "",
         "title": "What Our SEO Services for Shopify Include",
         "intro": "Our SEO services for Shopify cover your store's technical setup and the on-page signals Google uses to rank your pages.\n",
+        "image": "/images/screenshots/shopify-stores-serp.jpg",
+        "imageAlt": "Google's AI Overview naming the UK Shopify stores that rank for a home-decor search",
         "items": [
           {
             "title": "Shopify SEO Audit",
@@ -1640,6 +1666,8 @@
         "eyebrow": "The basics",
         "title": "What are AEO and GEO?",
         "intro": "Both terms, AEO and GEO, sound technical, but the ideas are simple. Both work alongside traditional SEO to support your overall online visibility.",
+        "image": "/images/screenshots/aeo-dark.jpg",
+        "imageAlt": "Google's AI Overview answering 'what is answer engine optimization', naming ChatGPT, Perplexity and Gemini",
         "items": [
           {
             "title": "Answer Engine Optimization (AEO)",
@@ -1923,6 +1951,8 @@
         "eyebrow": "",
         "title": "What Our Automation Workflows Cover",
         "intro": "We automate the hand-offs between your tools. These are the areas we are asked about most often.",
+        "image": "/images/screenshots/zapier-workflows.jpg",
+        "imageAlt": "An automation run history in Zapier: every step checked and logged",
         "items": [
           {
             "title": "Order and Inventory Sync",
@@ -2087,6 +2117,8 @@
         "eyebrow": "",
         "title": "What Our Web Design and Development Services Include",
         "intro": "Our web design and development services build websites from the ground up rather than forcing your business into rigid, bloated templates. ",
+        "image": "/images/screenshots/portfolio.jpg",
+        "imageAlt": "Case studies from our portfolio: stores and sites we've launched, fixed and scaled",
         "items": [
           {
             "title": "Custom UI/UX Website Design",
@@ -2196,6 +2228,8 @@
         "eyebrow": "",
         "title": "How Does Our Web Design and Development Process Work?",
         "intro": "For our web design and development services, we follow a straightforward process.",
+        "image": "/images/screenshots/pagespeed.jpg",
+        "imageAlt": "Google PageSpeed Insights on a site we built: 94 performance, 100 for Best Practices and SEO",
         "items": [
           {
             "title": "Free Consultation",
@@ -2283,6 +2317,8 @@
         "eyebrow": "",
         "title": "What Our AI Agents Can Do",
         "intro": "An agent is most useful when it has one clear job. These are the roles we build most often.",
+        "image": "/images/screenshots/ai-agent-workspace.jpg",
+        "imageAlt": "An AI assistant workspace, from Zapier's agent demo",
         "items": [
           {
             "title": "Customer Support",
@@ -2446,6 +2482,8 @@
         "eyebrow": "",
         "title": "Mobile Apps We Build",
         "intro": "",
+        "image": "/images/screenshots/play-store.jpg",
+        "imageAlt": "App listings on Google Play",
         "items": [
           {
             "title": "Shopping Apps",
@@ -2609,6 +2647,8 @@
         "eyebrow": "",
         "title": "What We Build",
         "intro": "Each project is scoped around a problem you can describe in a sentence.",
+        "image": "/images/hero-software.jpg",
+        "imageAlt": "A developer writing code across two monitors",
         "items": [
           {
             "title": "Dashboards and Reporting",
