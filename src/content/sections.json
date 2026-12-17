@@ -9,14 +9,17 @@
   "categories": {
     "ecommerce": {
       "name": "E-Commerce",
+      "heroTitle": "Sell more on every\nmarketplace",
       "description": "We set up and run your stores on Amazon, eBay, Etsy, OnBuy, TikTok Shop and Shopify, from listings and ads to orders and account health."
     },
     "marketing": {
       "name": "Digital Marketing",
+      "heroTitle": "Get found wherever\npeople search",
       "description": "SEO, content and AI search visibility that bring the right people to your store or website, and keep them coming."
     },
     "software": {
       "name": "Website Design & Development",
+      "heroTitle": "Websites and software\nbuilt to win customers",
       "description": "Websites, apps, automation workflows and AI agents, built around the way your business actually works."
     }
   },

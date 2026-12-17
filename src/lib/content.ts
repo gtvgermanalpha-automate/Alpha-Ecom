@@ -126,6 +126,8 @@ export type Category = {
   key: CategoryKey;
   /** Name and one-line summary, edited under "Section headings" in the CMS. */
   name: string;
+  /** The area's own hero headline on the home page; empty falls back to titleLead + name. */
+  heroTitle: string;
   description: string;
   anchor: string;
   href: string;
@@ -135,6 +137,7 @@ export type Category = {
 export const categories: Category[] = CATEGORY_KEYS.map((key) => ({
   key,
   name: sectionsData.categories[key].name,
+  heroTitle: (sectionsData.categories[key] as { heroTitle?: string }).heroTitle ?? "",
   description: sectionsData.categories[key].description,
   anchor: CATEGORY_ANCHORS[key],
   href: `/services#${CATEGORY_ANCHORS[key]}`,

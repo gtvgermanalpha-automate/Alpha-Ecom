@@ -33,6 +33,13 @@ const ctaFields: FieldSpec[] = [
 
 const areaFields: FieldSpec[] = [
   { key: "name", label: "Name", type: "string", required: true, max: 40 },
+  {
+    key: "heroTitle",
+    label:
+      "Headline of this area's home page slide. One line per row; the last row shows in the accent colour. Empty: the shared opening line (under Home page) followed by the area's name",
+    type: "text",
+    max: 90,
+  },
   { key: "description", label: "Summary (home page slide and Services page)", type: "text", required: true, max: 220 },
 ];
 

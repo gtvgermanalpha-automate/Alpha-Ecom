@@ -7,7 +7,22 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ChevronRight, Code2, Megaphone, Pause, Play, ShoppingCart, type LucideIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { categories, hero, type CategoryKey } from "@/lib/content";
+import { categories, hero, type Category, type CategoryKey } from "@/lib/content";
+
+/**
+ * The headline of a slide, one entry per rendered line; the last line takes
+ * the accent tone. An area without its own headline gets the shared opening
+ * line with the area's name under it, as before per-area headlines existed.
+ */
+function titleLines(slide: Category): string[] {
+  const text = slide.heroTitle.trim()
+    ? slide.heroTitle
+    : `${hero.titleLead}\n${slide.name}${hero.titleTail ? ` ${hero.titleTail}` : ""}`;
+  return text
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+}
 
 // Background clip (720p, muted), its still frame and the tile icon for each service area.
 const MEDIA: Record<CategoryKey, { video: string; poster: string; icon: LucideIcon }> = {
@@ -258,26 +273,28 @@ export function Hero() {
       <div className="hero-frame flex min-h-[min(68rem,calc(100svh-var(--header-h)-2.5rem))] flex-col pb-10 lg:pb-24">
         <div className="hero-copy flex max-w-[36rem] flex-1 flex-col justify-center pb-10 pt-[2.875rem]">
           <h1 className="hero-title text-white">
-            <span className="block">{hero.titleLead}</span>
-            <span className="block overflow-hidden">
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.span
-                  key={active.key}
-                  className="tone-accent-dark inline-block"
-                  initial={reduce ? { opacity: 0 } : { y: "0.45em", opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  exit={
-                    reduce
-                      ? { opacity: 0, transition: { duration: 0.08 } }
-                      : { y: "-0.3em", opacity: 0, transition: { duration: 0.14 } }
-                  }
-                  transition={{ duration: reduce ? 0.12 : 0.32, ease: EASE }}
-                >
-                  {active.name}
-                </motion.span>
-              </AnimatePresence>
-              {hero.titleTail ? <span> {hero.titleTail}</span> : null}
-            </span>
+            {/* A line keyed by its text only moves when the next slide's line differs,
+                so a shared opening line stands still while the rest rotates. */}
+            {titleLines(active).map((line, i, lines) => (
+              <span key={i} className="block overflow-hidden">
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.span
+                    key={line}
+                    className={cn("inline-block", i === lines.length - 1 && "tone-accent-dark")}
+                    initial={reduce ? { opacity: 0 } : { y: "0.45em", opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    exit={
+                      reduce
+                        ? { opacity: 0, transition: { duration: 0.08 } }
+                        : { y: "-0.3em", opacity: 0, transition: { duration: 0.14 } }
+                    }
+                    transition={{ duration: reduce ? 0.12 : 0.32, ease: EASE }}
+                  >
+                    {line}
+                  </motion.span>
+                </AnimatePresence>
+              </span>
+            ))}
           </h1>
 
           <AnimatePresence mode="wait" initial={false}>
