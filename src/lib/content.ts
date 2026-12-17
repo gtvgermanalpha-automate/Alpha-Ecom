@@ -37,6 +37,9 @@ export type Marketplace = {
   slug: string;
   name: string;
   logo: string; // path in /public
+  /** A real screenshot shown in the service page overview (empty shows the logo and chart). */
+  screenshot?: string;
+  screenshotAlt?: string;
   blurb: string; // short, for grids
   description: string; // longer, for detail
   features: string[];
@@ -73,6 +76,9 @@ export type ServiceSection = {
   eyebrow?: string;
   title: string;
   intro?: string;
+  /** A real screenshot or photo shown in the section (path in /public or an upload). */
+  image?: string;
+  imageAlt?: string;
   items?: ServiceItem[];
   /** Table layout: column headings (the first one sits above the row labels). */
   tableColumns?: string[];

@@ -4,6 +4,8 @@
     "name": "Amazon",
     "category": "E-Commerce",
     "logo": "/amazon-logo-amazon-icon-transparent-free-png.webp",
+    "screenshot": "/images/screenshots/amazon.jpg",
+    "screenshotAlt": "The Sell on Amazon site, with a Seller Central sales panel on a laptop",
     "blurb": "One dedicated team for your listings, ads, stock and account health.",
     "description": "From a brand-new Seller Central account to a fully optimized catalog, we run your Amazon channel end to end — listings, A+ content, Brand Registry, PPC and account health.",
     "features": [
@@ -206,6 +208,8 @@
     "name": "eBay",
     "category": "E-Commerce",
     "logo": "/Ebay.png",
+    "screenshot": "/images/screenshots/ebay.jpg",
+    "screenshotAlt": "The eBay Seller Center site, under eBay's own search bar and seller menus",
     "blurb": "Full eBay store setup, listing optimization and Promoted Listings.",
     "description": "We build and manage high-performing eBay stores — bulk listing, SEO-rich titles, Promoted Listings campaigns and best-match optimization that keeps you top of search.",
     "features": [
@@ -781,6 +785,8 @@
     "name": "TikTok Shop",
     "category": "E-Commerce",
     "logo": "/TikTok.png",
+    "screenshot": "/images/screenshots/tiktok-shop.jpg",
+    "screenshotAlt": "The TikTok for Business site, where TikTok ads and TikTok Shop campaigns run",
     "blurb": "Set up TikTok Shop and turn short-form content into sales.",
     "description": "We launch your TikTok Shop, connect product catalogs, set up affiliate and live-shopping, and pair it with creator partnerships that turn views into checkout.",
     "features": [
@@ -983,6 +989,8 @@
     "name": "Shopify",
     "category": "E-Commerce",
     "logo": "/Shopify.png",
+    "screenshot": "/images/screenshots/shopify.jpg",
+    "screenshotAlt": "The Shopify site: a storefront product card selling across borders",
     "blurb": "One team to build, manage and maintain your Shopify store.",
     "description": "Your own branded home base — we design and build fast, conversion-focused Shopify stores, integrate apps and payments, and connect every marketplace back to one dashboard.",
     "features": [
@@ -1182,6 +1190,8 @@
     "name": "SEO Services For Ecommerce",
     "category": "Digital Marketing",
     "logo": "/images/service-seo.svg",
+    "screenshot": "/images/screenshots/seo-services-for-ecommerce.jpg",
+    "screenshotAlt": "Google results in the UK for a product search, with organic and sponsored listings",
     "blurb": "Our SEO services for ecommerce help more customers find your products through search.\n",
     "description": "From technical audits to product page optimization, we help online stores rank higher, attract ready-to-buy shoppers, and grow organic revenue.",
     "features": [],
@@ -1388,6 +1398,8 @@
     "name": "SEO Services for Shopify",
     "category": "Digital Marketing",
     "logo": "/images/service-seo-shopify.svg",
+    "screenshot": "/images/screenshots/seo-services-for-shopify.jpg",
+    "screenshotAlt": "Google results in the UK for a skincare search, with an AI Overview naming the stores that rank",
     "blurb": "Our SEO services for Shopify help more customers find your store through Google.",
     "description": "Our SEO services for Shopify help your store rank higher on Google and bring in ready-to-buy shoppers. We fix technical problems, improve your collection and product pages and grow your organic sales.",
     "features": [],
@@ -1587,6 +1599,8 @@
     "name": "AEO & GEO Services",
     "category": "Digital Marketing",
     "logo": "/images/service-aeo-geo.svg",
+    "screenshot": "/images/screenshots/aeo-and-geo-services.jpg",
+    "screenshotAlt": "Google's AI Overview explaining answer engine optimisation and naming ChatGPT, Perplexity and Gemini",
     "blurb": "Get your brand cited and recommended in ChatGPT, Gemini, Perplexity and Google AI Overviews, with AEO and GEO services built on solid SEO.",
     "description": "We combine answer engine optimization (AEO) and generative engine optimization (GEO) with solid SEO, so people find you in classic search results and in AI-written answers.",
     "features": [
@@ -2045,6 +2059,8 @@
     "name": "Web Design and Development Services",
     "category": "Website Design & Development",
     "logo": "/images/service-web-development.svg",
+    "screenshot": "/images/screenshots/web-development.jpg",
+    "screenshotAlt": "alphadigitalsol.com — a website our team designed and built",
     "blurb": "Our web design and development services give your business a fast, modern website that brings in customers.",
     "description": "We design and build business websites, landing pages and online stores that load quickly, work on every screen and are easy for your team to update.",
     "features": [

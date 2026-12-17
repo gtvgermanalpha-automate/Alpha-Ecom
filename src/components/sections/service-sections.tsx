@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
@@ -27,6 +28,45 @@ function SectionButton({ label, href }: { label?: string; href?: string }) {
         {label} <ArrowRight className="size-4" />
       </Link>
     </Button>
+  );
+}
+
+/** A real screenshot in a browser-style window frame. */
+export function ScreenshotFrame({
+  src,
+  alt,
+  className,
+  sizes = "(min-width: 1024px) 36rem, 100vw",
+}: {
+  src: string;
+  alt: string;
+  className?: string;
+  sizes?: string;
+}) {
+  return (
+    <figure
+      className={cn(
+        "overflow-hidden rounded-2xl border border-border bg-white shadow-card ring-1 ring-black/5",
+        className
+      )}
+    >
+      <div className="flex items-center gap-1.5 border-b border-border bg-luster-50 px-4 py-2.5" aria-hidden>
+        <span className="size-2.5 rounded-full bg-[#fc605c]" />
+        <span className="size-2.5 rounded-full bg-[#fdbc40]" />
+        <span className="size-2.5 rounded-full bg-[#34c749]" />
+      </div>
+      <Image src={src} alt={alt} width={800} height={460} sizes={sizes} className="h-auto w-full" />
+    </figure>
+  );
+}
+
+/** The section's screenshot, centred between the heading and its points. */
+function SectionImage({ section, className }: { section: ServiceSection; className?: string }) {
+  if (!section.image?.trim()) return null;
+  return (
+    <Reveal className={cn("mx-auto mb-14 max-w-3xl", className)}>
+      <ScreenshotFrame src={section.image} alt={section.imageAlt?.trim() || ""} sizes="(min-width: 1024px) 48rem, 100vw" />
+    </Reveal>
   );
 }
 
@@ -64,6 +104,7 @@ function CardsSection({ section, tone }: { section: ServiceSection; tone: Tone }
         description={section.intro || undefined}
         className="mb-14"
       />
+      <SectionImage section={section} />
       <div
         className={cn(
           "grid gap-6 sm:grid-cols-2",
@@ -102,6 +143,15 @@ function ListSection({ section, tone }: { section: ServiceSection; tone: Tone })
             ) : null}
             {section.outro?.trim() ? (
               <p className="mt-4 leading-relaxed text-muted-foreground">{section.outro}</p>
+            ) : null}
+            {section.image?.trim() ? (
+              <div className="mt-8">
+                <ScreenshotFrame
+                  src={section.image}
+                  alt={section.imageAlt?.trim() || ""}
+                  sizes="(min-width: 1024px) 26rem, 100vw"
+                />
+              </div>
             ) : null}
             {section.ctaLabel?.trim() ? (
               <div className="mt-8">
@@ -142,6 +192,7 @@ function StepsSection({ section, tone }: { section: ServiceSection; tone: Tone }
         description={section.intro || undefined}
         className="mb-14"
       />
+      <SectionImage section={section} />
       <ol
         className={cn(
           "grid gap-6 sm:grid-cols-2",
@@ -185,6 +236,7 @@ function TextSection({ section, tone }: { section: ServiceSection; tone: Tone })
           </p>
         ))}
       </Reveal>
+      <SectionImage section={section} className="mt-10 mb-0" />
       <SectionFooter section={section} />
     </Section>
   );

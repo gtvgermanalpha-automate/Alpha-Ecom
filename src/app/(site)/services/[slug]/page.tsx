@@ -14,7 +14,7 @@ import { PageHero } from "@/components/sections/page-hero";
 import { CTA } from "@/components/sections/cta";
 import { GrowthChart } from "@/components/shared/growth-chart";
 import { Sized } from "@/components/shared/sized";
-import {
+import { ScreenshotFrame,
   ServiceContentSection,
   ServiceFaq,
 } from "@/components/sections/service-sections";
@@ -157,16 +157,32 @@ export default async function ServiceDetailPage({
             </Reveal>
 
             <Reveal direction="left" delay={1}>
-              <div className="flex flex-col items-center gap-5 text-center">
-                <Image
-                  src={m.logo}
-                  alt={`${m.name} logo`}
-                  width={240}
-                  height={104}
-                  className="h-16 w-auto max-w-[11rem] object-contain"
-                />
-                <GrowthChart className="w-44" />
-              </div>
+              {m.screenshot?.trim() ? (
+                // A real screenshot, with the service's logo on a small card over its corner.
+                <div className="relative pb-5">
+                  <ScreenshotFrame src={m.screenshot} alt={m.screenshotAlt?.trim() || `${m.name} — screenshot`} />
+                  <span className="absolute -bottom-0 left-6 inline-flex items-center rounded-xl border border-border bg-white px-4 py-2.5 shadow-card">
+                    <Image
+                      src={m.logo}
+                      alt=""
+                      width={160}
+                      height={56}
+                      className="h-8 w-auto max-w-[9rem] object-contain"
+                    />
+                  </span>
+                </div>
+              ) : (
+                <div className="flex flex-col items-center gap-5 text-center">
+                  <Image
+                    src={m.logo}
+                    alt={`${m.name} logo`}
+                    width={240}
+                    height={104}
+                    className="h-16 w-auto max-w-[11rem] object-contain"
+                  />
+                  <GrowthChart className="w-44" />
+                </div>
+              )}
             </Reveal>
           </div>
         </Section>

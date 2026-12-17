@@ -12,7 +12,7 @@ import { LongTextField } from "@/components/admin/long-text";
 const inputCls =
   "w-full rounded-lg border border-border bg-white px-3 py-2 text-sm text-navy outline-none transition-colors focus:border-aster focus:ring-2 focus:ring-aster/30";
 
-const IMAGE_KEYS = new Set(["logo", "image", "marketplaceLogo", "ogImage"]);
+const IMAGE_KEYS = new Set(["logo", "image", "marketplaceLogo", "ogImage", "screenshot"]);
 
 function FieldShell({
   field,

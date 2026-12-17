@@ -905,6 +905,18 @@ const defs: Omit<Collection, "validate">[] = [
         },
       },
       { key: "logo", type: "string", required: true },
+      {
+        key: "screenshot",
+        label:
+          "Service page: real screenshot shown beside the overview (the marketplace, or work of ours). Empty shows the logo and chart instead",
+        type: "string",
+      },
+      {
+        key: "screenshotAlt",
+        label: "Screenshot: one-line description for screen readers and search engines",
+        type: "string",
+        max: 200,
+      },
       { key: "blurb", type: "text", required: true },
       { key: "description", type: "text", required: true },
       { key: "features", type: "string[]", required: true },
@@ -997,6 +1009,7 @@ const defs: Omit<Collection, "validate">[] = [
             "Pick a layout for each: Cards (grid), List (heading on the left, points on the right), Steps (numbered), Table (comparison table) or Text (paragraphs only).",
             "Each point gets an icon. Leave it on Default to pick one from the point title, or choose one.",
             "Fill in Button text to show a cyan button in that section.",
+            "Add an image to a section and it appears in a browser-style frame: beside the text in the List layout, above the points elsewhere.",
           ],
         },
         label: "Service page: content sections (shown in this order)",
@@ -1028,6 +1041,17 @@ const defs: Omit<Collection, "validate">[] = [
             label: "Intro text (optional). In the Table and Text layouts, each new line is a paragraph",
             type: "text",
             max: 2000,
+          },
+          {
+            key: "image",
+            label: "Real screenshot or photo shown in this section (optional)",
+            type: "string",
+          },
+          {
+            key: "imageAlt",
+            label: "Image: one-line description for screen readers (fill in when an image is set)",
+            type: "string",
+            max: 200,
           },
           {
             key: "items",
