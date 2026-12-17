@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, CalendarDays, Check, Clock } from "lucide-react";
 
 import { insights, navLabels } from "@/lib/content";
+import { siteConfig } from "@/lib/site";
 import { shareMeta } from "@/lib/og";
 import { Container } from "@/components/shared/container";
 import { Section } from "@/components/shared/section";
@@ -36,7 +37,7 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical: `/blog/${post.slug}` },
-    ...shareMeta(`/blog/${post.slug}`, title, description),
+    ...shareMeta(`/blog/${post.slug}`, title, description, post.image),
   };
 }
 
@@ -115,7 +116,29 @@ export default async function BlogPostPage({
   const post = insights.find((p) => p.slug === slug);
   if (!post) notFound();
 
-  const related = insights.filter((p) => p.slug !== slug).slice(0, 3);
+  // Related guides: same topic first, then the rest in order.
+  const others = insights.filter((p) => p.slug !== slug);
+  const related = [
+    ...others.filter((p) => p.category === post.category),
+    ...others.filter((p) => p.category !== post.category),
+  ].slice(0, 3);
+
+  // Article structured data for search engines. The date is CMS free-text,
+  // so it is only included when it parses as a real date.
+  const parsedDate = post.date?.trim() ? new Date(post.date) : null;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.title,
+    description: post.excerpt,
+    image: [new URL(post.image, siteConfig.url).href],
+    mainEntityOfPage: new URL(`/blog/${post.slug}`, siteConfig.url).href,
+    author: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
+    publisher: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
+    ...(parsedDate && !Number.isNaN(parsedDate.getTime())
+      ? { datePublished: parsedDate.toISOString().slice(0, 10) }
+      : {}),
+  };
 
   return (
     <Sized page="blog">
@@ -128,6 +151,10 @@ export default async function BlogPostPage({
       />
 
       <article className="bg-background py-16 lg:py-24">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        />
         <Container className="max-w-3xl">
           {/* byline */}
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-border pb-6 text-sm text-muted-foreground">

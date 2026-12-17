@@ -15,7 +15,7 @@ export function GET() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "linear-gradient(135deg, #111144 0%, #1c1c66 100%)",
+          background: "linear-gradient(60deg, #041d27 0%, #062836 45%, #0a5e67 100%)",
           padding: "72px",
           fontFamily: "sans-serif",
         }}
@@ -55,7 +55,7 @@ export function GET() {
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <span style={{ color: "white", fontSize: 34, fontWeight: 800 }}>Alpha Digital Solutions</span>
-            <span style={{ color: "#9BACD8", fontSize: 20, letterSpacing: 4 }}>MARKETPLACE EXPERTS</span>
+            <span style={{ color: "#9ed8dc", fontSize: 20, letterSpacing: 4 }}>MARKETPLACE EXPERTS</span>
           </div>
         </div>
 

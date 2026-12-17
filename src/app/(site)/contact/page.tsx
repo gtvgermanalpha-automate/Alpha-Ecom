@@ -7,6 +7,7 @@ import { shareMeta } from "@/lib/og";
 import { Container } from "@/components/shared/container";
 import { Reveal } from "@/components/shared/reveal";
 import { PageHero } from "@/components/sections/page-hero";
+import { Awards } from "@/components/sections/awards";
 import { FAQ } from "@/components/sections/faq";
 import { ContactForm } from "@/components/forms/contact-form";
 import { Sized } from "@/components/shared/sized";
@@ -154,6 +155,7 @@ export default function ContactPage() {
         </Container>
       </section>
 
+      <Awards />
       <FAQ />
     </Sized>
   );

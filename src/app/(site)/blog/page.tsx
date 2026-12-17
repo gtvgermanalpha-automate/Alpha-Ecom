@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 
-import { insights, navLabels, seo, pageCopy } from "@/lib/content";
+import { navLabels, seo, pageCopy } from "@/lib/content";
 import { shareMeta } from "@/lib/og";
 import { Section } from "@/components/shared/section";
-import { Reveal, RevealGroup, RevealItem } from "@/components/shared/reveal";
-import { BlogCard } from "@/components/shared/blog-card";
+import { BlogGrid } from "@/components/sections/blog-grid";
 import { PageHero } from "@/components/sections/page-hero";
 import { CTA } from "@/components/sections/cta";
 import { Sized } from "@/components/shared/sized";
@@ -20,8 +19,6 @@ export const metadata: Metadata = {
 };
 
 export default function BlogIndexPage() {
-  // The first article leads the page as a wide card; the rest follow in the grid.
-  const [lead, ...rest] = insights;
   return (
     <Sized page="blog">
       <PageHero
@@ -35,18 +32,7 @@ export default function BlogIndexPage() {
       />
 
       <Section tone="white" className="deco-field">
-        {lead ? (
-          <Reveal className="mb-12">
-            <BlogCard post={lead} featured />
-          </Reveal>
-        ) : null}
-        <RevealGroup className="grid gap-x-7 gap-y-10 md:grid-cols-2 lg:grid-cols-3" stagger={0.08}>
-          {rest.map((post) => (
-            <RevealItem key={post.slug}>
-              <BlogCard post={post} />
-            </RevealItem>
-          ))}
-        </RevealGroup>
+        <BlogGrid />
       </Section>
 
       <CTA

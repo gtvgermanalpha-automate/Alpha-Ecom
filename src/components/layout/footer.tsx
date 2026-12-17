@@ -116,6 +116,15 @@ export function Footer() {
         </div>
       </Container>
 
+      {/* Oversized brand line: a quiet watermark closing the page */}
+      <Container aria-hidden className="pointer-events-none select-none overflow-hidden">
+        <p className="-mb-[0.14em] whitespace-nowrap text-center font-display text-[clamp(2.75rem,10.2vw,8.75rem)] font-bold leading-none tracking-[-0.045em]">
+          <span className="bg-[linear-gradient(90deg,rgba(255,255,255,0.09)_0%,rgba(28,222,225,0.26)_60%,rgba(28,222,225,0.1)_100%)] bg-clip-text text-transparent">
+            Alpha Digital
+          </span>
+        </p>
+      </Container>
+
       <div className="border-t border-white/10">
         <Container className="flex flex-col items-start justify-between gap-4 py-6 text-sm text-white/55 sm:flex-row sm:items-center">
           <p>

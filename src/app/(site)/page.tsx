@@ -8,6 +8,7 @@ import { HomeShowcase } from "@/components/sections/home-showcase";
 import { ServicesGrid } from "@/components/sections/services";
 import { Performance } from "@/components/sections/performance";
 import { Process } from "@/components/sections/process";
+import { PortfolioGrid } from "@/components/sections/portfolio-grid";
 import { Testimonials } from "@/components/sections/testimonials";
 import { Insights } from "@/components/sections/insights";
 import { FAQ } from "@/components/sections/faq";
@@ -28,6 +29,7 @@ export default function HomePage() {
       <ServicesGrid compactHeading />
       <Performance />
       <Process />
+      <PortfolioGrid heading showFilters={false} limit={4} />
       <Testimonials />
       <Insights />
       <FAQ />

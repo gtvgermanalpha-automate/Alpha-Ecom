@@ -4,9 +4,24 @@ import { ArrowRight } from "lucide-react";
 
 import { BackdropClip } from "@/components/shared/backdrop-clip";
 import { Icon } from "@/lib/icons";
+import { siteConfig } from "@/lib/site";
 import { StepsArt } from "@/components/visuals/steps-art";
 
 type Crumb = { label: string; href?: string };
+
+/** BreadcrumbList structured data matching the banner's visible trail. */
+function breadcrumbJsonLd(crumbs: Crumb[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [{ label: "Home", href: "/" } as Crumb, ...crumbs].map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: c.label,
+      ...(c.href ? { item: new URL(c.href, siteConfig.url).href } : {}),
+    })),
+  };
+}
 
 /**
  * Banner at the top of inner pages. The page's clip fills the whole banner as
@@ -73,6 +88,12 @@ export function PageHero({
       ) : null}
 
       <div className="hero-frame flex min-h-[clamp(26rem,20rem+26vw,40rem)] flex-col pb-12 pt-8">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(breadcrumbJsonLd(breadcrumbs)).replace(/</g, "\\u003c"),
+          }}
+        />
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-white/75">
             <li>
@@ -99,7 +120,7 @@ export function PageHero({
 
         <div className={hasMedia ? "hero-copy flex flex-1 flex-col justify-center pt-12 lg:pt-16" : "flex flex-1 flex-col justify-center pt-12 lg:pt-16"}>
           {eyebrow ? <p className="text-base font-medium text-white/90">{eyebrow}</p> : null}
-          <h1 className="hero-title mt-3 max-w-[38rem] text-white">{title}</h1>
+          <h1 className="hero-title hero-title-lg mt-3 max-w-[46rem] text-white">{title}</h1>
           {description ? (
             <p className="mt-5 max-w-[32rem] text-lg font-medium leading-[1.35] tracking-[-0.02em] text-white/90">
               {description}

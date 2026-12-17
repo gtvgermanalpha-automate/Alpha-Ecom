@@ -18,6 +18,7 @@ import { ScreenshotFrame,
   ServiceContentSection,
   ServiceFaq,
 } from "@/components/sections/service-sections";
+import { proofFor, ServiceProof } from "@/components/sections/service-proof";
 
 // Per-service header photo (also the still frame behind the service's clip).
 const IMAGES: Record<string, string> = {
@@ -108,9 +109,13 @@ export default async function ServiceDetailPage({
   const faqs = (m.faqs ?? []).filter(
     (f) => f.question?.trim() && f.answer?.trim(),
   );
-  // Sections alternate background tone, starting after the (light) overview.
+  const proof = proofFor(m);
+  // Sections alternate background tone, starting after the (light) overview;
+  // when the results band is shown it takes the first dark slot.
   const toneAt = (i: number) =>
-    (i % 2 === 0 ? "luster-strong" : "white") as "luster-strong" | "white";
+    ((i + (proof ? 1 : 0)) % 2 === 0 ? "luster-strong" : "white") as
+      | "luster-strong"
+      | "white";
   const copy = serviceCopy(m);
   const area = categories.find((c) => c.key === categoryOf(m));
 
@@ -171,6 +176,29 @@ export default async function ServiceDetailPage({
                     />
                   </span>
                 </div>
+              ) : m.features.length ? (
+                // No screenshot yet: the service's headline capabilities on a petrol panel.
+                <div className="card-navy rounded-3xl border border-border p-8 shadow-soft sm:p-9">
+                  <span className="inline-flex items-center rounded-xl bg-white px-4 py-2.5 shadow-card">
+                    <Image
+                      src={m.logo}
+                      alt={`${m.name} logo`}
+                      width={160}
+                      height={56}
+                      className="h-8 w-auto max-w-[9rem] object-contain"
+                    />
+                  </span>
+                  <ul className="mt-7 space-y-4">
+                    {m.features.map((f) => (
+                      <li key={f} className="flex items-start gap-3">
+                        <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-habanero-50 text-habanero-600 ring-1 ring-habanero-100">
+                          <Check className="size-3.5" strokeWidth={3} />
+                        </span>
+                        <span className="font-medium leading-snug text-navy">{f}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               ) : (
                 <div className="flex flex-col items-center gap-5 text-center">
                   <Image
@@ -187,9 +215,12 @@ export default async function ServiceDetailPage({
           </div>
         </Section>
 
+        {/* One real case study with its measured results */}
+        {proof ? <ServiceProof project={proof} tone="luster-strong" /> : null}
+
         {/* Default feature grid: shown until custom sections are added in the CMS */}
         {sections.length === 0 ? (
-          <Section tone="luster-strong">
+          <Section tone={toneAt(0)}>
             <SectionHeading
               eyebrow="What we handle"
               title={copy.featuresTitle}

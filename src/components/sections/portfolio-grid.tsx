@@ -7,7 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 
 import { cn } from "@/lib/utils";
 import { Icon } from "@/lib/icons";
-import { projects, portfolioCategories, type PortfolioCategory, sectionCopy } from "@/lib/content";
+import { buttonLabels, projects, portfolioCategories, testimonials, type PortfolioCategory, sectionCopy } from "@/lib/content";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { SectionHeading, TwoTone } from "@/components/shared/section-heading";
@@ -76,6 +76,8 @@ export function PortfolioGrid({
   }, [activeIndex, close, navigate]);
 
   const active = activeIndex === null ? null : filtered[activeIndex];
+  // The client's own words, when the studio holds a testimonial from them.
+  const activeQuote = active ? testimonials.find((t) => t.company === active.title) : undefined;
 
   return (
     <section
@@ -189,6 +191,18 @@ export function PortfolioGrid({
             ))}
           </AnimatePresence>
         </motion.div>
+
+        {/* On pages that show only a selection, the way to the full portfolio */}
+        {typeof limit === "number" ? (
+          <div className="mt-12 text-center">
+            <Button asChild size="lg" variant="outline">
+              <Link href="/portfolio">
+                {buttonLabels.viewAllCaseStudies}{" "}
+                <Icon name="arrow-up-right" className="size-4" aria-hidden />
+              </Link>
+            </Button>
+          </div>
+        ) : null}
       </div>
 
       {/* Lightbox */}
@@ -284,13 +298,27 @@ export function PortfolioGrid({
                   <div className="mt-6 grid grid-cols-2 gap-4">
                     {active.results.map((r) => (
                       <div key={r.label} className="rounded-xl bg-aster-50 p-4 ring-1 ring-aster-100">
-                        <p className="font-display text-2xl font-extrabold text-navy">
+                        <p className="bg-accent-fill bg-clip-text font-display text-2xl font-extrabold text-transparent">
                           {r.value}
                         </p>
                         <p className="mt-1 text-xs font-medium text-muted-foreground">{r.label}</p>
                       </div>
                     ))}
                   </div>
+
+                  {activeQuote ? (
+                    <figure className="mt-6 flex gap-3">
+                      <span className="w-1 shrink-0 rounded-full bg-accent-gradient" aria-hidden />
+                      <div>
+                        <blockquote className="text-sm leading-relaxed text-navy">
+                          &ldquo;{activeQuote.quote}&rdquo;
+                        </blockquote>
+                        <figcaption className="mt-2 text-xs font-semibold text-muted-foreground">
+                          {activeQuote.name}, {activeQuote.role}, {activeQuote.company}
+                        </figcaption>
+                      </div>
+                    </figure>
+                  ) : null}
 
                   <div className="mt-6 flex flex-wrap gap-2">
                     {active.tags.map((tag) => (

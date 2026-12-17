@@ -4,6 +4,7 @@ import { navLabels, seo, pageCopy } from "@/lib/content";
 import { shareMeta } from "@/lib/og";
 import { PageHero } from "@/components/sections/page-hero";
 import { AboutSection } from "@/components/sections/about-section";
+import { Awards } from "@/components/sections/awards";
 import { WhyUs } from "@/components/sections/why-us";
 import { Testimonials } from "@/components/sections/testimonials";
 import { CTA } from "@/components/sections/cta";
@@ -33,6 +34,7 @@ export default function AboutPage() {
       />
       <AboutSection />
       <WhyUs />
+      <Awards />
       <Testimonials />
       <CTA
         title={pageCopy.about.ctaTitle || undefined}

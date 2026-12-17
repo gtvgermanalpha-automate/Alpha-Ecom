@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 
@@ -160,17 +161,38 @@ function ServiceCard({ marketplace: m, index }: { marketplace: Marketplace; inde
         aria-label={`${m.name}: view service`}
         className="frame frame-light relative block aspect-[2/1] overflow-hidden rounded-xl bg-habanero outline-offset-4"
       >
-        <RibbonArt
-          variant={index}
-          className="transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-        />
+        {m.screenshot?.trim() ? (
+          // The service's real screenshot, dimmed toward the left so the name stays readable.
+          <Image
+            src={m.screenshot}
+            alt=""
+            fill
+            sizes="(min-width: 1024px) 24rem, (min-width: 640px) 50vw, 100vw"
+            className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+          />
+        ) : (
+          <RibbonArt
+            variant={index}
+            className="transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+          />
+        )}
         <span
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(60deg,rgba(6,40,54,0.92)_0%,rgba(6,40,54,0.6)_42%,rgba(28,222,225,0.12)_100%)]"
+          className={
+            "pointer-events-none absolute inset-0 " +
+            (m.screenshot?.trim()
+              ? "bg-[linear-gradient(60deg,rgba(6,40,54,0.94)_0%,rgba(6,40,54,0.62)_45%,rgba(6,40,54,0.1)_100%)]"
+              : "bg-[linear-gradient(60deg,rgba(6,40,54,0.92)_0%,rgba(6,40,54,0.6)_42%,rgba(28,222,225,0.12)_100%)]")
+          }
           aria-hidden
         />
         <h3 className="absolute inset-y-0 left-6 flex max-w-[75%] items-center text-[clamp(1.4rem,1.1rem+1vw,1.9rem)] font-semibold leading-[1.1] tracking-tight text-white [text-shadow:0_1px_12px_rgba(11,11,46,0.45)]">
           {m.name}
         </h3>
+        {m.screenshot?.trim() && m.logo?.trim() ? (
+          <span className="absolute bottom-3 right-3 inline-flex items-center rounded-lg bg-white/95 px-2.5 py-1.5 shadow-card">
+            <Image src={m.logo} alt="" width={96} height={32} className="h-5 w-auto max-w-[5.5rem] object-contain" />
+          </span>
+        ) : null}
       </Link>
 
       <p className="mt-5 px-4 text-[0.95rem] leading-relaxed text-muted-foreground">{m.blurb}</p>

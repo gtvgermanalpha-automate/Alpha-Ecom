@@ -20,8 +20,13 @@ export const socialImage = {
 export function shareMeta(
   path: string,
   title: string = seo.social.title,
-  description: string = seo.social.description
+  description: string = seo.social.description,
+  /** Page-specific preview image (e.g. an article's cover); falls back to the brand card. */
+  image?: string
 ): Pick<Metadata, "openGraph" | "twitter"> {
+  const img = image?.trim()
+    ? { url: image, width: 1200, height: 630, alt: title }
+    : socialImage;
   return {
     openGraph: {
       type: "website",
@@ -30,13 +35,13 @@ export function shareMeta(
       siteName: siteConfig.name,
       title,
       description,
-      images: [socialImage],
+      images: [img],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [socialImage.url],
+      images: [img.url],
     },
   };
 }

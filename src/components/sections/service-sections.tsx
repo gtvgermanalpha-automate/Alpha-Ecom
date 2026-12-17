@@ -96,6 +96,9 @@ function SectionFooter({ section }: { section: ServiceSection }) {
 
 function CardsSection({ section, tone }: { section: ServiceSection; tone: Tone }) {
   const items = section.items ?? [];
+  // A short section (up to 4 points, e.g. "why choose us") gets roomier
+  // feature cards with cyan icon chips; longer ones stay a compact grid.
+  const feature = items.length <= 4;
   return (
     <Section tone={tone}>
       <SectionHeading
@@ -108,16 +111,35 @@ function CardsSection({ section, tone }: { section: ServiceSection; tone: Tone }
       <div
         className={cn(
           "grid gap-6 sm:grid-cols-2",
-          items.length % 3 === 0 || items.length > 4 ? "lg:grid-cols-3" : ""
+          !feature && (items.length % 3 === 0 || items.length > 4) ? "lg:grid-cols-3" : ""
         )}
       >
         {items.map((item, i) => (
           <Reveal key={item.title} direction="up" delay={i % 3}>
-            <div className="h-full card-navy card-lift rounded-2xl border border-border bg-surface p-6 shadow-soft">
-              <span className="grid size-10 place-items-center rounded-xl bg-aster-100 text-aster-700 ring-1 ring-aster-200">
+            <div
+              className={cn(
+                "h-full card-navy card-lift rounded-2xl border border-border bg-surface shadow-soft",
+                feature ? "p-7 sm:p-8" : "p-6"
+              )}
+            >
+              <span
+                className={cn(
+                  "grid place-items-center",
+                  feature
+                    ? "size-12 rounded-2xl bg-habanero-50 text-habanero-600 ring-1 ring-habanero-100"
+                    : "size-10 rounded-xl bg-aster-100 text-aster-700 ring-1 ring-aster-200"
+                )}
+              >
                 <ItemIcon item={item} />
               </span>
-              <h3 className="mt-4 text-lg font-bold leading-snug text-navy">{item.title}</h3>
+              <h3
+                className={cn(
+                  "mt-4 font-bold leading-snug text-navy",
+                  feature ? "text-xl" : "text-lg"
+                )}
+              >
+                {item.title}
+              </h3>
               {item.text?.trim() ? (
                 <p className="mt-2 leading-relaxed text-muted-foreground">{item.text}</p>
               ) : null}
@@ -200,14 +222,22 @@ function StepsSection({ section, tone }: { section: ServiceSection; tone: Tone }
         )}
       >
         {items.map((item, i) => (
-          <Reveal key={item.title} as="li" direction="up" delay={i % 4}>
+          <Reveal key={item.title} as="li" direction="up" delay={i % 4} className="relative">
             <div className="h-full card-navy card-lift rounded-2xl border border-border bg-surface p-6 shadow-soft">
-              <span className="block h-1.5 w-12 rounded-full bg-accent-gradient" aria-hidden />
+              <span className="grid size-11 place-items-center rounded-xl bg-white text-petrol-700 shadow-card">
+                <ItemIcon item={item} />
+              </span>
               <h3 className="mt-4 text-lg font-bold leading-snug text-navy">{item.title}</h3>
               {item.text?.trim() ? (
                 <p className="mt-2 leading-relaxed text-muted-foreground">{item.text}</p>
               ) : null}
             </div>
+            {i < items.length - 1 ? (
+              <ArrowRight
+                className="absolute top-1/2 -right-[1.35rem] hidden size-5 -translate-y-1/2 text-habanero-600/80 lg:block"
+                aria-hidden
+              />
+            ) : null}
           </Reveal>
         ))}
       </ol>
@@ -312,16 +342,40 @@ export function ServiceFaq({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <SectionHeading eyebrow="FAQ" title={title} className="mb-12" />
-      <Reveal className="mx-auto max-w-3xl">
-        <Accordion type="single" collapsible className="rounded-2xl border border-border bg-surface px-6">
-          {faqs.map((faq) => (
-            <AccordionItem key={faq.question} value={faq.question}>
-              <AccordionTrigger>{faq.question}</AccordionTrigger>
-              <AccordionContent className="sized-text">{faq.answer}</AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
-      </Reveal>
+      {faqs.length >= 6 ? (
+        // A long list splits into two columns, so the section stays shallow.
+        <div className="grid items-start gap-6 lg:grid-cols-2">
+          {[faqs.slice(0, Math.ceil(faqs.length / 2)), faqs.slice(Math.ceil(faqs.length / 2))].map(
+            (half, i) => (
+              <Reveal key={i} delay={i}>
+                <Accordion
+                  type="single"
+                  collapsible
+                  className="rounded-2xl border border-border bg-surface px-6"
+                >
+                  {half.map((faq) => (
+                    <AccordionItem key={faq.question} value={faq.question}>
+                      <AccordionTrigger>{faq.question}</AccordionTrigger>
+                      <AccordionContent className="sized-text">{faq.answer}</AccordionContent>
+                    </AccordionItem>
+                  ))}
+                </Accordion>
+              </Reveal>
+            ),
+          )}
+        </div>
+      ) : (
+        <Reveal className="mx-auto max-w-3xl">
+          <Accordion type="single" collapsible className="rounded-2xl border border-border bg-surface px-6">
+            {faqs.map((faq) => (
+              <AccordionItem key={faq.question} value={faq.question}>
+                <AccordionTrigger>{faq.question}</AccordionTrigger>
+                <AccordionContent className="sized-text">{faq.answer}</AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </Reveal>
+      )}
     </Section>
   );
 }
