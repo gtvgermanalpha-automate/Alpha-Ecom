@@ -153,7 +153,6 @@ export function PortfolioGrid({
                     className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                   />
                   <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-midnight/60 via-transparent to-transparent" aria-hidden />
-                  <span className="card-chip absolute left-4 top-4">{project.category}</span>
                   {project.results[0] ? (
                     <span className="card-stat absolute bottom-4 right-4">
                       <strong>{project.results[0].value}</strong>

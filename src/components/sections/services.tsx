@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 
-import { buttonLabels, categories, type Category, type Marketplace, sectionCopy } from "@/lib/content";
+import { buttonLabels, categories, type Category, type Marketplace, sectionCopy, serviceCardImage } from "@/lib/content";
 import { Section } from "@/components/shared/section";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { RevealGroup, RevealItem } from "@/components/shared/reveal";
@@ -72,9 +72,7 @@ export function ServicesGrid({
         </RevealGroup>
       ) : (
         <div className="space-y-[clamp(3.5rem,2.5rem+3vw,5.5rem)]">
-          {areas.map((area, a) => {
-            // Ribbon artwork keeps cycling across the groups, so neighbouring cards differ.
-            const offset = areas.slice(0, a).reduce((n, c) => n + c.services.length, 0);
+          {areas.map((area) => {
             return (
               <div key={area.key} id={area.anchor} className="scroll-mt-28">
                 <div className="mb-9 flex flex-col gap-2 border-b border-luster-100 pb-6 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
@@ -85,9 +83,9 @@ export function ServicesGrid({
                   <p className="max-w-xl leading-relaxed text-muted-foreground sm:text-right">{area.description}</p>
                 </div>
                 <RevealGroup as="ul" className="grid gap-x-7 gap-y-11 sm:grid-cols-2 lg:grid-cols-3" stagger={0.05}>
-                  {area.services.map((m, i) => (
+                  {area.services.map((m) => (
                     <RevealItem as="li" key={m.slug} id={m.slug} className="scroll-mt-28">
-                      <ServiceCard marketplace={m} index={offset + i} />
+                      <ServiceCard marketplace={m} />
                     </RevealItem>
                   ))}
                 </RevealGroup>
@@ -152,7 +150,7 @@ function AreaCard({ area, index }: { area: Category; index: number }) {
   );
 }
 
-function ServiceCard({ marketplace: m, index }: { marketplace: Marketplace; index: number }) {
+function ServiceCard({ marketplace: m }: { marketplace: Marketplace }) {
   const points = m.features.slice(0, 3);
   return (
     <article className="group flex h-full flex-col card-navy card-lift rounded-2xl bg-surface p-2 ring-1 ring-luster-100 transition-[box-shadow] duration-200 ease-out hover:ring-navy/20">
@@ -161,38 +159,21 @@ function ServiceCard({ marketplace: m, index }: { marketplace: Marketplace; inde
         aria-label={`${m.name}: view service`}
         className="frame frame-light relative block aspect-[2/1] overflow-hidden rounded-xl bg-habanero outline-offset-4"
       >
-        {m.screenshot?.trim() ? (
-          // The service's real screenshot, dimmed toward the left so the name stays readable.
-          <Image
-            src={m.screenshot}
-            alt=""
-            fill
-            sizes="(min-width: 1024px) 24rem, (min-width: 640px) 50vw, 100vw"
-            className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-          />
-        ) : (
-          <RibbonArt
-            variant={index}
-            className="transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-          />
-        )}
+        {/* The service's real screenshot (or its photo), dimmed toward the left so the name stays readable. */}
+        <Image
+          src={m.screenshot?.trim() || serviceCardImage(m)}
+          alt=""
+          fill
+          sizes="(min-width: 1024px) 24rem, (min-width: 640px) 50vw, 100vw"
+          className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+        />
         <span
-          className={
-            "pointer-events-none absolute inset-0 " +
-            (m.screenshot?.trim()
-              ? "bg-[linear-gradient(60deg,rgba(6,40,54,0.94)_0%,rgba(6,40,54,0.62)_45%,rgba(6,40,54,0.1)_100%)]"
-              : "bg-[linear-gradient(60deg,rgba(6,40,54,0.92)_0%,rgba(6,40,54,0.6)_42%,rgba(28,222,225,0.12)_100%)]")
-          }
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(60deg,rgba(6,40,54,0.94)_0%,rgba(6,40,54,0.62)_45%,rgba(6,40,54,0.1)_100%)]"
           aria-hidden
         />
         <h3 className="absolute inset-y-0 left-6 flex max-w-[75%] items-center text-[clamp(1.4rem,1.1rem+1vw,1.9rem)] font-semibold leading-[1.1] tracking-tight text-white [text-shadow:0_1px_12px_rgba(11,11,46,0.45)]">
           {m.name}
         </h3>
-        {m.screenshot?.trim() && m.logo?.trim() ? (
-          <span className="absolute bottom-3 right-3 inline-flex items-center rounded-lg bg-white/95 px-2.5 py-1.5 shadow-card">
-            <Image src={m.logo} alt="" width={96} height={32} className="h-5 w-auto max-w-[5.5rem] object-contain" />
-          </span>
-        ) : null}
       </Link>
 
       <p className="mt-5 px-4 text-[0.95rem] leading-relaxed text-muted-foreground">{m.blurb}</p>

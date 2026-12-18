@@ -56,10 +56,7 @@ export function ServiceProof({ project, tone }: { project: Project; tone: "white
               aria-hidden
             />
             <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
-              <span className="inline-flex rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-petrol-700">
-                {project.category}
-              </span>
-              <p className="mt-3 text-2xl font-bold text-white">{project.title}</p>
+              <p className="text-2xl font-bold text-white">{project.title}</p>
               <p className="mt-1.5 max-w-md leading-relaxed text-white/85">{project.excerpt}</p>
             </div>
           </div>

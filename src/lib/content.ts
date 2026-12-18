@@ -249,6 +249,10 @@ const AREA_CARD_IMAGES: Record<CategoryKey, string> = {
   software: "/images/hero-software.jpg",
 };
 
+/** The photo on a service's cards (menu and hub) when it has no real screenshot. */
+export const serviceCardImage = (m: Marketplace): string =>
+  SERVICE_CARD_IMAGES[m.slug] ?? AREA_CARD_IMAGES[categoryOf(m)];
+
 const menuItem = (m: Marketplace): NavChild => ({
   label: m.name,
   href: `/services/${m.slug}`,
