@@ -27,8 +27,8 @@ export default function PortfolioPage() {
         description={pageCopy.caseStudies.description}
         breadcrumbs={[{ label: navLabels.caseStudies }]}
         image={pageCopy.caseStudies.image}
-        video="/videos/page-case-studies.mp4"
-        poster="/videos/posters/page-case-studies.jpg"
+        video={pageCopy.caseStudies.video || undefined}
+        poster={pageCopy.caseStudies.poster || undefined}
       />
       <PortfolioGrid showFilters heading />
       <Testimonials />

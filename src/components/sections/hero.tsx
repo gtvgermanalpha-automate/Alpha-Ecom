@@ -210,7 +210,7 @@ export function Hero() {
         {slides.map((slide, i) => (
           <Image
             key={slide.key}
-            src={MEDIA[slide.key].poster}
+            src={slide.heroPoster || MEDIA[slide.key].poster}
             alt=""
             fill
             priority={i === 0}
@@ -236,7 +236,7 @@ export function Hero() {
                     "hero-video absolute inset-0 size-full object-cover",
                     i === index && ready[slide.key] && !failed[slide.key] && "is-active"
                   )}
-                  src={MEDIA[slide.key].video}
+                  src={slide.heroVideo || MEDIA[slide.key].video}
                   autoPlay={i === 0}
                   muted
                   // With a single slide there is nothing to move on to, so that clip loops.

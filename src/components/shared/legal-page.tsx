@@ -14,7 +14,14 @@ export type LegalSection = {
 };
 
 export type LegalDoc = { updated: string; sections: LegalSection[] };
-export type LegalBanner = { eyebrow: string; title: string; description: string; image: string };
+export type LegalBanner = {
+  eyebrow: string;
+  title: string;
+  description: string;
+  image: string;
+  video?: string;
+  poster?: string;
+};
 
 /** Group consecutive "- " lines into bullet lists; everything else is a paragraph. */
 function LegalBody({ blocks }: { blocks: string[] }) {
@@ -56,6 +63,8 @@ export function LegalPage({ banner, doc }: { banner: LegalBanner; doc: LegalDoc 
         description={banner.description}
         breadcrumbs={[{ label: banner.title }]}
         image={banner.image}
+        video={banner.video || undefined}
+        poster={banner.poster || undefined}
       />
 
       <section className="bg-background py-16 lg:py-24">

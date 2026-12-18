@@ -129,9 +129,12 @@ export default async function ServiceDetailPage({
           { label: "Services", href: "/services" },
           { label: m.name },
         ]}
-        image={IMAGES[m.slug] ?? AREA_IMAGES[categoryOf(m)]}
-        video={CLIPS[m.slug] ?? AREA_CLIPS[categoryOf(m)]}
-        poster={POSTERS[m.slug] ?? (CLIPS[m.slug] ? undefined : AREA_IMAGES[categoryOf(m)])}
+        image={m.heroImage || (IMAGES[m.slug] ?? AREA_IMAGES[categoryOf(m)])}
+        video={m.heroVideo || (CLIPS[m.slug] ?? AREA_CLIPS[categoryOf(m)])}
+        poster={
+          m.heroPoster ||
+          (m.heroVideo ? undefined : (POSTERS[m.slug] ?? (CLIPS[m.slug] ? undefined : AREA_IMAGES[categoryOf(m)])))
+        }
         mediaCaption={copy.mediaCaption}
       />
 

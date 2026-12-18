@@ -27,8 +27,8 @@ export default function BlogIndexPage() {
         description={pageCopy.blog.description}
         breadcrumbs={[{ label: navLabels.blog }]}
         image={pageCopy.blog.image}
-        video="/videos/page-blog.mp4"
-        poster="/videos/posters/page-blog.jpg"
+        video={pageCopy.blog.video || undefined}
+        poster={pageCopy.blog.poster || undefined}
       />
 
       <Section tone="white" className="deco-field">

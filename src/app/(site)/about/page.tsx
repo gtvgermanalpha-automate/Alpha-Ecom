@@ -29,8 +29,8 @@ export default function AboutPage() {
         description={pageCopy.about.description}
         breadcrumbs={[{ label: navLabels.about }]}
         image={pageCopy.about.image}
-        video="/videos/page-about.mp4"
-        poster="/videos/posters/page-about.jpg"
+        video={pageCopy.about.video || undefined}
+        poster={pageCopy.about.poster || undefined}
       />
       <AboutSection />
       <WhyUs />

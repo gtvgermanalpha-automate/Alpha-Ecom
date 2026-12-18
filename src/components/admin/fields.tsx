@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Plus, Trash2, ArrowUp, ArrowDown, ImageUp, Loader2 } from "lucide-react";
+import { Plus, Trash2, ArrowUp, ArrowDown, Film, ImageUp, Loader2 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { limitFor } from "@/lib/cms/limits";
@@ -12,7 +12,18 @@ import { LongTextField } from "@/components/admin/long-text";
 const inputCls =
   "w-full rounded-lg border border-border bg-white px-3 py-2 text-sm text-navy outline-none transition-colors focus:border-aster focus:ring-2 focus:ring-aster/30";
 
-const IMAGE_KEYS = new Set(["logo", "image", "marketplaceLogo", "ogImage", "screenshot"]);
+const IMAGE_KEYS = new Set([
+  "logo",
+  "image",
+  "marketplaceLogo",
+  "ogImage",
+  "screenshot",
+  "poster",
+  "heroImage",
+  "heroPoster",
+  "showcasePoster",
+]);
+const VIDEO_KEYS = new Set(["video", "heroVideo", "showcaseVideo"]);
 
 function FieldShell({
   field,
@@ -56,11 +67,11 @@ export function FieldInput({
   value: unknown;
   onChange: (v: unknown) => void;
 }) {
-  // Image fields (string keys that hold an asset path)
-  if (field.type === "string" && IMAGE_KEYS.has(field.key)) {
+  // Image and video fields (string keys that hold an asset path)
+  if (field.type === "string" && (IMAGE_KEYS.has(field.key) || VIDEO_KEYS.has(field.key))) {
     return (
       <FieldShell field={field} value={value}>
-        <ImageField value={(value as string) ?? ""} onChange={onChange} />
+        <ImageField value={(value as string) ?? ""} onChange={onChange} video={VIDEO_KEYS.has(field.key)} />
       </FieldShell>
     );
   }
@@ -272,7 +283,15 @@ function ObjectArray({
   );
 }
 
-function ImageField({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+function ImageField({
+  value,
+  onChange,
+  video = false,
+}: {
+  value: string;
+  onChange: (v: string) => void;
+  video?: boolean;
+}) {
   const [busy, setBusy] = React.useState(false);
   const [err, setErr] = React.useState<string | null>(null);
   // A just-uploaded file is not on the live site until Publish, so preview it from the browser.
@@ -296,7 +315,16 @@ function ImageField({ value, onChange }: { value: string; onChange: (v: string) 
   return (
     <div className="space-y-2">
       <div className="flex items-center gap-3">
-        {value ? (
+        {value && video ? (
+          <video
+            src={preview?.url === value ? preview.local : value}
+            muted
+            loop
+            playsInline
+            autoPlay
+            className="size-14 shrink-0 rounded-lg border border-border object-cover"
+          />
+        ) : value ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={preview?.url === value ? preview.local : value}
@@ -305,20 +333,31 @@ function ImageField({ value, onChange }: { value: string; onChange: (v: string) 
           />
         ) : (
           <span className="grid size-14 shrink-0 place-items-center rounded-lg border border-dashed border-border text-muted-foreground">
-            <ImageUp className="size-5" />
+            {video ? <Film className="size-5" /> : <ImageUp className="size-5" />}
           </span>
         )}
-        <input className={inputCls} value={value} placeholder="/images/…" onChange={(e) => onChange(e.target.value)} />
+        <input
+          className={inputCls}
+          value={value}
+          placeholder={video ? "/videos/…" : "/images/…"}
+          onChange={(e) => onChange(e.target.value)}
+        />
       </div>
       <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-sm font-medium text-navy hover:border-aster hover:text-aster-700">
-        {busy ? <Loader2 className="size-4 animate-spin" /> : <ImageUp className="size-4" />}
-        Upload image
-        <input type="file" accept="image/*" className="sr-only" onChange={onFile} disabled={busy} />
+        {busy ? <Loader2 className="size-4 animate-spin" /> : video ? <Film className="size-4" /> : <ImageUp className="size-4" />}
+        {video ? "Upload video (MP4, under 4 MB)" : "Upload image"}
+        <input
+          type="file"
+          accept={video ? "video/mp4,video/webm" : "image/*"}
+          className="sr-only"
+          onChange={onFile}
+          disabled={busy}
+        />
       </label>
       {err ? <p className="text-xs text-destructive">{err}</p> : null}
       {preview?.url === value ? (
         <p className="text-xs text-muted-foreground">
-          Uploaded. Press Save, then Publish, and the image will appear on the live site.
+          Uploaded. Press Save, then Publish, and the {video ? "video" : "image"} will appear on the live site.
         </p>
       ) : null}
     </div>

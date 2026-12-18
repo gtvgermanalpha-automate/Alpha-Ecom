@@ -7,6 +7,8 @@
   },
   "exploreLabel": "Explore services",
   "showcaseLabel": "Two people packing an order into a box",
+  "showcaseVideo": "/videos/home-showcase.mp4",
+  "showcasePoster": "/videos/posters/home-showcase.jpg",
   "stats": [
     {
       "prefix": "",

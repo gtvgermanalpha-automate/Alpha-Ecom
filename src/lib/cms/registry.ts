@@ -41,6 +41,8 @@ const areaFields: FieldSpec[] = [
     max: 90,
   },
   { key: "description", label: "Summary (home page slide and Services page)", type: "text", required: true, max: 220 },
+  { key: "heroVideo", label: "Clip behind this area's home page slide", type: "string" },
+  { key: "heroPoster", label: "Slide clip's still frame (shown until the clip plays)", type: "string" },
 ];
 
 const headingFields: FieldSpec[] = [
@@ -104,6 +106,16 @@ const bannerFields: FieldSpec[] = [
     max: 300,
   },
   { key: "image", label: "Background image", type: "string", required: true },
+  {
+    key: "video",
+    label: "Background clip that plays over the image (optional - empty shows the image alone)",
+    type: "string",
+  },
+  {
+    key: "poster",
+    label: "Clip's first frame, shown until it plays (optional - empty uses the background image)",
+    type: "string",
+  },
 ];
 
 const bannerWithCtaFields: FieldSpec[] = [
@@ -278,6 +290,12 @@ const defs: Omit<Collection, "validate">[] = [
         label: "Wide video under the opening statement: what it shows (read aloud by screen readers)",
         type: "string",
         max: 160,
+      },
+      { key: "showcaseVideo", label: "Wide video under the opening statement: the clip", type: "string" },
+      {
+        key: "showcasePoster",
+        label: "Wide video: its first frame, shown until it plays",
+        type: "string",
       },
       {
         key: "stats",
@@ -923,6 +941,17 @@ const defs: Omit<Collection, "validate">[] = [
         label: "Screenshot: one-line description for screen readers and search engines",
         type: "string",
         max: 200,
+      },
+      {
+        key: "heroImage",
+        label: "Service page: banner photo (also the still frame behind the banner clip)",
+        type: "string",
+      },
+      { key: "heroVideo", label: "Service page: looping clip behind the banner", type: "string" },
+      {
+        key: "heroPoster",
+        label: "Service page: the clip's first frame, shown until it plays (optional - empty uses the banner photo)",
+        type: "string",
       },
       { key: "blurb", type: "text", required: true },
       { key: "description", type: "text", required: true },

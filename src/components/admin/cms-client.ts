@@ -145,7 +145,7 @@ async function shrinkImage(file: File): Promise<File> {
 export async function uploadImage(file: File): Promise<{ url: string }> {
   const ready = await shrinkImage(file);
   if (ready.size > MAX_UPLOAD_BYTES) {
-    throw new Error("This file is too large to upload. Please use an image under 4 MB.");
+    throw new Error("This file is too large to upload. Please use a file under 4 MB.");
   }
   const fd = new FormData();
   fd.append("file", ready);

@@ -40,6 +40,10 @@ export type Marketplace = {
   /** A real screenshot shown in the service page overview (empty shows the logo and chart). */
   screenshot?: string;
   screenshotAlt?: string;
+  /** Service page banner media (empty falls back to the built-in per-service defaults). */
+  heroImage?: string;
+  heroVideo?: string;
+  heroPoster?: string;
   blurb: string; // short, for grids
   description: string; // longer, for detail
   features: string[];
@@ -128,6 +132,9 @@ export type Category = {
   name: string;
   /** The area's own hero headline on the home page; empty falls back to titleLead + name. */
   heroTitle: string;
+  /** The slide's clip and its still frame; empty falls back to the built-in ones. */
+  heroVideo: string;
+  heroPoster: string;
   description: string;
   anchor: string;
   href: string;
@@ -138,6 +145,8 @@ export const categories: Category[] = CATEGORY_KEYS.map((key) => ({
   key,
   name: sectionsData.categories[key].name,
   heroTitle: (sectionsData.categories[key] as { heroTitle?: string }).heroTitle ?? "",
+  heroVideo: (sectionsData.categories[key] as { heroVideo?: string }).heroVideo ?? "",
+  heroPoster: (sectionsData.categories[key] as { heroPoster?: string }).heroPoster ?? "",
   description: sectionsData.categories[key].description,
   anchor: CATEGORY_ANCHORS[key],
   href: `/services#${CATEGORY_ANCHORS[key]}`,
@@ -265,8 +274,10 @@ export const hero = {
 
 /** Home page pieces edited under "Home page" in the CMS. */
 export const homeContent = {
-  /** Description of the wide clip under the opening statement (read by screen readers). */
+  /** The wide clip under the opening statement: what it shows (read by screen readers), the clip and its first frame. */
   showcaseLabel: homeData.showcaseLabel,
+  showcaseVideo: homeData.showcaseVideo,
+  showcasePoster: homeData.showcasePoster,
   /** The two buttons on the navy figures panel. */
   performanceCtas: homeData.performanceCtas,
   /** Button under the "How we work" steps. */
