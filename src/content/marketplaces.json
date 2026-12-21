@@ -2821,5 +2821,33 @@
     ],
     "ctaTitle": "Ready to Replace the Workarounds?",
     "ctaDescription": "Describe the problem in a sentence or two. We will suggest the simplest software that solves it."
+  },
+  {
+    "slug": "ecommerce-website-development",
+    "name": "Ecommerce Website Development",
+    "logo": "/images/placeholder.svg",
+    "screenshot": "",
+    "screenshotAlt": "",
+    "heroImage": "",
+    "heroVideo": "",
+    "heroPoster": "",
+    "blurb": "Untitled",
+    "description": "Untitled",
+    "features": [],
+    "accent": "#111144",
+    "category": "E-Commerce",
+    "seoTitle": "",
+    "seoDescription": "",
+    "heroTitle": "",
+    "headingSize": "Small",
+    "textSize": "Small",
+    "overviewTitle": "",
+    "intro": [],
+    "ctaLabel": "",
+    "sections": [],
+    "faqTitle": "",
+    "faqs": [],
+    "ctaTitle": "",
+    "ctaDescription": ""
   }
 ]
