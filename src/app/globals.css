@@ -899,3 +899,11 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-auto .logo-
   border-color: #13c4c9;
   filter: brightness(1.12);
 }
+
+/* Row of pills that scrolls sideways on narrow screens without showing a bar. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

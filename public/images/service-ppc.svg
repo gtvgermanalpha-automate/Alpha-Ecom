@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160" width="320" height="160" role="img" aria-label="PPC and Paid Social">
+  <!-- target with a click -->
+  <circle cx="66" cy="72" r="48" fill="#e8fbfc" stroke="#062836" stroke-width="9"/>
+  <circle cx="66" cy="72" r="28" fill="none" stroke="#0a5e67" stroke-width="8"/>
+  <circle cx="66" cy="72" r="10" fill="#1cdee1"/>
+  <path d="M92 86l38 18-15 5 10 17-9 5-10-17-11 11Z" fill="#062836" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+  <!-- wordmark -->
+  <text x="158" y="90" font-family="Arial, Helvetica, sans-serif" font-size="62" font-weight="800" fill="#062836" letter-spacing="1">PPC</text>
+  <text x="160" y="124" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0a5e67">&amp; Paid Social</text>
+</svg>

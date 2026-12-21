@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 
 import { buttonLabels, categories, type Category, type Marketplace, sectionCopy, serviceCardImage } from "@/lib/content";
+import { cn } from "@/lib/utils";
 import { Section } from "@/components/shared/section";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { RevealGroup, RevealItem } from "@/components/shared/reveal";
@@ -74,7 +75,7 @@ export function ServicesGrid({
         <div className="space-y-[clamp(3.5rem,2.5rem+3vw,5.5rem)]">
           {areas.map((area) => {
             return (
-              <div key={area.key} id={area.anchor} className="scroll-mt-28">
+              <div key={area.key} id={area.anchor} className="scroll-mt-32">
                 <div className="mb-9 flex flex-col gap-2 border-b border-luster-100 pb-6 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
                   <h3 className="display-3 flex items-center gap-4 text-navy">
                     <span className="h-9 w-1.5 shrink-0 rounded-full bg-accent-gradient" aria-hidden />
@@ -82,7 +83,15 @@ export function ServicesGrid({
                   </h3>
                   <p className="max-w-xl leading-relaxed text-muted-foreground sm:text-right">{area.description}</p>
                 </div>
-                <RevealGroup as="ul" className="grid gap-x-7 gap-y-11 sm:grid-cols-2 lg:grid-cols-3" stagger={0.05}>
+                {/* Four cards sit as a 2 x 2; three, five or six flow across three columns. */}
+                <RevealGroup
+                  as="ul"
+                  className={cn(
+                    "grid gap-x-7 gap-y-11 sm:grid-cols-2",
+                    area.services.length !== 4 && "lg:grid-cols-3"
+                  )}
+                  stagger={0.05}
+                >
                   {area.services.map((m) => (
                     <RevealItem as="li" key={m.slug} id={m.slug} className="scroll-mt-28">
                       <ServiceCard marketplace={m} />
@@ -161,7 +170,7 @@ function ServiceCard({ marketplace: m }: { marketplace: Marketplace }) {
       >
         {/* The service's real screenshot (or its photo), dimmed toward the left so the name stays readable. */}
         <Image
-          src={m.screenshot?.trim() || serviceCardImage(m)}
+          src={m.cardImage?.trim() || m.screenshot?.trim() || serviceCardImage(m)}
           alt=""
           fill
           sizes="(min-width: 1024px) 24rem, (min-width: 640px) 50vw, 100vw"

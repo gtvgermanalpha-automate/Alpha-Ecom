@@ -216,6 +216,20 @@ const defs: Omit<Collection, "validate">[] = [
       { key: "email", type: "string", format: "email", required: true },
       { key: "phone", type: "string", required: true },
       { key: "phoneHref", type: "string", required: true },
+      {
+        key: "whatsapp",
+        label:
+          "WhatsApp number for the floating chat button, with country code (for example +923001234567). Empty hides the button",
+        type: "string",
+        max: 20,
+      },
+      {
+        key: "gaMeasurementId",
+        label:
+          "Google Analytics 4 measurement ID (looks like G-XXXXXXXXXX). Empty keeps analytics and the cookie bar off; with an ID set, analytics only runs for visitors who press Accept",
+        type: "string",
+        max: 20,
+      },
       { key: "foundedYear", type: "number" },
       {
         key: "address",
@@ -931,6 +945,12 @@ const defs: Omit<Collection, "validate">[] = [
       },
       { key: "logo", type: "string", required: true },
       {
+        key: "unlisted",
+        label:
+          "Hide from the menus, the Services page and the home page. The page itself stays live, in search and in the sitemap",
+        type: "boolean",
+      },
+      {
         key: "screenshot",
         label:
           "Service page: real screenshot shown beside the overview (the marketplace, or work of ours). Empty shows the logo and chart instead",
@@ -952,6 +972,18 @@ const defs: Omit<Collection, "validate">[] = [
         key: "heroPoster",
         label: "Service page: the clip's first frame, shown until it plays (optional - empty uses the banner photo)",
         type: "string",
+      },
+      {
+        key: "cardImage",
+        label: "Photo on this service's card in the menu and on the Services page (empty uses the screenshot, then a photo picked for the service)",
+        type: "string",
+      },
+      {
+        key: "proofProject",
+        label:
+          "Case study shown on this service page: type its address name from the Case studies list, for example vintage-loft (empty picks the matching one automatically, or none)",
+        type: "string",
+        max: 80,
       },
       { key: "blurb", type: "text", required: true },
       { key: "description", type: "text", required: true },
@@ -1103,6 +1135,12 @@ const defs: Omit<Collection, "validate">[] = [
                 max: 120,
               },
               { key: "text", label: "Point text", type: "text", max: 600 },
+              {
+                key: "href",
+                label: "Link (optional): makes the whole point open this page, for example /services/seo-services-for-shopify",
+                type: "string",
+                max: 200,
+              },
               {
                 key: "icon",
                 label: "Icon (Default picks one from the point title)",

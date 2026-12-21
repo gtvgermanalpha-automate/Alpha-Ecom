@@ -2,6 +2,8 @@ import { siteConfig, socialLinks } from "@/lib/site";
 import { Header } from "@/components/layout/header";
 import { TopBar } from "@/components/layout/topbar";
 import { Footer } from "@/components/layout/footer";
+import { WhatsAppButton } from "@/components/layout/whatsapp-button";
+import { Analytics } from "@/components/layout/analytics";
 import { ScrollProgress } from "@/components/shared/scroll-progress";
 
 /** Public marketing chrome — header, footer, scroll progress, Organization JSON-LD. */
@@ -11,9 +13,17 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
     "@type": "Organization",
     name: siteConfig.name,
     url: siteConfig.url,
+    logo: new URL("/alpha-logo-on-light.png", siteConfig.url).href,
     description: siteConfig.description,
     email: siteConfig.email,
     telephone: siteConfig.phone,
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      email: siteConfig.email,
+      telephone: siteConfig.phone,
+      availableLanguage: ["English"],
+    },
     foundingDate: String(siteConfig.foundedYear),
     address: {
       "@type": "PostalAddress",
@@ -40,6 +50,8 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         {children}
       </main>
       <Footer />
+      <WhatsAppButton />
+      <Analytics gaId={(siteConfig as { gaMeasurementId?: string }).gaMeasurementId ?? ""} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}

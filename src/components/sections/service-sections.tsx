@@ -94,6 +94,20 @@ function SectionFooter({ section }: { section: ServiceSection }) {
   );
 }
 
+/** A point's title; with a link set, the whole card becomes clickable through it. */
+function ItemTitle({ item }: { item: ServiceItem }) {
+  if (!item.href?.trim()) return <>{item.title}</>;
+  return (
+    <Link
+      href={item.href}
+      className="inline-flex items-center gap-2 outline-offset-4 after:absolute after:inset-0 after:rounded-2xl hover:text-habanero-600"
+    >
+      {item.title}
+      <ArrowRight className="size-4 shrink-0" aria-hidden />
+    </Link>
+  );
+}
+
 function CardsSection({ section, tone }: { section: ServiceSection; tone: Tone }) {
   const items = section.items ?? [];
   // A short section (up to 4 points, e.g. "why choose us") gets roomier
@@ -118,7 +132,7 @@ function CardsSection({ section, tone }: { section: ServiceSection; tone: Tone }
           <Reveal key={item.title} direction="up" delay={i % 3}>
             <div
               className={cn(
-                "h-full card-navy card-lift rounded-2xl border border-border bg-surface shadow-soft",
+                "relative h-full card-navy card-lift rounded-2xl border border-border bg-surface shadow-soft",
                 feature ? "p-7 sm:p-8" : "p-6"
               )}
             >
@@ -138,7 +152,7 @@ function CardsSection({ section, tone }: { section: ServiceSection; tone: Tone }
                   feature ? "text-xl" : "text-lg"
                 )}
               >
-                {item.title}
+                <ItemTitle item={item} />
               </h3>
               {item.text?.trim() ? (
                 <p className="mt-2 leading-relaxed text-muted-foreground">{item.text}</p>
@@ -185,12 +199,14 @@ function ListSection({ section, tone }: { section: ServiceSection; tone: Tone })
         <ul className="space-y-4 lg:col-span-7">
           {(section.items ?? []).map((item, i) => (
             <Reveal key={item.title} as="li" direction="up" delay={i % 3}>
-              <div className="flex items-start gap-4 card-navy card-lift rounded-2xl border border-border bg-surface p-6 shadow-soft">
+              <div className="relative flex items-start gap-4 card-navy card-lift rounded-2xl border border-border bg-surface p-6 shadow-soft">
                 <span className="mt-0.5 grid size-10 shrink-0 place-items-center rounded-xl bg-aster-100 text-aster-700 ring-1 ring-aster-200">
                   <ItemIcon item={item} />
                 </span>
                 <div>
-                  <h3 className="text-lg font-bold leading-snug text-navy">{item.title}</h3>
+                  <h3 className="text-lg font-bold leading-snug text-navy">
+                    <ItemTitle item={item} />
+                  </h3>
                   {item.text?.trim() ? (
                     <p className="mt-1.5 leading-relaxed text-muted-foreground">{item.text}</p>
                   ) : null}

@@ -1224,425 +1224,209 @@
     ]
   },
   {
-    "slug": "seo-services-for-ecommerce",
-    "name": "SEO Services For Ecommerce",
+    "slug": "seo-services",
+    "name": "SEO Services",
     "category": "Digital Marketing",
-    "logo": "/images/service-seo.svg",
-    "screenshot": "/images/screenshots/seo-services-for-ecommerce.jpg",
-    "screenshotAlt": "Google results in the UK for a product search, with organic and sponsored listings",
     "heroImage": "/images/hero-marketing.jpg",
     "heroVideo": "/videos/hero-marketing.mp4",
     "heroPoster": "",
-    "blurb": "Our SEO services for ecommerce help more customers find your products through search.\n",
-    "description": "From technical audits to product page optimization, we help online stores rank higher, attract ready-to-buy shoppers, and grow organic revenue.",
-    "features": [],
-    "accent": "#111144",
-    "seoTitle": "SEO Services for Ecommerce ",
-    "seoDescription": "Our ecommerce SEO services help online stores rank higher, attract buyers, and get more orders. Get a free store review today. ",
-    "heroTitle": "SEO Services For Ecommerce",
-    "headingSize": "Small",
-    "textSize": "Small",
-    "overviewTitle": "SEO Services for Ecommerce That Bring Buyers to Your Store",
-    "intro": [
-      "Our SEO services for ecommerce help your store show up and give your team a clear fix list.",
-      "We work on your product pages, category pages, site speed and store structure so Google understands what you sell and shoppers can find you.",
-      "Not sure why your products aren't showing up in search? Book a free consultation and we'll go through it with you."
+    "features": [
+      "Technical SEO audit and fixes",
+      "Keyword and competitor research",
+      "Product and category page optimisation",
+      "Content, links and monthly reporting"
     ],
-    "ctaLabel": "",
+    "accent": "#062836",
+    "headingSize": "",
+    "textSize": "",
+    "ctaLabel": "Book a Free Consultation",
+    "logo": "/images/service-seo-core.svg",
+    "screenshot": "/images/screenshots/seo-services-for-ecommerce.jpg",
+    "screenshotAlt": "Google results in the UK for a product search, with organic and sponsored listings",
+    "blurb": "Rank higher on Google, reach shoppers who are ready to buy and grow organic revenue without paying for every click.",
+    "description": "Technical fixes, keyword research, optimised pages, content and reporting in one plan, built for online stores and the brands behind them.",
+    "seoTitle": "SEO Services for Ecommerce Brands",
+    "seoDescription": "SEO services that help your store rank higher on Google, attract ready-to-buy shoppers and grow organic sales. Book a free SEO review with Alpha Digital Solutions.",
+    "heroTitle": "SEO Services",
+    "overviewTitle": "SEO Services That Bring Buyers to Your Store",
+    "intro": [
+      "Most shoppers start with a search, and most clicks go to the first few results. Our SEO services get your pages into that short list, so the traffic you earn keeps arriving month after month.",
+      "We fix what holds your site back, build the pages and content that match what people search for, and report what moved. You always know what we changed and why.",
+      "Not sure where you stand today? Book a free consultation and we will review your site with you."
+    ],
     "sections": [
       {
         "style": "Cards",
-        "eyebrow": "",
-        "title": "What Our SEO Services for Ecommerce Include",
-        "intro": "Our SEO services for ecommerce cover your site's technical setup and the on-page signals Google uses to rank your pages.\n",
+        "eyebrow": "What we do",
+        "title": "What Our SEO Services Include",
+        "intro": "One plan covers the technical setup of your site, the pages Google ranks and the signals that tell it you can be trusted.",
+        "items": [
+          {
+            "title": "Technical SEO Audit and Fixes",
+            "text": "We crawl your whole site and fix what blocks rankings: slow pages, broken links, duplicate content, crawl errors and weak site structure.",
+            "icon": "settings"
+          },
+          {
+            "title": "Keyword and Competitor Research",
+            "text": "We find the searches your buyers actually use, see who ranks for them today and pick the ones worth winning first.",
+            "icon": "search"
+          },
+          {
+            "title": "Product and Category Page Optimisation",
+            "text": "We rewrite titles, descriptions and headings, tighten internal links and add structured data so each page earns its place in results.",
+            "icon": "tag"
+          },
+          {
+            "title": "Content That Ranks",
+            "text": "Buying guides, comparison pages and answers to the questions shoppers ask before they buy, written for people first and search second.",
+            "icon": "pencil-ruler"
+          },
+          {
+            "title": "Authority and Link Building",
+            "text": "We earn links and mentions from sites your market trusts, so Google sees your store as a credible name.",
+            "icon": "award"
+          },
+          {
+            "title": "Reporting You Can Read",
+            "text": "Rankings, organic traffic, orders and revenue from search, in plain language, with the next steps clearly laid out.",
+            "icon": "bar-chart"
+          }
+        ],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "List",
+        "eyebrow": "Pick your path",
+        "title": "SEO Built Around Your Platform",
+        "intro": "The fundamentals are the same everywhere, but each platform has its own quirks. These pages go deeper on the two we are asked about most.",
         "image": "/images/screenshots/pagespeed.jpg",
         "imageAlt": "Google PageSpeed Insights on our own site: 94 performance, 100 for Best Practices and SEO",
         "items": [
           {
-            "title": "Store Audit",
-            "text": "We check your whole site for problems that hold back your rankings, like slow pages, broken links, duplicate content and messy URLs.",
-            "icon": ""
+            "title": "SEO for Ecommerce Stores",
+            "text": "Category and product page strategy, site speed, faceted navigation and the technical details that matter once a catalogue grows.",
+            "href": "/services/seo-services-for-ecommerce",
+            "icon": "shopping-cart"
           },
           {
-            "title": "Keyword Research for Products and Categories",
-            "text": "We find the searches your buyers actually use, then match each one to the right page on your store.",
-            "icon": ""
+            "title": "SEO for Shopify Stores",
+            "text": "Collection and product page optimisation, theme and app clean-up, structured data and content planning built for Shopify.",
+            "href": "/services/seo-services-for-shopify",
+            "icon": "store"
           },
           {
-            "title": "Product Page Optimisation",
-            "text": "Titles, descriptions, images, reviews and internal links, all set up so each product page can rank and also convince people to buy.",
-            "icon": ""
-          },
-          {
-            "title": "Category Page Optimisation",
-            "text": "Category pages often bring the most traffic to a store. We rewrite and restructure them so they rank for the broader searches.",
-            "icon": ""
-          },
-          {
-            "title": "Technical SEO",
-            "text": "Site speed, mobile experience, indexing, crawl issues and clean site structure. \n",
-            "icon": ""
-          },
-          {
-            "title": "Product Schema",
-            "text": "We add structured data so Google can show your price, stock status and star ratings right in the search results.",
-            "icon": ""
-          },
-          {
-            "title": "Content and Blog Posts",
-            "text": "Buying guides and helpful articles that bring in shoppers early and link to your products.",
-            "icon": ""
-          },
-          {
-            "title": "Link Building",
-            "text": "We build links from relevant sites so Google trusts your store more.",
-            "icon": ""
-          },
-          {
-            "title": "Monthly Reporting",
-            "text": "A simple report showing rankings, traffic and orders from search. No confusing dashboards.",
-            "icon": ""
+            "title": "SEO That Supports AI Search",
+            "text": "Clear answers and clean markup help the same pages get cited in ChatGPT, Gemini, Perplexity and Google AI Overviews.",
+            "href": "/services/aeo-and-geo-services",
+            "icon": "zap"
           }
         ],
-        "outro": "All of this is part of our best ecommerce SEO services, and the scope for your store is agreed with you before any work starts. ",
-        "ctaLabel": "",
-        "ctaHref": ""
-      },
-      {
-        "style": "List",
-        "eyebrow": "",
-        "title": "Ecommerce SEO Services for New and Established Stores ",
-        "intro": "Online stores come to us at very different stages. So we adapt our SEO services for ecommerce to your catalogue size and current setup.",
-        "items": [
-          {
-            "title": "New Ecommerce Stores",
-            "text": "Keyword research, SEO-friendly website structure, product and category page optimisation, technical SEO setup and an initial content strategy to give your store a solid starting point.",
-            "icon": ""
-          },
-          {
-            "title": "Established Online Stores",
-            "text": "Existing website audits, keyword gap analysis, content improvements, product page optimisation and technical fixes to improve organic search performance.",
-            "icon": ""
-          },
-          {
-            "title": "Stores With Low Organic Traffic",
-            "text": "We investigate indexing issues, weak keyword targeting, missing content, technical problems and competitor gaps to identify why your website isn't attracting enough search traffic.",
-            "icon": ""
-          },
-          {
-            "title": "Businesses Expanding Into New Markets",
-            "text": "We research search demand in your target markets and help plan keyword targeting, relevant landing pages, international SEO and location-specific content where needed.",
-            "icon": ""
-          }
-        ],
-        "outro": "",
-        "ctaLabel": "",
-        "ctaHref": ""
-      },
-      {
-        "style": "Cards",
-        "eyebrow": "",
-        "title": "Why Choose Alpha Digital as Your Ecommerce SEO Agency?",
-        "intro": "When you work with our ecommerce SEO experts, you get a team that manages online stores every day rather than applying generic blog SEO tactics to a retail site. Here's what you can expect when working with us:",
-        "image": "/images/hero-marketing.jpg",
-        "imageAlt": "A marketing team reviewing performance together",
-        "items": [
-          {
-            "title": "Hands-On Ecommerce Experience",
-            "text": "Our Ecommerce SEO experts understand product catalogues, seasonal demand, and conversion rates.",
-            "icon": ""
-          },
-          {
-            "title": "SEO Based on Your Business",
-            "text": "We research your products, target audience and competitors before deciding which keywords and pages deserve attention.",
-            "icon": ""
-          },
-          {
-            "title": "Technical and Content Support",
-            "text": "Our ecommerce SEO solutions cover both the technical side of SEO and the content your website needs to be more useful to searchers. ",
-            "icon": ""
-          },
-          {
-            "title": "Clear Priorities and Updates",
-            "text": "We agree on the work, focus on the most important improvements first and keep you informed about progress.",
-            "icon": ""
-          }
-        ],
+        "tableColumns": [],
+        "tableRows": [],
         "outro": "",
         "ctaLabel": "",
         "ctaHref": ""
       },
       {
         "style": "Steps",
-        "eyebrow": "",
-        "title": "How Does Our Ecommerce SEO Process Work?",
-        "intro": "For our SEO services for ecommerce, we follow a straightforward process to fix technical blockers and grow your organic sales. ",
+        "eyebrow": "Our process",
+        "title": "How We Work",
+        "intro": "A simple routine, repeated every month, so progress compounds:",
         "items": [
           {
             "title": "Free Consultation",
-            "text": "We talk through your store, products, and goals, and you leave knowing where your biggest organic opportunities sit.",
-            "icon": ""
+            "text": "We learn about your products, customers and goals, and look at how your site performs in search today."
           },
           {
-            "title": "Store and Competitor Audit",
-            "text": "We review your site speed, indexing health, category structure, and top organic competitors to see where sales are being missed.",
-            "icon": ""
+            "title": "Audit and Opportunity Map",
+            "text": "We review technical health, content and competitors, then rank the fixes by the revenue they can unlock."
           },
           {
-            "title": "Strategy and Planning",
-            "text": "You get a written roadmap with priority keywords, technical fixes, content plan, timeline, and price agreed up front.",
-            "icon": ""
+            "title": "Fix and Optimise",
+            "text": "We repair technical issues and improve your most valuable pages first, starting with the quick wins."
           },
           {
-            "title": "Execution and Ongoing Growth",
-            "text": "Our team handles the technical updates, on-page optimisation, and authority building, sending regular progress reports as rankings climb.",
-            "icon": ""
+            "title": "Create and Build Authority",
+            "text": "We publish content that answers real buyer questions and earn the links and mentions that support it."
+          },
+          {
+            "title": "Measure and Improve",
+            "text": "Each month we report on rankings, traffic and orders, then adjust the plan around what is working."
           }
         ],
-        "outro": "",
-        "ctaLabel": "",
-        "ctaHref": ""
-      }
-    ],
-    "faqTitle": "Frequently Asked Questions About SEO Services for Ecommerce ",
-    "faqs": [
-      {
-        "question": "How much do ecommerce SEO services cost? ",
-        "answer": "Ecommerce SEO services usually cost from a few hundred to a few thousand dollars per month, depending on your catalogue size, competition and the work needed. After a free consultation, we agree the scope and price up front."
-      },
-      {
-        "question": "What does an ecommerce SEO agency do? ",
-        "answer": "An ecommerce SEO agency improves how your online store ranks on Google. That means fixing technical issues, optimising product and category pages, building links and tracking sales that come from search."
-      },
-      {
-        "question": "Do you offer SEO services for Shopify stores?",
-        "answer": "Yes. We work on Shopify stores and fix common SEO problems, such as duplicate product URLs, weak collection pages, slow themes and missing structured data. "
-      },
-      {
-        "question": "How long does ecommerce SEO take to work?",
-        "answer": "Yes. We work on Shopify stores and fix common SEO problems, such as duplicate product URLs, weak collection pages, slow themes and missing structured data. "
-      },
-      {
-        "question": "Is SEO better than paid ads for an online store?",
-        "answer": "SEO and paid ads do different jobs. Ads bring traffic fast but stop when you stop paying. SEO takes longer but keeps bringing traffic without a cost per click. Most stores do best with both: ads for quick sales and SEO to build steady traffic over time."
-      },
-      {
-        "question": "Can I do ecommerce SEO myself?",
-        "answer": "Yes. You can handle basic ecommerce SEO by researching keywords, writing useful product descriptions, optimising page titles, improving internal links and monitoring your website through Google Search Console. However, larger stores or websites with technical SEO problems may need specialist support to manage more complex work."
-      },
-      {
-        "question": "Is it worth hiring someone to manage ecommerce SEO?",
-        "answer": "Yes, especially if your online store isn't getting enough organic traffic or you're unsure what needs to improve. A free consultation with Alpha Digital Solutions is the quickest way to find out. We'll look at your store and tell you honestly if SEO services for ecommerce make sense for your setup right now."
-      }
-    ],
-    "ctaTitle": "",
-    "ctaDescription": ""
-  },
-  {
-    "slug": "seo-services-for-shopify",
-    "name": "SEO Services for Shopify",
-    "category": "Digital Marketing",
-    "logo": "/images/service-seo-shopify.svg",
-    "screenshot": "/images/screenshots/seo-services-for-shopify.jpg",
-    "screenshotAlt": "Google results in the UK for a skincare search, with an AI Overview naming the stores that rank",
-    "heroImage": "/images/hero-marketing.jpg",
-    "heroVideo": "/videos/hero-marketing.mp4",
-    "heroPoster": "",
-    "blurb": "Our SEO services for Shopify help more customers find your store through Google.",
-    "description": "Our SEO services for Shopify help your store rank higher on Google and bring in ready-to-buy shoppers. We fix technical problems, improve your collection and product pages and grow your organic sales.",
-    "features": [],
-    "accent": "#111144",
-    "seoTitle": "SEO Services for Shopify ",
-    "seoDescription": "Our SEO services for Shopify help your store rank higher, attract buyers and get more orders. Book a free consultation with our Shopify SEO agency.",
-    "heroTitle": "SEO Services for Shopify ",
-    "headingSize": "Large",
-    "textSize": "Small",
-    "overviewTitle": "SEO Services for Shopify That Bring Buyers to Your Store",
-    "intro": [
-      "Your Shopify store needs more than good products and an attractive design to perform well in search results.",
-      "Alpha Digital Solutions provides SEO services for Shopify that help your store show up on Google when people search for what you sell.",
-      "We fix the technical problems Shopify stores often have and improve your collection pages, product pages and site speed, so Google understands your store and shoppers can find it.",
-      "Not sure why your products aren't showing up on Google? Book a free consultation and we'll go through your store with you."
-    ],
-    "ctaLabel": "",
-    "sections": [
-      {
-        "style": "Cards",
-        "eyebrow": "",
-        "title": "What Our SEO Services for Shopify Include",
-        "intro": "Our SEO services for Shopify cover your store's technical setup and the on-page signals Google uses to rank your pages.\n",
-        "image": "/images/screenshots/shopify-stores-serp.jpg",
-        "imageAlt": "Google's AI Overview naming the UK Shopify stores that rank for a home-decor search",
-        "items": [
-          {
-            "title": "Shopify SEO Audit",
-            "text": "We check your store for problems that hold back your rankings, like slow themes, duplicate URLs, broken links and pages Google can't index.",
-            "icon": ""
-          },
-          {
-            "title": "Keyword Research for Collections and Products",
-            "text": "We find the searches your buyers actually use, then match each one to the right collection, product or blog page.",
-            "icon": ""
-          },
-          {
-            "title": "Collection Page Optimisation",
-            "text": "Collection pages often bring the most traffic to a Shopify store. We improve their titles, descriptions and on-page content so they can rank for the broader searches.",
-            "icon": ""
-          },
-          {
-            "title": "Product Page Optimisation",
-            "text": "Titles, descriptions, images, reviews and internal links, all set up so each product page can rank and also convince people to buy.",
-            "icon": ""
-          },
-          {
-            "title": "Duplicate URL Fixes",
-            "text": "Shopify can create more than one URL for the same product. We make sure Google knows which page to rank.",
-            "icon": ""
-          },
-          {
-            "title": "Theme and App Speed Checks",
-            "text": "We find what is slowing your store down, like heavy apps, large images and bloated theme code, and help you fix it.",
-            "icon": ""
-          },
-          {
-            "title": "Structured Data",
-            "text": "We check your product, review and breadcrumb schema so Google can show prices, stock status and star ratings in the search results.",
-            "icon": ""
-          },
-          {
-            "title": "Content and Blog Posts",
-            "text": "Buying guides and helpful articles that bring in shoppers early and link to your products.",
-            "icon": ""
-          },
-          {
-            "title": "Monthly Reporting",
-            "text": "A simple report showing rankings, traffic and orders from search. No confusing dashboards.",
-            "icon": ""
-          }
-        ],
-        "outro": "As Shopify SEO experts, we agree on the scope for your store with you before any work starts.\n",
-        "ctaLabel": "",
-        "ctaHref": ""
-      },
-      {
-        "style": "List",
-        "eyebrow": "",
-        "title": "SEO Services for Shopify Stores at Every Stage",
-        "intro": "We adapt our SEO services for Shopify to your catalogue size and current setup.\n",
-        "items": [
-          {
-            "title": "Launching a New Shopify Store?",
-            "text": "We help new stores organise their product and collection pages, research target keywords, and address important technical SEO requirements before focusing on growth.\n",
-            "icon": ""
-          },
-          {
-            "title": "Getting Traffic but Not Enough Sales?",
-            "text": "We review your product pages, search intent, content, and overall shopping experience. The aim is to attract more relevant visitors and make important pages more useful to potential buyers.\n",
-            "icon": ""
-          },
-          {
-            "title": "Struggling to Rank Your Products?",
-            "text": "We look at keyword targeting, product descriptions, collection structure, indexing, and competing pages to identify possible reasons and opportunities.",
-            "icon": ""
-          },
-          {
-            "title": "Running an Established or Growing Store?",
-            "text": "We help improve site structure, optimise existing pages, address technical issues, and identify new keyword opportunities as your business grows.\n",
-            "icon": ""
-          }
-        ],
+        "tableColumns": [],
+        "tableRows": [],
         "outro": "",
         "ctaLabel": "",
         "ctaHref": ""
       },
       {
         "style": "Cards",
-        "eyebrow": "",
-        "title": "Why Choose Alpha Digital as Your Shopify SEO Agency?",
-        "intro": "When you work with a Shopify SEO agency that builds and manages stores every day, you get practical execution instead of generic blog SEO advice. Here's what you can expect when working with us: ",
+        "eyebrow": "Why us",
+        "title": "Why Choose Alpha Digital Solutions for SEO",
+        "intro": "We are built around online stores, so SEO is tied to sales, not to vanity rankings.",
         "items": [
           {
-            "title": "Shopify-Specific Fixes",
-            "text": "We know the usual Shopify SEO problems, from duplicate product URLs to theme and app bloat, and we know which ones are worth your time.",
-            "icon": ""
+            "title": "Ecommerce First",
+            "text": "We work on stores and marketplaces every day, so we know what turns a visit into an order.",
+            "icon": "store"
           },
           {
-            "title": "SEO Based on Your Business",
-            "text": "We research your products, audience and competitors before deciding which keywords and pages deserve attention.",
-            "icon": ""
+            "title": "Plain Language Reporting",
+            "text": "You get clear updates in simple words. No jargon and no padded reports.",
+            "icon": "list-checks"
           },
           {
-            "title": "Technical and Content Support",
-            "text": "We help with both the technical side of SEO and the content your store needs to be more useful to searchers.",
-            "icon": ""
+            "title": "One Team Across Channels",
+            "text": "SEO, AEO and GEO, social and paid ads are planned together, so each channel supports the others.",
+            "icon": "layers"
           },
           {
-            "title": "Easy to Work With",
-            "text": "We work remotely with Shopify stores in the US and UK, and we keep you updated by email, chat or call.",
-            "icon": ""
+            "title": "Fixes, Not Just Advice",
+            "text": "We do the work or sit with your developers to get it done, rather than handing you a long to-do list.",
+            "icon": "settings"
           }
         ],
-        "outro": "",
-        "ctaLabel": "",
-        "ctaHref": ""
-      },
-      {
-        "style": "Steps",
-        "eyebrow": "",
-        "title": "How Does Our Shopify SEO Process Work?",
-        "intro": "For our SEO services for Shopify, we follow a simple process to fix technical blockers and grow your organic sales.\n",
-        "items": [
-          {
-            "title": "Free Consultation",
-            "text": "We talk through your store, products and goals, and you leave knowing where your biggest search opportunities are.",
-            "icon": ""
-          },
-          {
-            "title": "Store and Competitor Audit",
-            "text": "We review your theme speed, indexing, collection structure and the competitors who rank above you, to see where sales are being missed.\n",
-            "icon": ""
-          },
-          {
-            "title": "Strategy and Planning",
-            "text": "You get a written roadmap with priority keywords, technical fixes, a content plan, a timeline and a price agreed up front.",
-            "icon": ""
-          },
-          {
-            "title": "Execution and Ongoing Growth",
-            "text": "Our team handles the technical updates, on-page optimisation and link building, and sends regular progress reports as your rankings improve.",
-            "icon": ""
-          }
-        ],
+        "tableColumns": [],
+        "tableRows": [],
         "outro": "",
         "ctaLabel": "",
         "ctaHref": ""
       }
     ],
-    "faqTitle": "Frequently Asked Questions About SEO Services for Shopify",
+    "faqTitle": "Frequently Asked Questions About SEO Services",
     "faqs": [
       {
-        "question": "What is included in SEO services for Shopify?",
-        "answer": "SEO services for Shopify usually include a store audit, keyword research, collection and product page optimisation, technical fixes, structured data, content and link building. They also cover Shopify-specific issues like duplicate product URLs, slow themes, heavy apps and thin collection pages.\n"
+        "question": "What do SEO services include?",
+        "answer": "Our SEO services include a technical audit and fixes, keyword and competitor research, on-page optimisation of your product, category and content pages, content creation, link building and monthly reporting. We scope the mix around your site and goals."
       },
       {
-        "question": "Is Shopify good for SEO?",
-        "answer": "Shopify is a solid base for SEO. It has clean code, automatic sitemaps, built-in SSL and fast hosting. It also has limits, like fixed URL patterns and duplicate product URLs, and apps can slow it down. So you still need to optimise your store to rank well.\n"
+        "question": "How long does SEO take to work?",
+        "answer": "Technical fixes and improved page titles can show an effect within weeks. Competitive searches usually take three to six months to move meaningfully, and results keep building after that. We agree realistic milestones with you at the start."
       },
       {
-        "question": "How long does Shopify SEO take to work?",
-        "answer": "Most Shopify stores see early movement in 3 to 4 months and clearer results in 6 to 12 months. Timing depends on your store's age, how much competition you have and what needs fixing. Technical fixes can help faster, while new content and links take longer to build.\n"
+        "question": "How much do SEO services cost?",
+        "answer": "It depends on the size of your site, how competitive your market is and how much work is needed. After a free review we give you a clear quote, so you know what is included before you commit."
       },
       {
-        "question": "How much do Shopify SEO services cost?",
-        "answer": "Shopify SEO services usually cost from a few hundred to a few thousand dollars per month. The price depends on how many products your store has, how competitive your market is and how much work is needed."
+        "question": "Do you work with Shopify and other ecommerce platforms?",
+        "answer": "Yes. We work with Shopify and other ecommerce platforms. See our pages on SEO for ecommerce stores and SEO for Shopify stores for platform-specific detail."
       },
       {
-        "question": "Is it worth hiring someone to manage Shopify SEO?",
-        "answer": "It can be, especially if Liquid speed fixes, collection optimisation, and content updates take time you'd rather spend running your brand, or if your products aren't showing up when shoppers search Google. A free consultation is the quickest way to find out. We'll review your store and tell you honestly if a Shopify SEO company makes sense for your setup right now."
+        "question": "Can you guarantee a number one ranking?",
+        "answer": "No honest agency can. Google decides the rankings, and anyone promising a guaranteed first place is not telling you the whole story. What we guarantee is clear work, clear reporting and a plan tied to your sales."
+      },
+      {
+        "question": "How is SEO different from paid ads?",
+        "answer": "Paid ads stop bringing traffic the moment you stop paying. SEO takes longer to build but keeps working. Most stores do best with both, which is why we also offer PPC and paid social."
       }
     ],
-    "ctaTitle": "",
-    "ctaDescription": ""
+    "ctaTitle": "Ready to Grow Your Organic Sales?",
+    "ctaDescription": "Tell us about your store and we will show you where search traffic is being left on the table."
   },
   {
     "slug": "aeo-and-geo-services",
@@ -1945,6 +1729,901 @@
     ],
     "ctaTitle": "Ready to Improve Your Brand's AI Search Visibility?",
     "ctaDescription": "People are already asking AI tools who to trust in your market. Let Alpha Digital Solutions help your business become part of the answer."
+  },
+  {
+    "slug": "social-media-marketing",
+    "name": "Social Media Marketing",
+    "category": "Digital Marketing",
+    "heroImage": "/images/hero-marketing.jpg",
+    "heroVideo": "/videos/hero-marketing.mp4",
+    "heroPoster": "",
+    "features": [
+      "Content strategy and calendar",
+      "Posts, short video and creative",
+      "Community management",
+      "Monthly performance reporting"
+    ],
+    "accent": "#062836",
+    "headingSize": "",
+    "textSize": "",
+    "ctaLabel": "Book a Free Consultation",
+    "logo": "/images/service-social-media.svg",
+    "screenshot": "",
+    "screenshotAlt": "",
+    "blurb": "Grow an audience that engages and buys, with a content plan, creative and community management run for you.",
+    "description": "We plan, create and publish content across Instagram, Facebook, TikTok, LinkedIn and more, then manage the conversation and report on what it earns.",
+    "seoTitle": "Social Media Marketing Services",
+    "seoDescription": "Social media marketing that builds an engaged audience and drives sales. Strategy, content, community management and reporting across Instagram, Facebook, TikTok and LinkedIn.",
+    "heroTitle": "Social Media Marketing",
+    "overviewTitle": "Social Media Marketing That Turns Followers Into Customers",
+    "intro": [
+      "Your customers spend hours on social platforms every week. Our social media marketing puts your brand in front of them with content they actually want to watch, share and act on.",
+      "We handle the strategy, creative, publishing and replies, so your accounts stay active and consistent without taking over your week.",
+      "Want to see what that could look like for your brand? Book a free consultation."
+    ],
+    "sections": [
+      {
+        "style": "Text",
+        "eyebrow": "Why it matters",
+        "title": "Why Social Media Matters for Your Brand",
+        "intro": "Shoppers now discover products through short videos, creators and recommendations from people they follow.\nA store that shows up there regularly builds trust before the customer ever opens a search engine.\nSocial also gives you a direct line to your audience: they comment, ask questions and tell you what they want next.\nDone well, it supports every other channel, from search to email to paid ads.",
+        "items": [],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Cards",
+        "eyebrow": "What we do",
+        "title": "What Our Social Media Marketing Includes",
+        "intro": "Everything needed to run your accounts well, handled by one team.",
+        "items": [
+          {
+            "title": "Strategy and Audit",
+            "text": "We review your accounts, audience and competitors, then set goals, content themes and a posting plan that fit your brand.",
+            "icon": "target"
+          },
+          {
+            "title": "Content Calendar",
+            "text": "A clear plan for what goes out and when, agreed with you in advance so nothing is left to the last minute.",
+            "icon": "calendar-clock"
+          },
+          {
+            "title": "Creative and Short Video",
+            "text": "Branded graphics, product posts, carousels and short-form video made for how each platform works.",
+            "icon": "palette"
+          },
+          {
+            "title": "Publishing and Scheduling",
+            "text": "We publish at the times your audience is online, with captions and hashtags written for each network.",
+            "icon": "clock"
+          },
+          {
+            "title": "Community Management",
+            "text": "We reply to comments and messages in your brand voice and flag anything that needs your attention.",
+            "icon": "users-round"
+          },
+          {
+            "title": "Reporting and Growth",
+            "text": "Reach, engagement, follower growth and traffic to your store, summarised each month with what we will try next.",
+            "icon": "bar-chart"
+          }
+        ],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "List",
+        "eyebrow": "Where we work",
+        "title": "Platforms We Manage",
+        "intro": "We choose the platforms where your customers are, instead of spreading your effort thin.",
+        "items": [
+          {
+            "title": "Instagram and Facebook",
+            "text": "Reels, carousels, Stories and community posts that keep your brand visible and your followers engaged.",
+            "icon": "heart-pulse"
+          },
+          {
+            "title": "TikTok",
+            "text": "Short video built around trends and real product moments. Pair it with TikTok Shop to sell straight from the feed.",
+            "href": "/services/tiktok-shop",
+            "icon": "rocket"
+          },
+          {
+            "title": "LinkedIn",
+            "text": "Thought leadership and company updates for B2B brands and service businesses.",
+            "icon": "building-2"
+          },
+          {
+            "title": "YouTube and Pinterest",
+            "text": "Longer video and product discovery content that keeps working long after it is posted.",
+            "icon": "eye"
+          }
+        ],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Steps",
+        "eyebrow": "Our process",
+        "title": "How We Work",
+        "intro": "A steady monthly rhythm that keeps your brand active:",
+        "items": [
+          {
+            "title": "Free Consultation",
+            "text": "We learn about your brand, products and audience, and what you want social media to achieve."
+          },
+          {
+            "title": "Audit and Strategy",
+            "text": "We review your accounts and competitors, then agree on platforms, content themes and goals."
+          },
+          {
+            "title": "Plan and Create",
+            "text": "We build your content calendar and produce the posts, graphics and short videos."
+          },
+          {
+            "title": "Publish and Engage",
+            "text": "We post on schedule and manage comments and messages in your brand voice."
+          },
+          {
+            "title": "Report and Refine",
+            "text": "Each month we share what worked, then tune the plan around it."
+          }
+        ],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Cards",
+        "eyebrow": "Why us",
+        "title": "Why Choose Alpha Digital Solutions for Social Media",
+        "intro": "Social that supports sales, not just a feed that looks busy.",
+        "items": [
+          {
+            "title": "Built for Online Sellers",
+            "text": "We run social for stores and marketplace brands, so content is tied to products and orders.",
+            "icon": "store"
+          },
+          {
+            "title": "Consistent, Reliable Output",
+            "text": "Posts go out on schedule every week, so your brand never goes quiet.",
+            "icon": "calendar-clock"
+          },
+          {
+            "title": "Works With Your Other Channels",
+            "text": "Social content feeds your SEO, ads and marketplace listings instead of living on its own.",
+            "icon": "layers"
+          },
+          {
+            "title": "Clear Monthly Reporting",
+            "text": "Simple reports that show what the work achieved, in plain language.",
+            "icon": "list-checks"
+          }
+        ],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      }
+    ],
+    "faqTitle": "Frequently Asked Questions About Social Media Marketing",
+    "faqs": [
+      {
+        "question": "Which social platforms should my business be on?",
+        "answer": "The ones where your customers already spend time. For most online stores that means Instagram, Facebook and TikTok, with LinkedIn added for B2B brands. We recommend the right mix after reviewing your audience and competitors."
+      },
+      {
+        "question": "How often will you post for us?",
+        "answer": "That depends on the platform and your plan. We agree a posting schedule and a content calendar with you up front, then deliver it consistently."
+      },
+      {
+        "question": "Do you create the content, or do we?",
+        "answer": "We can do either or both. Most clients let us handle the graphics, captions and short video, while sharing product photos and news from their side. We make it simple to approve everything before it goes live."
+      },
+      {
+        "question": "Will you reply to comments and messages?",
+        "answer": "Yes. Community management is part of the service. We reply in your brand voice and pass anything sensitive to you."
+      },
+      {
+        "question": "How long before social media brings results?",
+        "answer": "Engagement usually improves within the first couple of months. Steady follower growth and sales from social take longer, and we track both so you can see the trend."
+      },
+      {
+        "question": "Can social media marketing work with paid ads?",
+        "answer": "Yes, and they work best together. Organic content builds trust and proof, while paid social puts your best content in front of more of the right people. See our PPC and paid social service for details."
+      }
+    ],
+    "ctaTitle": "Ready to Grow Your Brand on Social?",
+    "ctaDescription": "Tell us about your brand and we will map out the platforms, content and plan that fit."
+  },
+  {
+    "slug": "ppc-and-paid-social",
+    "name": "PPC & Paid Social",
+    "category": "Digital Marketing",
+    "heroImage": "/images/hero-marketing.jpg",
+    "heroVideo": "/videos/hero-marketing.mp4",
+    "heroPoster": "",
+    "features": [
+      "Google Search and Shopping ads",
+      "Meta and TikTok campaigns",
+      "Retargeting and conversion tracking",
+      "Weekly optimisation and reporting"
+    ],
+    "accent": "#062836",
+    "headingSize": "",
+    "textSize": "",
+    "ctaLabel": "Book a Free Consultation",
+    "logo": "/images/service-ppc.svg",
+    "screenshot": "",
+    "screenshotAlt": "",
+    "blurb": "Paid campaigns on Google, Meta and TikTok, set up and managed to bring buyers at a cost you can profit from.",
+    "description": "We plan, launch and optimise search, shopping and social ads, track what each pound or dollar earns, and keep improving the return.",
+    "seoTitle": "PPC & Paid Social Advertising Services",
+    "seoDescription": "PPC and paid social management for online stores. Google Ads, Shopping, Meta and TikTok campaigns built to bring profitable sales. Book a free ad account review.",
+    "heroTitle": "PPC & Paid Social",
+    "overviewTitle": "PPC & Paid Social That Pays for Itself",
+    "intro": [
+      "Paid ads can bring buyers the same day you switch them on, but only if the campaigns are built and tuned well. Poorly run ads simply burn budget.",
+      "Our team plans, launches and manages your campaigns across Google, Meta and TikTok, with tracking in place so every pound or dollar is measured against the orders it brings.",
+      "Already spending on ads? We will review your account for free and show you where money is being wasted."
+    ],
+    "sections": [
+      {
+        "style": "Cards",
+        "eyebrow": "What we do",
+        "title": "What Our PPC & Paid Social Services Include",
+        "intro": "A full service from first setup to ongoing optimisation.",
+        "items": [
+          {
+            "title": "Google Search and Shopping Ads",
+            "text": "Put your products at the top of Google when shoppers are searching, with keyword targeting and product feeds that keep waste low.",
+            "icon": "search"
+          },
+          {
+            "title": "Performance Max and Display",
+            "text": "Reach buyers across Google's wider network, with creative and audience signals that give the system the right direction.",
+            "icon": "globe"
+          },
+          {
+            "title": "Meta Ads on Facebook and Instagram",
+            "text": "Prospecting and retargeting campaigns with creative built to stop the scroll and drive clicks.",
+            "icon": "megaphone"
+          },
+          {
+            "title": "TikTok Ads",
+            "text": "Short video campaigns that reach a younger, shopping-ready audience.",
+            "icon": "rocket"
+          },
+          {
+            "title": "Retargeting",
+            "text": "Bring back visitors who looked at products but did not buy, with reminders that match what they viewed.",
+            "icon": "target"
+          },
+          {
+            "title": "Tracking and Reporting",
+            "text": "Conversion tracking set up properly, then reporting on spend, revenue and return so you can see what each channel earns.",
+            "icon": "bar-chart"
+          }
+        ],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Table",
+        "eyebrow": "Compare",
+        "title": "PPC vs Paid Social: Where Each One Fits",
+        "intro": "They work differently and suit different jobs. The best results usually come from using both.",
+        "items": [],
+        "tableColumns": [
+          "Factor",
+          "PPC (Search and Shopping)",
+          "Paid Social"
+        ],
+        "tableRows": [
+          {
+            "label": "Best for",
+            "cells": [
+              "Capturing people already searching to buy",
+              "Creating demand and reaching new audiences"
+            ]
+          },
+          {
+            "label": "Where ads appear",
+            "cells": [
+              "Google Search, Shopping and partner sites",
+              "Facebook, Instagram, TikTok and other feeds"
+            ]
+          },
+          {
+            "label": "Buyer mindset",
+            "cells": [
+              "Looking for a specific product or answer",
+              "Browsing, not yet looking to buy"
+            ]
+          },
+          {
+            "label": "What we optimise",
+            "cells": [
+              "Keywords, bids, product feeds, landing pages",
+              "Audiences, creative, offers, retargeting"
+            ]
+          },
+          {
+            "label": "How we measure it",
+            "cells": [
+              "Cost per sale, revenue and return on ad spend",
+              "Cost per sale, reach, engagement and return on ad spend"
+            ]
+          }
+        ],
+        "outro": "We plan search and social together, so each one feeds the other.",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "List",
+        "eyebrow": "Marketplace ads",
+        "title": "Beyond Google and Social",
+        "intro": "If you also sell on marketplaces, we can manage the ads there too.",
+        "items": [
+          {
+            "title": "Amazon Advertising",
+            "text": "Sponsored product ads managed with a focus on profit, not just sales volume.",
+            "href": "/services/amazon",
+            "icon": "shopping-cart"
+          },
+          {
+            "title": "eBay and Etsy Ads",
+            "text": "Promoted listings and shop ads tuned so the spend pays back.",
+            "icon": "tag"
+          },
+          {
+            "title": "Shopify Store Campaigns",
+            "text": "Ads that send traffic to a store built to convert it.",
+            "href": "/services/shopify",
+            "icon": "store"
+          }
+        ],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Steps",
+        "eyebrow": "Our process",
+        "title": "How We Work",
+        "intro": "We keep it straightforward, with you in control of the budget:",
+        "items": [
+          {
+            "title": "Free Account Review",
+            "text": "We look at your current ads, tracking and goals, or plan from scratch if you are new to paid advertising."
+          },
+          {
+            "title": "Strategy and Budget",
+            "text": "We agree on channels, audiences and a budget, and set a target cost per sale that makes sense for your margins."
+          },
+          {
+            "title": "Build and Launch",
+            "text": "We set up tracking, product feeds, campaigns and creative, then launch with your approval."
+          },
+          {
+            "title": "Optimise Every Week",
+            "text": "We adjust bids, audiences and creative based on real results, and cut what is not paying back."
+          },
+          {
+            "title": "Report and Scale",
+            "text": "Clear reports on spend and return, then we put more budget behind what works."
+          }
+        ],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Cards",
+        "eyebrow": "Why us",
+        "title": "Why Choose Alpha Digital Solutions for Paid Advertising",
+        "intro": "We manage ads like it is our own money.",
+        "items": [
+          {
+            "title": "Profit First",
+            "text": "We aim for sales you make money on, not just a high number of clicks.",
+            "icon": "dollar-sign"
+          },
+          {
+            "title": "Your Budget, Your Control",
+            "text": "You approve the spend. No long contracts and no surprise charges.",
+            "icon": "shield-check"
+          },
+          {
+            "title": "Tracking Done Properly",
+            "text": "We make sure conversions are counted correctly, so decisions rest on real data.",
+            "icon": "line-chart"
+          },
+          {
+            "title": "Search, Social and Marketplaces",
+            "text": "One team plans your ads across channels, so spend works together.",
+            "icon": "layers"
+          }
+        ],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      }
+    ],
+    "faqTitle": "Frequently Asked Questions About PPC & Paid Social",
+    "faqs": [
+      {
+        "question": "What is PPC?",
+        "answer": "PPC stands for pay per click. You pay only when someone clicks your ad, and the most familiar example is Google Search and Shopping ads. Paid social uses the same idea on platforms such as Facebook, Instagram and TikTok."
+      },
+      {
+        "question": "How much should I spend on ads?",
+        "answer": "It depends on your margins, your market and your goals. We help you set a budget you are comfortable with, start with a focused test and increase spend once the numbers show a healthy return."
+      },
+      {
+        "question": "Do you charge a percentage of ad spend?",
+        "answer": "We agree a clear management fee with you in writing before we start, so you know exactly what you pay. Your ad spend goes straight to the ad platforms from your own account."
+      },
+      {
+        "question": "How quickly will I see results?",
+        "answer": "Ads can bring traffic within days of launch. The first few weeks are about learning what works, so results usually improve as we optimise. We share progress every week."
+      },
+      {
+        "question": "Do I own my ad accounts?",
+        "answer": "Yes. Your ad accounts, data and creative stay yours, and you can see everything at any time."
+      },
+      {
+        "question": "Should I choose PPC or paid social?",
+        "answer": "It depends on your goal. PPC captures people already searching, while paid social builds demand and reaches new audiences. Most stores benefit from both, and we help you decide where to start."
+      }
+    ],
+    "ctaTitle": "Ready to Get More From Your Ad Budget?",
+    "ctaDescription": "Send us your ad account details and we will tell you where the money is going, for free."
+  },
+  {
+    "slug": "seo-services-for-ecommerce",
+    "name": "SEO Services For Ecommerce",
+    "category": "Digital Marketing",
+    "logo": "/images/service-seo.svg",
+    "screenshot": "/images/screenshots/seo-services-for-ecommerce.jpg",
+    "screenshotAlt": "Google results in the UK for a product search, with organic and sponsored listings",
+    "heroImage": "/images/hero-marketing.jpg",
+    "heroVideo": "/videos/hero-marketing.mp4",
+    "heroPoster": "",
+    "blurb": "Our SEO services for ecommerce help more customers find your products through search.\n",
+    "description": "From technical audits to product page optimization, we help online stores rank higher, attract ready-to-buy shoppers, and grow organic revenue.",
+    "features": [],
+    "accent": "#111144",
+    "seoTitle": "SEO Services for Ecommerce ",
+    "seoDescription": "Our ecommerce SEO services help online stores rank higher, attract buyers, and get more orders. Get a free store review today. ",
+    "heroTitle": "SEO Services For Ecommerce",
+    "headingSize": "Small",
+    "textSize": "Small",
+    "overviewTitle": "SEO Services for Ecommerce That Bring Buyers to Your Store",
+    "intro": [
+      "Our SEO services for ecommerce help your store show up and give your team a clear fix list.",
+      "We work on your product pages, category pages, site speed and store structure so Google understands what you sell and shoppers can find you.",
+      "Not sure why your products aren't showing up in search? Book a free consultation and we'll go through it with you."
+    ],
+    "ctaLabel": "",
+    "sections": [
+      {
+        "style": "Cards",
+        "eyebrow": "",
+        "title": "What Our SEO Services for Ecommerce Include",
+        "intro": "Our SEO services for ecommerce cover your site's technical setup and the on-page signals Google uses to rank your pages.\n",
+        "image": "/images/screenshots/pagespeed.jpg",
+        "imageAlt": "Google PageSpeed Insights on our own site: 94 performance, 100 for Best Practices and SEO",
+        "items": [
+          {
+            "title": "Store Audit",
+            "text": "We check your whole site for problems that hold back your rankings, like slow pages, broken links, duplicate content and messy URLs.",
+            "icon": ""
+          },
+          {
+            "title": "Keyword Research for Products and Categories",
+            "text": "We find the searches your buyers actually use, then match each one to the right page on your store.",
+            "icon": ""
+          },
+          {
+            "title": "Product Page Optimisation",
+            "text": "Titles, descriptions, images, reviews and internal links, all set up so each product page can rank and also convince people to buy.",
+            "icon": ""
+          },
+          {
+            "title": "Category Page Optimisation",
+            "text": "Category pages often bring the most traffic to a store. We rewrite and restructure them so they rank for the broader searches.",
+            "icon": ""
+          },
+          {
+            "title": "Technical SEO",
+            "text": "Site speed, mobile experience, indexing, crawl issues and clean site structure. \n",
+            "icon": ""
+          },
+          {
+            "title": "Product Schema",
+            "text": "We add structured data so Google can show your price, stock status and star ratings right in the search results.",
+            "icon": ""
+          },
+          {
+            "title": "Content and Blog Posts",
+            "text": "Buying guides and helpful articles that bring in shoppers early and link to your products.",
+            "icon": ""
+          },
+          {
+            "title": "Link Building",
+            "text": "We build links from relevant sites so Google trusts your store more.",
+            "icon": ""
+          },
+          {
+            "title": "Monthly Reporting",
+            "text": "A simple report showing rankings, traffic and orders from search. No confusing dashboards.",
+            "icon": ""
+          }
+        ],
+        "outro": "All of this is part of our best ecommerce SEO services, and the scope for your store is agreed with you before any work starts. ",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "List",
+        "eyebrow": "",
+        "title": "Ecommerce SEO Services for New and Established Stores ",
+        "intro": "Online stores come to us at very different stages. So we adapt our SEO services for ecommerce to your catalogue size and current setup.",
+        "items": [
+          {
+            "title": "New Ecommerce Stores",
+            "text": "Keyword research, SEO-friendly website structure, product and category page optimisation, technical SEO setup and an initial content strategy to give your store a solid starting point.",
+            "icon": ""
+          },
+          {
+            "title": "Established Online Stores",
+            "text": "Existing website audits, keyword gap analysis, content improvements, product page optimisation and technical fixes to improve organic search performance.",
+            "icon": ""
+          },
+          {
+            "title": "Stores With Low Organic Traffic",
+            "text": "We investigate indexing issues, weak keyword targeting, missing content, technical problems and competitor gaps to identify why your website isn't attracting enough search traffic.",
+            "icon": ""
+          },
+          {
+            "title": "Businesses Expanding Into New Markets",
+            "text": "We research search demand in your target markets and help plan keyword targeting, relevant landing pages, international SEO and location-specific content where needed.",
+            "icon": ""
+          }
+        ],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Cards",
+        "eyebrow": "",
+        "title": "Why Choose Alpha Digital as Your Ecommerce SEO Agency?",
+        "intro": "When you work with our ecommerce SEO experts, you get a team that manages online stores every day rather than applying generic blog SEO tactics to a retail site. Here's what you can expect when working with us:",
+        "image": "/images/hero-marketing.jpg",
+        "imageAlt": "A marketing team reviewing performance together",
+        "items": [
+          {
+            "title": "Hands-On Ecommerce Experience",
+            "text": "Our Ecommerce SEO experts understand product catalogues, seasonal demand, and conversion rates.",
+            "icon": ""
+          },
+          {
+            "title": "SEO Based on Your Business",
+            "text": "We research your products, target audience and competitors before deciding which keywords and pages deserve attention.",
+            "icon": ""
+          },
+          {
+            "title": "Technical and Content Support",
+            "text": "Our ecommerce SEO solutions cover both the technical side of SEO and the content your website needs to be more useful to searchers. ",
+            "icon": ""
+          },
+          {
+            "title": "Clear Priorities and Updates",
+            "text": "We agree on the work, focus on the most important improvements first and keep you informed about progress.",
+            "icon": ""
+          }
+        ],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Steps",
+        "eyebrow": "",
+        "title": "How Does Our Ecommerce SEO Process Work?",
+        "intro": "For our SEO services for ecommerce, we follow a straightforward process to fix technical blockers and grow your organic sales. ",
+        "items": [
+          {
+            "title": "Free Consultation",
+            "text": "We talk through your store, products, and goals, and you leave knowing where your biggest organic opportunities sit.",
+            "icon": ""
+          },
+          {
+            "title": "Store and Competitor Audit",
+            "text": "We review your site speed, indexing health, category structure, and top organic competitors to see where sales are being missed.",
+            "icon": ""
+          },
+          {
+            "title": "Strategy and Planning",
+            "text": "You get a written roadmap with priority keywords, technical fixes, content plan, timeline, and price agreed up front.",
+            "icon": ""
+          },
+          {
+            "title": "Execution and Ongoing Growth",
+            "text": "Our team handles the technical updates, on-page optimisation, and authority building, sending regular progress reports as rankings climb.",
+            "icon": ""
+          }
+        ],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      }
+    ],
+    "faqTitle": "Frequently Asked Questions About SEO Services for Ecommerce ",
+    "faqs": [
+      {
+        "question": "How much do ecommerce SEO services cost? ",
+        "answer": "Ecommerce SEO services usually cost from a few hundred to a few thousand dollars per month, depending on your catalogue size, competition and the work needed. After a free consultation, we agree the scope and price up front."
+      },
+      {
+        "question": "What does an ecommerce SEO agency do? ",
+        "answer": "An ecommerce SEO agency improves how your online store ranks on Google. That means fixing technical issues, optimising product and category pages, building links and tracking sales that come from search."
+      },
+      {
+        "question": "Do you offer SEO services for Shopify stores?",
+        "answer": "Yes. We work on Shopify stores and fix common SEO problems, such as duplicate product URLs, weak collection pages, slow themes and missing structured data. "
+      },
+      {
+        "question": "How long does ecommerce SEO take to work?",
+        "answer": "Yes. We work on Shopify stores and fix common SEO problems, such as duplicate product URLs, weak collection pages, slow themes and missing structured data. "
+      },
+      {
+        "question": "Is SEO better than paid ads for an online store?",
+        "answer": "SEO and paid ads do different jobs. Ads bring traffic fast but stop when you stop paying. SEO takes longer but keeps bringing traffic without a cost per click. Most stores do best with both: ads for quick sales and SEO to build steady traffic over time."
+      },
+      {
+        "question": "Can I do ecommerce SEO myself?",
+        "answer": "Yes. You can handle basic ecommerce SEO by researching keywords, writing useful product descriptions, optimising page titles, improving internal links and monitoring your website through Google Search Console. However, larger stores or websites with technical SEO problems may need specialist support to manage more complex work."
+      },
+      {
+        "question": "Is it worth hiring someone to manage ecommerce SEO?",
+        "answer": "Yes, especially if your online store isn't getting enough organic traffic or you're unsure what needs to improve. A free consultation with Alpha Digital Solutions is the quickest way to find out. We'll look at your store and tell you honestly if SEO services for ecommerce make sense for your setup right now."
+      }
+    ],
+    "ctaTitle": "",
+    "ctaDescription": "",
+    "unlisted": true
+  },
+  {
+    "slug": "seo-services-for-shopify",
+    "name": "SEO Services for Shopify",
+    "category": "Digital Marketing",
+    "logo": "/images/service-seo-shopify.svg",
+    "screenshot": "/images/screenshots/seo-services-for-shopify.jpg",
+    "screenshotAlt": "Google results in the UK for a skincare search, with an AI Overview naming the stores that rank",
+    "heroImage": "/images/hero-marketing.jpg",
+    "heroVideo": "/videos/hero-marketing.mp4",
+    "heroPoster": "",
+    "blurb": "Our SEO services for Shopify help more customers find your store through Google.",
+    "description": "Our SEO services for Shopify help your store rank higher on Google and bring in ready-to-buy shoppers. We fix technical problems, improve your collection and product pages and grow your organic sales.",
+    "features": [],
+    "accent": "#111144",
+    "seoTitle": "SEO Services for Shopify ",
+    "seoDescription": "Our SEO services for Shopify help your store rank higher, attract buyers and get more orders. Book a free consultation with our Shopify SEO agency.",
+    "heroTitle": "SEO Services for Shopify ",
+    "headingSize": "Large",
+    "textSize": "Small",
+    "overviewTitle": "SEO Services for Shopify That Bring Buyers to Your Store",
+    "intro": [
+      "Your Shopify store needs more than good products and an attractive design to perform well in search results.",
+      "Alpha Digital Solutions provides SEO services for Shopify that help your store show up on Google when people search for what you sell.",
+      "We fix the technical problems Shopify stores often have and improve your collection pages, product pages and site speed, so Google understands your store and shoppers can find it.",
+      "Not sure why your products aren't showing up on Google? Book a free consultation and we'll go through your store with you."
+    ],
+    "ctaLabel": "",
+    "sections": [
+      {
+        "style": "Cards",
+        "eyebrow": "",
+        "title": "What Our SEO Services for Shopify Include",
+        "intro": "Our SEO services for Shopify cover your store's technical setup and the on-page signals Google uses to rank your pages.\n",
+        "image": "/images/screenshots/shopify-stores-serp.jpg",
+        "imageAlt": "Google's AI Overview naming the UK Shopify stores that rank for a home-decor search",
+        "items": [
+          {
+            "title": "Shopify SEO Audit",
+            "text": "We check your store for problems that hold back your rankings, like slow themes, duplicate URLs, broken links and pages Google can't index.",
+            "icon": ""
+          },
+          {
+            "title": "Keyword Research for Collections and Products",
+            "text": "We find the searches your buyers actually use, then match each one to the right collection, product or blog page.",
+            "icon": ""
+          },
+          {
+            "title": "Collection Page Optimisation",
+            "text": "Collection pages often bring the most traffic to a Shopify store. We improve their titles, descriptions and on-page content so they can rank for the broader searches.",
+            "icon": ""
+          },
+          {
+            "title": "Product Page Optimisation",
+            "text": "Titles, descriptions, images, reviews and internal links, all set up so each product page can rank and also convince people to buy.",
+            "icon": ""
+          },
+          {
+            "title": "Duplicate URL Fixes",
+            "text": "Shopify can create more than one URL for the same product. We make sure Google knows which page to rank.",
+            "icon": ""
+          },
+          {
+            "title": "Theme and App Speed Checks",
+            "text": "We find what is slowing your store down, like heavy apps, large images and bloated theme code, and help you fix it.",
+            "icon": ""
+          },
+          {
+            "title": "Structured Data",
+            "text": "We check your product, review and breadcrumb schema so Google can show prices, stock status and star ratings in the search results.",
+            "icon": ""
+          },
+          {
+            "title": "Content and Blog Posts",
+            "text": "Buying guides and helpful articles that bring in shoppers early and link to your products.",
+            "icon": ""
+          },
+          {
+            "title": "Monthly Reporting",
+            "text": "A simple report showing rankings, traffic and orders from search. No confusing dashboards.",
+            "icon": ""
+          }
+        ],
+        "outro": "As Shopify SEO experts, we agree on the scope for your store with you before any work starts.\n",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "List",
+        "eyebrow": "",
+        "title": "SEO Services for Shopify Stores at Every Stage",
+        "intro": "We adapt our SEO services for Shopify to your catalogue size and current setup.\n",
+        "items": [
+          {
+            "title": "Launching a New Shopify Store?",
+            "text": "We help new stores organise their product and collection pages, research target keywords, and address important technical SEO requirements before focusing on growth.\n",
+            "icon": ""
+          },
+          {
+            "title": "Getting Traffic but Not Enough Sales?",
+            "text": "We review your product pages, search intent, content, and overall shopping experience. The aim is to attract more relevant visitors and make important pages more useful to potential buyers.\n",
+            "icon": ""
+          },
+          {
+            "title": "Struggling to Rank Your Products?",
+            "text": "We look at keyword targeting, product descriptions, collection structure, indexing, and competing pages to identify possible reasons and opportunities.",
+            "icon": ""
+          },
+          {
+            "title": "Running an Established or Growing Store?",
+            "text": "We help improve site structure, optimise existing pages, address technical issues, and identify new keyword opportunities as your business grows.\n",
+            "icon": ""
+          }
+        ],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Cards",
+        "eyebrow": "",
+        "title": "Why Choose Alpha Digital as Your Shopify SEO Agency?",
+        "intro": "When you work with a Shopify SEO agency that builds and manages stores every day, you get practical execution instead of generic blog SEO advice. Here's what you can expect when working with us: ",
+        "items": [
+          {
+            "title": "Shopify-Specific Fixes",
+            "text": "We know the usual Shopify SEO problems, from duplicate product URLs to theme and app bloat, and we know which ones are worth your time.",
+            "icon": ""
+          },
+          {
+            "title": "SEO Based on Your Business",
+            "text": "We research your products, audience and competitors before deciding which keywords and pages deserve attention.",
+            "icon": ""
+          },
+          {
+            "title": "Technical and Content Support",
+            "text": "We help with both the technical side of SEO and the content your store needs to be more useful to searchers.",
+            "icon": ""
+          },
+          {
+            "title": "Easy to Work With",
+            "text": "We work remotely with Shopify stores in the US and UK, and we keep you updated by email, chat or call.",
+            "icon": ""
+          }
+        ],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Steps",
+        "eyebrow": "",
+        "title": "How Does Our Shopify SEO Process Work?",
+        "intro": "For our SEO services for Shopify, we follow a simple process to fix technical blockers and grow your organic sales.\n",
+        "items": [
+          {
+            "title": "Free Consultation",
+            "text": "We talk through your store, products and goals, and you leave knowing where your biggest search opportunities are.",
+            "icon": ""
+          },
+          {
+            "title": "Store and Competitor Audit",
+            "text": "We review your theme speed, indexing, collection structure and the competitors who rank above you, to see where sales are being missed.\n",
+            "icon": ""
+          },
+          {
+            "title": "Strategy and Planning",
+            "text": "You get a written roadmap with priority keywords, technical fixes, a content plan, a timeline and a price agreed up front.",
+            "icon": ""
+          },
+          {
+            "title": "Execution and Ongoing Growth",
+            "text": "Our team handles the technical updates, on-page optimisation and link building, and sends regular progress reports as your rankings improve.",
+            "icon": ""
+          }
+        ],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      }
+    ],
+    "faqTitle": "Frequently Asked Questions About SEO Services for Shopify",
+    "faqs": [
+      {
+        "question": "What is included in SEO services for Shopify?",
+        "answer": "SEO services for Shopify usually include a store audit, keyword research, collection and product page optimisation, technical fixes, structured data, content and link building. They also cover Shopify-specific issues like duplicate product URLs, slow themes, heavy apps and thin collection pages.\n"
+      },
+      {
+        "question": "Is Shopify good for SEO?",
+        "answer": "Shopify is a solid base for SEO. It has clean code, automatic sitemaps, built-in SSL and fast hosting. It also has limits, like fixed URL patterns and duplicate product URLs, and apps can slow it down. So you still need to optimise your store to rank well.\n"
+      },
+      {
+        "question": "How long does Shopify SEO take to work?",
+        "answer": "Most Shopify stores see early movement in 3 to 4 months and clearer results in 6 to 12 months. Timing depends on your store's age, how much competition you have and what needs fixing. Technical fixes can help faster, while new content and links take longer to build.\n"
+      },
+      {
+        "question": "How much do Shopify SEO services cost?",
+        "answer": "Shopify SEO services usually cost from a few hundred to a few thousand dollars per month. The price depends on how many products your store has, how competitive your market is and how much work is needed."
+      },
+      {
+        "question": "Is it worth hiring someone to manage Shopify SEO?",
+        "answer": "It can be, especially if Liquid speed fixes, collection optimisation, and content updates take time you'd rather spend running your brand, or if your products aren't showing up when shoppers search Google. A free consultation is the quickest way to find out. We'll review your store and tell you honestly if a Shopify SEO company makes sense for your setup right now."
+      }
+    ],
+    "ctaTitle": "",
+    "ctaDescription": "",
+    "unlisted": true
   },
   {
     "slug": "automation-workflows",

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 
-import { seo, pageCopy } from "@/lib/content";
+import { categories, seo, pageCopy } from "@/lib/content";
 import { shareMeta } from "@/lib/og";
 import { PageHero } from "@/components/sections/page-hero";
+import { AreaNav } from "@/components/sections/area-nav";
 import { ServicesGrid } from "@/components/sections/services";
 import { FAQ } from "@/components/sections/faq";
 import { CTA } from "@/components/sections/cta";
@@ -30,6 +31,7 @@ export default function ServicesPage() {
         video={pageCopy.services.video || undefined}
         poster={pageCopy.services.poster || undefined}
       />
+      <AreaNav areas={categories.filter((c) => c.services.length > 0).map(({ name, anchor }) => ({ name, anchor }))} />
       <ServicesGrid heading tone="white" allLink={false} />
       <FAQ />
       <CTA

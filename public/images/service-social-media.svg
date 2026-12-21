@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160" width="320" height="160" role="img" aria-label="Social Media Marketing">
+  <!-- connected profiles around a heart -->
+  <path d="M52 108 74 64M96 108 74 64M52 108h44" stroke="#062836" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <circle cx="74" cy="52" r="22" fill="#e8fbfc" stroke="#062836" stroke-width="8"/>
+  <circle cx="46" cy="112" r="20" fill="#8fe9eb" stroke="#062836" stroke-width="8"/>
+  <circle cx="102" cy="112" r="20" fill="#1cdee1" stroke="#062836" stroke-width="8"/>
+  <path d="M74 60c-8-5.5-12-9.2-12-13.4 0-3 2.3-5.3 5.2-5.3 2.8 0 5 1.8 6.8 4.2 1.8-2.4 4-4.2 6.8-4.2 2.9 0 5.2 2.3 5.2 5.3 0 4.2-4 7.9-12 13.4Z" fill="#0a5e67"/>
+  <!-- wordmark -->
+  <text x="158" y="84" font-family="Arial, Helvetica, sans-serif" font-size="46" font-weight="800" fill="#062836">Social</text>
+  <text x="160" y="116" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#0a5e67">Media Marketing</text>
+</svg>

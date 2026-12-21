@@ -1,0 +1,56 @@
+import { categories, insights, projects } from "@/lib/content";
+import { siteConfig } from "@/lib/site";
+
+export const dynamic = "force-static";
+
+/**
+ * llms.txt — a plain-markdown map of the site for AI assistants and answer
+ * engines (the convention from llmstxt.org). Built from the CMS, so it stays
+ * current as services and articles change.
+ */
+export function GET() {
+  const url = (path: string) => new URL(path, siteConfig.url).href;
+
+  const lines: string[] = [
+    `# ${siteConfig.name}`,
+    "",
+    `> ${siteConfig.description}`,
+    "",
+    `${siteConfig.name} has worked with e-commerce brands since ${siteConfig.foundedYear}. Contact: ${siteConfig.email}.`,
+    "",
+    "## Services",
+    "",
+  ];
+
+  for (const area of categories) {
+    lines.push(`### ${area.name}`, "");
+    for (const m of area.services) {
+      lines.push(`- [${m.name}](${url(`/services/${m.slug}`)}): ${m.blurb}`);
+    }
+    lines.push("");
+  }
+
+  lines.push("## Case studies", "");
+  lines.push(`- [All case studies](${url("/portfolio")})`);
+  for (const p of projects) {
+    lines.push(`- ${p.title} (${p.category}): ${p.excerpt}`);
+  }
+
+  lines.push("", "## Guides", "");
+  for (const p of insights) {
+    if (p.slug) lines.push(`- [${p.title}](${url(`/blog/${p.slug}`)}): ${p.excerpt}`);
+  }
+
+  lines.push(
+    "",
+    "## Company",
+    "",
+    `- [About](${url("/about")})`,
+    `- [Contact](${url("/contact")}): ${siteConfig.email}, ${siteConfig.phone}`,
+    ""
+  );
+
+  return new Response(lines.join("\n"), {
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
+  });
+}

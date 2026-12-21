@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, CalendarDays, Check, Clock } from "lucide-react";
 
 import { insights, navLabels } from "@/lib/content";
+import { slugify } from "@/lib/cms/limits";
 import { siteConfig } from "@/lib/site";
 import { shareMeta } from "@/lib/og";
 import { Container } from "@/components/shared/container";
@@ -69,9 +70,10 @@ function ArticleBody({ blocks }: { blocks: string[] }) {
       );
       i++;
     } else if (block.startsWith("## ")) {
+      const text = block.slice(3);
       out.push(
-        <h2 key={out.length} className="mt-12 text-2xl font-bold text-navy">
-          {block.slice(3)}
+        <h2 key={out.length} id={slugify(text)} className="mt-12 scroll-mt-28 text-2xl font-bold text-navy">
+          {text}
         </h2>
       );
       i++;
@@ -115,6 +117,14 @@ export default async function BlogPostPage({
   const { slug } = await params;
   const post = insights.find((p) => p.slug === slug);
   if (!post) notFound();
+
+  // Jump links, from the article's own section headings. The individual FAQ
+  // questions after a "Frequently asked questions" heading stay out of the
+  // panel (that heading is its last entry), and short pieces skip it entirely.
+  const sections = (post.body ?? []).filter((b) => b.startsWith("## ")).map((b) => b.slice(3));
+  const faqAt = sections.findIndex((t) => /frequently asked|faqs?\b/i.test(t));
+  const entries = faqAt >= 0 ? sections.slice(0, faqAt + 1) : sections;
+  const toc = entries.length >= 3 ? entries : [];
 
   // Related guides: same topic first, then the rest in order.
   const others = insights.filter((p) => p.slug !== slug);
@@ -173,6 +183,26 @@ export default async function BlogPostPage({
               By the Alpha Digital Solutions team
             </span>
           </div>
+
+          {/* jump links */}
+          {toc.length ? (
+            <nav aria-label="In this guide" className="mt-8 rounded-2xl bg-surface p-6 ring-1 ring-luster-100 sm:p-7">
+              <p className="eyebrow">In this guide</p>
+              <ol className="mt-4 grid gap-x-8 gap-y-2.5 sm:grid-cols-2">
+                {toc.map((t) => (
+                  <li key={t}>
+                    <a
+                      href={`#${slugify(t)}`}
+                      className="group inline-flex items-start gap-2.5 text-[0.95rem] font-medium leading-snug text-navy/80 transition-colors hover:text-habanero-600"
+                    >
+                      <span className="mt-[0.45em] h-px w-4 shrink-0 bg-habanero-600/70" aria-hidden />
+                      {t}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          ) : null}
 
           {/* body */}
           {post.body && post.body.length ? (

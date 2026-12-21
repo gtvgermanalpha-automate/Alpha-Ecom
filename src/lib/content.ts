@@ -37,6 +37,12 @@ export type Marketplace = {
   slug: string;
   name: string;
   logo: string; // path in /public
+  /** Kept live and in search, but left out of the menus, the hub and the home page. */
+  unlisted?: boolean;
+  /** Photo on the service's card (menu and hub); empty falls back to the screenshot or a chosen photo. */
+  cardImage?: string;
+  /** Slug of the case study shown on the service page; empty picks one automatically. */
+  proofProject?: string;
   /** A real screenshot shown in the service page overview (empty shows the logo and chart). */
   screenshot?: string;
   screenshotAlt?: string;
@@ -70,7 +76,8 @@ export type Marketplace = {
   ctaDescription?: string;
 };
 
-export type ServiceItem = { title: string; text?: string; icon?: string };
+/** `href` makes the whole point a link, e.g. to a more specific service page. */
+export type ServiceItem = { title: string; text?: string; icon?: string; href?: string };
 export type ServiceSection = {
   /**
    * "Cards" = grid of cards, "List" = heading beside a list, "Steps" = numbered process,
@@ -150,7 +157,7 @@ export const categories: Category[] = CATEGORY_KEYS.map((key) => ({
   description: sectionsData.categories[key].description,
   anchor: CATEGORY_ANCHORS[key],
   href: `/services#${CATEGORY_ANCHORS[key]}`,
-  services: marketplaces.filter((m) => categoryOf(m) === key),
+  services: marketplaces.filter((m) => !m.unlisted && categoryOf(m) === key),
 }));
 
 /** The selling platforms (the e-commerce area). The logo strip under the hero uses only these. */
@@ -233,9 +240,12 @@ const SERVICE_CARD_IMAGES: Record<string, string> = {
   onbuy: "/videos/posters/service-onbuy.jpg",
   "tiktok-shop": "/videos/posters/service-tiktok-shop.jpg",
   shopify: "/videos/posters/service-shopify.jpg",
+  "seo-services": "/images/hero-marketing.jpg",
+  "aeo-and-geo-services": "/images/about-team.jpg",
+  "social-media-marketing": "/images/insight-tiktok.jpg",
+  "ppc-and-paid-social": "/images/insight-amazon.jpg",
   "seo-services-for-ecommerce": "/images/hero-marketing.jpg",
   "seo-services-for-shopify": "/images/insight-amazon.jpg",
-  "aeo-and-geo-services": "/images/about-team.jpg",
   "automation-workflows": "/images/service-automation-workflows.jpg",
   "web-development": "/images/service-web-development.jpg",
   "ai-agents": "/images/service-ai-agents.jpg",
@@ -251,14 +261,14 @@ const AREA_CARD_IMAGES: Record<CategoryKey, string> = {
 
 /** The photo on a service's cards (menu and hub) when it has no real screenshot. */
 export const serviceCardImage = (m: Marketplace): string =>
-  SERVICE_CARD_IMAGES[m.slug] ?? AREA_CARD_IMAGES[categoryOf(m)];
+  m.cardImage?.trim() || SERVICE_CARD_IMAGES[m.slug] || AREA_CARD_IMAGES[categoryOf(m)];
 
 const menuItem = (m: Marketplace): NavChild => ({
   label: m.name,
   href: `/services/${m.slug}`,
   description: m.blurb,
   logo: m.logo,
-  image: SERVICE_CARD_IMAGES[m.slug] ?? AREA_CARD_IMAGES[categoryOf(m)],
+  image: serviceCardImage(m),
 });
 
 /** Menu titles, edited under "Section headings" in the CMS. Page breadcrumbs use them too. */

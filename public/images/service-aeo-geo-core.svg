@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160" width="320" height="160" role="img" aria-label="AEO and GEO">
+  <!-- answer bubble with a spark -->
+  <path d="M30 36a14 14 0 0 1 14-14h72a14 14 0 0 1 14 14v52a14 14 0 0 1-14 14H74l-26 22v-22h-4a14 14 0 0 1-14-14Z" fill="#e8fbfc" stroke="#062836" stroke-width="9" stroke-linejoin="round"/>
+  <rect x="50" y="42" width="60" height="9" rx="4.5" fill="#0a5e67"/>
+  <rect x="50" y="60" width="38" height="9" rx="4.5" fill="#8fe9eb"/>
+  <path d="M112 66l4.5 10.5L127 81l-10.5 4.5L112 96l-4.5-10.5L97 81l10.5-4.5Z" fill="#1cdee1"/>
+  <!-- wordmark -->
+  <text x="158" y="84" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="800" fill="#062836" letter-spacing="1">AEO</text>
+  <text x="160" y="122" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="800" fill="#0a5e67">&amp; GEO</text>
+</svg>

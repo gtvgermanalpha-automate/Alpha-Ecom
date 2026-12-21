@@ -69,16 +69,20 @@
       "heading": "Digital Marketing",
       "links": [
         {
-          "label": "SEO Services For Ecommerce",
-          "href": "/services/seo-services-for-ecommerce"
+          "label": "SEO",
+          "href": "/services/seo-services"
         },
         {
-          "label": "SEO Services for Shopify",
-          "href": "/services/seo-services-for-shopify"
-        },
-        {
-          "label": "AEO & GEO Services",
+          "label": "AEO & GEO",
           "href": "/services/aeo-and-geo-services"
+        },
+        {
+          "label": "Social Media Marketing",
+          "href": "/services/social-media-marketing"
+        },
+        {
+          "label": "PPC & Paid Social",
+          "href": "/services/ppc-and-paid-social"
         }
       ]
     },

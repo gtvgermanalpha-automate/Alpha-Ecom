@@ -15,8 +15,13 @@ const RELATED: Record<string, string> = {
   // Harbor Goods: five channels run under one managed program.
   onbuy: "harbor-goods",
   "automation-workflows": "harbor-goods",
-  // Vintage Loft: +73% search visibility.
+  // Vintage Loft: SEO-rich titles and +73% search visibility.
+  "seo-services": "vintage-loft",
   "seo-services-for-ecommerce": "vintage-loft",
+  // Glow Collective: creator network and LIVE events on TikTok.
+  "social-media-marketing": "glow-collective",
+  // Northwind Home: a profit-focused PPC program, ACoS down 34%.
+  "ppc-and-paid-social": "northwind-home",
   // Brightline Tech: a custom Shopify build that doubled conversion.
   "seo-services-for-shopify": "brightline-tech",
   "web-development": "brightline-tech",
@@ -25,6 +30,7 @@ const RELATED: Record<string, string> = {
 /** The case study shown on a service page, if one genuinely fits. */
 export function proofFor(m: Marketplace): Project | null {
   return (
+    (m.proofProject?.trim() ? projects.find((p) => p.slug === m.proofProject!.trim()) : undefined) ??
     projects.find((p) => p.category === m.name) ??
     projects.find((p) => p.slug === RELATED[m.slug]) ??
     null
