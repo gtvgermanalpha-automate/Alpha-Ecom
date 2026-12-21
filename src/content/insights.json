@@ -6,7 +6,7 @@
     "readingTime": "6 min read",
     "date": "16 December 2026",
     "excerpt": "The pricing, fulfillment and account-health signals Amazon uses to pick the Featured Offer, and how to get them in your favor.",
-    "image": "/images/insight-amazon.jpg",
+    "image": "/uploads/win-amazon-buy-box-1-5teduu.png",
     "body": [
       "To win the Amazon Buy Box in 2027, you need four things. Keep a fair total price (item plus shipping). Use fast, Prime-eligible delivery like FBA or Seller-Fulfilled Prime. Keep your account health strong, with an Order Defect Rate under 1%. And never run out of stock. Amazon checks these signals all the time, so you must keep working on them every day.",
       "The Buy Box is the box on the right side of a product page. It holds the \"Add to Cart\" and \"Buy Now\" buttons. Most Amazon sales go through it. If you do not have it, most shoppers will never see your offer.",
@@ -152,7 +152,7 @@
     ],
     "seoTitle": "How to Win the Amazon Buy Box in 2027? (Featured Offer Guide)",
     "seoDescription": "Learn how to win the Amazon Buy Box in 2027. Simple steps on price, FBA, account health and stock, plus why you lose it and how to get it back.",
-    "imageAlt": "Seller reviewing Amazon Buy Box settings on a laptop"
+    "imageAlt": "How to win amazon buy box"
   },
   {
     "slug": "tiktok-shop-a-launch-checklist-for-new-brands",
@@ -161,7 +161,7 @@
     "readingTime": "5 min read",
     "date": "26 February 2026",
     "excerpt": "Everything you need to set up Shop, connect creators and run your first LIVE.",
-    "image": "/images/insight-tiktok.jpg",
+    "image": "/uploads/tiktok-shop-launch-1-ouzh8u.png",
     "body": [
       "TikTok Shop has become one of the fastest routes from discovery to checkout — but a rushed launch leaves sales on the table. Here's the checklist we run for every new brand we onboard.",
       "## 1. Set up Shop correctly",
@@ -178,7 +178,8 @@
       "- Affiliate program open with sensible commissions",
       "- First LIVE scheduled and promoted",
       "Do these four things well and you'll have a Shop that's ready to scale — not just switched on."
-    ]
+    ],
+    "imageAlt": "TikTok Shop Launch"
   },
   {
     "slug": "etsy-seo-ranking-your-listings-the-right-way",
@@ -187,7 +188,7 @@
     "readingTime": "7 min read",
     "date": "9 April 2026",
     "excerpt": "How tags, titles and attributes work together inside the Etsy search algorithm.",
-    "image": "/images/insight-etsy.jpg",
+    "image": "/uploads/rank-on-etsy-1-r5pe2t.png",
     "body": [
       "Etsy SEO rewards relevance and quality together. Stuffing keywords won't save a listing that buyers scroll past — but the right tags, titles and attributes put you in front of shoppers who are ready to buy.",
       "## How Etsy search actually works",
@@ -202,7 +203,8 @@
       "## Beyond keywords: quality signals",
       "Great photography, competitive shipping (free-shipping thresholds help), strong reviews and a healthy conversion rate all lift your ranking over time. SEO opens the door; the listing experience keeps it open.",
       "Treat Etsy SEO as ongoing maintenance rather than a one-time setup, and your best listings will compound visibility month after month."
-    ]
+    ],
+    "imageAlt": "Etsy Listings SEO"
   },
   {
     "slug": "how-to-put-your-ebay-store-on-vacation-2026-guide",
@@ -211,7 +213,7 @@
     "readingTime": "5 min read",
     "date": "",
     "excerpt": "Going away or need a break? Here’s how to put your eBay store on vacation, what to sort out before you leave, and how to switch it back on.",
-    "image": "/uploads/blog-z7m8ap.jpg",
+    "image": "/uploads/ebay-vacation-mode-1-pphd3l.png",
     "body": [
       "eBay now calls its vacation mode feature Time Away. To put your eBay store on vacation, you need to go to My eBay, then Account settings, then Time Away settings.",
       "After that, select Schedule time away, choose Allow item sales or Pause item sales, set your start and end dates, and select Apply. You can pause sales for up to 30 days, or keep selling with later delivery dates for up to 15 days.",
@@ -301,7 +303,8 @@
       "That way, you can enjoy your time off without worrying about what might be happening in your eBay store."
     ],
     "seoTitle": "How to Put Your eBay Store on Vacation (Step by Step)",
-    "seoDescription": "Learn how to put your eBay store on vacation, what to check before you leave, and how to switch it off again. A simple guide for sellers. "
+    "seoDescription": "Learn how to put your eBay store on vacation, what to check before you leave, and how to switch it off again. A simple guide for sellers. ",
+    "imageAlt": "eBay Vacation Mode"
   },
   {
     "slug": "ebay-store-subscription-is-it-worth-it",
@@ -310,7 +313,7 @@
     "readingTime": "6 min read",
     "date": "",
     "excerpt": "Is an eBay Store subscription worth the monthly fee? Here are the current plans and prices, who each one suits, how to get a discount, and how to cancel.\n",
-    "image": "/uploads/ebay-store-subscription-ea0y9m.webp",
+    "image": "/uploads/ebay-store-subscription-1-a13xru.png",
     "body": [
       "## eBay Store Subscription: Is It Worth It?",
       "An eBay Store subscription costs between $4.95 and $2,999.95 a month on eBay.com, depending on the plan and whether you pay yearly or monthly. For most small and growing sellers, the plan to look at is Basic, which is $21.95 a month on a yearly plan or $27.95 on a monthly plan. It's usually worth it once you list enough items to use the extra free listings and the lower fees.",
@@ -384,7 +387,8 @@
       "If your sales grow, you can upgrade. And if you’re not sure yet, there’s no harm in waiting."
     ],
     "seoTitle": "eBay Store Subscription: Is It Worth It?",
-    "seoDescription": "Thinking about an eBay Store subscription? See the current plans and prices, how to get a discount and how to cancel. A simple guide."
+    "seoDescription": "Thinking about an eBay Store subscription? See the current plans and prices, how to get a discount and how to cancel. A simple guide.",
+    "imageAlt": "eBay store subscription"
   },
   {
     "slug": "ecommerce-seo-strategy-9-steps-to-boost-traffic",
@@ -976,7 +980,7 @@
     "readingTime": "6 min read",
     "date": "",
     "excerpt": "Want more views and buyers on eBay? Follow these 10 practical steps to optimize your eBay listings, fix common SEO mistakes, and boost your daily sales.",
-    "image": "/uploads/ebay-listing-optimization-6ulqn9.webp",
+    "image": "/uploads/optimize-ebay-listings-1-dam0j3.png",
     "body": [
       "To optimize an eBay listing, write a title that uses close to all 80 characters, fill in every item specific that applies, upload clear photos, price against recent sold items, and set fast shipping with easy returns.",
       "These details help eBay match your products with relevant searches and give buyers the information they need to make a purchase.",
@@ -1093,7 +1097,8 @@
       "eBay listing optimization services can be useful for sellers managing large catalogs or struggling to maintain consistent listing quality. Professional support can help with keyword research, title and description improvements, item specifics, bulk listing, and ongoing catalog maintenance. Whether outsourcing makes sense depends on your store size, available time, and business goals."
     ],
     "seoTitle": "How to Optimize eBay Listings in 10 Steps (2026 Guide)",
-    "seoDescription": "Learn how to optimize eBay listings in 2026. Fix your titles, item specifics, photos, and pricing to rank higher in search and turn more views into sales."
+    "seoDescription": "Learn how to optimize eBay listings in 2026. Fix your titles, item specifics, photos, and pricing to rank higher in search and turn more views into sales.",
+    "imageAlt": "Optimize eBay Listings"
   },
   {
     "slug": "ebay-promoted-listings-cost",
