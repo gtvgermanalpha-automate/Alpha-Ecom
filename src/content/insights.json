@@ -161,7 +161,7 @@
     "readingTime": "5 min read",
     "date": "26 February 2026",
     "excerpt": "Everything you need to set up Shop, connect creators and run your first LIVE.",
-    "image": "/images/insight-tiktok.jpg",
+    "image": "/uploads/tiktok-shop-launch-1-ouzh8u.png",
     "body": [
       "TikTok Shop has become one of the fastest routes from discovery to checkout — but a rushed launch leaves sales on the table. Here's the checklist we run for every new brand we onboard.",
       "## 1. Set up Shop correctly",
@@ -178,7 +178,8 @@
       "- Affiliate program open with sensible commissions",
       "- First LIVE scheduled and promoted",
       "Do these four things well and you'll have a Shop that's ready to scale — not just switched on."
-    ]
+    ],
+    "imageAlt": "TikTok Shop Launch"
   },
   {
     "slug": "etsy-seo-ranking-your-listings-the-right-way",
