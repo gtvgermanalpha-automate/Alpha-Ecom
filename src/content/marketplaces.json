@@ -2831,22 +2831,201 @@
     "heroImage": "",
     "heroVideo": "",
     "heroPoster": "",
-    "blurb": "Untitled",
-    "description": "Untitled",
+    "blurb": "Build an online store that delivers a smooth shopping experience and supports business growth. We provide ecommerce website development tailored to your products and business goals.",
+    "description": "Looking to build or upgrade your online store? We develop ecommerce websites designed for seamless shopping experiences and long-term growth.",
     "features": [],
     "accent": "#111144",
-    "category": "E-Commerce",
-    "seoTitle": "",
-    "seoDescription": "",
-    "heroTitle": "",
+    "category": "Website Design & Development",
+    "seoTitle": "Ecommerce Website Development Company",
+    "seoDescription": "Partner with an ecommerce website development company built for multi-channel growth. Get a user-friendly, scalable website built for your business.",
+    "heroTitle": "Ecommerce Website Development",
     "headingSize": "Small",
     "textSize": "Small",
-    "overviewTitle": "",
-    "intro": [],
+    "overviewTitle": "Ecommerce Website Development Company Built for Multi-Channel Growth",
+    "intro": [
+      "Your online store should do more than just look good. It needs to load fast, rank in search, and turn browsers into repeat buyers. As a full-service ecommerce website development company, Alpha Digital Solutions designs, builds, and scales high-converting online stores.",
+      "Whether you are launching your first store, moving to a new platform or growing across several sales channels, our team handles the design, development and setup from start to finish."
+    ],
     "ctaLabel": "",
-    "sections": [],
+    "sections": [
+      {
+        "style": "Cards",
+        "eyebrow": "",
+        "title": "Our Ecommerce Website Design & Development Services",
+        "intro": "As an end-to-end ecommerce website design & development company, we handle every stage of your store's lifecycle: ",
+        "image": "",
+        "imageAlt": "",
+        "items": [
+          {
+            "title": "Custom Ecommerce Website Design",
+            "text": "A store that looks like your brand, not a template everyone else is using. We design the layout, product pages, collection pages and checkout flow around how your customers shop.\n",
+            "icon": ""
+          },
+          {
+            "title": "Platform Development",
+            "text": "We build on the platforms that fit your business: Not sure which platform is right? We will recommend one based on your products, budget and growth plans.",
+            "icon": ""
+          },
+          {
+            "title": "Store Migration",
+            "text": "Moving from another platform? We transfer your products, customers, orders and content, and set up redirects so you keep your search rankings. ",
+            "icon": ""
+          },
+          {
+            "title": "ERP, CRM & Marketplace Integrations",
+            "text": "Stop updating stock levels manually across different platforms. We connect your online store directly to your ERP, warehouse software, accounting tools, and marketplace accounts so inventory and orders stay synced automatically.",
+            "icon": ""
+          },
+          {
+            "title": "Speed and Performance Optimization",
+            "text": "Slow stores lose sales. We optimize images, code and hosting so your pages load quickly on every device.",
+            "icon": ""
+          },
+          {
+            "title": "Post-Launch Maintenance & Growth Support",
+            "text": "Launching your site is just step one. Once your store is live, we help you grow traffic and sales with ongoing technical maintenance, SEO services for ecommerce, and conversion rate improvements.",
+            "icon": ""
+          }
+        ],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "List",
+        "eyebrow": "",
+        "title": "How to Pick the Best Ecommerce Website Development Company for Your Brand ",
+        "intro": "What separates a top ecommerce website development company from a basic freelancer comes down to four things:",
+        "image": "",
+        "imageAlt": "",
+        "items": [
+          {
+            "title": "Ecommerce Experience",
+            "text": "Ask to see live stores they have built, ideally for brands like yours.",
+            "icon": ""
+          },
+          {
+            "title": "Platform Fit",
+            "text": "The best ecommerce website development company recommends the platform that suits your business. ",
+            "icon": ""
+          },
+          {
+            "title": "Prioritise User Experience",
+            "text": "Look for expertise in responsive design, easy navigation, mobile usability and SEO-friendly website development.",
+            "icon": ""
+          },
+          {
+            "title": "Consider Long-Term Support",
+            "text": "Choose a company that offers ongoing maintenance, integrations and scalable solutions as your business grows.",
+            "icon": ""
+          }
+        ],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "",
+        "eyebrow": "",
+        "title": "Why Choose Alpha Digital Solutions as Your Ecommerce Website Development Company? ",
+        "intro": "Many agencies can make a store look good. Fewer can make it sell. We already manage live stores and accounts on Shopify, Amazon, eBay, Etsy and TikTok Shop, so we know what actually drives orders, not just what looks nice in a design file.",
+        "image": "",
+        "imageAlt": "",
+        "items": [
+          {
+            "title": "Built for Conversion & Speed",
+            "text": "Clean code, mobile-first layouts, and streamlined one-page checkouts that reduce cart abandonment.",
+            "icon": ""
+          },
+          {
+            "title": "Multi-Channel Ready",
+            "text": "Seamless inventory, order, and catalog syncing between your standalone store and major marketplaces.",
+            "icon": ""
+          },
+          {
+            "title": "SEO-Ready From Day One",
+            "text": "Clean site structure, fast page speed, proper product schema and search-friendly URLs, so your store is easy for Google to find and rank.",
+            "icon": ""
+          },
+          {
+            "title": "One Team For Everything",
+            "text": "Design, development, SEO and paid advertising under one roof, so nothing gets lost between vendors.",
+            "icon": ""
+          }
+        ],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Steps",
+        "eyebrow": "",
+        "title": "Our 4-Step Ecommerce Development Process",
+        "intro": "We follow a milestone-driven workflow to take your online store from initial concept to launch without delays.",
+        "image": "",
+        "imageAlt": "",
+        "items": [
+          {
+            "title": "Free Consultation",
+            "text": "We start with a free 60 min strategy call to review your goals, product catalog, competitors, and integration requirements so we can recommend the right platform and project roadmap. ",
+            "icon": ""
+          },
+          {
+            "title": "UI/UX Design & Prototyping",
+            "text": "Our designers create conversion-focused layouts for your homepage, collection pages, product templates, and checkout flow for your approval.",
+            "icon": ""
+          },
+          {
+            "title": "Custom Development & Integrations",
+            "text": "Our developers build your storefront, configure payment and shipping rules, and connect your ERP, CRM, or marketplace feeds. ",
+            "icon": ""
+          },
+          {
+            "title": "Launch & Support",
+            "text": "We test mobile responsiveness, checkout flows, page speed, and technical SEO before deploying your store and training your team for ongoing growth. ",
+            "icon": ""
+          }
+        ],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      }
+    ],
     "faqTitle": "",
-    "faqs": [],
+    "faqs": [
+      {
+        "question": "What makes you different from a standard web design agency?",
+        "answer": "Unlike a general web design & development studio that treats an online store like a brochure site, we combine custom engineering with hands-on marketplace and e-commerce growth experience. Every technical decision is tied to conversion rat and search visibility."
+      },
+      {
+        "question": "Can you migrate our existing store without losing SEO rankings?",
+        "answer": "Yes. We map every legacy URL, implement 301 redirects, preserve structured metadata, and run pre- and post-launch technical audits so your organic rankings and customer data transfer safely."
+      },
+      {
+        "question": "Can you integrate payment gateways into my online store?",
+        "answer": "Yes. We can integrate supported payment gateways based on your target market, business requirements and preferred payment methods. The available options depend on the payment provider and its compatibility with your website platform."
+      },
+      {
+        "question": "Can I manage products and orders myself?",
+        "answer": "Yes. We can set up an ecommerce management system that allows you to manage product listings, pricing, inventory and orders through its administrative dashboard. The available features depend on the platform and development setup."
+      },
+      {
+        "question": "Is there an ecommerce website development company near me?",
+        "answer": "Alpha Digital Solutions works remotely with businesses using video calls, shared project boards and regular updates. You get the same hands-on service as a local agency, without the geographic limit."
+      },
+      {
+        "question": "Do you offer support after launch?",
+        "answer": "Yes. We offer maintenance, updates, SEO and advertising plans, so your store keeps improving after launch."
+      }
+    ],
     "ctaTitle": "",
     "ctaDescription": ""
   }
