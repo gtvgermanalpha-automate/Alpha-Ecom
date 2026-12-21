@@ -5,7 +5,7 @@
     "label": "Get a Free Quote",
     "href": "/contact"
   },
-  "exploreLabel": "Explore services",
+  "exploreLabel": "Explore Services",
   "showcaseLabel": "Two people packing an order into a box",
   "showcaseVideo": "/videos/home-showcase.mp4",
   "showcasePoster": "/videos/posters/home-showcase.jpg",
@@ -37,11 +37,11 @@
   ],
   "performanceCtas": {
     "primary": {
-      "label": "Get a Free Quote",
+      "label": "Book a Free Consultation",
       "href": "/contact"
     },
     "secondary": {
-      "label": "About Alpha",
+      "label": "Meet Alpha",
       "href": "/about"
     }
   },

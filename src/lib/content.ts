@@ -139,6 +139,8 @@ export type Category = {
   name: string;
   /** The area's own hero headline on the home page; empty falls back to titleLead + name. */
   heroTitle: string;
+  /** The line under the headline on the home page slide; empty falls back to the summary. */
+  heroText: string;
   /** The slide's clip and its still frame; empty falls back to the built-in ones. */
   heroVideo: string;
   heroPoster: string;
@@ -152,6 +154,7 @@ export const categories: Category[] = CATEGORY_KEYS.map((key) => ({
   key,
   name: sectionsData.categories[key].name,
   heroTitle: (sectionsData.categories[key] as { heroTitle?: string }).heroTitle ?? "",
+  heroText: (sectionsData.categories[key] as { heroText?: string }).heroText ?? "",
   heroVideo: (sectionsData.categories[key] as { heroVideo?: string }).heroVideo ?? "",
   heroPoster: (sectionsData.categories[key] as { heroPoster?: string }).heroPoster ?? "",
   description: sectionsData.categories[key].description,
@@ -202,6 +205,8 @@ export type NavChild = {
   image?: string;
   /** Small label on a photo card (a case study's marketplace, an article's topic). */
   tag?: string;
+  /** Show the whole picture inside its frame instead of cropping it to fill the card (article covers). */
+  fit?: boolean;
   /** Rendered as a plain link, so the page sees the "#…" part change. */
   native?: boolean;
 };
@@ -524,6 +529,7 @@ export const mainNav: NavItem[] = [
           href: `/blog/${post.slug}`,
           image: post.image,
           tag: post.category,
+          fit: true,
         })),
     },
   },

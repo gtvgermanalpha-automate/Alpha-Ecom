@@ -306,7 +306,7 @@ export function Hero() {
               exit={{ opacity: 0, transition: { duration: 0.12 } }}
               transition={{ duration: 0.3, ease: EASE }}
             >
-              {active.description}
+              {active.heroText.trim() || active.description}
             </motion.p>
           </AnimatePresence>
 

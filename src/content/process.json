@@ -2,29 +2,29 @@
   {
     "slug": "01",
     "number": "01",
-    "title": "Discovery & Audit",
-    "description": "We learn your goals and audit your products, channels, website and systems.",
+    "title": "Free Strategy Call",
+    "description": "We review your goals and map out the fastest opportunities for revenue growth.",
     "icon": "search"
   },
   {
     "slug": "02",
     "number": "02",
-    "title": "Strategy & Setup",
-    "description": "We choose the right channels and tools, then set up your stores, campaigns or software the right way.",
+    "title": "Audit & Strategy",
+    "description": "We dig into your products, channels and systems, then build your plan.",
     "icon": "pencil-ruler"
   },
   {
     "slug": "03",
     "number": "03",
-    "title": "Launch & Optimise",
-    "description": "The work goes live and we tune it for ranking, conversion and reliability.",
+    "title": "Setup & Launch",
+    "description": "We build your stores, campaigns or software and put them to work.",
     "icon": "rocket"
   },
   {
     "slug": "04",
     "number": "04",
-    "title": "Scale & Report",
-    "description": "We grow profitably and keep you informed with transparent weekly reports.",
+    "title": "Optimise & Scale",
+    "description": "We improve what works, fix what does not, report to you every week, and support you as you grow.",
     "icon": "trending-up"
   }
 ]

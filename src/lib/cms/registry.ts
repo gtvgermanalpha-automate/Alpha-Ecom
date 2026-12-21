@@ -40,7 +40,13 @@ const areaFields: FieldSpec[] = [
     type: "text",
     max: 90,
   },
-  { key: "description", label: "Summary (home page slide and Services page)", type: "text", required: true, max: 220 },
+  {
+    key: "heroText",
+    label: "Line under the headline on this area's home page slide. Empty: the summary below is used",
+    type: "text",
+    max: 220,
+  },
+  { key: "description", label: "Summary (Services page, and the home page slide when the line above is empty)", type: "text", required: true, max: 220 },
   { key: "heroVideo", label: "Clip behind this area's home page slide", type: "string" },
   { key: "heroPoster", label: "Slide clip's still frame (shown until the clip plays)", type: "string" },
 ];

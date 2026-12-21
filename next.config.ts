@@ -51,6 +51,8 @@ const nextConfig: NextConfig = {
     contentDispositionType: "attachment",
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
     formats: ["image/avif", "image/webp"],
+    // 75 is the default; 20 is the tiny blurred backdrop behind article covers.
+    qualities: [20, 75],
   },
   async redirects() {
     return [

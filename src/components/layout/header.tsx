@@ -338,6 +338,51 @@ function MediaCard({
   /** Half height: two rows of these stand as tall as one row of full cards. */
   compact?: boolean;
 }) {
+  // Article covers come in every shape, so show each one whole in its frame
+  // (over a blurred copy of itself) with the title on a strip below.
+  if (child.fit && showImage && child.image) {
+    return (
+      <MenuLink
+        child={child}
+        className="group relative isolate flex h-[clamp(13rem,44vh,22rem)] flex-col overflow-hidden rounded-2xl bg-petrol-900 ring-1 ring-luster-100 transition-shadow duration-200 hover:shadow-[0_18px_36px_-22px_rgba(11,11,46,0.55)]"
+      >
+        <span className="relative isolate block min-h-0 flex-1 overflow-hidden bg-petrol-800">
+          <Image
+            src={child.image}
+            alt=""
+            aria-hidden
+            fill
+            quality={20}
+            sizes="8rem"
+            className="-z-10 scale-125 object-cover opacity-70 blur-2xl"
+          />
+          <Image
+            src={child.image}
+            alt=""
+            fill
+            sizes="24rem"
+            className="object-contain transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+          />
+          <span className="absolute inset-x-0 top-0 flex items-start justify-between gap-3 p-3">
+            {child.tag ? (
+              <span className="inline-flex w-fit items-center rounded-lg bg-white/95 px-2.5 py-1 text-xs font-semibold text-midnight shadow-sm">
+                {child.tag}
+              </span>
+            ) : (
+              <span />
+            )}
+            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-petrol-900/85 py-1 pl-2.5 pr-2 text-xs font-semibold text-white backdrop-blur-sm transition-colors duration-150 group-hover:bg-petrol-900">
+              Read more
+              <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden />
+            </span>
+          </span>
+        </span>
+        <span className="block px-3.5 py-3">
+          <span className="line-clamp-2 text-base font-semibold leading-snug text-white">{child.label}</span>
+        </span>
+      </MenuLink>
+    );
+  }
   return (
     <MenuLink
       child={child}

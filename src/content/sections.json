@@ -9,31 +9,34 @@
   "categories": {
     "ecommerce": {
       "name": "E-Commerce",
-      "heroTitle": "Sell more on every\nmarketplace",
+      "heroTitle": "Sell More with\nExpert E-Commerce",
       "description": "We set up and run your stores on Amazon, eBay, Etsy, OnBuy, TikTok Shop and Shopify, from listings and ads to orders and account health.",
       "heroVideo": "/videos/hero-ecommerce.mp4",
-      "heroPoster": "/images/case-home.jpg"
+      "heroPoster": "/images/case-home.jpg",
+      "heroText": "We manage high-converting stores on Amazon, eBay, Shopify, OnBuy, TikTok Shop."
     },
     "marketing": {
       "name": "Digital Marketing",
-      "heroTitle": "Get found, followed\nand chosen online",
+      "heroTitle": "Get Found Everywhere with\nExpert Digital Marketing",
       "description": "SEO, AI search, social media and paid ads that bring the right people to your store or website, and keep them coming.",
       "heroVideo": "/videos/hero-marketing.mp4",
-      "heroPoster": "/images/hero-marketing.jpg"
+      "heroPoster": "/images/hero-marketing.jpg",
+      "heroText": "We grow your traffic and sales through social media marketing, search engine optimization, conversion-focused content, and AI search visibility."
     },
     "software": {
       "name": "Website Design & Development",
-      "heroTitle": "Websites and software\nbuilt to win customers",
+      "heroTitle": "Build Smarter with Custom\nWebsite Design & Development",
       "description": "Websites, apps, automation workflows and AI agents, built around the way your business actually works.",
       "heroVideo": "/videos/hero-software.mp4",
-      "heroPoster": "/images/hero-software.jpg"
+      "heroPoster": "/images/hero-software.jpg",
+      "heroText": "We build fast, modern websites and smart software that win customers and save you time."
     }
   },
-  "marqueeLine": "Three service areas, one team behind your growth",
+  "marqueeLine": "Everything Your Online Business Needs in One Place",
   "services": {
     "eyebrow": "What we offer",
-    "title": "E-commerce, marketing and website design & development. One expert team.",
-    "description": "We run your marketplace stores, grow your visibility in search and build the software behind your business, so you can focus on what you do best."
+    "title": "Stores Managed, Traffic Driven, and Software Built. All Under One Roof.",
+    "description": "Get one dedicated team to manage your stores, drive more traffic, and build the website or software your business needs."
   },
   "whyUs": {
     "eyebrow": "Why Alpha",
@@ -51,36 +54,36 @@
     "description": "A look at the stores we've launched, fixed and scaled."
   },
   "testimonials": {
-    "eyebrow": "Client love",
-    "title": "Businesses grow with Alpha",
-    "description": "Founders and business owners on what it's like to work with us.",
+    "eyebrow": "Client Results",
+    "title": "Brands That Grow With Alpha",
+    "description": "Hear directly from founders and business owners who trust us with their daily growth.",
     "ratingLine": "5.0 · Based on 120+ reviews"
   },
   "insights": {
-    "eyebrow": "Insights",
-    "title": "Growth playbooks & guides",
-    "description": "Practical tips from the team that does this work every day."
+    "eyebrow": "Insights & Resources",
+    "title": "Growth Playbooks & Guides",
+    "description": "Practical moves on marketplaces, SEO and AI search that you can put to work today."
   },
   "faq": {
     "eyebrow": "FAQ",
-    "title": "Questions, answered",
-    "description": "Everything you need to know before getting started."
+    "title": "Common Questions, Answered",
+    "description": "Everything you need to know about our pricing, timelines, and process before getting started."
   },
   "cta": {
-    "title": "Ready to grow your business online?",
-    "description": "Book a free 60-minute consultation. We'll review your goals, pick the right mix of services and show you the fastest path to growth.",
-    "buttonLabel": "Get a Free Quote",
+    "title": "Your Next Big Sales Month Starts with One Call",
+    "description": "Book a free 60-minute call with our team. We will look at your current setup, spot what is holding you back, and give you a clear plan to grow.",
+    "buttonLabel": "Book My Free Call",
     "emailLabel": "Email Us"
   },
   "process": {
     "eyebrow": "How we work",
-    "title": "A clear path from first audit to steady growth",
-    "description": "Four stages, one team. You always know what we are working on and what comes next."
+    "title": "From First Call to Full Scale",
+    "description": "Four clear steps with one dedicated team, so you always know what we are building and what comes next."
   },
   "performance": {
-    "eyebrow": "Performance and expertise",
-    "title": "Experience you can measure",
-    "description": "A snapshot of the work our team handles across e-commerce, marketing and software."
+    "eyebrow": "Proof, Not Promises",
+    "title": "Results You Can Measure",
+    "description": "Real numbers from brands we have launched, ranked, and scaled across global marketplaces and search."
   },
   "buttons": {
     "allServices": "All services",
