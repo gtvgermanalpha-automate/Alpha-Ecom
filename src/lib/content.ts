@@ -166,8 +166,8 @@ export const categories: Category[] = CATEGORY_KEYS.map((key) => ({
 }));
 
 /**
- * The two moving bars under the hero: the services we offer and the tools we work
- * with. Each entry shows its logo when it has one, otherwise an icon beside its name.
+ * The two moving bars under the hero: the tools we work with. Each entry shows its
+ * logo beside its name; one without a logo shows a stand-in icon.
  * Edited under "Moving bars" in the CMS; the order in the list is the order on the page.
  */
 export type LogoBarItem = { slug?: string; name: string; row: string; icon?: IconKey; logo?: string };

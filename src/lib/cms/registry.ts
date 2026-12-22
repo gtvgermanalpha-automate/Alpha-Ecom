@@ -1406,23 +1406,23 @@ const defs: Omit<Collection, "validate">[] = [
     id: "logo-bar",
     label: "Moving bars",
     description:
-      "The two moving bars under the home page banner: the services you offer and the tools you work with. The order here is the order on the page.",
+      "The two moving bars under the home page banner: the tools you work with. The order here is the order on the page.",
     file: "src/content/logo-bar.json",
     mode: "list",
     titleField: "name",
     fields: [
       { key: "slug", type: "string", format: "slug", required: true },
-      { key: "name", label: "Name shown beside the icon", type: "string", required: true, max: 40 },
+      { key: "name", label: "Name shown beside the logo", type: "string", required: true, max: 40 },
       {
         key: "row",
-        label: "Which bar it moves in (Top = digital marketing, Bottom = web, software and selling platforms)",
+        label: "Which bar it moves in (Top = search and AI tools, Bottom = social, web and automation tools)",
         type: "string",
         required: true,
         enum: ["Top", "Bottom"],
       },
       {
         key: "icon",
-        label: "Icon (used when there is no logo)",
+        label: "Stand-in icon (used only when there is no logo)",
         type: "string",
         enum: [
           "search",
@@ -1458,7 +1458,7 @@ const defs: Omit<Collection, "validate">[] = [
           "star",
         ],
       },
-      { key: "logo", label: "Logo (optional; shown in place of the icon and name)", type: "string" },
+      { key: "logo", label: "Logo: the tool's own mark, square if possible (SVG, or PNG at least 512 pixels wide, so it stays sharp)", type: "string" },
     ],
   },
   {

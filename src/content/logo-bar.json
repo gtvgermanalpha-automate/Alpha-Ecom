@@ -1,240 +1,149 @@
 [
   {
-    "slug": "seo",
-    "name": "SEO",
+    "slug": "google",
+    "name": "Google",
     "row": "Top",
-    "icon": "search",
-    "logo": ""
-  },
-  {
-    "slug": "ai-search-aeo-geo",
-    "name": "AI Search (AEO & GEO)",
-    "row": "Top",
-    "icon": "sparkles",
-    "logo": ""
-  },
-  {
-    "slug": "social-media-marketing",
-    "name": "Social Media Marketing",
-    "row": "Top",
-    "icon": "share-2",
-    "logo": ""
-  },
-  {
-    "slug": "ppc-paid-social",
-    "name": "PPC & Paid Social",
-    "row": "Top",
-    "icon": "mouse-pointer-click",
-    "logo": ""
-  },
-  {
-    "slug": "google-search",
-    "name": "Google Search",
-    "row": "Top",
-    "icon": "globe",
-    "logo": ""
+    "icon": "",
+    "logo": "/images/tools/google.svg"
   },
   {
     "slug": "google-ads",
     "name": "Google Ads",
     "row": "Top",
-    "icon": "target",
-    "logo": ""
-  },
-  {
-    "slug": "google-business-profile",
-    "name": "Google Business Profile",
-    "row": "Top",
-    "icon": "map-pin",
-    "logo": ""
-  },
-  {
-    "slug": "search-console",
-    "name": "Search Console",
-    "row": "Top",
-    "icon": "line-chart",
-    "logo": ""
+    "icon": "",
+    "logo": "/images/tools/google-ads.svg"
   },
   {
     "slug": "google-analytics",
     "name": "Google Analytics",
     "row": "Top",
-    "icon": "bar-chart",
-    "logo": ""
+    "icon": "",
+    "logo": "/images/tools/google-analytics.svg"
+  },
+  {
+    "slug": "search-console",
+    "name": "Search Console",
+    "row": "Top",
+    "icon": "",
+    "logo": "/images/tools/google-search-console.svg"
+  },
+  {
+    "slug": "google-business-profile",
+    "name": "Google Business Profile",
+    "row": "Top",
+    "icon": "",
+    "logo": "/images/tools/google-business-profile.png"
   },
   {
     "slug": "chatgpt",
     "name": "ChatGPT",
     "row": "Top",
-    "icon": "bot",
-    "logo": ""
+    "icon": "",
+    "logo": "/images/tools/chatgpt.svg"
   },
   {
     "slug": "gemini",
     "name": "Gemini",
     "row": "Top",
-    "icon": "sparkles",
-    "logo": ""
+    "icon": "",
+    "logo": "/images/tools/gemini.svg"
   },
   {
     "slug": "perplexity",
     "name": "Perplexity",
     "row": "Top",
-    "icon": "message-square-quote",
-    "logo": ""
+    "icon": "",
+    "logo": "/images/tools/perplexity.svg"
   },
   {
-    "slug": "ai-overviews",
-    "name": "AI Overviews",
+    "slug": "claude",
+    "name": "Claude",
     "row": "Top",
-    "icon": "eye",
-    "logo": ""
+    "icon": "",
+    "logo": "/images/tools/claude.svg"
   },
   {
-    "slug": "meta-ads",
-    "name": "Meta Ads",
+    "slug": "microsoft-copilot",
+    "name": "Microsoft Copilot",
     "row": "Top",
-    "icon": "megaphone",
-    "logo": ""
+    "icon": "",
+    "logo": "/images/tools/microsoft-copilot.svg"
+  },
+  {
+    "slug": "bing",
+    "name": "Bing",
+    "row": "Top",
+    "icon": "",
+    "logo": "/images/tools/bing.svg"
+  },
+  {
+    "slug": "meta",
+    "name": "Meta",
+    "row": "Bottom",
+    "icon": "",
+    "logo": "/images/tools/meta.svg"
   },
   {
     "slug": "instagram",
     "name": "Instagram",
-    "row": "Top",
-    "icon": "instagram",
-    "logo": ""
+    "row": "Bottom",
+    "icon": "",
+    "logo": "/images/tools/instagram.svg"
   },
   {
     "slug": "facebook",
     "name": "Facebook",
-    "row": "Top",
-    "icon": "facebook",
-    "logo": ""
+    "row": "Bottom",
+    "icon": "",
+    "logo": "/images/tools/facebook.svg"
   },
   {
     "slug": "linkedin",
     "name": "LinkedIn",
-    "row": "Top",
-    "icon": "linkedin",
-    "logo": ""
+    "row": "Bottom",
+    "icon": "",
+    "logo": "/images/tools/linkedin.svg"
   },
   {
     "slug": "youtube",
     "name": "YouTube",
-    "row": "Top",
-    "icon": "youtube",
-    "logo": ""
+    "row": "Bottom",
+    "icon": "",
+    "logo": "/images/tools/youtube.svg"
   },
   {
     "slug": "tiktok",
     "name": "TikTok",
-    "row": "Top",
-    "icon": "play-circle",
-    "logo": ""
+    "row": "Bottom",
+    "icon": "",
+    "logo": "/images/tools/tiktok.svg"
   },
   {
-    "slug": "web-design-development",
-    "name": "Web Design & Development",
+    "slug": "pinterest",
+    "name": "Pinterest",
     "row": "Bottom",
-    "icon": "code-2",
-    "logo": ""
+    "icon": "",
+    "logo": "/images/tools/pinterest.svg"
   },
   {
     "slug": "wordpress",
     "name": "WordPress",
     "row": "Bottom",
-    "icon": "layout-dashboard",
-    "logo": ""
-  },
-  {
-    "slug": "woocommerce",
-    "name": "WooCommerce",
-    "row": "Bottom",
-    "icon": "shopping-cart",
-    "logo": ""
-  },
-  {
-    "slug": "mobile-apps",
-    "name": "Mobile Apps",
-    "row": "Bottom",
-    "icon": "smartphone",
-    "logo": ""
-  },
-  {
-    "slug": "ai-agents",
-    "name": "AI Agents",
-    "row": "Bottom",
-    "icon": "bot",
-    "logo": ""
-  },
-  {
-    "slug": "automation-workflows",
-    "name": "Automation Workflows",
-    "row": "Bottom",
-    "icon": "workflow",
-    "logo": ""
+    "icon": "",
+    "logo": "/images/tools/wordpress.svg"
   },
   {
     "slug": "zapier",
     "name": "Zapier",
     "row": "Bottom",
-    "icon": "zap",
-    "logo": ""
+    "icon": "",
+    "logo": "/images/tools/zapier.svg"
   },
   {
     "slug": "make",
     "name": "Make",
     "row": "Bottom",
-    "icon": "repeat",
-    "logo": ""
-  },
-  {
-    "slug": "custom-software",
-    "name": "Custom Software",
-    "row": "Bottom",
-    "icon": "cpu",
-    "logo": ""
-  },
-  {
-    "slug": "shopify",
-    "name": "Shopify",
-    "row": "Bottom",
     "icon": "",
-    "logo": "/Shopify.png"
-  },
-  {
-    "slug": "amazon",
-    "name": "Amazon",
-    "row": "Bottom",
-    "icon": "",
-    "logo": "/amazon-logo-amazon-icon-transparent-free-png.webp"
-  },
-  {
-    "slug": "ebay",
-    "name": "eBay",
-    "row": "Bottom",
-    "icon": "",
-    "logo": "/Ebay.png"
-  },
-  {
-    "slug": "etsy",
-    "name": "Etsy",
-    "row": "Bottom",
-    "icon": "",
-    "logo": "/Etsy-circular.png"
-  },
-  {
-    "slug": "onbuy",
-    "name": "OnBuy",
-    "row": "Bottom",
-    "icon": "",
-    "logo": "/OnBuy.png"
-  },
-  {
-    "slug": "tiktok-shop",
-    "name": "TikTok Shop",
-    "row": "Bottom",
-    "icon": "",
-    "logo": "/TikTok.png"
+    "logo": "/images/tools/make.svg"
   }
 ]

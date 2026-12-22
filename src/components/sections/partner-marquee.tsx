@@ -1,25 +1,24 @@
+import Image from "next/image";
+
 import { Container } from "@/components/shared/container";
-import { EqualLogo } from "@/components/shared/equal-logo";
 import { Marquee } from "@/components/shared/marquee";
 import { Icon, iconMap, type IconName } from "@/lib/icons";
 import { logoBar, sectionCopy, type LogoBarItem } from "@/lib/content";
 
-/** One entry of a bar: its logo when it has one, otherwise an icon tile beside its name. */
-function BarItem({ item, labelled }: { item: LogoBarItem; labelled: boolean }) {
+/** One tool in a bar: its own logo (or a stand-in icon) with its name beside it. */
+function BarItem({ item }: { item: LogoBarItem }) {
   const logo = item.logo?.trim();
-  if (logo) {
-    return (
-      <span className="grid h-12 shrink-0 place-items-center">
-        <EqualLogo src={logo} alt={labelled ? `${item.name} logo` : ""} area={2300} maxWidth={124} maxHeight={40} />
-      </span>
-    );
-  }
   const icon = item.icon && item.icon in iconMap ? (item.icon as IconName) : "sparkles";
   return (
     <span className="flex h-12 shrink-0 items-center gap-3">
-      <span className="grid size-10 place-items-center rounded-xl bg-luster-50 text-[#0a5e67] ring-1 ring-luster-100">
-        <Icon name={icon} className="size-5" aria-hidden />
-      </span>
+      {logo ? (
+        // Vector logos are served as they are; a bitmap is requested large enough for dense screens.
+        <Image src={logo} alt="" width={96} height={96} className="size-9 object-contain" />
+      ) : (
+        <span className="grid size-9 place-items-center rounded-lg bg-luster-50 text-[#0a5e67] ring-1 ring-luster-100">
+          <Icon name={icon} className="size-5" aria-hidden />
+        </span>
+      )}
       <span className="whitespace-nowrap text-[1.05rem] font-semibold tracking-tight text-navy">{item.name}</span>
     </span>
   );
@@ -33,9 +32,8 @@ function fill(items: LogoBarItem[]) {
 
 /**
  * Two moving bars directly under the hero, drifting in opposite directions:
- * the services we offer and the tools we work with. The top bar is digital
- * marketing; the bottom one is web and software, with the selling platforms
- * at its end.
+ * the tools we work with. The top bar holds the search and AI tools; the
+ * bottom one holds social, web and automation tools.
  */
 export function PartnerMarquee() {
   const top = logoBar.filter((item) => item.row !== "Bottom");
@@ -49,9 +47,9 @@ export function PartnerMarquee() {
         {rows.map((row, r) => {
           const run = fill(row);
           return (
-            <Marquee key={r} reverse={r % 2 === 1} duration={Math.max(36, run.length * 3.4)} itemClassName="gap-12 pr-12">
+            <Marquee key={r} reverse={r % 2 === 1} duration={Math.max(36, run.length * 3.4)} itemClassName="gap-14 pr-14">
               {run.map((item, i) => (
-                <BarItem key={`${item.slug ?? item.name}-${i}`} item={item} labelled={i < row.length} />
+                <BarItem key={`${item.slug ?? item.name}-${i}`} item={item} />
               ))}
             </Marquee>
           );

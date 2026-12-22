@@ -26,7 +26,7 @@ function titleLines(slide: Category): string[] {
 
 // Background clip (720p, muted), its still frame and the tile icon for each service area.
 const MEDIA: Record<CategoryKey, { video: string; poster: string; icon: LucideIcon }> = {
-  ecommerce: { video: "/videos/hero-ecommerce.mp4", poster: "/images/case-home.jpg", icon: ShoppingCart },
+  ecommerce: { video: "/videos/home-showcase.mp4", poster: "/videos/posters/home-showcase.jpg", icon: ShoppingCart },
   marketing: { video: "/videos/hero-marketing.mp4", poster: "/images/hero-marketing.jpg", icon: Megaphone },
   software: { video: "/videos/hero-software.mp4", poster: "/images/hero-software.jpg", icon: Code2 },
 };
