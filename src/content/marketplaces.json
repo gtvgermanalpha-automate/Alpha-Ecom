@@ -1420,7 +1420,31 @@
       },
       {
         "question": "What kinds of business do you work with?",
-        "answer": "Service businesses, online stores and brands in between. See our pages on SEO for service businesses, SEO for ecommerce stores and SEO for Shopify stores for detail on each."
+        "answer": "Service businesses, online stores and brands in between. We work with HVAC and home service companies, lawyers, accountants, med spas, salons, dentists, consultants and agencies, as well as ecommerce stores. Our pages on SEO for service businesses, accountants, lawyers, HVAC companies, med spas, ecommerce stores and Shopify stores go into detail for each."
+      },
+      {
+        "question": "Do you offer SEO for service-based businesses?",
+        "answer": "Yes. Service businesses win customers differently from stores, so we focus on local search, a page for each service, reviews and tracking the calls and enquiries that come from search. See our SEO for service businesses page for more."
+      },
+      {
+        "question": "Can you do SEO for HVAC companies and other home services?",
+        "answer": "Yes. We help HVAC companies, plumbers, electricians, roofers and other local trades appear in map results and local searches, with pages for each service and area, so more urgent calls reach them."
+      },
+      {
+        "question": "Do you do SEO for lawyers and accountants?",
+        "answer": "Yes. For law firms we build practice area pages, lawyer profiles and local presence. For accountants we build pages for each service and type of client, plus seasonal content around deadlines. You approve every page before it goes live."
+      },
+      {
+        "question": "Can you help salons, spas and clinics get more bookings?",
+        "answer": "Yes. We build pages for each treatment, improve your Google Business Profile, help you collect reviews and track the calls and bookings that come from search. Med spas, salons, dentists and other clinics all follow a similar approach."
+      },
+      {
+        "question": "Is SEO different for a local business?",
+        "answer": "Yes. Local businesses are found through map results, reviews and pages built around a service and a place, rather than through product pages and categories. We plan your SEO around the way your customers actually search."
+      },
+      {
+        "question": "What if my type of business is not on your list?",
+        "answer": "Tell us about it. The approach works for most businesses that customers find through search, and we will say honestly if SEO is not the right channel for you. A free consultation is the best place to start."
       },
       {
         "question": "Can you guarantee a number one ranking?",
@@ -2752,7 +2776,7 @@
         ],
         "tableColumns": [],
         "tableRows": [],
-        "outro": "Not on the list? We also work with dentists, consultants, agencies, real estate teams, tradespeople and many other businesses. Tell us about yours and we will build the plan around it.",
+        "outro": "Not on the list? We also work with salons, dentists, consultants, agencies, real estate teams, tradespeople and many other businesses. Tell us about yours and we will build the plan around it.",
         "ctaLabel": "",
         "ctaHref": ""
       },
@@ -2848,6 +2872,18 @@
       {
         "question": "How do we know SEO is bringing us customers?",
         "answer": "We set up tracking for calls, forms and bookings from search, then report on them every month, so you can see the work that comes from SEO."
+      },
+      {
+        "question": "Do you work with salons, dentists and other appointment-based businesses?",
+        "answer": "Yes. Salons, spas, dentists, clinics and other businesses that rely on bookings follow a similar approach: a page for each treatment or service, a strong Google Business Profile, reviews and tracking of bookings from search."
+      },
+      {
+        "question": "Do you have experience with HVAC, lawyers and accountants?",
+        "answer": "Yes. We have dedicated pages for SEO for HVAC companies, lawyers, accountants and med spas, because each of these customers searches and chooses differently. We shape the plan around yours."
+      },
+      {
+        "question": "What if I only serve customers in a small area?",
+        "answer": "That is where local SEO works best. We focus on map results and pages for the areas you actually serve, so the people nearby who need you find you first."
       }
     ],
     "ctaTitle": "Ready to Get More Enquiries From Search?",
