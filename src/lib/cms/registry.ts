@@ -220,8 +220,16 @@ const defs: Omit<Collection, "validate">[] = [
       { key: "tagline", type: "string" },
       { key: "description", type: "text", required: true },
       { key: "email", type: "string", format: "email", required: true },
-      { key: "phone", type: "string", required: true },
-      { key: "phoneHref", type: "string", required: true },
+      {
+        key: "phone",
+        label: "Phone number as shown (empty hides it from the footer, mobile menu, Contact and legal pages)",
+        type: "string",
+      },
+      {
+        key: "phoneHref",
+        label: "Phone number for the tap-to-call link: digits only, with country code, for example +923001234567",
+        type: "string",
+      },
       {
         key: "whatsapp",
         label:
@@ -241,10 +249,10 @@ const defs: Omit<Collection, "validate">[] = [
         key: "address",
         type: "object",
         fields: [
-          { key: "street", type: "string", required: true },
-          { key: "city", type: "string", required: true },
-          { key: "country", type: "string", required: true },
-          { key: "countryCode", type: "string", required: true },
+          { key: "street", label: "Street (leave the address empty to hide it everywhere)", type: "string" },
+          { key: "city", type: "string" },
+          { key: "country", type: "string" },
+          { key: "countryCode", label: "Country code (two letters, for search engines)", type: "string" },
         ],
       },
       { key: "officeHours", type: "string" },

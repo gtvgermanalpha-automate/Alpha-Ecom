@@ -155,9 +155,11 @@ export function MobileNav({
             </Link>
           </Button>
           <div className="flex flex-col gap-2 text-sm text-muted-foreground">
-            <a href={`tel:${siteConfig.phoneHref}`} className="flex items-center gap-2 hover:text-aster-700">
-              <Phone className="size-4 text-aster-700" /> {siteConfig.phone}
-            </a>
+            {siteConfig.phone.trim() ? (
+              <a href={`tel:${siteConfig.phoneHref}`} className="flex items-center gap-2 hover:text-aster-700">
+                <Phone className="size-4 text-aster-700" /> {siteConfig.phone}
+              </a>
+            ) : null}
             <a href={`mailto:${siteConfig.email}`} className="flex items-center gap-2 hover:text-aster-700">
               <Mail className="size-4 text-aster-700" /> {siteConfig.email}
             </a>

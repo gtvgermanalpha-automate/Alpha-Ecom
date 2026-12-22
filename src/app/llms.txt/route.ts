@@ -16,7 +16,7 @@ export function GET() {
     "",
     `> ${siteConfig.description}`,
     "",
-    `${siteConfig.name} has worked with e-commerce brands since ${siteConfig.foundedYear}. Contact: ${siteConfig.email}.`,
+    `${siteConfig.name} has been helping businesses grow online since ${siteConfig.foundedYear}. Contact: ${siteConfig.email}.`,
     "",
     "## Services",
     "",
@@ -46,7 +46,7 @@ export function GET() {
     "## Company",
     "",
     `- [About](${url("/about")})`,
-    `- [Contact](${url("/contact")}): ${siteConfig.email}, ${siteConfig.phone}`,
+    `- [Contact](${url("/contact")}): ${[siteConfig.email, siteConfig.phone.trim()].filter(Boolean).join(", ")}`,
     ""
   );
 

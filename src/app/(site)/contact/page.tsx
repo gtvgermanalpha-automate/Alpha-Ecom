@@ -36,7 +36,7 @@ const contactMethods = [
   {
     icon: Phone,
     label: copy.phoneLabel,
-    value: siteConfig.phone,
+    value: siteConfig.phone.trim(),
     hint: copy.phoneHint,
     href: `tel:${siteConfig.phoneHref}`,
   },
@@ -55,7 +55,8 @@ const contactMethods = [
     href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`,
     external: true,
   },
-];
+  // A method with no value (no phone or address set in the dashboard) is left out.
+].filter((method) => method.value);
 
 export default function ContactPage() {
   return (

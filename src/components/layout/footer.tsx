@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Clock, Mail, MapPin, Phone } from "lucide-react";
 
 import { footerColumns, footerContent } from "@/lib/content";
 import { siteConfig, fullAddress, socialLinks } from "@/lib/site";
@@ -76,22 +76,36 @@ export function Footer() {
                   <span className="break-all">{siteConfig.email}</span>
                 </a>
               </li>
-              <li>
-                <a href={`tel:${siteConfig.phoneHref}`} className={`${footerLink} flex items-start gap-3`}>
-                  <Phone className="mt-1 size-4 shrink-0 text-habanero" aria-hidden />
-                  {siteConfig.phone}
-                </a>
-              </li>
-              <li className="flex items-start gap-3 text-white/65">
-                <MapPin className="mt-1 size-4 shrink-0 text-habanero" aria-hidden />
-                <span>
-                  <span className="block text-white">Head office</span>
-                  {fullAddress}
-                  <span className="mt-1 block text-sm text-white/50">
-                    {siteConfig.officeHours} · {siteConfig.timezone}
+              {siteConfig.phone.trim() ? (
+                <li>
+                  <a href={`tel:${siteConfig.phoneHref}`} className={`${footerLink} flex items-start gap-3`}>
+                    <Phone className="mt-1 size-4 shrink-0 text-habanero" aria-hidden />
+                    {siteConfig.phone}
+                  </a>
+                </li>
+              ) : null}
+              {fullAddress || siteConfig.officeHours.trim() ? (
+                <li className="flex items-start gap-3 text-white/65">
+                  {fullAddress ? (
+                    <MapPin className="mt-1 size-4 shrink-0 text-habanero" aria-hidden />
+                  ) : (
+                    <Clock className="mt-1 size-4 shrink-0 text-habanero" aria-hidden />
+                  )}
+                  <span>
+                    {fullAddress ? (
+                      <>
+                        <span className="block text-white">Head office</span>
+                        {fullAddress}
+                      </>
+                    ) : null}
+                    {siteConfig.officeHours.trim() ? (
+                      <span className={fullAddress ? "mt-1 block text-sm text-white/50" : "block"}>
+                        {siteConfig.officeHours} · {siteConfig.timezone}
+                      </span>
+                    ) : null}
                   </span>
-                </span>
-              </li>
+                </li>
+              ) : null}
             </ul>
 
             {/* Added, removed and ordered under Site settings > Social links in the dashboard. */}

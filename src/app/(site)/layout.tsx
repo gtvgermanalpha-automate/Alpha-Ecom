@@ -16,21 +16,25 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
     logo: new URL("/alpha-logo-on-light.png", siteConfig.url).href,
     description: siteConfig.description,
     email: siteConfig.email,
-    telephone: siteConfig.phone,
+    ...(siteConfig.phone.trim() ? { telephone: siteConfig.phone } : {}),
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer service",
       email: siteConfig.email,
-      telephone: siteConfig.phone,
+      ...(siteConfig.phone.trim() ? { telephone: siteConfig.phone } : {}),
       availableLanguage: ["English"],
     },
     foundingDate: String(siteConfig.foundedYear),
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: siteConfig.address.street,
-      addressLocality: siteConfig.address.city,
-      addressCountry: siteConfig.address.countryCode,
-    },
+    ...(siteConfig.address.street.trim() || siteConfig.address.city.trim()
+      ? {
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: siteConfig.address.street,
+            addressLocality: siteConfig.address.city,
+            addressCountry: siteConfig.address.countryCode,
+          },
+        }
+      : {}),
     sameAs: socialLinks.map((s) => s.url),
   };
 

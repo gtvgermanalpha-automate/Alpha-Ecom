@@ -94,15 +94,21 @@ export function LegalPage({ banner, doc }: { banner: LegalBanner; doc: LegalDoc 
                 Questions? Email{" "}
                 <a href={`mailto:${siteConfig.email}`} className="font-semibold text-navy hover:text-aster-700">
                   {siteConfig.email}
-                </a>{" "}
-                or call{" "}
-                <a href={`tel:${siteConfig.phoneHref}`} className="font-semibold text-navy hover:text-aster-700">
-                  {siteConfig.phone}
                 </a>
+                {siteConfig.phone.trim() ? (
+                  <>
+                    {" "}or call{" "}
+                    <a href={`tel:${siteConfig.phoneHref}`} className="font-semibold text-navy hover:text-aster-700">
+                      {siteConfig.phone}
+                    </a>
+                  </>
+                ) : null}
                 .
-                <p className="mt-3">
-                  <span className="font-semibold text-navy">Head office:</span> {fullAddress}
-                </p>
+                {fullAddress ? (
+                  <p className="mt-3">
+                    <span className="font-semibold text-navy">Head office:</span> {fullAddress}
+                  </p>
+                ) : null}
               </div>
             </div>
           </aside>

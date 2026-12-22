@@ -3,19 +3,19 @@
   "shortName": "Alpha",
   "legalName": "Alpha Digital Solutions",
   "url": "https://www.alphadigitalsol.com",
-  "tagline": "E-commerce, digital marketing, website design & development",
-  "description": "Alpha Digital Solutions helps businesses grow online with marketplace store management, digital marketing and website design & development, from Amazon, eBay and Shopify stores to SEO, websites, automation and AI agents.",
+  "tagline": "Digital marketing, website design & development, e-commerce",
+  "description": "Alpha Digital Solutions helps businesses grow online with digital marketing, website design & development and marketplace store management, from SEO, social media and paid ads to websites, automation, AI agents and Amazon, eBay and Shopify stores.",
   "email": "hello@alphadigitalsol.com",
-  "phone": "+92 320-8147272",
-  "phoneHref": "+923208147272",
+  "phone": "",
+  "phoneHref": "",
   "whatsapp": "",
   "gaMeasurementId": "",
   "foundedYear": 2021,
   "address": {
-    "street": "1st Floor, Shop# 1, Eden Orchard, Sargodha Road",
-    "city": "Faisalabad",
-    "country": "Pakistan",
-    "countryCode": "PK"
+    "street": "",
+    "city": "",
+    "country": "",
+    "countryCode": ""
   },
   "officeHours": "9am–6pm, Monday to Friday",
   "timezone": "UK time (GMT/BST)",
@@ -25,14 +25,5 @@
     "linkHref": "/contact"
   },
   "ogImage": "/og.png",
-  "social": [
-    {
-      "platform": "Facebook",
-      "url": "https://facebook.com"
-    },
-    {
-      "platform": "LinkedIn",
-      "url": "https://www.linkedin.com/company/alpha-digital-inc/"
-    }
-  ]
+  "social": []
 }

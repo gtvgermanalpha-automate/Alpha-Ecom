@@ -1243,14 +1243,14 @@
     "logo": "/images/service-seo-core.svg",
     "screenshot": "/images/screenshots/seo-services-for-ecommerce.jpg",
     "screenshotAlt": "Google results in the UK for a product search, with organic and sponsored listings",
-    "blurb": "Rank higher on Google, reach shoppers who are ready to buy and grow organic revenue without paying for every click.",
-    "description": "Technical fixes, keyword research, optimised pages, content and reporting in one plan, built for online stores and the brands behind them.",
-    "seoTitle": "SEO Services for Ecommerce Brands",
-    "seoDescription": "SEO services that help your store rank higher on Google, attract ready-to-buy shoppers and grow organic sales. Book a free SEO review with Alpha Digital Solutions.",
+    "blurb": "Rank higher on Google, reach customers who are ready to buy or enquire and grow organic revenue without paying for every click.",
+    "description": "Technical fixes, keyword research, optimised pages, content and reporting in one plan, for service businesses, brands and online stores.",
+    "seoTitle": "SEO Services for Growing Businesses",
+    "seoDescription": "SEO services that help your business rank higher on Google, attract customers who are ready to buy or enquire and grow organic revenue. Book a free SEO review with Alpha Digital Solutions.",
     "heroTitle": "SEO Services",
-    "overviewTitle": "SEO Services That Bring Buyers to Your Store",
+    "overviewTitle": "SEO Services That Bring Customers to Your Business",
     "intro": [
-      "Most shoppers start with a search, and most clicks go to the first few results. Our SEO services get your pages into that short list, so the traffic you earn keeps arriving month after month.",
+      "Most customers start with a search, and most clicks go to the first few results. Our SEO services get your pages into that short list, so the traffic you earn keeps arriving month after month.",
       "We fix what holds your site back, build the pages and content that match what people search for, and report what moved. You always know what we changed and why.",
       "Not sure where you stand today? Book a free consultation and we will review your site with you."
     ],
@@ -1272,23 +1272,23 @@
             "icon": "search"
           },
           {
-            "title": "Product and Category Page Optimisation",
-            "text": "We rewrite titles, descriptions and headings, tighten internal links and add structured data so each page earns its place in results.",
+            "title": "Service, Product and Category Page Optimisation",
+            "text": "We rewrite titles, descriptions and headings on your service, product and category pages, tighten internal links and add structured data so each page earns its place in results.",
             "icon": "tag"
           },
           {
             "title": "Content That Ranks",
-            "text": "Buying guides, comparison pages and answers to the questions shoppers ask before they buy, written for people first and search second.",
+            "text": "Buying guides, comparison pages and answers to the questions customers ask before they buy or enquire, written for people first and search second.",
             "icon": "pencil-ruler"
           },
           {
             "title": "Authority and Link Building",
-            "text": "We earn links and mentions from sites your market trusts, so Google sees your store as a credible name.",
+            "text": "We earn links and mentions from sites your market trusts, so Google sees your business as a credible name.",
             "icon": "award"
           },
           {
             "title": "Reporting You Can Read",
-            "text": "Rankings, organic traffic, orders and revenue from search, in plain language, with the next steps clearly laid out.",
+            "text": "Rankings, organic traffic, enquiries, orders and revenue from search, in plain language, with the next steps clearly laid out.",
             "icon": "bar-chart"
           }
         ],
@@ -1301,11 +1301,17 @@
       {
         "style": "List",
         "eyebrow": "Pick your path",
-        "title": "SEO Built Around Your Platform",
-        "intro": "The fundamentals are the same everywhere, but each platform has its own quirks. These pages go deeper on the two we are asked about most.",
+        "title": "SEO Built Around Your Business",
+        "intro": "The fundamentals are the same everywhere, but every kind of business has its own quirks. These pages go deeper on the three we are asked about most.",
         "image": "/images/screenshots/pagespeed.jpg",
         "imageAlt": "Google PageSpeed Insights on our own site: 94 performance, 100 for Best Practices and SEO",
         "items": [
+          {
+            "title": "SEO for Service Businesses",
+            "text": "Local SEO, service and location pages, reviews and enquiry tracking for clinics, trades, professional firms and agencies.",
+            "icon": "handshake",
+            "href": "/services/seo-services-for-service-businesses"
+          },
           {
             "title": "SEO for Ecommerce Stores",
             "text": "Category and product page strategy, site speed, faceted navigation and the technical details that matter once a catalogue grows.",
@@ -1368,11 +1374,11 @@
         "style": "Cards",
         "eyebrow": "Why us",
         "title": "Why Choose Alpha Digital Solutions for SEO",
-        "intro": "We are built around online stores, so SEO is tied to sales, not to vanity rankings.",
+        "intro": "We tie SEO to enquiries and sales, not to vanity rankings.",
         "items": [
           {
-            "title": "Ecommerce First",
-            "text": "We work on stores and marketplaces every day, so we know what turns a visit into an order.",
+            "title": "Revenue First",
+            "text": "We measure SEO by the customers it brings, whether that means calls, bookings or orders, so we know what turns a visit into business.",
             "icon": "store"
           },
           {
@@ -1413,8 +1419,8 @@
         "answer": "It depends on the size of your site, how competitive your market is and how much work is needed. After a free review we give you a clear quote, so you know what is included before you commit."
       },
       {
-        "question": "Do you work with Shopify and other ecommerce platforms?",
-        "answer": "Yes. We work with Shopify and other ecommerce platforms. See our pages on SEO for ecommerce stores and SEO for Shopify stores for platform-specific detail."
+        "question": "What kinds of business do you work with?",
+        "answer": "Service businesses, online stores and brands in between. See our pages on SEO for service businesses, SEO for ecommerce stores and SEO for Shopify stores for detail on each."
       },
       {
         "question": "Can you guarantee a number one ranking?",
@@ -1426,7 +1432,7 @@
       }
     ],
     "ctaTitle": "Ready to Grow Your Organic Sales?",
-    "ctaDescription": "Tell us about your store and we will show you where search traffic is being left on the table."
+    "ctaDescription": "Tell us about your business and we will show you where search traffic is being left on the table."
   },
   {
     "slug": "aeo-and-geo-services",
@@ -1766,7 +1772,7 @@
         "style": "Text",
         "eyebrow": "Why it matters",
         "title": "Why Social Media Matters for Your Brand",
-        "intro": "Shoppers now discover products through short videos, creators and recommendations from people they follow.\nA store that shows up there regularly builds trust before the customer ever opens a search engine.\nSocial also gives you a direct line to your audience: they comment, ask questions and tell you what they want next.\nDone well, it supports every other channel, from search to email to paid ads.",
+        "intro": "Customers now discover brands through short videos, creators and recommendations from people they follow.\nA business that shows up there regularly builds trust before the customer ever opens a search engine.\nSocial also gives you a direct line to your audience: they comment, ask questions and tell you what they want next.\nDone well, it supports every other channel, from search to email to paid ads.",
         "items": [],
         "tableColumns": [],
         "tableRows": [],
@@ -1807,7 +1813,7 @@
           },
           {
             "title": "Reporting and Growth",
-            "text": "Reach, engagement, follower growth and traffic to your store, summarised each month with what we will try next.",
+            "text": "Reach, engagement, follower growth and traffic to your website, summarised each month with what we will try next.",
             "icon": "bar-chart"
           }
         ],
@@ -1891,8 +1897,8 @@
         "intro": "Social that supports sales, not just a feed that looks busy.",
         "items": [
           {
-            "title": "Built for Online Sellers",
-            "text": "We run social for stores and marketplace brands, so content is tied to products and orders.",
+            "title": "Built Around Your Goals",
+            "text": "We plan content around what you need, whether that is enquiries, bookings or sales.",
             "icon": "store"
           },
           {
@@ -1922,7 +1928,7 @@
     "faqs": [
       {
         "question": "Which social platforms should my business be on?",
-        "answer": "The ones where your customers already spend time. For most online stores that means Instagram, Facebook and TikTok, with LinkedIn added for B2B brands. We recommend the right mix after reviewing your audience and competitors."
+        "answer": "The ones where your customers already spend time. For most consumer brands that means Instagram, Facebook and TikTok, with LinkedIn added for B2B brands and professional services. We recommend the right mix after reviewing your audience and competitors."
       },
       {
         "question": "How often will you post for us?",
@@ -1971,7 +1977,7 @@
     "blurb": "Paid campaigns on Google, Meta and TikTok, set up and managed to bring buyers at a cost you can profit from.",
     "description": "We plan, launch and optimise search, shopping and social ads, track what each pound or dollar earns, and keep improving the return.",
     "seoTitle": "PPC & Paid Social Advertising Services",
-    "seoDescription": "PPC and paid social management for online stores. Google Ads, Shopping, Meta and TikTok campaigns built to bring profitable sales. Book a free ad account review.",
+    "seoDescription": "PPC and paid social management for businesses of every kind. Google Ads, Shopping, Meta and TikTok campaigns built to bring profitable sales. Book a free ad account review.",
     "heroTitle": "PPC & Paid Social",
     "overviewTitle": "PPC & Paid Social That Pays for Itself",
     "intro": [
@@ -1988,7 +1994,7 @@
         "items": [
           {
             "title": "Google Search and Shopping Ads",
-            "text": "Put your products at the top of Google when shoppers are searching, with keyword targeting and product feeds that keep waste low.",
+            "text": "Put your business or products at the top of Google when customers are searching, with keyword targeting and product feeds that keep waste low.",
             "icon": "search"
           },
           {
@@ -2146,7 +2152,7 @@
         "items": [
           {
             "title": "Profit First",
-            "text": "We aim for sales you make money on, not just a high number of clicks.",
+            "text": "We aim for customers you make money on, not just a high number of clicks.",
             "icon": "dollar-sign"
           },
           {
@@ -2624,6 +2630,968 @@
     "ctaTitle": "",
     "ctaDescription": "",
     "unlisted": true
+  },
+  {
+    "slug": "seo-services-for-service-businesses",
+    "name": "SEO for Service Businesses",
+    "category": "Digital Marketing",
+    "unlisted": true,
+    "logo": "/images/service-seo-core.svg",
+    "screenshot": "",
+    "screenshotAlt": "",
+    "heroImage": "/images/hero-marketing.jpg",
+    "heroVideo": "/videos/hero-marketing.mp4",
+    "heroPoster": "",
+    "blurb": "Be the business people find when they search for the service you offer, in the places you work, and turn those searches into calls and enquiries.",
+    "description": "Local and service-page SEO for businesses that sell expertise, not products: clinics, trades, professional firms, agencies and consultants.",
+    "features": [
+      "Google Business Profile and local SEO",
+      "Service and location pages",
+      "Reviews and trust signals",
+      "Calls and enquiries tracked"
+    ],
+    "accent": "#062836",
+    "seoTitle": "SEO for Service Businesses",
+    "seoDescription": "SEO for service-based businesses: local SEO, Google Business Profile, service and location pages and lead tracking that bring more calls and enquiries. Book a free review.",
+    "heroTitle": "SEO for Service Businesses",
+    "headingSize": "",
+    "textSize": "",
+    "overviewTitle": "SEO for Service Businesses That Brings You Enquiries, Not Just Visitors",
+    "intro": [
+      "When someone needs a plumber, an accountant, a dentist or an agency, they search first and choose from the few names Google shows. Our SEO for service businesses puts yours among them.",
+      "Service businesses win differently from online stores. Customers compare trust, location and proof before they ever pick up the phone, so we build your pages, profiles and reviews around exactly that.",
+      "Want to see how you show up today? Book a free consultation and we will review your search presence with you."
+    ],
+    "ctaLabel": "Book a Free Consultation",
+    "sections": [
+      {
+        "style": "Text",
+        "eyebrow": "Why it matters",
+        "title": "Why SEO Works Differently for Service Businesses",
+        "intro": "A store sells a product a customer can compare in seconds. A service business sells trust.\nPeople search for what you do and where you do it, read your reviews, check your website and often call before they buy anything.\nThat means the best SEO is local, specific and built to earn a phone call or an enquiry form, not a basket checkout.\nWhen your business shows up clearly for those searches, the enquiries that come in are already looking for you.",
+        "items": [],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Cards",
+        "eyebrow": "What we do",
+        "title": "What Our SEO for Service Businesses Includes",
+        "intro": "One plan covers how you appear in local results, on your own site and across the web.",
+        "items": [
+          {
+            "title": "Local SEO and Google Business Profile",
+            "text": "We set up and improve your Google Business Profile, keep your name, address and details consistent online and help you appear in the local map results.",
+            "icon": "globe"
+          },
+          {
+            "title": "Service Pages That Rank",
+            "text": "One clear page for each service you offer, written around how customers search for it, so Google knows what you do and visitors know why to choose you.",
+            "icon": "pencil-ruler"
+          },
+          {
+            "title": "Location and Area Pages",
+            "text": "If you serve several towns or cities, we build useful pages for each area you cover, instead of thin copies that never rank.",
+            "icon": "building-2"
+          },
+          {
+            "title": "Reviews and Trust Signals",
+            "text": "We help you ask for reviews the right way and show testimonials, credentials and results where they persuade.",
+            "icon": "star"
+          },
+          {
+            "title": "Calls and Enquiry Tracking",
+            "text": "We track phone calls, forms and bookings that come from search, so you can see which pages and searches bring real work.",
+            "icon": "headphones"
+          },
+          {
+            "title": "Content That Answers Client Questions",
+            "text": "Guides and answers to the questions people ask before they hire, which build trust and bring in searchers who are still deciding.",
+            "icon": "lightbulb"
+          }
+        ],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "List",
+        "eyebrow": "Industries",
+        "title": "Who We Work With",
+        "intro": "We adapt the plan to how your customers choose. These industries have their own pages with more detail:",
+        "items": [
+          {
+            "title": "Accountants and Accounting Firms",
+            "text": "Tax, bookkeeping and advisory firms that want a steady flow of the right clients.",
+            "icon": "dollar-sign",
+            "href": "/services/seo-for-accountants"
+          },
+          {
+            "title": "Lawyers and Law Firms",
+            "text": "Practice area and local SEO that brings consultation requests.",
+            "icon": "shield-check",
+            "href": "/services/seo-for-lawyers"
+          },
+          {
+            "title": "HVAC and Home Services",
+            "text": "Local SEO that wins urgent repair calls and planned installations.",
+            "icon": "settings",
+            "href": "/services/seo-for-hvac-companies"
+          },
+          {
+            "title": "Med Spas and Aesthetic Clinics",
+            "text": "Treatment pages and local search that bring booked consultations.",
+            "icon": "heart-pulse",
+            "href": "/services/seo-for-med-spas"
+          }
+        ],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "Not on the list? We also work with dentists, consultants, agencies, real estate teams, tradespeople and many other businesses. Tell us about yours and we will build the plan around it.",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Steps",
+        "eyebrow": "Our process",
+        "title": "How We Work",
+        "intro": "A clear routine that keeps improving your results:",
+        "items": [
+          {
+            "title": "Free Consultation",
+            "text": "We learn about your services, the areas you cover and the kind of customer you want more of."
+          },
+          {
+            "title": "Audit and Local Search Review",
+            "text": "We review your website, Google Business Profile, listings and reviews, and see who ranks ahead of you today."
+          },
+          {
+            "title": "Fix and Build",
+            "text": "We fix technical issues, improve your service pages and profile, and add the location pages you need."
+          },
+          {
+            "title": "Earn Trust",
+            "text": "We build reviews, citations and content that show customers and Google you are the right choice."
+          },
+          {
+            "title": "Track and Improve",
+            "text": "Each month we report on rankings, calls and enquiries, then adjust the plan around what is bringing work in."
+          }
+        ],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Cards",
+        "eyebrow": "Why us",
+        "title": "Why Choose Alpha Digital Solutions for Service SEO",
+        "intro": "We tie SEO to enquiries and booked work, not just rankings.",
+        "items": [
+          {
+            "title": "Built Around Enquiries",
+            "text": "We measure success in calls, forms and bookings, not only in positions.",
+            "icon": "target"
+          },
+          {
+            "title": "Plain Language Reporting",
+            "text": "Clear monthly updates without jargon, so you always know what changed.",
+            "icon": "list-checks"
+          },
+          {
+            "title": "Local and Online Together",
+            "text": "We connect your profile, website and reviews, so each supports the other.",
+            "icon": "layers"
+          },
+          {
+            "title": "Part of One Marketing Team",
+            "text": "SEO, AI search, social and paid ads are planned together when you need more than one.",
+            "icon": "users-round"
+          }
+        ],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      }
+    ],
+    "faqTitle": "Frequently Asked Questions About SEO for Service Businesses",
+    "faqs": [
+      {
+        "question": "What is SEO for service businesses?",
+        "answer": "It is search engine optimisation for businesses that sell a service rather than products, such as clinics, trades, professional firms and agencies. It focuses on local search, service pages, reviews and turning visitors into calls and enquiries."
+      },
+      {
+        "question": "Is local SEO included?",
+        "answer": "Yes. Local SEO, including your Google Business Profile, listings and local pages, is a core part of the service for businesses that serve a particular area."
+      },
+      {
+        "question": "Can you help us rank in several towns or cities?",
+        "answer": "Yes. We build useful location pages for each area you really serve, and support them with local signals. We avoid copy-and-paste pages, which rarely rank and can hurt you."
+      },
+      {
+        "question": "How long does it take to see results?",
+        "answer": "Improvements to your Google Business Profile and key pages can show within weeks. Competitive searches usually take three to six months to move meaningfully, and results keep building after that."
+      },
+      {
+        "question": "Can you guarantee first place on Google?",
+        "answer": "No honest agency can, because Google decides the rankings. We guarantee clear work, clear reporting and a plan tied to the calls and enquiries you want."
+      },
+      {
+        "question": "How do we know SEO is bringing us customers?",
+        "answer": "We set up tracking for calls, forms and bookings from search, then report on them every month, so you can see the work that comes from SEO."
+      }
+    ],
+    "ctaTitle": "Ready to Get More Enquiries From Search?",
+    "ctaDescription": "Tell us about your business and we will show you where customers are finding your competitors instead."
+  },
+  {
+    "slug": "seo-for-accountants",
+    "name": "SEO for Accountants",
+    "category": "Digital Marketing",
+    "unlisted": true,
+    "logo": "/images/service-seo-core.svg",
+    "screenshot": "",
+    "screenshotAlt": "",
+    "heroImage": "/images/hero-marketing.jpg",
+    "heroVideo": "/videos/hero-marketing.mp4",
+    "heroPoster": "",
+    "blurb": "Be the accountant people find when they search for tax, bookkeeping and advice, and turn those searches into new clients.",
+    "description": "Local and service-page SEO for accounting firms, bookkeepers and tax advisers who want a steady flow of the right clients.",
+    "features": [
+      "Google Business Profile and local SEO",
+      "Pages for every service you offer",
+      "Reviews and trust signals",
+      "Calls and enquiries tracked"
+    ],
+    "accent": "#062836",
+    "seoTitle": "SEO for Accountants and Accounting Firms",
+    "seoDescription": "SEO for accountants: local SEO, service pages, seasonal content and enquiry tracking that bring more of the right clients to your firm. Book a free SEO review.",
+    "heroTitle": "SEO for Accountants",
+    "headingSize": "",
+    "textSize": "",
+    "overviewTitle": "SEO for Accountants That Brings in Clients, Not Just Visitors",
+    "intro": [
+      "People look for an accountant when something matters: a tax deadline, a new business, a letter from the tax authority. They search, compare a few firms and get in touch with the ones that look trustworthy.",
+      "Our SEO for accountants puts your firm in front of them at that moment, with pages, profiles and reviews that show you know their situation.",
+      "Want to see how your firm appears today? Book a free consultation and we will review it with you."
+    ],
+    "ctaLabel": "Book a Free Consultation",
+    "sections": [
+      {
+        "style": "Text",
+        "eyebrow": "Why it matters",
+        "title": "Why SEO Matters for Accounting Firms",
+        "intro": "Most clients choose an accountant they can trust and reach easily, and they start by searching.\nThey look for what you do and where you do it, such as small business accountant, tax preparation or bookkeeping services near them.\nDemand also comes in waves around filing deadlines, so being visible before the rush matters.\nA firm that appears clearly for these searches wins enquiries without paying for every click.",
+        "items": [],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Cards",
+        "eyebrow": "What we do",
+        "title": "What Our SEO for Accountants Includes",
+        "intro": "One plan covers how your firm appears in local results, on your site and across the web.",
+        "items": [
+          {
+            "title": "Local SEO and Google Business Profile",
+            "text": "We set up and improve your profile, keep your details consistent online and help you appear in local map results.",
+            "icon": "globe"
+          },
+          {
+            "title": "Service Pages That Rank",
+            "text": "A clear page for each service: tax preparation, bookkeeping, payroll, advisory and more, written around how clients search for them.",
+            "icon": "pencil-ruler"
+          },
+          {
+            "title": "Pages for the Clients You Want",
+            "text": "Dedicated pages for the people you serve best, such as startups, contractors, landlords or online sellers, so they find a firm that understands them.",
+            "icon": "users-round"
+          },
+          {
+            "title": "Seasonal and Deadline Content",
+            "text": "Helpful guides timed to filing and year-end deadlines, so you are visible when people start looking.",
+            "icon": "calendar-clock"
+          },
+          {
+            "title": "Reviews and Trust Signals",
+            "text": "We help you ask for reviews the right way and show your qualifications, memberships and client feedback where they persuade.",
+            "icon": "star"
+          },
+          {
+            "title": "Enquiry Tracking",
+            "text": "We track calls and contact forms from search, so you can see which pages and searches bring new clients.",
+            "icon": "headphones"
+          }
+        ],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Steps",
+        "eyebrow": "Our process",
+        "title": "How We Work",
+        "intro": "A clear routine that keeps improving your results:",
+        "items": [
+          {
+            "title": "Free Consultation",
+            "text": "We learn about your services, the areas you cover and the kind of client you want more of."
+          },
+          {
+            "title": "Audit and Local Search Review",
+            "text": "We review your website, Google Business Profile, listings and reviews, and see who ranks ahead of you today."
+          },
+          {
+            "title": "Fix and Build",
+            "text": "We fix technical issues, improve your service pages and profile, and add the pages you are missing."
+          },
+          {
+            "title": "Earn Trust",
+            "text": "We build reviews, listings and content that show customers and Google you are the right choice."
+          },
+          {
+            "title": "Track and Improve",
+            "text": "Each month we report on rankings, calls and enquiries, then adjust the plan around what is bringing work in."
+          }
+        ],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Cards",
+        "eyebrow": "Why us",
+        "title": "Why Choose Alpha Digital Solutions",
+        "intro": "We tie SEO to enquiries and booked work, not just rankings.",
+        "items": [
+          {
+            "title": "Trust First",
+            "text": "Clients hire accountants they trust, so we build your pages and profile to show your credentials and experience clearly.",
+            "icon": "shield-check"
+          },
+          {
+            "title": "Built Around Enquiries",
+            "text": "We measure success in calls, forms and bookings, not only in positions.",
+            "icon": "target"
+          },
+          {
+            "title": "Plain Language Reporting",
+            "text": "Clear monthly updates without jargon, so you always know what changed.",
+            "icon": "list-checks"
+          },
+          {
+            "title": "Part of One Marketing Team",
+            "text": "SEO, AI search, social and paid ads are planned together when you need more than one.",
+            "icon": "users-round"
+          }
+        ],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      }
+    ],
+    "faqTitle": "Frequently Asked Questions About SEO for Accountants",
+    "faqs": [
+      {
+        "question": "How long does SEO take to work?",
+        "answer": "Improvements to your Google Business Profile and key pages can show within weeks. Competitive searches usually take three to six months to move meaningfully, and results keep building after that."
+      },
+      {
+        "question": "Can you guarantee first place on Google?",
+        "answer": "No honest agency can, because Google decides the rankings. We guarantee clear work, clear reporting and a plan tied to the calls and enquiries you want."
+      },
+      {
+        "question": "How do we know SEO is bringing us customers?",
+        "answer": "We set up tracking for calls, forms and bookings from search, then report on them every month, so you can see the work that comes from SEO for your firm."
+      },
+      {
+        "question": "Do you write about tax and accounting accurately?",
+        "answer": "We write in plain language and you approve every page before it goes live, so the advice and wording match how your firm works."
+      },
+      {
+        "question": "Can SEO help with busy seasons?",
+        "answer": "Yes. We plan content and updates ahead of filing and year-end deadlines, so your firm is visible when demand rises."
+      },
+      {
+        "question": "Is local SEO included?",
+        "answer": "Yes. Your Google Business Profile, listings and local pages are a core part of the service."
+      }
+    ],
+    "ctaTitle": "Ready to Win More Clients From Search?",
+    "ctaDescription": "Tell us about your firm and we will show you where clients are finding other accountants instead."
+  },
+  {
+    "slug": "seo-for-lawyers",
+    "name": "SEO for Lawyers",
+    "category": "Digital Marketing",
+    "unlisted": true,
+    "logo": "/images/service-seo-core.svg",
+    "screenshot": "",
+    "screenshotAlt": "",
+    "heroImage": "/images/hero-marketing.jpg",
+    "heroVideo": "/videos/hero-marketing.mp4",
+    "heroPoster": "",
+    "blurb": "Show up when people search for legal help in your practice areas and your location, and turn those searches into consultations.",
+    "description": "Local and practice-area SEO for law firms, solicitors and attorneys, with pages and profiles built to earn trust and enquiries.",
+    "features": [
+      "Google Business Profile and local SEO",
+      "Pages for every service you offer",
+      "Reviews and trust signals",
+      "Calls and enquiries tracked"
+    ],
+    "accent": "#062836",
+    "seoTitle": "SEO for Lawyers and Law Firms",
+    "seoDescription": "SEO for lawyers: practice area pages, local SEO, attorney profiles, reviews and intake tracking that bring more consultation requests to your firm. Book a free review.",
+    "heroTitle": "SEO for Lawyers",
+    "headingSize": "",
+    "textSize": "",
+    "overviewTitle": "SEO for Lawyers That Brings You Consultation Requests",
+    "intro": [
+      "When someone needs a lawyer, they often need one quickly. They search for the legal help they need and the place they are in, then contact the firms that look credible.",
+      "Our SEO for lawyers puts your firm among those results, with practice area pages, profiles and reviews that show who you help and why you can be trusted.",
+      "Book a free consultation and we will review how your firm appears in search today."
+    ],
+    "ctaLabel": "Book a Free Consultation",
+    "sections": [
+      {
+        "style": "Text",
+        "eyebrow": "Why it matters",
+        "title": "Why SEO Matters for Law Firms",
+        "intro": "Legal clients choose carefully, and most start online.\nThey search for the practice area and the place, read about the firm and its lawyers, check reviews and then call.\nBecause so few firms can appear at the top, being clear and credible in those results has a real effect on the enquiries you receive.\nGood legal SEO shows expertise, builds trust and makes it easy to get in touch.",
+        "items": [],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Cards",
+        "eyebrow": "What we do",
+        "title": "What Our SEO for Lawyers Includes",
+        "intro": "Everything needed to be found, trusted and contacted.",
+        "items": [
+          {
+            "title": "Practice Area Pages",
+            "text": "A detailed page for each area of law you handle, written around the questions clients ask and the way they search.",
+            "icon": "pencil-ruler"
+          },
+          {
+            "title": "Local SEO and Google Business Profile",
+            "text": "We improve your profile and local presence so nearby clients find your firm in map results.",
+            "icon": "globe"
+          },
+          {
+            "title": "Location Pages",
+            "text": "Useful pages for each office or area you serve, with real local detail rather than copied text.",
+            "icon": "building-2"
+          },
+          {
+            "title": "Lawyer Profiles and Credentials",
+            "text": "Strong profile pages that show each lawyer's experience, qualifications and approach, which helps clients and search engines trust your firm.",
+            "icon": "award"
+          },
+          {
+            "title": "Reviews and Reputation",
+            "text": "We help you request reviews in line with your professional rules and show client feedback where it builds confidence.",
+            "icon": "star"
+          },
+          {
+            "title": "Intake and Call Tracking",
+            "text": "We track calls and forms that come from search, so you can see which pages bring consultation requests.",
+            "icon": "headphones"
+          }
+        ],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Steps",
+        "eyebrow": "Our process",
+        "title": "How We Work",
+        "intro": "A clear routine that keeps improving your results:",
+        "items": [
+          {
+            "title": "Free Consultation",
+            "text": "We learn about your services, the areas you cover and the kind of client you want more of."
+          },
+          {
+            "title": "Audit and Local Search Review",
+            "text": "We review your website, Google Business Profile, listings and reviews, and see who ranks ahead of you today."
+          },
+          {
+            "title": "Fix and Build",
+            "text": "We fix technical issues, improve your service pages and profile, and add the pages you are missing."
+          },
+          {
+            "title": "Earn Trust",
+            "text": "We build reviews, listings and content that show customers and Google you are the right choice."
+          },
+          {
+            "title": "Track and Improve",
+            "text": "Each month we report on rankings, calls and enquiries, then adjust the plan around what is bringing work in."
+          }
+        ],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Cards",
+        "eyebrow": "Why us",
+        "title": "Why Choose Alpha Digital Solutions",
+        "intro": "We tie SEO to enquiries and booked work, not just rankings.",
+        "items": [
+          {
+            "title": "Credibility First",
+            "text": "Legal clients look for proof of expertise, so we make your qualifications and experience clear on every page.",
+            "icon": "shield-check"
+          },
+          {
+            "title": "Built Around Enquiries",
+            "text": "We measure success in calls, forms and bookings, not only in positions.",
+            "icon": "target"
+          },
+          {
+            "title": "Plain Language Reporting",
+            "text": "Clear monthly updates without jargon, so you always know what changed.",
+            "icon": "list-checks"
+          },
+          {
+            "title": "Part of One Marketing Team",
+            "text": "SEO, AI search, social and paid ads are planned together when you need more than one.",
+            "icon": "users-round"
+          }
+        ],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      }
+    ],
+    "faqTitle": "Frequently Asked Questions About SEO for Lawyers",
+    "faqs": [
+      {
+        "question": "How long does SEO take to work?",
+        "answer": "Improvements to your Google Business Profile and key pages can show within weeks. Competitive searches usually take three to six months to move meaningfully, and results keep building after that."
+      },
+      {
+        "question": "Can you guarantee first place on Google?",
+        "answer": "No honest agency can, because Google decides the rankings. We guarantee clear work, clear reporting and a plan tied to the calls and enquiries you want."
+      },
+      {
+        "question": "How do we know SEO is bringing us customers?",
+        "answer": "We set up tracking for calls, forms and bookings from search, then report on them every month, so you can see the work that comes from SEO for your firm."
+      },
+      {
+        "question": "Do you follow legal advertising rules?",
+        "answer": "You approve every page and claim before it is published, so your content stays within the advertising rules that apply to your firm and jurisdiction."
+      },
+      {
+        "question": "Can you help with several practice areas?",
+        "answer": "Yes. We build a page for each practice area and prioritise the ones that matter most to your firm."
+      },
+      {
+        "question": "Is local SEO included?",
+        "answer": "Yes. Your Google Business Profile, listings and local pages are a core part of the service."
+      }
+    ],
+    "ctaTitle": "Ready to Get More Consultation Requests?",
+    "ctaDescription": "Tell us about your firm and we will show you where clients are finding other firms instead."
+  },
+  {
+    "slug": "seo-for-hvac-companies",
+    "name": "SEO for HVAC Companies",
+    "category": "Digital Marketing",
+    "unlisted": true,
+    "logo": "/images/service-seo-core.svg",
+    "screenshot": "",
+    "screenshotAlt": "",
+    "heroImage": "/images/hero-marketing.jpg",
+    "heroVideo": "/videos/hero-marketing.mp4",
+    "heroPoster": "",
+    "blurb": "Be the HVAC company people find when the heating or cooling stops, and turn urgent searches into booked jobs.",
+    "description": "Local SEO for HVAC and home service companies, built to win repair, installation and maintenance calls in the areas you serve.",
+    "features": [
+      "Google Business Profile and local SEO",
+      "Pages for every service you offer",
+      "Reviews and trust signals",
+      "Calls and enquiries tracked"
+    ],
+    "accent": "#062836",
+    "seoTitle": "SEO for HVAC Companies",
+    "seoDescription": "SEO for HVAC companies: local SEO, service area pages, Google Business Profile, reviews and call tracking that bring more repair and installation jobs. Book a free review.",
+    "heroTitle": "SEO for HVAC Companies",
+    "headingSize": "",
+    "textSize": "",
+    "overviewTitle": "SEO for HVAC Companies That Fills Your Schedule",
+    "intro": [
+      "When the air conditioning fails in summer or the heating stops in winter, people search on their phone and call one of the first companies they see.",
+      "Our SEO for HVAC companies puts your business in those results, with a strong profile, pages for each service and area, and reviews that earn the call.",
+      "Book a free consultation and we will show you how you appear when customers search."
+    ],
+    "ctaLabel": "Book a Free Consultation",
+    "sections": [
+      {
+        "style": "Text",
+        "eyebrow": "Why it matters",
+        "title": "Why SEO Matters for HVAC Companies",
+        "intro": "HVAC searches are urgent and local. People look for repair, installation or maintenance and choose among the few companies shown near them.\nMap results, reviews and a clear website decide who gets the call.\nDemand also rises with the seasons, so being visible before the first hot or cold spell gives you a head start.\nStrong local SEO means more of those calls reach you.",
+        "items": [],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Cards",
+        "eyebrow": "What we do",
+        "title": "What Our SEO for HVAC Companies Includes",
+        "intro": "Built to win local calls and keep your schedule full.",
+        "items": [
+          {
+            "title": "Google Business Profile and Map Results",
+            "text": "We optimise your profile so you appear in the local map results where most HVAC calls begin.",
+            "icon": "globe"
+          },
+          {
+            "title": "Service Pages",
+            "text": "A page for each service: AC repair, heating repair, installation, maintenance plans and more, written around how customers search.",
+            "icon": "settings"
+          },
+          {
+            "title": "Service Area Pages",
+            "text": "Pages for each town or area you cover, with real local detail, so you appear where you work.",
+            "icon": "building-2"
+          },
+          {
+            "title": "Reviews and Trust Signals",
+            "text": "We help you collect more reviews and show licences, guarantees and customer feedback that make people choose you.",
+            "icon": "star"
+          },
+          {
+            "title": "Seasonal Content and Offers",
+            "text": "Guides and pages timed to the seasons, such as tune-ups before summer and winter, to bring in planned work.",
+            "icon": "calendar-clock"
+          },
+          {
+            "title": "Call and Booking Tracking",
+            "text": "We track phone calls and booking forms from search, so you can see which pages and areas bring jobs.",
+            "icon": "headphones"
+          }
+        ],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Steps",
+        "eyebrow": "Our process",
+        "title": "How We Work",
+        "intro": "A clear routine that keeps improving your results:",
+        "items": [
+          {
+            "title": "Free Consultation",
+            "text": "We learn about your services, the areas you cover and the kind of job you want more of."
+          },
+          {
+            "title": "Audit and Local Search Review",
+            "text": "We review your website, Google Business Profile, listings and reviews, and see who ranks ahead of you today."
+          },
+          {
+            "title": "Fix and Build",
+            "text": "We fix technical issues, improve your service pages and profile, and add the pages you are missing."
+          },
+          {
+            "title": "Earn Trust",
+            "text": "We build reviews, listings and content that show customers and Google you are the right choice."
+          },
+          {
+            "title": "Track and Improve",
+            "text": "Each month we report on rankings, calls and enquiries, then adjust the plan around what is bringing work in."
+          }
+        ],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Cards",
+        "eyebrow": "Why us",
+        "title": "Why Choose Alpha Digital Solutions",
+        "intro": "We tie SEO to enquiries and booked work, not just rankings.",
+        "items": [
+          {
+            "title": "Built for Local Calls",
+            "text": "HVAC work is won locally and often in a hurry, so we focus on map results, reviews and click-to-call.",
+            "icon": "globe"
+          },
+          {
+            "title": "Built Around Enquiries",
+            "text": "We measure success in calls, forms and bookings, not only in positions.",
+            "icon": "target"
+          },
+          {
+            "title": "Plain Language Reporting",
+            "text": "Clear monthly updates without jargon, so you always know what changed.",
+            "icon": "list-checks"
+          },
+          {
+            "title": "Part of One Marketing Team",
+            "text": "SEO, AI search, social and paid ads are planned together when you need more than one.",
+            "icon": "users-round"
+          }
+        ],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      }
+    ],
+    "faqTitle": "Frequently Asked Questions About SEO for HVAC Companies",
+    "faqs": [
+      {
+        "question": "How long does SEO take to work?",
+        "answer": "Improvements to your Google Business Profile and key pages can show within weeks. Competitive searches usually take three to six months to move meaningfully, and results keep building after that."
+      },
+      {
+        "question": "Can you guarantee first place on Google?",
+        "answer": "No honest agency can, because Google decides the rankings. We guarantee clear work, clear reporting and a plan tied to the calls and enquiries you want."
+      },
+      {
+        "question": "How do we know SEO is bringing us customers?",
+        "answer": "We set up tracking for calls, forms and bookings from search, then report on them every month, so you can see the work that comes from SEO for your business."
+      },
+      {
+        "question": "Can you help us rank in several towns?",
+        "answer": "Yes. We build useful pages for each area you serve and support them with local signals, instead of copied pages that rarely rank."
+      },
+      {
+        "question": "Do you work with other home service businesses?",
+        "answer": "Yes. The same approach suits plumbers, electricians, roofers and other local trades."
+      },
+      {
+        "question": "Should we also run paid ads?",
+        "answer": "Often yes. SEO builds steady, lasting visibility and ads bring calls faster. We can plan both together through our PPC service."
+      }
+    ],
+    "ctaTitle": "Ready to Get More HVAC Calls From Search?",
+    "ctaDescription": "Tell us where you work and we will show you who is getting the calls instead."
+  },
+  {
+    "slug": "seo-for-med-spas",
+    "name": "SEO for Med Spas",
+    "category": "Digital Marketing",
+    "unlisted": true,
+    "logo": "/images/service-seo-core.svg",
+    "screenshot": "",
+    "screenshotAlt": "",
+    "heroImage": "/images/hero-marketing.jpg",
+    "heroVideo": "/videos/hero-marketing.mp4",
+    "heroPoster": "",
+    "blurb": "Be the med spa people find when they search for the treatments you offer, and turn interest into booked consultations.",
+    "description": "SEO for med spas and aesthetic clinics: treatment pages, local search, reviews and booking tracking that bring in new clients.",
+    "features": [
+      "Google Business Profile and local SEO",
+      "Pages for every service you offer",
+      "Reviews and trust signals",
+      "Calls and enquiries tracked"
+    ],
+    "accent": "#062836",
+    "seoTitle": "SEO for Med Spas and Aesthetic Clinics",
+    "seoDescription": "SEO for med spas: treatment pages, local SEO, practitioner profiles, reviews and booking tracking that bring more consultations to your clinic. Book a free review.",
+    "heroTitle": "SEO for Med Spas",
+    "headingSize": "",
+    "textSize": "",
+    "overviewTitle": "SEO for Med Spas That Brings Booked Consultations",
+    "intro": [
+      "People research aesthetic treatments carefully. They read about what a treatment does, who performs it and what others say before they book.",
+      "Our SEO for med spas puts your clinic in front of them, with treatment pages, practitioner profiles and reviews that answer questions and build confidence.",
+      "Book a free consultation and we will review how your clinic appears in search today."
+    ],
+    "ctaLabel": "Book a Free Consultation",
+    "sections": [
+      {
+        "style": "Text",
+        "eyebrow": "Why it matters",
+        "title": "Why SEO Matters for Med Spas",
+        "intro": "Aesthetic treatments are a considered purchase. Clients search for the treatment and their area, compare clinics and look closely at results, qualifications and reviews.\nA clinic with clear, helpful pages and strong local presence is far more likely to be on the shortlist.\nSearch also keeps working between campaigns, bringing in people who are already interested in what you offer.\nGood SEO helps you be found and chosen.",
+        "items": [],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Cards",
+        "eyebrow": "What we do",
+        "title": "What Our SEO for Med Spas Includes",
+        "intro": "Everything needed to be found, trusted and booked.",
+        "items": [
+          {
+            "title": "Treatment Pages",
+            "text": "A clear page for each treatment you offer, covering what it is, who it suits, what to expect and common questions, written around how clients search.",
+            "icon": "pencil-ruler"
+          },
+          {
+            "title": "Local SEO and Google Business Profile",
+            "text": "We improve your profile and local presence so nearby clients find your clinic in map results.",
+            "icon": "globe"
+          },
+          {
+            "title": "Practitioner Profiles and Credentials",
+            "text": "Profile pages that show your team's qualifications and experience, which builds trust for clients and search engines.",
+            "icon": "award"
+          },
+          {
+            "title": "Reviews and Results",
+            "text": "We help you collect reviews and present results and testimonials responsibly, within the rules that apply to your clinic.",
+            "icon": "star"
+          },
+          {
+            "title": "Helpful Content",
+            "text": "Guides that answer client questions before they book, from how treatments work to aftercare.",
+            "icon": "lightbulb"
+          },
+          {
+            "title": "Booking and Call Tracking",
+            "text": "We track calls, forms and online bookings from search, so you can see which pages bring consultations.",
+            "icon": "headphones"
+          }
+        ],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Steps",
+        "eyebrow": "Our process",
+        "title": "How We Work",
+        "intro": "A clear routine that keeps improving your results:",
+        "items": [
+          {
+            "title": "Free Consultation",
+            "text": "We learn about your services, the areas you cover and the kind of client you want more of."
+          },
+          {
+            "title": "Audit and Local Search Review",
+            "text": "We review your website, Google Business Profile, listings and reviews, and see who ranks ahead of you today."
+          },
+          {
+            "title": "Fix and Build",
+            "text": "We fix technical issues, improve your service pages and profile, and add the pages you are missing."
+          },
+          {
+            "title": "Earn Trust",
+            "text": "We build reviews, listings and content that show customers and Google you are the right choice."
+          },
+          {
+            "title": "Track and Improve",
+            "text": "Each month we report on rankings, calls and enquiries, then adjust the plan around what is bringing work in."
+          }
+        ],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Cards",
+        "eyebrow": "Why us",
+        "title": "Why Choose Alpha Digital Solutions",
+        "intro": "We tie SEO to enquiries and booked work, not just rankings.",
+        "items": [
+          {
+            "title": "Trust First",
+            "text": "Clients choose a clinic they trust, so we make your team, standards and results clear and honest.",
+            "icon": "shield-check"
+          },
+          {
+            "title": "Built Around Enquiries",
+            "text": "We measure success in calls, forms and bookings, not only in positions.",
+            "icon": "target"
+          },
+          {
+            "title": "Plain Language Reporting",
+            "text": "Clear monthly updates without jargon, so you always know what changed.",
+            "icon": "list-checks"
+          },
+          {
+            "title": "Part of One Marketing Team",
+            "text": "SEO, AI search, social and paid ads are planned together when you need more than one.",
+            "icon": "users-round"
+          }
+        ],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      }
+    ],
+    "faqTitle": "Frequently Asked Questions About SEO for Med Spas",
+    "faqs": [
+      {
+        "question": "How long does SEO take to work?",
+        "answer": "Improvements to your Google Business Profile and key pages can show within weeks. Competitive searches usually take three to six months to move meaningfully, and results keep building after that."
+      },
+      {
+        "question": "Can you guarantee first place on Google?",
+        "answer": "No honest agency can, because Google decides the rankings. We guarantee clear work, clear reporting and a plan tied to the calls and enquiries you want."
+      },
+      {
+        "question": "How do we know SEO is bringing us customers?",
+        "answer": "We set up tracking for calls, forms and bookings from search, then report on them every month, so you can see the work that comes from SEO for your clinic."
+      },
+      {
+        "question": "Do you follow medical advertising rules?",
+        "answer": "You approve every page and claim before it is published, so your content stays within the advertising rules that apply to your clinic and region."
+      },
+      {
+        "question": "Can you promote before and after photos?",
+        "answer": "That depends on the rules where you operate. We help you present results in a way that is compliant and still persuasive."
+      },
+      {
+        "question": "Is local SEO included?",
+        "answer": "Yes. Your Google Business Profile, listings and local pages are a core part of the service."
+      }
+    ],
+    "ctaTitle": "Ready to Fill More Consultation Slots?",
+    "ctaDescription": "Tell us about your clinic and we will show you where clients are finding other clinics instead."
   },
   {
     "slug": "automation-workflows",

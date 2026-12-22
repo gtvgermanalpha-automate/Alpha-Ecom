@@ -37,35 +37,6 @@
       ]
     },
     {
-      "heading": "E-Commerce",
-      "links": [
-        {
-          "label": "Amazon",
-          "href": "/services/amazon"
-        },
-        {
-          "label": "eBay",
-          "href": "/services/ebay"
-        },
-        {
-          "label": "Etsy",
-          "href": "/services/etsy"
-        },
-        {
-          "label": "OnBuy",
-          "href": "/services/onbuy"
-        },
-        {
-          "label": "TikTok Shop",
-          "href": "/services/tiktok-shop"
-        },
-        {
-          "label": "Shopify",
-          "href": "/services/shopify"
-        }
-      ]
-    },
-    {
       "heading": "Digital Marketing",
       "links": [
         {
@@ -108,6 +79,35 @@
         {
           "label": "Custom Software & Integrations",
           "href": "/services/custom-software"
+        }
+      ]
+    },
+    {
+      "heading": "E-Commerce",
+      "links": [
+        {
+          "label": "Amazon",
+          "href": "/services/amazon"
+        },
+        {
+          "label": "eBay",
+          "href": "/services/ebay"
+        },
+        {
+          "label": "Etsy",
+          "href": "/services/etsy"
+        },
+        {
+          "label": "OnBuy",
+          "href": "/services/onbuy"
+        },
+        {
+          "label": "TikTok Shop",
+          "href": "/services/tiktok-shop"
+        },
+        {
+          "label": "Shopify",
+          "href": "/services/shopify"
         }
       ]
     }

@@ -8,8 +8,12 @@ export const siteConfig = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? settings.url,
 } as const;
 
-/** One-line head-office address for the footer, contact page and legal pages. */
-export const fullAddress = `${settings.address.street}, ${settings.address.city}, ${settings.address.country}`;
+/** One-line head-office address for the footer, contact page and legal pages (empty if none is set). */
+// Empty when no address is set in the dashboard; every place that shows it then skips it.
+export const fullAddress = [settings.address.street, settings.address.city, settings.address.country]
+  .map((part) => part.trim())
+  .filter(Boolean)
+  .join(", ");
 
 export type SiteConfig = typeof siteConfig;
 

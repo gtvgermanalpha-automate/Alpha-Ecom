@@ -108,7 +108,8 @@ export const marketplaces = marketplacesData as Marketplace[];
 
 export type CategoryKey = "ecommerce" | "marketing" | "software";
 
-const CATEGORY_KEYS: CategoryKey[] = ["ecommerce", "marketing", "software"];
+// The order the areas appear in everywhere (hero tabs, menus, Services page, footer order is set in footer.json).
+const CATEGORY_KEYS: CategoryKey[] = ["marketing", "software", "ecommerce"];
 
 /** The value saved on a service in the CMS, mapped to its service area. */
 const CATEGORY_BY_LABEL: Record<string, CategoryKey> = {
@@ -164,7 +165,7 @@ export const categories: Category[] = CATEGORY_KEYS.map((key) => ({
 }));
 
 /** The selling platforms (the e-commerce area). The logo strip under the hero uses only these. */
-export const platforms = categories[0].services;
+export const platforms = categories.find((c) => c.key === "ecommerce")?.services ?? [];
 
 /** Wording for a service page wherever its CMS field is left empty. */
 export function serviceCopy(m: Marketplace) {
