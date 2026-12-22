@@ -154,6 +154,15 @@ export const COLLECTION_GUIDES: Record<string, Guide> = {
       "The heading is under Section headings; the button under the steps is under Home page.",
     ],
   },
+  "logo-bar": {
+    diagram: "badges",
+    title: "Moving bars: under the home page banner",
+    steps: [
+      "Each entry is one item in a bar. Top is the digital marketing bar; Bottom holds web, software and the selling platforms.",
+      "Give it a name and pick an icon. Upload a logo to show the logo in place of the icon and name.",
+      "The order of this list is the order in the bar, so keep the selling platforms at the end of Bottom.",
+    ],
+  },
   awards: {
     diagram: "badges",
     title: "Awards & badges: not shown on the site at present",

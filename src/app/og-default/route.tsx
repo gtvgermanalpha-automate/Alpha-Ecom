@@ -55,23 +55,23 @@ export function GET() {
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <span style={{ color: "white", fontSize: 34, fontWeight: 800 }}>Alpha Digital Solutions</span>
-            <span style={{ color: "#9ed8dc", fontSize: 20, letterSpacing: 4 }}>MARKETPLACE EXPERTS</span>
+            <span style={{ color: "#9ed8dc", fontSize: 20, letterSpacing: 4 }}>DIGITAL GROWTH PARTNER</span>
           </div>
         </div>
 
         {/* Headline */}
         <div style={{ display: "flex", flexDirection: "column", maxWidth: 900 }}>
           <span style={{ color: "white", fontSize: 60, fontWeight: 800, lineHeight: 1.12 }}>
-            We create &amp; manage your marketplace stores
+            Digital marketing, websites and e-commerce, under one roof
           </span>
           <span style={{ color: "rgba(255,255,255,0.7)", fontSize: 28, marginTop: 24 }}>
-            Amazon · eBay · Etsy · OnBuy · TikTok Shop · Shopify
+            Get found, win customers and scale online
           </span>
         </div>
 
         {/* Footer row */}
         <div style={{ display: "flex", gap: 16 }}>
-          {["Amazon", "eBay", "Etsy", "Shopify", "TikTok Shop"].map((t) => (
+          {["SEO", "AI Search", "Social Media", "Paid Ads", "Websites", "E-Commerce"].map((t) => (
             <div
               key={t}
               style={{

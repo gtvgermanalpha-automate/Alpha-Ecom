@@ -80,6 +80,10 @@ import {
   X,
   Youtube,
   Zap,
+  Bot,
+  MousePointerClick,
+  Share2,
+  Workflow,
   type LucideIcon,
 } from "lucide-react";
 
@@ -167,6 +171,10 @@ export const iconMap = {
   x: X,
   youtube: Youtube,
   zap: Zap,
+  bot: Bot,
+  "mouse-pointer-click": MousePointerClick,
+  "share-2": Share2,
+  workflow: Workflow,
 } satisfies Record<string, LucideIcon>;
 
 export type IconName = keyof typeof iconMap;

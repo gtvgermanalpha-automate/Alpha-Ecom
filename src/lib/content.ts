@@ -1,7 +1,7 @@
 /**
  * Single source of truth for site content.
- * Alpha Digital Solutions works in three service areas: e-commerce (marketplace
- * stores), digital marketing and website design & development. Every service belongs to one.
+ * Alpha Digital Solutions works in three service areas: digital marketing, website
+ * design & development, and e-commerce (marketplace stores). Every service belongs to one.
  * Icons are string keys resolved through `@/lib/icons`.
  *
  * Data now lives in JSON files under `@/content` (a git-backed JSON CMS).
@@ -18,6 +18,7 @@ import faqsData from "@/content/faqs.json";
 import whyUsData from "@/content/why-us.json";
 import processData from "@/content/process.json";
 import awardsData from "@/content/awards.json";
+import logoBarData from "@/content/logo-bar.json";
 import homeData from "@/content/home.json";
 import aboutData from "@/content/about.json";
 import sectionsData from "@/content/sections.json";
@@ -164,8 +165,14 @@ export const categories: Category[] = CATEGORY_KEYS.map((key) => ({
   services: marketplaces.filter((m) => !m.unlisted && categoryOf(m) === key),
 }));
 
-/** The selling platforms (the e-commerce area). The logo strip under the hero uses only these. */
-export const platforms = categories.find((c) => c.key === "ecommerce")?.services ?? [];
+/**
+ * The two moving bars under the hero: the services we offer and the tools we work
+ * with. Each entry shows its logo when it has one, otherwise an icon beside its name.
+ * Edited under "Moving bars" in the CMS; the order in the list is the order on the page.
+ */
+export type LogoBarItem = { slug?: string; name: string; row: string; icon?: IconKey; logo?: string };
+
+export const logoBar = logoBarData as LogoBarItem[];
 
 /** Wording for a service page wherever its CMS field is left empty. */
 export function serviceCopy(m: Marketplace) {
@@ -230,12 +237,13 @@ const CATEGORY_ICONS: Record<CategoryKey, IconKey> = {
 
 /** Photo per capability, in the order the capabilities are listed in the CMS. */
 export const CAPABILITY_IMAGES = [
-  "/images/case-warehouse.jpg",
-  "/images/insight-amazon.jpg",
   "/images/hero-marketing.jpg",
   "/images/service-ai-agents.jpg",
+  "/images/insight-tiktok.jpg",
   "/images/service-web-development.jpg",
   "/images/service-automation-workflows.jpg",
+  "/images/case-warehouse.jpg",
+  "/images/insight-amazon.jpg",
 ];
 
 /** Photo on a service's card in the menu. */

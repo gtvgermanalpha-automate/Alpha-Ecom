@@ -7,12 +7,13 @@ import { RevealGroup, RevealItem } from "@/components/shared/reveal";
 
 // The service area each capability belongs to; its card opens that group on the Services page.
 const AREA_ANCHORS: Record<string, string> = {
-  stores: "ecommerce",
-  ads: "ecommerce",
   seo: "digital-marketing",
   "ai-search": "digital-marketing",
+  "social-ads": "digital-marketing",
   "web-apps": "software-development",
   automation: "software-development",
+  stores: "ecommerce",
+  ads: "ecommerce",
 };
 
 /**

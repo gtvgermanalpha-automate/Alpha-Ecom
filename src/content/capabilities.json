@@ -1,5 +1,75 @@
 [
   {
+    "key": "seo",
+    "slug": "seo",
+    "label": "SEO & Content",
+    "icon": "search",
+    "heading": "Be found by people ready to buy",
+    "description": "Technical fixes, page optimisation and content that help your website or store rank on Google.",
+    "points": [
+      "Technical SEO audits & fixes",
+      "Keyword research & page optimisation",
+      "Content & blog writing",
+      "Monthly reporting"
+    ]
+  },
+  {
+    "key": "ai-search",
+    "slug": "ai-search",
+    "label": "AI Search Visibility",
+    "icon": "eye",
+    "heading": "Get recommended in AI answers",
+    "description": "AEO and GEO work that helps ChatGPT, Gemini, Perplexity and AI Overviews mention your brand.",
+    "points": [
+      "AI visibility analysis",
+      "Answer-focused content",
+      "Structured data & schema",
+      "Brand mentions & citations"
+    ]
+  },
+  {
+    "key": "social-ads",
+    "slug": "social-ads",
+    "label": "Social Media & Paid Ads",
+    "icon": "megaphone",
+    "heading": "Reach the right people, then bring them back",
+    "description": "Social content and paid campaigns on Google, Meta, TikTok and LinkedIn, managed toward enquiries and sales.",
+    "points": [
+      "Content calendar & creative",
+      "Community management",
+      "Google & Meta ad campaigns",
+      "Monthly reporting"
+    ]
+  },
+  {
+    "key": "web-apps",
+    "slug": "web-apps",
+    "label": "Web & App Development",
+    "icon": "code-2",
+    "heading": "Websites and apps that win customers",
+    "description": "Fast websites, online stores and mobile apps, designed around your brand and easy to update.",
+    "points": [
+      "Business websites & landing pages",
+      "Online stores on Shopify & custom builds",
+      "iOS & Android apps",
+      "Speed & technical SEO built in"
+    ]
+  },
+  {
+    "key": "automation",
+    "slug": "automation",
+    "label": "Automation & AI Agents",
+    "icon": "cpu",
+    "heading": "Less manual work, fewer mistakes",
+    "description": "Workflows and AI agents that move data between your tools and handle routine tasks for your team.",
+    "points": [
+      "Workflow automation",
+      "AI agents for support & sales",
+      "API & system integrations",
+      "Dashboards & internal tools"
+    ]
+  },
+  {
     "key": "stores",
     "slug": "stores",
     "label": "Store Setup & Management",
@@ -25,62 +95,6 @@
       "Titles, images & rich content",
       "Sponsored & promoted campaigns",
       "Weekly performance reporting"
-    ]
-  },
-  {
-    "key": "seo",
-    "slug": "seo",
-    "label": "SEO & Content",
-    "icon": "search",
-    "heading": "Be found by people ready to buy",
-    "description": "Technical fixes, page optimisation and content that help your store or website rank on Google.",
-    "points": [
-      "Technical SEO audits & fixes",
-      "Keyword research & page optimisation",
-      "Content & blog writing",
-      "Monthly reporting"
-    ]
-  },
-  {
-    "key": "ai-search",
-    "slug": "ai-search",
-    "label": "AI Search Visibility",
-    "icon": "eye",
-    "heading": "Get recommended in AI answers",
-    "description": "AEO and GEO work that helps ChatGPT, Gemini, Perplexity and AI Overviews mention your brand.",
-    "points": [
-      "AI visibility analysis",
-      "Answer-focused content",
-      "Structured data & schema",
-      "Brand mentions & citations"
-    ]
-  },
-  {
-    "key": "web-apps",
-    "slug": "web-apps",
-    "label": "Web & App Development",
-    "icon": "code-2",
-    "heading": "Websites and apps that win customers",
-    "description": "Fast websites, online stores and mobile apps, designed around your brand and easy to update.",
-    "points": [
-      "Business websites & landing pages",
-      "Shopify & custom online stores",
-      "iOS & Android apps",
-      "Speed & technical SEO built in"
-    ]
-  },
-  {
-    "key": "automation",
-    "slug": "automation",
-    "label": "Automation & AI Agents",
-    "icon": "cpu",
-    "heading": "Less manual work, fewer mistakes",
-    "description": "Workflows and AI agents that move data between your tools and handle routine tasks for your team.",
-    "points": [
-      "Workflow automation",
-      "AI agents for support & sales",
-      "API & system integrations",
-      "Dashboards & internal tools"
     ]
   }
 ]

@@ -6,15 +6,15 @@
     "href": "/contact"
   },
   "exploreLabel": "Explore Services",
-  "showcaseLabel": "Two people packing an order into a box",
-  "showcaseVideo": "/videos/home-showcase.mp4",
-  "showcasePoster": "/videos/posters/home-showcase.jpg",
+  "showcaseLabel": "A team reviewing performance charts on a laptop",
+  "showcaseVideo": "/videos/page-case-studies.mp4",
+  "showcasePoster": "/videos/posters/page-case-studies.jpg",
   "stats": [
     {
       "prefix": "",
-      "value": 1200,
-      "suffix": "+",
-      "label": "Stores launched"
+      "value": 98,
+      "suffix": "%",
+      "label": "Client retention"
     },
     {
       "prefix": "$",
@@ -24,15 +24,15 @@
     },
     {
       "prefix": "",
-      "value": 6,
-      "suffix": "",
-      "label": "Marketplaces mastered"
+      "value": 1200,
+      "suffix": "+",
+      "label": "Stores launched"
     },
     {
       "prefix": "",
-      "value": 98,
-      "suffix": "%",
-      "label": "Client retention"
+      "value": 6,
+      "suffix": "",
+      "label": "Marketplaces mastered"
     }
   ],
   "performanceCtas": {

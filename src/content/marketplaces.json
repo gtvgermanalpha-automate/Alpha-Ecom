@@ -1,1229 +1,5 @@
 [
   {
-    "slug": "amazon",
-    "name": "Amazon",
-    "category": "E-Commerce",
-    "logo": "/amazon-logo-amazon-icon-transparent-free-png.webp",
-    "screenshot": "/images/screenshots/amazon.jpg",
-    "screenshotAlt": "The Sell on Amazon site, with a Seller Central sales panel on a laptop",
-    "heroImage": "/images/case-home.jpg",
-    "heroVideo": "/videos/service-amazon.mp4",
-    "heroPoster": "/videos/posters/service-amazon.jpg",
-    "blurb": "One dedicated team for your listings, ads, stock and account health.",
-    "description": "From a brand-new Seller Central account to a fully optimized catalog, we run your Amazon channel end to end — listings, A+ content, Brand Registry, PPC and account health.",
-    "features": [
-      "Seller Central & FBA setup",
-      "Listing & A+ content optimization",
-      "Sponsored Products & DSP ads",
-      "Brand Registry & account health"
-    ],
-    "accent": "#FF9900",
-    "seoTitle": "Amazon Account Management Services",
-    "seoDescription": "Alpha Digital Solutions manages Amazon seller accounts, from listings and PPC to inventory and account health. Book a free consultation today.",
-    "heroTitle": "Amazon Account Management Services",
-    "overviewTitle": "Amazon Account Management Services That Keep Your Store Running",
-    "intro": [
-      "Amazon sellers rarely get stuck because of the product. It’s usually the daily work around it: listings that need fixing, ad budgets that need watching, stock that needs ordering, and policy emails that need a reply the same day. Alpha Digital Solutions provides Amazon account management services that take over that workload, so you can concentrate on sourcing and your brand.",
-      "Whether you want a single area covered or Amazon full account management from listings to reporting, we customise  our support to fit your daily operations.",
-      "Not sure where your account is losing sales? Book a free consultation and we’ll look at it together."
-    ],
-    "sections": [
-      {
-        "style": "Cards",
-        "eyebrow": "",
-        "title": "What Our Amazon Account Management Service Covers",
-        "intro": "Our Amazon seller account management service covers the daily running of your Seller Central account. Your account manager looks after the following.",
-        "image": "/images/screenshots/amazon-ads.jpg",
-        "imageAlt": "The Amazon Ads site — the advertising platform we run campaigns on for sellers",
-        "items": [
-          {
-            "title": "Listing Setup and Optimisation",
-            "text": "Titles, bullet points, descriptions and backend search terms are rewritten around what shoppers type into Amazon, and kept within each category’s rules",
-            "icon": ""
-          },
-          {
-            "title": "A+ Content and Brand Stores",
-            "text": "For brands enrolled in Brand Registry, we plan and build enhanced content and storefront pages that give buyers more to go on before they add to cart.",
-            "icon": ""
-          },
-          {
-            "title": "Amazon PPC Management",
-            "text": "We run Sponsored Products, Sponsored Brands and Sponsored Display campaigns, clean up wasted search terms and move budget to the keywords that actually sell.",
-            "icon": ""
-          },
-          {
-            "title": "Inventory and FBA Planning",
-            "text": "We track sell-through and restock dates so you avoid stock-outs and excess storage. This works for FBA, FBM or a mix of both.",
-            "icon": ""
-          },
-          {
-            "title": "Pricing and Promotions",
-            "text": "Coupons, deals and Subscribe & Save are used only where your margin allows it.",
-            "icon": ""
-          },
-          {
-            "title": "Account Health Monitoring",
-            "text": "We check your Account Health dashboard, deal with listing violations and prepare plans of action if Amazon suspends a listing or account.",
-            "icon": ""
-          },
-          {
-            "title": "Brand Protection",
-            "text": "We help register your trademark in Brand Registry and report hijackers and copycat listings.",
-            "icon": ""
-          },
-          {
-            "title": "Reviews and Feedback",
-            "text": "We use only Amazon-approved methods, such as the Request a Review button and Vine where your product qualifies. We also fix the product or listing problems behind poor ratings.",
-            "icon": ""
-          },
-          {
-            "title": "Reporting",
-            "text": "You get regular sales, ad and margin reports with notes on what we plan to do next.",
-            "icon": ""
-          }
-        ],
-        "outro": "Everything above is part of Amazon seller account management, and the scope for your store is agreed with you before work starts. ",
-        "ctaLabel": "",
-        "ctaHref": ""
-      },
-      {
-        "style": "List",
-        "eyebrow": "",
-        "title": "Amazon Account Management Services for New and Established Sellers",
-        "intro": "Sellers come to us at very different stages, so the support changes with them.",
-        "image": "/images/screenshots/amazon-fba.jpg",
-        "imageAlt": "Amazon FBA on the Sell on Amazon site: parcels moving through a fulfilment centre",
-        "items": [
-          {
-            "title": "New Amazon Sellers",
-            "text": "Account and listing setup, category approvals where needed, launch advertising and an early inventory plan.",
-            "icon": ""
-          },
-          {
-            "title": "Established Brands",
-            "text": "Listing audits, ad restructuring and ongoing optimisation of what is already live.",
-            "icon": ""
-          },
-          {
-            "title": "Private Label and Wholesale Sellers",
-            "text": "Buy Box monitoring, pricing control, restock planning and protection against other sellers on your listings.",
-            "icon": ""
-          },
-          {
-            "title": "Sellers on Several Marketplaces",
-            "text": "Support across the Amazon stores you sell in, depending on your setup.",
-            "icon": ""
-          }
-        ],
-        "outro": "",
-        "ctaLabel": "",
-        "ctaHref": ""
-      },
-      {
-        "style": "Cards",
-        "eyebrow": "",
-        "title": "Why Choose Alpha Digital for Amazon Store Management?",
-        "intro": "With Alpha Digital, you have one team to support your marketplace activities.",
-        "items": [
-          {
-            "title": "Listing Work Based on Research",
-            "text": "Product content is developed around relevant search terms, product details and Amazon's listing requirements.",
-            "icon": ""
-          },
-          {
-            "title": "Profit Over Clicks",
-            "text": "We look at ACoS and TACoS alongside Amazon fees, returns and landed cost, because sales that lose money don’t help you.",
-            "icon": ""
-          },
-          {
-            "title": "Operational Support",
-            "text": "Listings, inventory, orders and account notifications receive attention as part of the wider store management process.",
-            "icon": ""
-          },
-          {
-            "title": "Weekly Updates",
-            "text": "You see what changed, what it cost and what happened to sales.",
-            "icon": ""
-          }
-        ],
-        "outro": "",
-        "ctaLabel": "",
-        "ctaHref": ""
-      },
-      {
-        "style": "Steps",
-        "eyebrow": "",
-        "title": "How Does Our Amazon Account Management Process Work?",
-        "intro": "Getting started is simple, and it won’t disrupt your current orders. ",
-        "items": [
-          {
-            "title": "Free Consultation",
-            "text": "We talk through your Amazon business and challenges, and you leave knowing what we’d fix first.",
-            "icon": ""
-          },
-          {
-            "title": "Store Assessment",
-            "text": "We review your Seller Central account, listings and ads, and show you where sales or margin are being lost.",
-            "icon": ""
-          },
-          {
-            "title": "Strategy and Planning",
-            "text": "You get a clear written plan with priorities, scope and price agreed up front.",
-            "icon": ""
-          },
-          {
-            "title": "Management and Ongoing Support",
-            "text": "We run the daily work from your own account and send regular updates on performance.",
-            "icon": ""
-          }
-        ],
-        "outro": "",
-        "ctaLabel": "",
-        "ctaHref": ""
-      }
-    ],
-    "faqTitle": "Frequently Asked Questions About Amazon Account Management Services",
-    "faqs": [
-      {
-        "question": "What is Amazon account management?",
-        "answer": "It means handing the daily running of your Amazon seller account to a specialist or team. That covers listings, advertising, inventory, account health and reporting. It suits sellers who want growth without spending every day inside Seller Central.\n"
-      },
-      {
-        "question": "What does your Amazon full account management include?",
-        "answer": "Full account management covers every area above in one engagement: listing work, PPC, inventory planning, brand tools, health monitoring and reporting, with a single point of contact. If you only need one or two parts, such as ads or listings, we can scope it that way.\n"
-      },
-      {
-        "question": "How much do Amazon account management services cost?",
-        "answer": "It depends on your catalogue size, ad spend and the services you choose. Agencies generally charge a monthly retainer, a percentage of sales, or a mix of the two. After a look at your account on the first call, we give you a fixed quote.\n"
-      },
-      {
-        "question": "Can you help if my Amazon account is suspended?",
-        "answer": "Yes. Send us the notice and we’ll review what triggered it. We’ll tell you plainly whether an appeal looks winnable before you commit to anything."
-      },
-      {
-        "question": "Do I lose control of my account if I hire an agency?",
-        "answer": "No. You remain the account owner, and we only get the user access you grant."
-      },
-      {
-        "question": "Is it worth hiring someone to manage my Amazon account?",
-        "answer": "It can be, particularly if the account takes more time than you have or your ads and listings aren’t performing. The free consultation with us is the quickest way to find out, and we’ll tell you honestly if it isn’t worth it for your store yet."
-      }
-    ]
-  },
-  {
-    "slug": "ebay",
-    "name": "eBay",
-    "category": "E-Commerce",
-    "logo": "/Ebay.png",
-    "screenshot": "/images/screenshots/ebay.jpg",
-    "screenshotAlt": "The eBay Seller Center site, under eBay's own search bar and seller menus",
-    "heroImage": "/images/case-vintage.jpg",
-    "heroVideo": "/videos/service-ebay.mp4",
-    "heroPoster": "/videos/posters/service-ebay.jpg",
-    "blurb": "Full eBay store setup, listing optimization and Promoted Listings.",
-    "description": "We build and manage high-performing eBay stores — bulk listing, SEO-rich titles, Promoted Listings campaigns and best-match optimization that keeps you top of search.",
-    "features": [
-      "Store design & setup",
-      "Bulk listing & templates",
-      "Promoted Listings management",
-      "Best Match SEO optimization"
-    ],
-    "accent": "#0064D2",
-    "heroTitle": "eBay Account Management Services",
-    "overviewTitle": "Your eBay store, managed day to day",
-    "intro": [
-      "Running an eBay store takes a lot of daily work, and it is hard to grow when you are stuck doing admin. Alpha Digital Solutions provides eBay management services to help manage your daily operations, from store setup and listing updates to ads and returns.",
-      "If that sounds familiar, book a free consultation and we’ll talk through what’s holding your store back."
-    ],
-    "ctaLabel": "Book a Free Consultation",
-    "sections": [
-      {
-        "style": "Cards",
-        "eyebrow": "What's included",
-        "title": "What Our eBay Account Management Services Include",
-        "intro": "Our eBay account management services cover the whole of running your store, from the first listing to the last customer message. Here’s what your dedicated account manager looks after day to day.",
-        "image": "/images/screenshots/ebay-listings.jpg",
-        "imageAlt": "The eBay Seller Center guide to creating great listings",
-        "items": [
-          {
-            "title": "Store Setup and Branding",
-            "text": "We build clean, branded eBay storefronts that earn buyers’ trust and make your products easy to browse."
-          },
-          {
-            "title": "Product Research",
-            "text": "We find products worth listing, so your budget goes into items people actually want."
-          },
-          {
-            "title": "Product Listing Creation",
-            "text": "Your listings are written clearly and formatted properly, so buyers get the facts they need."
-          },
-          {
-            "title": "eBay SEO and Listing Optimisation",
-            "text": "We also improve your titles, item specifics and categories, based on what buyers actually search for."
-          },
-          {
-            "title": "Catalogue and Inventory Management",
-            "text": "Your feeds stay clean, your variations get fixed and your stock stays in sync, so overselling is far less likely."
-          },
-          {
-            "title": "Promoted Listings and Ad Management",
-            "text": "We set up and adjust your ad campaigns to get more eyes on your products without wasting budget."
-          },
-          {
-            "title": "Order Handling and Fulfilment",
-            "text": "You don’t have to chase orders, because we handle them and get them out the door."
-          },
-          {
-            "title": "Customer Service and Return Handling",
-            "text": "Buyers get fast replies and smooth returns, and your seller rating stays protected."
-          },
-          {
-            "title": "Account Health Monitoring",
-            "text": "We watch your seller metrics and eBay’s policies, so small issues don’t become big ones."
-          }
-        ],
-        "outro": "Our eBay account management services cover everything needed to keep your store healthy, visible, and profitable.",
-        "ctaLabel": "",
-        "ctaHref": ""
-      },
-      {
-        "style": "List",
-        "eyebrow": "Who we help",
-        "title": "eBay Account Management Services for New and Established Sellers",
-        "intro": "Different sellers need different levels of marketplace support. Some require help launching their first store, while others already have an established catalogue but need assistance managing daily operations. Our eBay management services can support:",
-        "image": "/images/screenshots/ebay-growth.jpg",
-        "imageAlt": "The eBay Seller Center growth section: tools to grow your sales",
-        "items": [
-          {
-            "title": "New eBay sellers",
-            "text": "Store setup, product research support where required, initial catalogue organisation and product listing creation."
-          },
-          {
-            "title": "Established eBay businesses",
-            "text": "Existing listing optimisation, catalogue updates and ongoing store management."
-          },
-          {
-            "title": "Growing online retailers",
-            "text": "Support with adding products, managing variations and maintaining larger catalogues."
-          },
-          {
-            "title": "Multi-channel sellers",
-            "text": "Additional support with eBay listings and catalogue operations alongside other selling channels."
-          }
-        ],
-        "outro": "We discuss your current setup and requirements before deciding which services are relevant to your business.",
-        "ctaLabel": "Tell Us About Your Store",
-        "ctaHref": "/contact"
-      },
-      {
-        "style": "Cards",
-        "eyebrow": "Why Alpha",
-        "title": "Why Choose Alpha Digital Solutions as Your eBay Management Agency",
-        "intro": "Many agencies lock you into long contracts or hand your account off to junior staff who barely know the platform. Here is how we work differently.",
-        "items": [
-          {
-            "title": "One Dedicated Account Manager",
-            "text": "You work directly with one person who learns your products, your margins, and your goals."
-          },
-          {
-            "title": "Clear Weekly Updates",
-            "text": "Every week, you get a report showing your sales, ad spend, and what we worked on."
-          },
-          {
-            "title": "Focus on Profit, Not Just Traffic",
-            "text": "Getting clicks is easy, but making money matters more. We watch your fees, ad costs, and pricing so your bottom line actually grows."
-          },
-          {
-            "title": "Proactive Account Health Checks",
-            "text": "eBay rules change often. We monitor your seller metrics daily to fix small issues before they turn into account restrictions."
-          }
-        ],
-        "outro": "",
-        "ctaLabel": "",
-        "ctaHref": ""
-      },
-      {
-        "style": "Steps",
-        "eyebrow": "How it works",
-        "title": "How Does Our eBay Store Management Process Work",
-        "intro": "Getting started with our eBay management service is simple and does not disrupt your current orders.",
-        "items": [
-          {
-            "title": "Free Consultation",
-            "text": "Tell us what you sell and where you are. We spot what is holding back your sales, and talk through your goals."
-          },
-          {
-            "title": "Custom Plan and Terms",
-            "text": "We build a clear roadmap showing which listings to fix first, how to set up your ads, and how we will handle daily tasks."
-          },
-          {
-            "title": "Safe Account Setup",
-            "text": "We arrange safe staff access to your eBay account, review what is already in place, and get everything ready to launch."
-          },
-          {
-            "title": "Daily Management and Weekly Reports",
-            "text": "Your account manager takes over the daily workload and sends you an update every week on your store's progress."
-          }
-        ],
-        "outro": "",
-        "ctaLabel": "Book a Free Consultation",
-        "ctaHref": "/contact"
-      }
-    ],
-    "faqTitle": "Frequently Asked Questions About eBay Account Management",
-    "faqs": [
-      {
-        "question": "What is eBay account management?",
-        "answer": "eBay account management means having someone look after the day-to-day running of your eBay store. That includes creating and improving listings, managing ads, handling orders and customer messages, and keeping an eye on your account health. It suits sellers who want to grow without spending their whole week on admin."
-      },
-      {
-        "question": "What does our eBay account management service include?",
-        "answer": "Your dedicated account manager looks after listings, search visibility, Promoted Listings, customer messages and account health, plus orders and fulfilment. The exact services depend on the seller's requirements and the scope of management agreed upon."
-      },
-      {
-        "question": "How much do eBay account management services cost?",
-        "answer": "Pricing depends on the size of your catalogue, order ratio, and business goals. Most sellers pay either a flat monthly retainer or a smaller base fee plus a percentage of sales growth. We give you a fixed quote after looking at your store on our first call."
-      },
-      {
-        "question": "Can Alpha Digital Solutions help manage a large eBay product catalogue?",
-        "answer": "Yes. We can assist with catalogue organisation, bulk listing updates, product information maintenance and managing variations. The scope will depend on the number of products and the complexity of your catalogue."
-      },
-      {
-        "question": "Is it worth hiring someone to manage my eBay store?",
-        "answer": "It can be, especially if running the store is taking time you’d rather spend on products or growing the business, or if your listings and ads aren’t performing the way you’d like. The free consultation is the easiest way to find out. We’ll tell you honestly whether it makes sense for your store."
-      }
-    ],
-    "ctaTitle": "Ready to hand over your eBay admin?",
-    "ctaDescription": "Book a free consultation and we’ll look at your store, tell you what’s holding it back and show you how we’d manage it."
-  },
-  {
-    "slug": "etsy",
-    "name": "Etsy",
-    "category": "E-Commerce",
-    "logo": "/Etsy-circular.png",
-    "heroImage": "/images/case-handmade.jpg",
-    "heroVideo": "/videos/service-etsy.mp4",
-    "heroPoster": "/videos/posters/service-etsy.jpg",
-    "blurb": "Etsy shop creation, SEO and ads for handmade & creative brands.",
-    "description": "We help makers and creative brands stand out on Etsy with keyword-rich listings, branded shop design, Etsy Ads management and a strategy tuned to the Etsy algorithm.",
-    "features": [
-      "Shop branding & setup",
-      "Listing SEO & tags",
-      "Etsy Ads management",
-      "Review & order growth"
-    ],
-    "accent": "#F1641E",
-    "seoTitle": "Etsy Account Management Services",
-    "seoDescription": "Alpha Digital Solutions sets up and manages Etsy shops, from listings and SEO to ads, messages and account health. Book a free consultation. ",
-    "heroTitle": "",
-    "overviewTitle": "Etsy Store Creation and Management Services for Your Business",
-    "intro": [
-      "Etsy looks easy until the shop is live. Titles and tags need testing, messages need a reply within a day, shipping settings drift out of date, and one policy mistake can pull a listing down.",
-      "Alpha Digital Solutions provides Etsy account management services for new and existing shops. Our Etsy seller account management covers listings, ads, orders and account health, and our Etsy account creation services get a new shop open the right way. ",
-      "Not sure what is holding your shop back? Book a free consultation and we’ll take a look together."
-    ],
-    "sections": [
-      {
-        "style": "Cards",
-        "eyebrow": "",
-        "title": "What Do Our Etsy Account Management Services Include?",
-        "intro": "An Etsy shop needs regular attention, from the way products are presented to how listings are maintained. Our Etsy account management services cover different parts of the setup and management process.",
-        "image": "/images/insight-etsy.jpg",
-        "imageAlt": "A maker packing orders in a handmade-goods studio",
-        "items": [
-          {
-            "title": "Shop Setup and Branding",
-            "text": "Banner, shop announcement, About section and policies, set up with you so buyers can see who they are buying from.",
-            "icon": ""
-          },
-          {
-            "title": "Listing Creation",
-            "text": "Clear titles, descriptions, photos and variations, with each item labelled correctly as made, designed, sourced or handpicked, as Etsy’s Creativity Standards require.",
-            "icon": ""
-          },
-          {
-            "title": "Etsy SEO and Listing Optimisation",
-            "text": "Titles, tags, categories and attributes matched to what buyers actually search, since those are what Etsy reads to decide whether a listing fits a search.",
-            "icon": ""
-          },
-          {
-            "title": "Etsy Ads Support",
-            "text": "Etsy Ads Support: We review your ad results and tell you which listings to promote, what to budget and what to pause. ",
-            "icon": ""
-          },
-          {
-            "title": "Orders and Shipping",
-            "text": "Adding tracking, buying labels and marking orders as shipped, with shipping profiles and delivery times kept accurate.",
-            "icon": ""
-          },
-          {
-            "title": "Customer Messages and Reviews",
-            "text": "We answer buyer messages quickly and politely. Etsy counts response rate, review rating and case rate in search, so this part is worth doing well.",
-            "icon": ""
-          },
-          {
-            "title": "Account Health Monitoring",
-            "text": "We watch your listings and Etsy notices, including intellectual property flags, and tell you what needs fixing in your settings.",
-            "icon": ""
-          },
-          {
-            "title": "Star Seller Support",
-            "text": "Quick replies, on-time shipping and good reviews are what the badge rewards, so we keep an eye on those every week.",
-            "icon": ""
-          },
-          {
-            "title": "Reporting",
-            "text": "A regular update on orders, listing changes and message response times, plus ad and sales figures from the stats you share with us.",
-            "icon": ""
-          }
-        ],
-        "outro": "The exact scope is agreed with you before we start. ",
-        "ctaLabel": "",
-        "ctaHref": ""
-      },
-      {
-        "style": "",
-        "eyebrow": "",
-        "title": "Who Are Our Etsy Store Management Services For? ",
-        "intro": "Whether you're planning your first Etsy shop or looking for help with an existing one, the work required will depend on where your business currently stands.\n",
-        "items": [
-          {
-            "title": "New Etsy Sellers",
-            "text": "Support with shop creation, initial setup, branding, product uploads and preparing listings before your store goes live.",
-            "icon": ""
-          },
-          {
-            "title": "Small Business Owners",
-            "text": "Help organising product catalogues, and creating listings while you manage other parts of your business.",
-            "icon": ""
-          },
-          {
-            "title": "Established Etsy Sellers",
-            "text": "Assistance with updating existing listings, improving product information, managing inventory and handling routine store activities.",
-            "icon": ""
-          },
-          {
-            "title": "Growing Etsy Businesses",
-            "text": "Ongoing support with new product uploads, catalogue updates and store management as your product range expands.",
-            "icon": ""
-          }
-        ],
-        "outro": "",
-        "ctaLabel": "",
-        "ctaHref": ""
-      },
-      {
-        "style": "Cards",
-        "eyebrow": "",
-        "title": "Why Choose Alpha Digital for Etsy Shop Management?",
-        "intro": "Here is what you get when you work with us:",
-        "image": "/images/about-team.jpg",
-        "imageAlt": "A team working through a store review together",
-        "items": [
-          {
-            "title": "Support From Setup to Management",
-            "text": "Get assistance whether you're opening a new shop or need help with an existing one.",
-            "icon": ""
-          },
-          {
-            "title": "Policy-Safe Listings",
-            "text": "We keep your shop within Etsy’s rules, so you aren’t caught out when they change. ",
-            "icon": ""
-          },
-          {
-            "title": "Flexible Service Scope",
-            "text": "We discuss your requirements first so the support you receive matches the work your shop actually needs.",
-            "icon": ""
-          },
-          {
-            "title": "Clear Weekly Updates",
-            "text": "Every week you get a simple report. It shows your sales, your ad spend and what we worked on.",
-            "icon": ""
-          }
-        ],
-        "outro": "",
-        "ctaLabel": "",
-        "ctaHref": ""
-      },
-      {
-        "style": "Steps",
-        "eyebrow": "",
-        "title": "How Does Our Etsy Store Creation and Management Process Work?",
-        "intro": "Getting your Etsy shop ready or handing over its management can be straightforward. Here's how we approach the process.",
-        "items": [
-          {
-            "title": "Free Consultation",
-            "text": "We discuss your products, business goals and whether you need a new Etsy shop or support with an existing one.",
-            "icon": ""
-          },
-          {
-            "title": "Shop Assessment and Setup",
-            "text": "For new sellers, we help prepare the shop and its initial structure. For existing sellers, we review the current listings and management requirements.\n",
-            "icon": ""
-          },
-          {
-            "title": "Strategy and Planning",
-            "text": "We agree on the work involved, including product uploads, listing improvements and ongoing tasks, along with the scope and pricing.",
-            "icon": ""
-          },
-          {
-            "title": "Store Creation and Ongoing Management",
-            "text": "We begin the agreed work, manage the assigned activities and provide updates on progress.",
-            "icon": ""
-          }
-        ],
-        "outro": "",
-        "ctaLabel": "",
-        "ctaHref": ""
-      }
-    ],
-    "faqTitle": "Frequently Asked Questions About Etsy Store Creation and Management",
-    "faqs": [
-      {
-        "question": "Can you manage an existing Etsy shop?",
-        "answer": "Yes. We can support existing sellers with product listing updates, catalogue management, listing optimisation and other agreed store activities."
-      },
-      {
-        "question": "Do you provide Etsy SEO services?",
-        "answer": "Yes. Our Etsy SEO support includes keyword research and improving product titles, tags, descriptions, categories and attributes. These changes help make listings more relevant to shoppers' searches, although search placement and sales cannot be guaranteed."
-      },
-      {
-        "question": "How many products can you upload to my Etsy shop?",
-        "answer": "The number of products depends on your catalogue size and the scope of work agreed. We can discuss your requirements and plan product uploads accordingly."
-      },
-      {
-        "question": "Can you help improve my existing Etsy listings?",
-        "answer": "Yes. We can review existing listings and identify areas for improvement, including product titles, descriptions, tags, categories, attributes and product information."
-      },
-      {
-        "question": "Can you manage Etsy alongside other ecommerce marketplaces?",
-        "answer": "Yes. Alpha Digital also provides management services for Amazon, eBay, OnBuy, TikTok Shop and Shopify. If your business sells across multiple platforms, we can discuss the support you need for each one."
-      },
-      {
-        "question": "Is it worth hiring someone to manage my Etsy shop?",
-        "answer": "It can be, especially if the shop takes time you’d rather spend making products, or your listings and ads aren’t performing. The free consultation is the quickest way to find out. We’ll tell you honestly if it makes sense for your store. "
-      }
-    ]
-  },
-  {
-    "slug": "onbuy",
-    "name": "OnBuy",
-    "category": "E-Commerce",
-    "logo": "/OnBuy.png",
-    "heroImage": "/images/case-warehouse.jpg",
-    "heroVideo": "/videos/service-onbuy.mp4",
-    "heroPoster": "/videos/posters/service-onbuy.jpg",
-    "blurb": "Get selling fast on the UK's fastest-growing marketplace.",
-    "description": "OnBuy is one of the fastest-growing marketplaces in the UK. We handle onboarding, catalog integration, pricing strategy and Boost ads so you capture demand early.",
-    "features": [
-      "Seller onboarding & setup",
-      "Catalog & feed integration",
-      "Competitive pricing strategy",
-      "OnBuy Boost campaigns"
-    ],
-    "accent": "#3E7BFA",
-    "heroTitle": "OnBuy Account Management Services",
-    "overviewTitle": "Your OnBuy store, managed day to day",
-    "intro": [
-      "Selling on OnBuy sounds simple until you’re in it. Listings get rejected. Products don’t match the catalogue. Someone else wins the Buy Box. Meanwhile, orders and messages pile up, and there’s no time left to grow.",
-      "Alpha Digital Solutions runs your OnBuy account for you. We handle the daily work, from listings and ads to orders and returns, so you can focus on your products.",
-      "If that sounds like your week, book a free consultation. We’ll look at your account and tell you what’s holding it back."
-    ],
-    "sections": [
-      {
-        "style": "",
-        "eyebrow": "",
-        "title": "What Our OnBuy Account Management Services Include",
-        "intro": "Our OnBuy account management services cover the daily running of your store, from the first listing to the last customer message. Here’s what your dedicated account manager looks after.\n",
-        "items": [
-          {
-            "title": "Seller Account Setup",
-            "text": "We set up your OnBuy seller account properly, so you can start listing and selling without delays.",
-            "icon": ""
-          },
-          {
-            "title": "Product Research",
-            "text": "We find products worth selling on OnBuy, so your budget goes into items buyers actually want.",
-            "icon": ""
-          },
-          {
-            "title": "Listing Optimisation",
-            "text": "We improve product titles, descriptions, categories and product data to help ensure your listings are accurate, clear and easy for shoppers to find. ",
-            "icon": ""
-          },
-          {
-            "title": "Catalogue and Product Matching",
-            "text": "We match your products to OnBuy’s catalogue, or create new listings where needed. We keep your barcodes, product data and variations accurate, so listings go live and stay live. ",
-            "icon": ""
-          },
-          {
-            "title": "Pricing and Listing Performance",
-            "text": "We monitor pricing, fees and market conditions to help keep your offers competitive while protecting your margins. ",
-            "icon": ""
-          },
-          {
-            "title": "OnBuy Ads Management",
-            "text": "We help manage eligible ad campaigns, monitor performance and adjust bids and budgets based on your goals. ",
-            "icon": ""
-          },
-          {
-            "title": "Order Handling and Fulfilment",
-            "text": "You don’t have to chase orders. We handle them and make sure they go out on time.",
-            "icon": ""
-          },
-          {
-            "title": "Customer Service and Returns",
-            "text": "Buyers get quick replies and easy returns. Your seller performance stays strong.",
-            "icon": ""
-          },
-          {
-            "title": "Account Health Monitoring",
-            "text": "We keep an eye on your seller metrics and OnBuy’s rules, so small problems don’t turn into big ones.",
-            "icon": ""
-          }
-        ],
-        "outro": "",
-        "ctaLabel": "",
-        "ctaHref": ""
-      },
-      {
-        "style": "List",
-        "eyebrow": "",
-        "title": "OnBuy Account Management Services for New and Established Sellers",
-        "intro": "Every seller starts from a different place. Some are new to OnBuy and don’t know where to begin. Others already sell there and just need a hand with the daily work.\n\nOur OnBuy management services can support:\n",
-        "image": "/images/insight-amazon.jpg",
-        "imageAlt": "Managing a marketplace dashboard on a laptop",
-        "items": [
-          {
-            "title": "New OnBuy sellers",
-            "text": "Account setup, product research, barcode matching and your first listings.",
-            "icon": ""
-          },
-          {
-            "title": "Established OnBuy sellers",
-            "text": "Better listings, cleaner product data and steady day-to-day store management.",
-            "icon": ""
-          },
-          {
-            "title": "Growing online retailers",
-            "text": "Help adding products, managing variations and keeping a large catalogue in order.",
-            "icon": ""
-          },
-          {
-            "title": "Multi-channel sellers",
-            "text": "Extra support with OnBuy listings and stock while you also sell on Amazon, eBay or your own website.",
-            "icon": ""
-          }
-        ],
-        "outro": "",
-        "ctaLabel": "",
-        "ctaHref": ""
-      },
-      {
-        "style": "Cards",
-        "eyebrow": "",
-        "title": "Why Choose Alpha Digital Solutions as Your OnBuy Management Agency",
-        "intro": "Here is how we do things differently. ",
-        "items": [
-          {
-            "title": "One Dedicated Account Manager",
-            "text": "You deal with one person who knows your products, your margins and your goals.",
-            "icon": ""
-          },
-          {
-            "title": "Clear Weekly Updates",
-            "text": "Every week you get a simple report. It shows your sales, your ad spend and what we worked on.\n",
-            "icon": ""
-          },
-          {
-            "title": "Focus on Profit, Not Just Sales",
-            "text": "A sale isn’t worth much if fees and ads eat the margin. We watch your costs and pricing, so you actually keep more of what you earn.",
-            "icon": ""
-          },
-          {
-            "title": "We Know How OnBuy Works",
-            "text": "Barcode matching, the Buy Box and seller performance rules all work differently from other marketplaces. We work with them every day.\n",
-            "icon": ""
-          }
-        ],
-        "outro": "",
-        "ctaLabel": "",
-        "ctaHref": ""
-      },
-      {
-        "style": "Steps",
-        "eyebrow": "",
-        "title": "How Does Our OnBuy Account Management Process Work",
-        "intro": "Getting started is simple, and it won’t disrupt your current orders.",
-        "items": [
-          {
-            "title": "Free Consultation",
-            "text": "Tell us what you sell and how your OnBuy store is doing. We’ll point out what’s holding it back and talk through your goals.",
-            "icon": ""
-          },
-          {
-            "title": "Custom Plan and Terms",
-            "text": "We put together a clear plan. It shows what to fix first, how we’ll run your ads and what we’ll handle each day. We agree to the terms with you upfront.",
-            "icon": ""
-          },
-          {
-            "title": "Safe Account Access",
-            "text": "You give us safe, limited access to your OnBuy account. We review what’s already there and get everything ready to go.",
-            "icon": ""
-          },
-          {
-            "title": "Daily Management and Weekly Reports",
-            "text": "Your account manager takes over the daily work. Every week, you get an update on how your store is doing.",
-            "icon": ""
-          }
-        ],
-        "outro": "",
-        "ctaLabel": "",
-        "ctaHref": ""
-      }
-    ],
-    "faqTitle": "Frequently Asked Questions About OnBuy Account Management",
-    "faqs": [
-      {
-        "question": "What is OnBuy account management?",
-        "answer": "It means having someone look after the daily running of your OnBuy store. That covers listings, product data, ads, orders, customer messages and account health. It suits sellers who want to grow without spending their whole week on admin."
-      },
-      {
-        "question": "What do your OnBuy account management services include?",
-        "answer": "Your account manager looks after listings, catalogue matching, pricing, ads, orders, customer service and account health. The exact services depend on what you need. We agree that with you first.\n"
-      },
-      {
-        "question": "How much do OnBuy account management services cost?",
-        "answer": "The cost depends on the size of your catalogue, the level of support you need and the scope of work involved. After discussing your requirements, we'll provide a clear quote based on the services you need. \n"
-      },
-      {
-        "question": "Can you manage a large OnBuy product catalogue?",
-        "answer": "Yes. We can handle bulk listing updates, barcode and catalogue matching, product data and variations. The scope depends on how many products you have and how complex they are.\n"
-      },
-      {
-        "question": "Is it worth hiring someone to manage my OnBuy store?",
-        "answer": "Often, yes. It makes sense if running the store takes time you’d rather spend elsewhere, or if your listings and ads aren’t doing what you want. The free consultation is the easiest way to find out. We’ll tell you honestly if it makes sense for your store."
-      }
-    ]
-  },
-  {
-    "slug": "tiktok-shop",
-    "name": "TikTok Shop",
-    "category": "E-Commerce",
-    "logo": "/TikTok.png",
-    "screenshot": "/images/screenshots/tiktok-shop.jpg",
-    "screenshotAlt": "The TikTok for Business site, where TikTok ads and TikTok Shop campaigns run",
-    "heroImage": "/images/case-beauty.jpg",
-    "heroVideo": "/videos/service-tiktok-shop.mp4",
-    "heroPoster": "/videos/posters/service-tiktok-shop.jpg",
-    "blurb": "Set up TikTok Shop and turn short-form content into sales.",
-    "description": "We launch your TikTok Shop, connect product catalogs, set up affiliate and live-shopping, and pair it with creator partnerships that turn views into checkout.",
-    "features": [
-      "Shop setup & catalog sync",
-      "Affiliate & creator program",
-      "LIVE & video shopping",
-      "Spark Ads management"
-    ],
-    "accent": "#111111",
-    "seoTitle": "ikTok Shop Management Services",
-    "seoDescription": "Hand your TikTok Shop to a dedicated account manager. We handle listings, orders and daily operations, so you can focus on your products. Book a free call.",
-    "heroTitle": "TikTok Shop Management Services ",
-    "overviewTitle": "TikTok Shop Management That Supports Your Business ",
-    "intro": [
-      "TikTok Shop makes it easy for shoppers to buy what they see in a video. Behind the scenes, though, running a shop takes constant attention. Listings need updating, orders need handling, customers need replies, and the platform's rules need watching.",
-      "Our TikTok Shop management agency team exists for exactly that. We look after the day-to-day work of your shop, so you can focus on your products and your brand.",
-      "Every shop is different, so we start with a free consultation call. You tell us what's not working, whether that's products nobody sees, a shop that's hard to keep up with or an account you're worried about, and we tell you honestly what we would do about it."
-    ],
-    "sections": [
-      {
-        "style": "Cards",
-        "eyebrow": "",
-        "title": "What Our TikTok Shop Management Services Include?",
-        "intro": "Our TikTok Shop management services cover the work of running your shop, from setup to daily operations. Here's what your dedicated account manager looks after.\n",
-        "image": "/images/screenshots/tiktok-brands.jpg",
-        "imageAlt": "TikTok for Business case studies: brands running TikTok campaigns",
-        "items": [
-          {
-            "title": "Product Research",
-            "text": "We find products worth listing, so your budget goes into items people actually want.",
-            "icon": ""
-          },
-          {
-            "title": "Product Listing Creation",
-            "text": "Your listings are written clearly and set up properly, so shoppers get the facts they need.",
-            "icon": ""
-          },
-          {
-            "title": "Creator and Affiliate Collaboration",
-            "text": "We help you work with creators who can show your products to the right audience.",
-            "icon": ""
-          },
-          {
-            "title": "Ad Management",
-            "text": "We set up and adjust your TikTok Shop ads to get more eyes on your products without wasting budget.",
-            "icon": ""
-          },
-          {
-            "title": "Order Handling and Fulfilment",
-            "text": "We manage your orders in Seller Center and keep shipping on track. ",
-            "icon": ""
-          },
-          {
-            "title": "Customer Service and Returns",
-            "text": "Shoppers get fast replies and smooth returns, and your shop's reputation stays protected.",
-            "icon": ""
-          },
-          {
-            "title": "Account Health Monitoring",
-            "text": "We keep an eye on your shop's performance and TikTok's policies, so small issues don't become big ones.",
-            "icon": ""
-          },
-          {
-            "title": "Shop Setup and Branding",
-            "text": "We set up your TikTok Shop and make it look clean, credible and on brand, so shoppers trust it.",
-            "icon": ""
-          },
-          {
-            "title": "Content Planning",
-            "text": "We help you plan the content that drive TikTok Shop sales.",
-            "icon": ""
-          }
-        ],
-        "outro": "",
-        "ctaLabel": "",
-        "ctaHref": ""
-      },
-      {
-        "style": "List",
-        "eyebrow": "",
-        "title": "Who Our TikTok Shop Management Service Is For",
-        "intro": "Our TikTok Shop management suits sellers at different stages, from first-time sellers to established brands. If one of these sounds like you, we can definitely help.",
-        "image": "/images/insight-tiktok.jpg",
-        "imageAlt": "A creator filming short-form video content",
-        "items": [
-          {
-            "title": "New TikTok Shop Sellers",
-            "text": "Full Seller Center onboarding, brand authorisation, catalog setup and your first creator seeding campaign.",
-            "icon": ""
-          },
-          {
-            "title": "Established Ecommerce Brands",
-            "text": "Expanding your existing Shopify or Amazon catalog onto TikTok Shop with synced stock and pricing.",
-            "icon": ""
-          },
-          {
-            "title": "Brands Struggling with Affiliates or Ads",
-            "text": "Rebuilding creator commission tiers, clearing out low-performing ad campaigns and improving video conversion rates.",
-            "icon": ""
-          },
-          {
-            "title": "Multi-Region Sellers",
-            "text": "Managing operations across UK and US TikTok Shop stores, depending on your business registration and warehouse locations.",
-            "icon": ""
-          }
-        ],
-        "outro": "",
-        "ctaLabel": "",
-        "ctaHref": ""
-      },
-      {
-        "style": "Cards",
-        "eyebrow": "",
-        "title": "Why Choose Alpha Digital for TikTok Shop Management",
-        "intro": "There is a reason why brands choose our best TikTok Shop management services. With Alpha Digital Solutions, you get one team looking after every part of your TikTok Shop channel.",
-        "items": [
-          {
-            "title": "Creator-First Growth",
-            "text": "Most TikTok Shop orders come from authentic creator videos, so we treat affiliate recruitment and sample tracking as a daily priority.",
-            "icon": ""
-          },
-          {
-            "title": "Margin and Fee Control",
-            "text": "We track TikTok referral fees, affiliate commissions, shipping costs and ad spend together so your sales stay profitable.",
-            "icon": ""
-          },
-          {
-            "title": "Strict SLA Protection",
-            "text": "We keep a close eye on dispatch timelines, tracking uploads and policy alerts to protect your Shop Performance Score.",
-            "icon": ""
-          },
-          {
-            "title": "Weekly Updates",
-            "text": "You always know what actions we took, what was spent and how your store performed.",
-            "icon": ""
-          }
-        ],
-        "outro": "",
-        "ctaLabel": "",
-        "ctaHref": ""
-      },
-      {
-        "style": "List",
-        "eyebrow": "",
-        "title": "How Does Our TikTok Shop Management Process Work?",
-        "intro": "Getting started doesn't have to be complicated. We follow a straightforward process to understand your store and organise the work.",
-        "items": [
-          {
-            "title": "Free Consultation",
-            "text": "Tell us about your business, your TikTok Shop and the areas where you need support.",
-            "icon": ""
-          },
-          {
-            "title": "Store Assessment",
-            "text": "We review your existing shop or planned setup, including your product catalog and current store operations.",
-            "icon": ""
-          },
-          {
-            "title": "Strategy and Planning",
-            "text": "We outline the work required, agree on the services, responsibilities and pricing, and establish a practical management plan.",
-            "icon": ""
-          },
-          {
-            "title": "Management and Ongoing Support",
-            "text": "Once everything is agreed, we begin handling the assigned tasks and provide updates as your store operations progress.",
-            "icon": ""
-          }
-        ],
-        "outro": "",
-        "ctaLabel": "",
-        "ctaHref": ""
-      }
-    ],
-    "faqTitle": "Frequently Asked Questions About TikTok Shop Management Services ",
-    "faqs": [
-      {
-        "question": "What is TikTok Shop management? ",
-        "answer": "TikTok Shop management means having someone look after the day-to-day running of your TikTok Shop. That includes listings, orders, customer messages, ads and keeping an eye on your account health. It suits sellers who want to grow without spending their whole week on admin."
-      },
-      {
-        "question": "What do your TikTok Shop management services include?",
-        "answer": "Your account manager looks after shop setup, product listings, content and video planning, creator collaboration, ads, orders and fulfilment, customer service and account health. The full list is above."
-      },
-      {
-        "question": "Is it worth hiring a TikTok Shop management agency?",
-        "answer": "It can be, especially if running the shop is taking time you'd rather spend on products or growing the business, or if your sales aren't where you'd like them. The free consultation is the easiest way to find out. We'll tell you honestly whether it makes sense for your shop."
-      },
-      {
-        "question": "What's the difference between TikTok Shop management and doing it yourself?",
-        "answer": "Doing it yourself keeps costs down, but it takes time, and TikTok Shop changes often. With management, someone else handles the daily work and keeps up with the platform, so you can focus on your products. Which is better depends on how much time you have and how fast you want to grow."
-      },
-      {
-        "question": "Can someone else manage my TikTok Shop safely?",
-        "answer": "Yes, if access is set up properly. You should never share your password with anyone. We arrange access through the options TikTok Shop provides, so you stay in control of your account."
-      },
-      {
-        "question": "How much do TikTok Shop management services cost?",
-        "answer": "There is no onboarding fee. The rest depends on your business, so we go through it with you on a free call, before anything starts."
-      }
-    ]
-  },
-  {
-    "slug": "shopify",
-    "name": "Shopify",
-    "category": "E-Commerce",
-    "logo": "/Shopify.png",
-    "screenshot": "/images/screenshots/shopify.jpg",
-    "screenshotAlt": "The Shopify site: a storefront product card selling across borders",
-    "heroImage": "/images/case-tech.jpg",
-    "heroVideo": "/videos/service-shopify.mp4",
-    "heroPoster": "/videos/posters/service-shopify.jpg",
-    "blurb": "One team to build, manage and maintain your Shopify store.",
-    "description": "Your own branded home base — we design and build fast, conversion-focused Shopify stores, integrate apps and payments, and connect every marketplace back to one dashboard.",
-    "features": [
-      "Custom theme design & build",
-      "App, payment & shipping setup",
-      "CRO & speed optimization",
-      "Multichannel integration"
-    ],
-    "accent": "#95BF47",
-    "seoTitle": "Shopify Store Development Services",
-    "seoDescription": "Build your online business with Shopify store development services from Alpha Digital. Book a free consultation now.",
-    "heroTitle": "Shopify Store Development Services",
-    "overviewTitle": "Shopify Store Development Services That Keep Your Store Selling",
-    "intro": [
-      "Most Shopify stores don't struggle because of the products. The trouble starts after launch. A theme update breaks the cart, an app slows the homepage, old links lead to 404 pages, and nobody has time to fix any of it.",
-      "Alpha Digital Solutions provides Shopify store development services and ongoing management, so the build is done properly and the store stays in good shape afterwards.",
-      "You might need a new store, a rebuild, or someone to take over Shopify store development services for a store that's already live. Either way, we scope the work around how your business actually runs.",
-      "Not sure what's holding your store back? Book a free consultation and we'll go through it with you."
-    ],
-    "sections": [
-      {
-        "style": "Cards",
-        "eyebrow": "",
-        "title": "What Our Shopify Store Development and Management Service Covers ",
-        "intro": "Our Shopify management services cover both the technical build of your site and the ongoing work required to keep it fast and profitable. ",
-        "image": "/images/screenshots/shopify-sidekick.jpg",
-        "imageAlt": "Shopify's built-in commerce AI and analytics, on the Shopify site",
-        "items": [
-          {
-            "title": "Custom Store Design and Theme Development",
-            "text": "We build and customise Online Store 2.0 themes with clean Liquid code, responsive layouts, and custom sections so your team can edit pages easily without breaking the design.",
-            "icon": ""
-          },
-          {
-            "title": "Platform Migrations",
-            "text": "Moving from WooCommerce, Magento, BigCommerce, or Wix? We transfer your products, customer records, order history, and URL redirects cleanly so you protect your search rankings.",
-            "icon": ""
-          },
-          {
-            "title": "App Integration and Custom Functionality",
-            "text": "We connect your ERP, 3PL, CRM, and email tools, or use Shopify Functions and custom APIs to build features without bloating your store with slow third-party apps.",
-            "icon": ""
-          },
-          {
-            "title": "Checkout and Conversion Optimisation",
-            "text": "We streamline cart drawers in your theme and use Shopify Functions and Checkout Extensibility (for Shopify Plus) to customise shipping rules, upsells, and payment options so fewer shoppers abandon checkout. ",
-            "icon": ""
-          },
-          {
-            "title": "Product Catalogue and Merchandising",
-            "text": "We handle bulk product uploads, variant setups, collection rules, metafields, and seasonal merchandising updates so your catalogue stays accurate.",
-            "icon": ""
-          },
-          {
-            "title": "Shopify Store Maintenance and Speed Updates",
-            "text": "Our ongoing Shopify store maintenance covers theme updates, app conflict fixes, Core Web Vitals speed improvements, broken link redirects, and regular backups.",
-            "icon": ""
-          },
-          {
-            "title": "Technical SEO and Analytics Setup",
-            "text": "We structure your collection URLs, schema markup, meta tags, and Google Tag Manager or GA4 tracking so search engines and ad platforms read your store properly.",
-            "icon": ""
-          },
-          {
-            "title": "Multi-Currency and International Setup",
-            "text": "Using Shopify Markets, we configure local currencies, duties, regional domains, and translated storefronts for brands selling across borders.",
-            "icon": ""
-          },
-          {
-            "title": "Regular Updates:",
-            "text": "You receive regular reports covering site speed, conversion rates, completed updates, and technical priorities for the month ahead.",
-            "icon": ""
-          }
-        ],
-        "outro": "All of this is part of our Shopify management services, and the scope for your store is agreed with you before any work starts. ",
-        "ctaLabel": "",
-        "ctaHref": ""
-      },
-      {
-        "style": "List",
-        "eyebrow": "",
-        "title": "Shopify Store Management Services for New and Established Businesses",
-        "intro": "Stores come to us at very different stages, so our role adapts to what you need right now.",
-        "items": [
-          {
-            "title": "Established Ecommerce Brands",
-            "text": "Conversion audits, speed cleanups, theme upgrades, and ongoing Shopify store development services for stores that have outgrown a basic template.",
-            "icon": ""
-          },
-          {
-            "title": "Established Ecommerce Brands",
-            "text": "Conversion audits, speed cleanups, theme upgrades, and ongoing Shopify store development services for stores that have outgrown a basic template.",
-            "icon": ""
-          },
-          {
-            "title": "Replatforming Businesses",
-            "text": "End-to-end data migration, SEO redirect mapping, and custom design builds for brands switching to Shopify or Shopify Plus.",
-            "icon": ""
-          },
-          {
-            "title": "Multi-Region and High-Volume Stores",
-            "text": "Ongoing technical support, Shopify Markets management, and workflow automation for brands managing large catalogues or multiple storefronts.",
-            "icon": ""
-          }
-        ],
-        "outro": "",
-        "ctaLabel": "",
-        "ctaHref": ""
-      },
-      {
-        "style": "Cards",
-        "eyebrow": "",
-        "title": "Why Choose Alpha Digital as Your Shopify Store Management Agency?",
-        "intro": "As a Shopify store management agency, we give you one team for both development and day-to-day work. Here's what you can expect when working with us:",
-        "items": [
-          {
-            "title": "Practical Ecommerce Experience",
-            "text": "We understand the work involved in setting up and managing online stores across different ecommerce platforms.",
-            "icon": ""
-          },
-          {
-            "title": "Support Based on Your Requirements",
-            "text": "We focus on the services your business actually needs rather than offering the same setup to every client.",
-            "icon": ""
-          },
-          {
-            "title": "Development and Ongoing Support",
-            "text": "Get help with both the initial store setup and the work required after launch.",
-            "icon": ""
-          },
-          {
-            "title": "A Clear Working Process",
-            "text": "We discuss your requirements, agree on the scope and keep you informed as the work progresses.",
-            "icon": ""
-          }
-        ],
-        "outro": "",
-        "ctaLabel": "",
-        "ctaHref": ""
-      },
-      {
-        "style": "Steps",
-        "eyebrow": "",
-        "title": "How Does Our Shopify Store Management Process Work?",
-        "intro": "",
-        "items": [
-          {
-            "title": "Free Consultation",
-            "text": "We talk through your store and your goals, and you leave knowing what we'd fix or build first.",
-            "icon": ""
-          },
-          {
-            "title": "Store Review",
-            "text": "We go through your theme, apps, speed, checkout and SEO setup, and show you where sales are being lost.",
-            "icon": ""
-          },
-          {
-            "title": "Strategy and Planning",
-            "text": "You get a written plan with priorities, timeline, scope and price agreed up front.",
-            "icon": ""
-          },
-          {
-            "title": "Build, Management and Ongoing Support",
-            "text": "We do the development and the daily work, then keep the store maintained and send regular updates.",
-            "icon": ""
-          }
-        ],
-        "outro": "",
-        "ctaLabel": "",
-        "ctaHref": ""
-      }
-    ],
-    "faqTitle": "Frequently Asked Questions About Shopify Store Development Services  ",
-    "faqs": [
-      {
-        "question": "What is the difference between Shopify development and Shopify store management?",
-        "answer": "Shopify development focuses on building, redesigning, or adding new technical features to your site. Shopify store management covers the ongoing daily and monthly work after launch, such as uploading products, updating banners, monitoring site speed, fixing bugs, and managing apps. Alpha Digital offers both under one roof."
-      },
-      {
-        "question": "What does Shopify store maintenance involve?",
-        "answer": "Maintenance means keeping the store healthy after launch. That includes theme and app updates, speed checks, broken link and redirect fixes, checkout testing and removing apps you no longer use. Stores that change often or run frequent sales usually benefit from monthly maintenance."
-      },
-      {
-        "question": "Do I need Shopify Plus?",
-        "answer": "Not always. Plus makes sense when you need deeper checkout customisation, B2B features, several storefronts or advanced automation. Many growing stores do well on a standard plan. We'll tell you honestly if Plus isn't worth it for your store yet."
-      },
-      {
-        "question": "Can you help with Shopify website management after launch?",
-        "answer": "Yes. We can assist with ongoing Shopify website management, including product and collection updates, content changes, storefront adjustments and other routine operational tasks. The level of support depends on your store's needs."
-      },
-      {
-        "question": "Is it worth hiring someone to manage my Shopify store?",
-        "answer": "It can be, especially if the store takes time you’d rather spend making products, or your product listings and storefront aren’t converting. The free consultation is the quickest way to find out. We’ll tell you honestly if it makes sense for your store."
-      }
-    ]
-  },
-  {
     "slug": "seo-services",
     "name": "SEO Services",
     "category": "Digital Marketing",
@@ -4711,5 +3487,1229 @@
     ],
     "ctaTitle": "",
     "ctaDescription": ""
+  },
+  {
+    "slug": "amazon",
+    "name": "Amazon",
+    "category": "E-Commerce",
+    "logo": "/amazon-logo-amazon-icon-transparent-free-png.webp",
+    "screenshot": "/images/screenshots/amazon.jpg",
+    "screenshotAlt": "The Sell on Amazon site, with a Seller Central sales panel on a laptop",
+    "heroImage": "/images/case-home.jpg",
+    "heroVideo": "/videos/service-amazon.mp4",
+    "heroPoster": "/videos/posters/service-amazon.jpg",
+    "blurb": "One dedicated team for your listings, ads, stock and account health.",
+    "description": "From a brand-new Seller Central account to a fully optimized catalog, we run your Amazon channel end to end — listings, A+ content, Brand Registry, PPC and account health.",
+    "features": [
+      "Seller Central & FBA setup",
+      "Listing & A+ content optimization",
+      "Sponsored Products & DSP ads",
+      "Brand Registry & account health"
+    ],
+    "accent": "#FF9900",
+    "seoTitle": "Amazon Account Management Services",
+    "seoDescription": "Alpha Digital Solutions manages Amazon seller accounts, from listings and PPC to inventory and account health. Book a free consultation today.",
+    "heroTitle": "Amazon Account Management Services",
+    "overviewTitle": "Amazon Account Management Services That Keep Your Store Running",
+    "intro": [
+      "Amazon sellers rarely get stuck because of the product. It’s usually the daily work around it: listings that need fixing, ad budgets that need watching, stock that needs ordering, and policy emails that need a reply the same day. Alpha Digital Solutions provides Amazon account management services that take over that workload, so you can concentrate on sourcing and your brand.",
+      "Whether you want a single area covered or Amazon full account management from listings to reporting, we customise  our support to fit your daily operations.",
+      "Not sure where your account is losing sales? Book a free consultation and we’ll look at it together."
+    ],
+    "sections": [
+      {
+        "style": "Cards",
+        "eyebrow": "",
+        "title": "What Our Amazon Account Management Service Covers",
+        "intro": "Our Amazon seller account management service covers the daily running of your Seller Central account. Your account manager looks after the following.",
+        "image": "/images/screenshots/amazon-ads.jpg",
+        "imageAlt": "The Amazon Ads site — the advertising platform we run campaigns on for sellers",
+        "items": [
+          {
+            "title": "Listing Setup and Optimisation",
+            "text": "Titles, bullet points, descriptions and backend search terms are rewritten around what shoppers type into Amazon, and kept within each category’s rules",
+            "icon": ""
+          },
+          {
+            "title": "A+ Content and Brand Stores",
+            "text": "For brands enrolled in Brand Registry, we plan and build enhanced content and storefront pages that give buyers more to go on before they add to cart.",
+            "icon": ""
+          },
+          {
+            "title": "Amazon PPC Management",
+            "text": "We run Sponsored Products, Sponsored Brands and Sponsored Display campaigns, clean up wasted search terms and move budget to the keywords that actually sell.",
+            "icon": ""
+          },
+          {
+            "title": "Inventory and FBA Planning",
+            "text": "We track sell-through and restock dates so you avoid stock-outs and excess storage. This works for FBA, FBM or a mix of both.",
+            "icon": ""
+          },
+          {
+            "title": "Pricing and Promotions",
+            "text": "Coupons, deals and Subscribe & Save are used only where your margin allows it.",
+            "icon": ""
+          },
+          {
+            "title": "Account Health Monitoring",
+            "text": "We check your Account Health dashboard, deal with listing violations and prepare plans of action if Amazon suspends a listing or account.",
+            "icon": ""
+          },
+          {
+            "title": "Brand Protection",
+            "text": "We help register your trademark in Brand Registry and report hijackers and copycat listings.",
+            "icon": ""
+          },
+          {
+            "title": "Reviews and Feedback",
+            "text": "We use only Amazon-approved methods, such as the Request a Review button and Vine where your product qualifies. We also fix the product or listing problems behind poor ratings.",
+            "icon": ""
+          },
+          {
+            "title": "Reporting",
+            "text": "You get regular sales, ad and margin reports with notes on what we plan to do next.",
+            "icon": ""
+          }
+        ],
+        "outro": "Everything above is part of Amazon seller account management, and the scope for your store is agreed with you before work starts. ",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "List",
+        "eyebrow": "",
+        "title": "Amazon Account Management Services for New and Established Sellers",
+        "intro": "Sellers come to us at very different stages, so the support changes with them.",
+        "image": "/images/screenshots/amazon-fba.jpg",
+        "imageAlt": "Amazon FBA on the Sell on Amazon site: parcels moving through a fulfilment centre",
+        "items": [
+          {
+            "title": "New Amazon Sellers",
+            "text": "Account and listing setup, category approvals where needed, launch advertising and an early inventory plan.",
+            "icon": ""
+          },
+          {
+            "title": "Established Brands",
+            "text": "Listing audits, ad restructuring and ongoing optimisation of what is already live.",
+            "icon": ""
+          },
+          {
+            "title": "Private Label and Wholesale Sellers",
+            "text": "Buy Box monitoring, pricing control, restock planning and protection against other sellers on your listings.",
+            "icon": ""
+          },
+          {
+            "title": "Sellers on Several Marketplaces",
+            "text": "Support across the Amazon stores you sell in, depending on your setup.",
+            "icon": ""
+          }
+        ],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Cards",
+        "eyebrow": "",
+        "title": "Why Choose Alpha Digital for Amazon Store Management?",
+        "intro": "With Alpha Digital, you have one team to support your marketplace activities.",
+        "items": [
+          {
+            "title": "Listing Work Based on Research",
+            "text": "Product content is developed around relevant search terms, product details and Amazon's listing requirements.",
+            "icon": ""
+          },
+          {
+            "title": "Profit Over Clicks",
+            "text": "We look at ACoS and TACoS alongside Amazon fees, returns and landed cost, because sales that lose money don’t help you.",
+            "icon": ""
+          },
+          {
+            "title": "Operational Support",
+            "text": "Listings, inventory, orders and account notifications receive attention as part of the wider store management process.",
+            "icon": ""
+          },
+          {
+            "title": "Weekly Updates",
+            "text": "You see what changed, what it cost and what happened to sales.",
+            "icon": ""
+          }
+        ],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Steps",
+        "eyebrow": "",
+        "title": "How Does Our Amazon Account Management Process Work?",
+        "intro": "Getting started is simple, and it won’t disrupt your current orders. ",
+        "items": [
+          {
+            "title": "Free Consultation",
+            "text": "We talk through your Amazon business and challenges, and you leave knowing what we’d fix first.",
+            "icon": ""
+          },
+          {
+            "title": "Store Assessment",
+            "text": "We review your Seller Central account, listings and ads, and show you where sales or margin are being lost.",
+            "icon": ""
+          },
+          {
+            "title": "Strategy and Planning",
+            "text": "You get a clear written plan with priorities, scope and price agreed up front.",
+            "icon": ""
+          },
+          {
+            "title": "Management and Ongoing Support",
+            "text": "We run the daily work from your own account and send regular updates on performance.",
+            "icon": ""
+          }
+        ],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      }
+    ],
+    "faqTitle": "Frequently Asked Questions About Amazon Account Management Services",
+    "faqs": [
+      {
+        "question": "What is Amazon account management?",
+        "answer": "It means handing the daily running of your Amazon seller account to a specialist or team. That covers listings, advertising, inventory, account health and reporting. It suits sellers who want growth without spending every day inside Seller Central.\n"
+      },
+      {
+        "question": "What does your Amazon full account management include?",
+        "answer": "Full account management covers every area above in one engagement: listing work, PPC, inventory planning, brand tools, health monitoring and reporting, with a single point of contact. If you only need one or two parts, such as ads or listings, we can scope it that way.\n"
+      },
+      {
+        "question": "How much do Amazon account management services cost?",
+        "answer": "It depends on your catalogue size, ad spend and the services you choose. Agencies generally charge a monthly retainer, a percentage of sales, or a mix of the two. After a look at your account on the first call, we give you a fixed quote.\n"
+      },
+      {
+        "question": "Can you help if my Amazon account is suspended?",
+        "answer": "Yes. Send us the notice and we’ll review what triggered it. We’ll tell you plainly whether an appeal looks winnable before you commit to anything."
+      },
+      {
+        "question": "Do I lose control of my account if I hire an agency?",
+        "answer": "No. You remain the account owner, and we only get the user access you grant."
+      },
+      {
+        "question": "Is it worth hiring someone to manage my Amazon account?",
+        "answer": "It can be, particularly if the account takes more time than you have or your ads and listings aren’t performing. The free consultation with us is the quickest way to find out, and we’ll tell you honestly if it isn’t worth it for your store yet."
+      }
+    ]
+  },
+  {
+    "slug": "ebay",
+    "name": "eBay",
+    "category": "E-Commerce",
+    "logo": "/Ebay.png",
+    "screenshot": "/images/screenshots/ebay.jpg",
+    "screenshotAlt": "The eBay Seller Center site, under eBay's own search bar and seller menus",
+    "heroImage": "/images/case-vintage.jpg",
+    "heroVideo": "/videos/service-ebay.mp4",
+    "heroPoster": "/videos/posters/service-ebay.jpg",
+    "blurb": "Full eBay store setup, listing optimization and Promoted Listings.",
+    "description": "We build and manage high-performing eBay stores — bulk listing, SEO-rich titles, Promoted Listings campaigns and best-match optimization that keeps you top of search.",
+    "features": [
+      "Store design & setup",
+      "Bulk listing & templates",
+      "Promoted Listings management",
+      "Best Match SEO optimization"
+    ],
+    "accent": "#0064D2",
+    "heroTitle": "eBay Account Management Services",
+    "overviewTitle": "Your eBay store, managed day to day",
+    "intro": [
+      "Running an eBay store takes a lot of daily work, and it is hard to grow when you are stuck doing admin. Alpha Digital Solutions provides eBay management services to help manage your daily operations, from store setup and listing updates to ads and returns.",
+      "If that sounds familiar, book a free consultation and we’ll talk through what’s holding your store back."
+    ],
+    "ctaLabel": "Book a Free Consultation",
+    "sections": [
+      {
+        "style": "Cards",
+        "eyebrow": "What's included",
+        "title": "What Our eBay Account Management Services Include",
+        "intro": "Our eBay account management services cover the whole of running your store, from the first listing to the last customer message. Here’s what your dedicated account manager looks after day to day.",
+        "image": "/images/screenshots/ebay-listings.jpg",
+        "imageAlt": "The eBay Seller Center guide to creating great listings",
+        "items": [
+          {
+            "title": "Store Setup and Branding",
+            "text": "We build clean, branded eBay storefronts that earn buyers’ trust and make your products easy to browse."
+          },
+          {
+            "title": "Product Research",
+            "text": "We find products worth listing, so your budget goes into items people actually want."
+          },
+          {
+            "title": "Product Listing Creation",
+            "text": "Your listings are written clearly and formatted properly, so buyers get the facts they need."
+          },
+          {
+            "title": "eBay SEO and Listing Optimisation",
+            "text": "We also improve your titles, item specifics and categories, based on what buyers actually search for."
+          },
+          {
+            "title": "Catalogue and Inventory Management",
+            "text": "Your feeds stay clean, your variations get fixed and your stock stays in sync, so overselling is far less likely."
+          },
+          {
+            "title": "Promoted Listings and Ad Management",
+            "text": "We set up and adjust your ad campaigns to get more eyes on your products without wasting budget."
+          },
+          {
+            "title": "Order Handling and Fulfilment",
+            "text": "You don’t have to chase orders, because we handle them and get them out the door."
+          },
+          {
+            "title": "Customer Service and Return Handling",
+            "text": "Buyers get fast replies and smooth returns, and your seller rating stays protected."
+          },
+          {
+            "title": "Account Health Monitoring",
+            "text": "We watch your seller metrics and eBay’s policies, so small issues don’t become big ones."
+          }
+        ],
+        "outro": "Our eBay account management services cover everything needed to keep your store healthy, visible, and profitable.",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "List",
+        "eyebrow": "Who we help",
+        "title": "eBay Account Management Services for New and Established Sellers",
+        "intro": "Different sellers need different levels of marketplace support. Some require help launching their first store, while others already have an established catalogue but need assistance managing daily operations. Our eBay management services can support:",
+        "image": "/images/screenshots/ebay-growth.jpg",
+        "imageAlt": "The eBay Seller Center growth section: tools to grow your sales",
+        "items": [
+          {
+            "title": "New eBay sellers",
+            "text": "Store setup, product research support where required, initial catalogue organisation and product listing creation."
+          },
+          {
+            "title": "Established eBay businesses",
+            "text": "Existing listing optimisation, catalogue updates and ongoing store management."
+          },
+          {
+            "title": "Growing online retailers",
+            "text": "Support with adding products, managing variations and maintaining larger catalogues."
+          },
+          {
+            "title": "Multi-channel sellers",
+            "text": "Additional support with eBay listings and catalogue operations alongside other selling channels."
+          }
+        ],
+        "outro": "We discuss your current setup and requirements before deciding which services are relevant to your business.",
+        "ctaLabel": "Tell Us About Your Store",
+        "ctaHref": "/contact"
+      },
+      {
+        "style": "Cards",
+        "eyebrow": "Why Alpha",
+        "title": "Why Choose Alpha Digital Solutions as Your eBay Management Agency",
+        "intro": "Many agencies lock you into long contracts or hand your account off to junior staff who barely know the platform. Here is how we work differently.",
+        "items": [
+          {
+            "title": "One Dedicated Account Manager",
+            "text": "You work directly with one person who learns your products, your margins, and your goals."
+          },
+          {
+            "title": "Clear Weekly Updates",
+            "text": "Every week, you get a report showing your sales, ad spend, and what we worked on."
+          },
+          {
+            "title": "Focus on Profit, Not Just Traffic",
+            "text": "Getting clicks is easy, but making money matters more. We watch your fees, ad costs, and pricing so your bottom line actually grows."
+          },
+          {
+            "title": "Proactive Account Health Checks",
+            "text": "eBay rules change often. We monitor your seller metrics daily to fix small issues before they turn into account restrictions."
+          }
+        ],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Steps",
+        "eyebrow": "How it works",
+        "title": "How Does Our eBay Store Management Process Work",
+        "intro": "Getting started with our eBay management service is simple and does not disrupt your current orders.",
+        "items": [
+          {
+            "title": "Free Consultation",
+            "text": "Tell us what you sell and where you are. We spot what is holding back your sales, and talk through your goals."
+          },
+          {
+            "title": "Custom Plan and Terms",
+            "text": "We build a clear roadmap showing which listings to fix first, how to set up your ads, and how we will handle daily tasks."
+          },
+          {
+            "title": "Safe Account Setup",
+            "text": "We arrange safe staff access to your eBay account, review what is already in place, and get everything ready to launch."
+          },
+          {
+            "title": "Daily Management and Weekly Reports",
+            "text": "Your account manager takes over the daily workload and sends you an update every week on your store's progress."
+          }
+        ],
+        "outro": "",
+        "ctaLabel": "Book a Free Consultation",
+        "ctaHref": "/contact"
+      }
+    ],
+    "faqTitle": "Frequently Asked Questions About eBay Account Management",
+    "faqs": [
+      {
+        "question": "What is eBay account management?",
+        "answer": "eBay account management means having someone look after the day-to-day running of your eBay store. That includes creating and improving listings, managing ads, handling orders and customer messages, and keeping an eye on your account health. It suits sellers who want to grow without spending their whole week on admin."
+      },
+      {
+        "question": "What does our eBay account management service include?",
+        "answer": "Your dedicated account manager looks after listings, search visibility, Promoted Listings, customer messages and account health, plus orders and fulfilment. The exact services depend on the seller's requirements and the scope of management agreed upon."
+      },
+      {
+        "question": "How much do eBay account management services cost?",
+        "answer": "Pricing depends on the size of your catalogue, order ratio, and business goals. Most sellers pay either a flat monthly retainer or a smaller base fee plus a percentage of sales growth. We give you a fixed quote after looking at your store on our first call."
+      },
+      {
+        "question": "Can Alpha Digital Solutions help manage a large eBay product catalogue?",
+        "answer": "Yes. We can assist with catalogue organisation, bulk listing updates, product information maintenance and managing variations. The scope will depend on the number of products and the complexity of your catalogue."
+      },
+      {
+        "question": "Is it worth hiring someone to manage my eBay store?",
+        "answer": "It can be, especially if running the store is taking time you’d rather spend on products or growing the business, or if your listings and ads aren’t performing the way you’d like. The free consultation is the easiest way to find out. We’ll tell you honestly whether it makes sense for your store."
+      }
+    ],
+    "ctaTitle": "Ready to hand over your eBay admin?",
+    "ctaDescription": "Book a free consultation and we’ll look at your store, tell you what’s holding it back and show you how we’d manage it."
+  },
+  {
+    "slug": "etsy",
+    "name": "Etsy",
+    "category": "E-Commerce",
+    "logo": "/Etsy-circular.png",
+    "heroImage": "/images/case-handmade.jpg",
+    "heroVideo": "/videos/service-etsy.mp4",
+    "heroPoster": "/videos/posters/service-etsy.jpg",
+    "blurb": "Etsy shop creation, SEO and ads for handmade & creative brands.",
+    "description": "We help makers and creative brands stand out on Etsy with keyword-rich listings, branded shop design, Etsy Ads management and a strategy tuned to the Etsy algorithm.",
+    "features": [
+      "Shop branding & setup",
+      "Listing SEO & tags",
+      "Etsy Ads management",
+      "Review & order growth"
+    ],
+    "accent": "#F1641E",
+    "seoTitle": "Etsy Account Management Services",
+    "seoDescription": "Alpha Digital Solutions sets up and manages Etsy shops, from listings and SEO to ads, messages and account health. Book a free consultation. ",
+    "heroTitle": "",
+    "overviewTitle": "Etsy Store Creation and Management Services for Your Business",
+    "intro": [
+      "Etsy looks easy until the shop is live. Titles and tags need testing, messages need a reply within a day, shipping settings drift out of date, and one policy mistake can pull a listing down.",
+      "Alpha Digital Solutions provides Etsy account management services for new and existing shops. Our Etsy seller account management covers listings, ads, orders and account health, and our Etsy account creation services get a new shop open the right way. ",
+      "Not sure what is holding your shop back? Book a free consultation and we’ll take a look together."
+    ],
+    "sections": [
+      {
+        "style": "Cards",
+        "eyebrow": "",
+        "title": "What Do Our Etsy Account Management Services Include?",
+        "intro": "An Etsy shop needs regular attention, from the way products are presented to how listings are maintained. Our Etsy account management services cover different parts of the setup and management process.",
+        "image": "/images/insight-etsy.jpg",
+        "imageAlt": "A maker packing orders in a handmade-goods studio",
+        "items": [
+          {
+            "title": "Shop Setup and Branding",
+            "text": "Banner, shop announcement, About section and policies, set up with you so buyers can see who they are buying from.",
+            "icon": ""
+          },
+          {
+            "title": "Listing Creation",
+            "text": "Clear titles, descriptions, photos and variations, with each item labelled correctly as made, designed, sourced or handpicked, as Etsy’s Creativity Standards require.",
+            "icon": ""
+          },
+          {
+            "title": "Etsy SEO and Listing Optimisation",
+            "text": "Titles, tags, categories and attributes matched to what buyers actually search, since those are what Etsy reads to decide whether a listing fits a search.",
+            "icon": ""
+          },
+          {
+            "title": "Etsy Ads Support",
+            "text": "Etsy Ads Support: We review your ad results and tell you which listings to promote, what to budget and what to pause. ",
+            "icon": ""
+          },
+          {
+            "title": "Orders and Shipping",
+            "text": "Adding tracking, buying labels and marking orders as shipped, with shipping profiles and delivery times kept accurate.",
+            "icon": ""
+          },
+          {
+            "title": "Customer Messages and Reviews",
+            "text": "We answer buyer messages quickly and politely. Etsy counts response rate, review rating and case rate in search, so this part is worth doing well.",
+            "icon": ""
+          },
+          {
+            "title": "Account Health Monitoring",
+            "text": "We watch your listings and Etsy notices, including intellectual property flags, and tell you what needs fixing in your settings.",
+            "icon": ""
+          },
+          {
+            "title": "Star Seller Support",
+            "text": "Quick replies, on-time shipping and good reviews are what the badge rewards, so we keep an eye on those every week.",
+            "icon": ""
+          },
+          {
+            "title": "Reporting",
+            "text": "A regular update on orders, listing changes and message response times, plus ad and sales figures from the stats you share with us.",
+            "icon": ""
+          }
+        ],
+        "outro": "The exact scope is agreed with you before we start. ",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "",
+        "eyebrow": "",
+        "title": "Who Are Our Etsy Store Management Services For? ",
+        "intro": "Whether you're planning your first Etsy shop or looking for help with an existing one, the work required will depend on where your business currently stands.\n",
+        "items": [
+          {
+            "title": "New Etsy Sellers",
+            "text": "Support with shop creation, initial setup, branding, product uploads and preparing listings before your store goes live.",
+            "icon": ""
+          },
+          {
+            "title": "Small Business Owners",
+            "text": "Help organising product catalogues, and creating listings while you manage other parts of your business.",
+            "icon": ""
+          },
+          {
+            "title": "Established Etsy Sellers",
+            "text": "Assistance with updating existing listings, improving product information, managing inventory and handling routine store activities.",
+            "icon": ""
+          },
+          {
+            "title": "Growing Etsy Businesses",
+            "text": "Ongoing support with new product uploads, catalogue updates and store management as your product range expands.",
+            "icon": ""
+          }
+        ],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Cards",
+        "eyebrow": "",
+        "title": "Why Choose Alpha Digital for Etsy Shop Management?",
+        "intro": "Here is what you get when you work with us:",
+        "image": "/images/about-team.jpg",
+        "imageAlt": "A team working through a store review together",
+        "items": [
+          {
+            "title": "Support From Setup to Management",
+            "text": "Get assistance whether you're opening a new shop or need help with an existing one.",
+            "icon": ""
+          },
+          {
+            "title": "Policy-Safe Listings",
+            "text": "We keep your shop within Etsy’s rules, so you aren’t caught out when they change. ",
+            "icon": ""
+          },
+          {
+            "title": "Flexible Service Scope",
+            "text": "We discuss your requirements first so the support you receive matches the work your shop actually needs.",
+            "icon": ""
+          },
+          {
+            "title": "Clear Weekly Updates",
+            "text": "Every week you get a simple report. It shows your sales, your ad spend and what we worked on.",
+            "icon": ""
+          }
+        ],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Steps",
+        "eyebrow": "",
+        "title": "How Does Our Etsy Store Creation and Management Process Work?",
+        "intro": "Getting your Etsy shop ready or handing over its management can be straightforward. Here's how we approach the process.",
+        "items": [
+          {
+            "title": "Free Consultation",
+            "text": "We discuss your products, business goals and whether you need a new Etsy shop or support with an existing one.",
+            "icon": ""
+          },
+          {
+            "title": "Shop Assessment and Setup",
+            "text": "For new sellers, we help prepare the shop and its initial structure. For existing sellers, we review the current listings and management requirements.\n",
+            "icon": ""
+          },
+          {
+            "title": "Strategy and Planning",
+            "text": "We agree on the work involved, including product uploads, listing improvements and ongoing tasks, along with the scope and pricing.",
+            "icon": ""
+          },
+          {
+            "title": "Store Creation and Ongoing Management",
+            "text": "We begin the agreed work, manage the assigned activities and provide updates on progress.",
+            "icon": ""
+          }
+        ],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      }
+    ],
+    "faqTitle": "Frequently Asked Questions About Etsy Store Creation and Management",
+    "faqs": [
+      {
+        "question": "Can you manage an existing Etsy shop?",
+        "answer": "Yes. We can support existing sellers with product listing updates, catalogue management, listing optimisation and other agreed store activities."
+      },
+      {
+        "question": "Do you provide Etsy SEO services?",
+        "answer": "Yes. Our Etsy SEO support includes keyword research and improving product titles, tags, descriptions, categories and attributes. These changes help make listings more relevant to shoppers' searches, although search placement and sales cannot be guaranteed."
+      },
+      {
+        "question": "How many products can you upload to my Etsy shop?",
+        "answer": "The number of products depends on your catalogue size and the scope of work agreed. We can discuss your requirements and plan product uploads accordingly."
+      },
+      {
+        "question": "Can you help improve my existing Etsy listings?",
+        "answer": "Yes. We can review existing listings and identify areas for improvement, including product titles, descriptions, tags, categories, attributes and product information."
+      },
+      {
+        "question": "Can you manage Etsy alongside other ecommerce marketplaces?",
+        "answer": "Yes. Alpha Digital also provides management services for Amazon, eBay, OnBuy, TikTok Shop and Shopify. If your business sells across multiple platforms, we can discuss the support you need for each one."
+      },
+      {
+        "question": "Is it worth hiring someone to manage my Etsy shop?",
+        "answer": "It can be, especially if the shop takes time you’d rather spend making products, or your listings and ads aren’t performing. The free consultation is the quickest way to find out. We’ll tell you honestly if it makes sense for your store. "
+      }
+    ]
+  },
+  {
+    "slug": "onbuy",
+    "name": "OnBuy",
+    "category": "E-Commerce",
+    "logo": "/OnBuy.png",
+    "heroImage": "/images/case-warehouse.jpg",
+    "heroVideo": "/videos/service-onbuy.mp4",
+    "heroPoster": "/videos/posters/service-onbuy.jpg",
+    "blurb": "Get selling fast on the UK's fastest-growing marketplace.",
+    "description": "OnBuy is one of the fastest-growing marketplaces in the UK. We handle onboarding, catalog integration, pricing strategy and Boost ads so you capture demand early.",
+    "features": [
+      "Seller onboarding & setup",
+      "Catalog & feed integration",
+      "Competitive pricing strategy",
+      "OnBuy Boost campaigns"
+    ],
+    "accent": "#3E7BFA",
+    "heroTitle": "OnBuy Account Management Services",
+    "overviewTitle": "Your OnBuy store, managed day to day",
+    "intro": [
+      "Selling on OnBuy sounds simple until you’re in it. Listings get rejected. Products don’t match the catalogue. Someone else wins the Buy Box. Meanwhile, orders and messages pile up, and there’s no time left to grow.",
+      "Alpha Digital Solutions runs your OnBuy account for you. We handle the daily work, from listings and ads to orders and returns, so you can focus on your products.",
+      "If that sounds like your week, book a free consultation. We’ll look at your account and tell you what’s holding it back."
+    ],
+    "sections": [
+      {
+        "style": "",
+        "eyebrow": "",
+        "title": "What Our OnBuy Account Management Services Include",
+        "intro": "Our OnBuy account management services cover the daily running of your store, from the first listing to the last customer message. Here’s what your dedicated account manager looks after.\n",
+        "items": [
+          {
+            "title": "Seller Account Setup",
+            "text": "We set up your OnBuy seller account properly, so you can start listing and selling without delays.",
+            "icon": ""
+          },
+          {
+            "title": "Product Research",
+            "text": "We find products worth selling on OnBuy, so your budget goes into items buyers actually want.",
+            "icon": ""
+          },
+          {
+            "title": "Listing Optimisation",
+            "text": "We improve product titles, descriptions, categories and product data to help ensure your listings are accurate, clear and easy for shoppers to find. ",
+            "icon": ""
+          },
+          {
+            "title": "Catalogue and Product Matching",
+            "text": "We match your products to OnBuy’s catalogue, or create new listings where needed. We keep your barcodes, product data and variations accurate, so listings go live and stay live. ",
+            "icon": ""
+          },
+          {
+            "title": "Pricing and Listing Performance",
+            "text": "We monitor pricing, fees and market conditions to help keep your offers competitive while protecting your margins. ",
+            "icon": ""
+          },
+          {
+            "title": "OnBuy Ads Management",
+            "text": "We help manage eligible ad campaigns, monitor performance and adjust bids and budgets based on your goals. ",
+            "icon": ""
+          },
+          {
+            "title": "Order Handling and Fulfilment",
+            "text": "You don’t have to chase orders. We handle them and make sure they go out on time.",
+            "icon": ""
+          },
+          {
+            "title": "Customer Service and Returns",
+            "text": "Buyers get quick replies and easy returns. Your seller performance stays strong.",
+            "icon": ""
+          },
+          {
+            "title": "Account Health Monitoring",
+            "text": "We keep an eye on your seller metrics and OnBuy’s rules, so small problems don’t turn into big ones.",
+            "icon": ""
+          }
+        ],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "List",
+        "eyebrow": "",
+        "title": "OnBuy Account Management Services for New and Established Sellers",
+        "intro": "Every seller starts from a different place. Some are new to OnBuy and don’t know where to begin. Others already sell there and just need a hand with the daily work.\n\nOur OnBuy management services can support:\n",
+        "image": "/images/insight-amazon.jpg",
+        "imageAlt": "Managing a marketplace dashboard on a laptop",
+        "items": [
+          {
+            "title": "New OnBuy sellers",
+            "text": "Account setup, product research, barcode matching and your first listings.",
+            "icon": ""
+          },
+          {
+            "title": "Established OnBuy sellers",
+            "text": "Better listings, cleaner product data and steady day-to-day store management.",
+            "icon": ""
+          },
+          {
+            "title": "Growing online retailers",
+            "text": "Help adding products, managing variations and keeping a large catalogue in order.",
+            "icon": ""
+          },
+          {
+            "title": "Multi-channel sellers",
+            "text": "Extra support with OnBuy listings and stock while you also sell on Amazon, eBay or your own website.",
+            "icon": ""
+          }
+        ],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Cards",
+        "eyebrow": "",
+        "title": "Why Choose Alpha Digital Solutions as Your OnBuy Management Agency",
+        "intro": "Here is how we do things differently. ",
+        "items": [
+          {
+            "title": "One Dedicated Account Manager",
+            "text": "You deal with one person who knows your products, your margins and your goals.",
+            "icon": ""
+          },
+          {
+            "title": "Clear Weekly Updates",
+            "text": "Every week you get a simple report. It shows your sales, your ad spend and what we worked on.\n",
+            "icon": ""
+          },
+          {
+            "title": "Focus on Profit, Not Just Sales",
+            "text": "A sale isn’t worth much if fees and ads eat the margin. We watch your costs and pricing, so you actually keep more of what you earn.",
+            "icon": ""
+          },
+          {
+            "title": "We Know How OnBuy Works",
+            "text": "Barcode matching, the Buy Box and seller performance rules all work differently from other marketplaces. We work with them every day.\n",
+            "icon": ""
+          }
+        ],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Steps",
+        "eyebrow": "",
+        "title": "How Does Our OnBuy Account Management Process Work",
+        "intro": "Getting started is simple, and it won’t disrupt your current orders.",
+        "items": [
+          {
+            "title": "Free Consultation",
+            "text": "Tell us what you sell and how your OnBuy store is doing. We’ll point out what’s holding it back and talk through your goals.",
+            "icon": ""
+          },
+          {
+            "title": "Custom Plan and Terms",
+            "text": "We put together a clear plan. It shows what to fix first, how we’ll run your ads and what we’ll handle each day. We agree to the terms with you upfront.",
+            "icon": ""
+          },
+          {
+            "title": "Safe Account Access",
+            "text": "You give us safe, limited access to your OnBuy account. We review what’s already there and get everything ready to go.",
+            "icon": ""
+          },
+          {
+            "title": "Daily Management and Weekly Reports",
+            "text": "Your account manager takes over the daily work. Every week, you get an update on how your store is doing.",
+            "icon": ""
+          }
+        ],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      }
+    ],
+    "faqTitle": "Frequently Asked Questions About OnBuy Account Management",
+    "faqs": [
+      {
+        "question": "What is OnBuy account management?",
+        "answer": "It means having someone look after the daily running of your OnBuy store. That covers listings, product data, ads, orders, customer messages and account health. It suits sellers who want to grow without spending their whole week on admin."
+      },
+      {
+        "question": "What do your OnBuy account management services include?",
+        "answer": "Your account manager looks after listings, catalogue matching, pricing, ads, orders, customer service and account health. The exact services depend on what you need. We agree that with you first.\n"
+      },
+      {
+        "question": "How much do OnBuy account management services cost?",
+        "answer": "The cost depends on the size of your catalogue, the level of support you need and the scope of work involved. After discussing your requirements, we'll provide a clear quote based on the services you need. \n"
+      },
+      {
+        "question": "Can you manage a large OnBuy product catalogue?",
+        "answer": "Yes. We can handle bulk listing updates, barcode and catalogue matching, product data and variations. The scope depends on how many products you have and how complex they are.\n"
+      },
+      {
+        "question": "Is it worth hiring someone to manage my OnBuy store?",
+        "answer": "Often, yes. It makes sense if running the store takes time you’d rather spend elsewhere, or if your listings and ads aren’t doing what you want. The free consultation is the easiest way to find out. We’ll tell you honestly if it makes sense for your store."
+      }
+    ]
+  },
+  {
+    "slug": "tiktok-shop",
+    "name": "TikTok Shop",
+    "category": "E-Commerce",
+    "logo": "/TikTok.png",
+    "screenshot": "/images/screenshots/tiktok-shop.jpg",
+    "screenshotAlt": "The TikTok for Business site, where TikTok ads and TikTok Shop campaigns run",
+    "heroImage": "/images/case-beauty.jpg",
+    "heroVideo": "/videos/service-tiktok-shop.mp4",
+    "heroPoster": "/videos/posters/service-tiktok-shop.jpg",
+    "blurb": "Set up TikTok Shop and turn short-form content into sales.",
+    "description": "We launch your TikTok Shop, connect product catalogs, set up affiliate and live-shopping, and pair it with creator partnerships that turn views into checkout.",
+    "features": [
+      "Shop setup & catalog sync",
+      "Affiliate & creator program",
+      "LIVE & video shopping",
+      "Spark Ads management"
+    ],
+    "accent": "#111111",
+    "seoTitle": "ikTok Shop Management Services",
+    "seoDescription": "Hand your TikTok Shop to a dedicated account manager. We handle listings, orders and daily operations, so you can focus on your products. Book a free call.",
+    "heroTitle": "TikTok Shop Management Services ",
+    "overviewTitle": "TikTok Shop Management That Supports Your Business ",
+    "intro": [
+      "TikTok Shop makes it easy for shoppers to buy what they see in a video. Behind the scenes, though, running a shop takes constant attention. Listings need updating, orders need handling, customers need replies, and the platform's rules need watching.",
+      "Our TikTok Shop management agency team exists for exactly that. We look after the day-to-day work of your shop, so you can focus on your products and your brand.",
+      "Every shop is different, so we start with a free consultation call. You tell us what's not working, whether that's products nobody sees, a shop that's hard to keep up with or an account you're worried about, and we tell you honestly what we would do about it."
+    ],
+    "sections": [
+      {
+        "style": "Cards",
+        "eyebrow": "",
+        "title": "What Our TikTok Shop Management Services Include?",
+        "intro": "Our TikTok Shop management services cover the work of running your shop, from setup to daily operations. Here's what your dedicated account manager looks after.\n",
+        "image": "/images/screenshots/tiktok-brands.jpg",
+        "imageAlt": "TikTok for Business case studies: brands running TikTok campaigns",
+        "items": [
+          {
+            "title": "Product Research",
+            "text": "We find products worth listing, so your budget goes into items people actually want.",
+            "icon": ""
+          },
+          {
+            "title": "Product Listing Creation",
+            "text": "Your listings are written clearly and set up properly, so shoppers get the facts they need.",
+            "icon": ""
+          },
+          {
+            "title": "Creator and Affiliate Collaboration",
+            "text": "We help you work with creators who can show your products to the right audience.",
+            "icon": ""
+          },
+          {
+            "title": "Ad Management",
+            "text": "We set up and adjust your TikTok Shop ads to get more eyes on your products without wasting budget.",
+            "icon": ""
+          },
+          {
+            "title": "Order Handling and Fulfilment",
+            "text": "We manage your orders in Seller Center and keep shipping on track. ",
+            "icon": ""
+          },
+          {
+            "title": "Customer Service and Returns",
+            "text": "Shoppers get fast replies and smooth returns, and your shop's reputation stays protected.",
+            "icon": ""
+          },
+          {
+            "title": "Account Health Monitoring",
+            "text": "We keep an eye on your shop's performance and TikTok's policies, so small issues don't become big ones.",
+            "icon": ""
+          },
+          {
+            "title": "Shop Setup and Branding",
+            "text": "We set up your TikTok Shop and make it look clean, credible and on brand, so shoppers trust it.",
+            "icon": ""
+          },
+          {
+            "title": "Content Planning",
+            "text": "We help you plan the content that drive TikTok Shop sales.",
+            "icon": ""
+          }
+        ],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "List",
+        "eyebrow": "",
+        "title": "Who Our TikTok Shop Management Service Is For",
+        "intro": "Our TikTok Shop management suits sellers at different stages, from first-time sellers to established brands. If one of these sounds like you, we can definitely help.",
+        "image": "/images/insight-tiktok.jpg",
+        "imageAlt": "A creator filming short-form video content",
+        "items": [
+          {
+            "title": "New TikTok Shop Sellers",
+            "text": "Full Seller Center onboarding, brand authorisation, catalog setup and your first creator seeding campaign.",
+            "icon": ""
+          },
+          {
+            "title": "Established Ecommerce Brands",
+            "text": "Expanding your existing Shopify or Amazon catalog onto TikTok Shop with synced stock and pricing.",
+            "icon": ""
+          },
+          {
+            "title": "Brands Struggling with Affiliates or Ads",
+            "text": "Rebuilding creator commission tiers, clearing out low-performing ad campaigns and improving video conversion rates.",
+            "icon": ""
+          },
+          {
+            "title": "Multi-Region Sellers",
+            "text": "Managing operations across UK and US TikTok Shop stores, depending on your business registration and warehouse locations.",
+            "icon": ""
+          }
+        ],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Cards",
+        "eyebrow": "",
+        "title": "Why Choose Alpha Digital for TikTok Shop Management",
+        "intro": "There is a reason why brands choose our best TikTok Shop management services. With Alpha Digital Solutions, you get one team looking after every part of your TikTok Shop channel.",
+        "items": [
+          {
+            "title": "Creator-First Growth",
+            "text": "Most TikTok Shop orders come from authentic creator videos, so we treat affiliate recruitment and sample tracking as a daily priority.",
+            "icon": ""
+          },
+          {
+            "title": "Margin and Fee Control",
+            "text": "We track TikTok referral fees, affiliate commissions, shipping costs and ad spend together so your sales stay profitable.",
+            "icon": ""
+          },
+          {
+            "title": "Strict SLA Protection",
+            "text": "We keep a close eye on dispatch timelines, tracking uploads and policy alerts to protect your Shop Performance Score.",
+            "icon": ""
+          },
+          {
+            "title": "Weekly Updates",
+            "text": "You always know what actions we took, what was spent and how your store performed.",
+            "icon": ""
+          }
+        ],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "List",
+        "eyebrow": "",
+        "title": "How Does Our TikTok Shop Management Process Work?",
+        "intro": "Getting started doesn't have to be complicated. We follow a straightforward process to understand your store and organise the work.",
+        "items": [
+          {
+            "title": "Free Consultation",
+            "text": "Tell us about your business, your TikTok Shop and the areas where you need support.",
+            "icon": ""
+          },
+          {
+            "title": "Store Assessment",
+            "text": "We review your existing shop or planned setup, including your product catalog and current store operations.",
+            "icon": ""
+          },
+          {
+            "title": "Strategy and Planning",
+            "text": "We outline the work required, agree on the services, responsibilities and pricing, and establish a practical management plan.",
+            "icon": ""
+          },
+          {
+            "title": "Management and Ongoing Support",
+            "text": "Once everything is agreed, we begin handling the assigned tasks and provide updates as your store operations progress.",
+            "icon": ""
+          }
+        ],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      }
+    ],
+    "faqTitle": "Frequently Asked Questions About TikTok Shop Management Services ",
+    "faqs": [
+      {
+        "question": "What is TikTok Shop management? ",
+        "answer": "TikTok Shop management means having someone look after the day-to-day running of your TikTok Shop. That includes listings, orders, customer messages, ads and keeping an eye on your account health. It suits sellers who want to grow without spending their whole week on admin."
+      },
+      {
+        "question": "What do your TikTok Shop management services include?",
+        "answer": "Your account manager looks after shop setup, product listings, content and video planning, creator collaboration, ads, orders and fulfilment, customer service and account health. The full list is above."
+      },
+      {
+        "question": "Is it worth hiring a TikTok Shop management agency?",
+        "answer": "It can be, especially if running the shop is taking time you'd rather spend on products or growing the business, or if your sales aren't where you'd like them. The free consultation is the easiest way to find out. We'll tell you honestly whether it makes sense for your shop."
+      },
+      {
+        "question": "What's the difference between TikTok Shop management and doing it yourself?",
+        "answer": "Doing it yourself keeps costs down, but it takes time, and TikTok Shop changes often. With management, someone else handles the daily work and keeps up with the platform, so you can focus on your products. Which is better depends on how much time you have and how fast you want to grow."
+      },
+      {
+        "question": "Can someone else manage my TikTok Shop safely?",
+        "answer": "Yes, if access is set up properly. You should never share your password with anyone. We arrange access through the options TikTok Shop provides, so you stay in control of your account."
+      },
+      {
+        "question": "How much do TikTok Shop management services cost?",
+        "answer": "There is no onboarding fee. The rest depends on your business, so we go through it with you on a free call, before anything starts."
+      }
+    ]
+  },
+  {
+    "slug": "shopify",
+    "name": "Shopify",
+    "category": "E-Commerce",
+    "logo": "/Shopify.png",
+    "screenshot": "/images/screenshots/shopify.jpg",
+    "screenshotAlt": "The Shopify site: a storefront product card selling across borders",
+    "heroImage": "/images/case-tech.jpg",
+    "heroVideo": "/videos/service-shopify.mp4",
+    "heroPoster": "/videos/posters/service-shopify.jpg",
+    "blurb": "One team to build, manage and maintain your Shopify store.",
+    "description": "Your own branded home base — we design and build fast, conversion-focused Shopify stores, integrate apps and payments, and connect every marketplace back to one dashboard.",
+    "features": [
+      "Custom theme design & build",
+      "App, payment & shipping setup",
+      "CRO & speed optimization",
+      "Multichannel integration"
+    ],
+    "accent": "#95BF47",
+    "seoTitle": "Shopify Store Development Services",
+    "seoDescription": "Build your online business with Shopify store development services from Alpha Digital. Book a free consultation now.",
+    "heroTitle": "Shopify Store Development Services",
+    "overviewTitle": "Shopify Store Development Services That Keep Your Store Selling",
+    "intro": [
+      "Most Shopify stores don't struggle because of the products. The trouble starts after launch. A theme update breaks the cart, an app slows the homepage, old links lead to 404 pages, and nobody has time to fix any of it.",
+      "Alpha Digital Solutions provides Shopify store development services and ongoing management, so the build is done properly and the store stays in good shape afterwards.",
+      "You might need a new store, a rebuild, or someone to take over Shopify store development services for a store that's already live. Either way, we scope the work around how your business actually runs.",
+      "Not sure what's holding your store back? Book a free consultation and we'll go through it with you."
+    ],
+    "sections": [
+      {
+        "style": "Cards",
+        "eyebrow": "",
+        "title": "What Our Shopify Store Development and Management Service Covers ",
+        "intro": "Our Shopify management services cover both the technical build of your site and the ongoing work required to keep it fast and profitable. ",
+        "image": "/images/screenshots/shopify-sidekick.jpg",
+        "imageAlt": "Shopify's built-in commerce AI and analytics, on the Shopify site",
+        "items": [
+          {
+            "title": "Custom Store Design and Theme Development",
+            "text": "We build and customise Online Store 2.0 themes with clean Liquid code, responsive layouts, and custom sections so your team can edit pages easily without breaking the design.",
+            "icon": ""
+          },
+          {
+            "title": "Platform Migrations",
+            "text": "Moving from WooCommerce, Magento, BigCommerce, or Wix? We transfer your products, customer records, order history, and URL redirects cleanly so you protect your search rankings.",
+            "icon": ""
+          },
+          {
+            "title": "App Integration and Custom Functionality",
+            "text": "We connect your ERP, 3PL, CRM, and email tools, or use Shopify Functions and custom APIs to build features without bloating your store with slow third-party apps.",
+            "icon": ""
+          },
+          {
+            "title": "Checkout and Conversion Optimisation",
+            "text": "We streamline cart drawers in your theme and use Shopify Functions and Checkout Extensibility (for Shopify Plus) to customise shipping rules, upsells, and payment options so fewer shoppers abandon checkout. ",
+            "icon": ""
+          },
+          {
+            "title": "Product Catalogue and Merchandising",
+            "text": "We handle bulk product uploads, variant setups, collection rules, metafields, and seasonal merchandising updates so your catalogue stays accurate.",
+            "icon": ""
+          },
+          {
+            "title": "Shopify Store Maintenance and Speed Updates",
+            "text": "Our ongoing Shopify store maintenance covers theme updates, app conflict fixes, Core Web Vitals speed improvements, broken link redirects, and regular backups.",
+            "icon": ""
+          },
+          {
+            "title": "Technical SEO and Analytics Setup",
+            "text": "We structure your collection URLs, schema markup, meta tags, and Google Tag Manager or GA4 tracking so search engines and ad platforms read your store properly.",
+            "icon": ""
+          },
+          {
+            "title": "Multi-Currency and International Setup",
+            "text": "Using Shopify Markets, we configure local currencies, duties, regional domains, and translated storefronts for brands selling across borders.",
+            "icon": ""
+          },
+          {
+            "title": "Regular Updates:",
+            "text": "You receive regular reports covering site speed, conversion rates, completed updates, and technical priorities for the month ahead.",
+            "icon": ""
+          }
+        ],
+        "outro": "All of this is part of our Shopify management services, and the scope for your store is agreed with you before any work starts. ",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "List",
+        "eyebrow": "",
+        "title": "Shopify Store Management Services for New and Established Businesses",
+        "intro": "Stores come to us at very different stages, so our role adapts to what you need right now.",
+        "items": [
+          {
+            "title": "Established Ecommerce Brands",
+            "text": "Conversion audits, speed cleanups, theme upgrades, and ongoing Shopify store development services for stores that have outgrown a basic template.",
+            "icon": ""
+          },
+          {
+            "title": "Established Ecommerce Brands",
+            "text": "Conversion audits, speed cleanups, theme upgrades, and ongoing Shopify store development services for stores that have outgrown a basic template.",
+            "icon": ""
+          },
+          {
+            "title": "Replatforming Businesses",
+            "text": "End-to-end data migration, SEO redirect mapping, and custom design builds for brands switching to Shopify or Shopify Plus.",
+            "icon": ""
+          },
+          {
+            "title": "Multi-Region and High-Volume Stores",
+            "text": "Ongoing technical support, Shopify Markets management, and workflow automation for brands managing large catalogues or multiple storefronts.",
+            "icon": ""
+          }
+        ],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Cards",
+        "eyebrow": "",
+        "title": "Why Choose Alpha Digital as Your Shopify Store Management Agency?",
+        "intro": "As a Shopify store management agency, we give you one team for both development and day-to-day work. Here's what you can expect when working with us:",
+        "items": [
+          {
+            "title": "Practical Ecommerce Experience",
+            "text": "We understand the work involved in setting up and managing online stores across different ecommerce platforms.",
+            "icon": ""
+          },
+          {
+            "title": "Support Based on Your Requirements",
+            "text": "We focus on the services your business actually needs rather than offering the same setup to every client.",
+            "icon": ""
+          },
+          {
+            "title": "Development and Ongoing Support",
+            "text": "Get help with both the initial store setup and the work required after launch.",
+            "icon": ""
+          },
+          {
+            "title": "A Clear Working Process",
+            "text": "We discuss your requirements, agree on the scope and keep you informed as the work progresses.",
+            "icon": ""
+          }
+        ],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Steps",
+        "eyebrow": "",
+        "title": "How Does Our Shopify Store Management Process Work?",
+        "intro": "",
+        "items": [
+          {
+            "title": "Free Consultation",
+            "text": "We talk through your store and your goals, and you leave knowing what we'd fix or build first.",
+            "icon": ""
+          },
+          {
+            "title": "Store Review",
+            "text": "We go through your theme, apps, speed, checkout and SEO setup, and show you where sales are being lost.",
+            "icon": ""
+          },
+          {
+            "title": "Strategy and Planning",
+            "text": "You get a written plan with priorities, timeline, scope and price agreed up front.",
+            "icon": ""
+          },
+          {
+            "title": "Build, Management and Ongoing Support",
+            "text": "We do the development and the daily work, then keep the store maintained and send regular updates.",
+            "icon": ""
+          }
+        ],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      }
+    ],
+    "faqTitle": "Frequently Asked Questions About Shopify Store Development Services  ",
+    "faqs": [
+      {
+        "question": "What is the difference between Shopify development and Shopify store management?",
+        "answer": "Shopify development focuses on building, redesigning, or adding new technical features to your site. Shopify store management covers the ongoing daily and monthly work after launch, such as uploading products, updating banners, monitoring site speed, fixing bugs, and managing apps. Alpha Digital offers both under one roof."
+      },
+      {
+        "question": "What does Shopify store maintenance involve?",
+        "answer": "Maintenance means keeping the store healthy after launch. That includes theme and app updates, speed checks, broken link and redirect fixes, checkout testing and removing apps you no longer use. Stores that change often or run frequent sales usually benefit from monthly maintenance."
+      },
+      {
+        "question": "Do I need Shopify Plus?",
+        "answer": "Not always. Plus makes sense when you need deeper checkout customisation, B2B features, several storefronts or advanced automation. Many growing stores do well on a standard plan. We'll tell you honestly if Plus isn't worth it for your store yet."
+      },
+      {
+        "question": "Can you help with Shopify website management after launch?",
+        "answer": "Yes. We can assist with ongoing Shopify website management, including product and collection updates, content changes, storefront adjustments and other routine operational tasks. The level of support depends on your store's needs."
+      },
+      {
+        "question": "Is it worth hiring someone to manage my Shopify store?",
+        "answer": "It can be, especially if the store takes time you’d rather spend making products, or your product listings and storefront aren’t converting. The free consultation is the quickest way to find out. We’ll tell you honestly if it makes sense for your store."
+      }
+    ]
   }
 ]

@@ -29,9 +29,9 @@ export default function HomePage() {
       <ServicesGrid compactHeading />
       <Performance />
       <Process />
+      <Insights />
       <PortfolioGrid heading showFilters={false} limit={4} />
       <Testimonials />
-      <Insights />
       <FAQ />
       <CTA />
     </Sized>

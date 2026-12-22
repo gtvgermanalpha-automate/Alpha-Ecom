@@ -1,0 +1,240 @@
+[
+  {
+    "slug": "seo",
+    "name": "SEO",
+    "row": "Top",
+    "icon": "search",
+    "logo": ""
+  },
+  {
+    "slug": "ai-search-aeo-geo",
+    "name": "AI Search (AEO & GEO)",
+    "row": "Top",
+    "icon": "sparkles",
+    "logo": ""
+  },
+  {
+    "slug": "social-media-marketing",
+    "name": "Social Media Marketing",
+    "row": "Top",
+    "icon": "share-2",
+    "logo": ""
+  },
+  {
+    "slug": "ppc-paid-social",
+    "name": "PPC & Paid Social",
+    "row": "Top",
+    "icon": "mouse-pointer-click",
+    "logo": ""
+  },
+  {
+    "slug": "google-search",
+    "name": "Google Search",
+    "row": "Top",
+    "icon": "globe",
+    "logo": ""
+  },
+  {
+    "slug": "google-ads",
+    "name": "Google Ads",
+    "row": "Top",
+    "icon": "target",
+    "logo": ""
+  },
+  {
+    "slug": "google-business-profile",
+    "name": "Google Business Profile",
+    "row": "Top",
+    "icon": "map-pin",
+    "logo": ""
+  },
+  {
+    "slug": "search-console",
+    "name": "Search Console",
+    "row": "Top",
+    "icon": "line-chart",
+    "logo": ""
+  },
+  {
+    "slug": "google-analytics",
+    "name": "Google Analytics",
+    "row": "Top",
+    "icon": "bar-chart",
+    "logo": ""
+  },
+  {
+    "slug": "chatgpt",
+    "name": "ChatGPT",
+    "row": "Top",
+    "icon": "bot",
+    "logo": ""
+  },
+  {
+    "slug": "gemini",
+    "name": "Gemini",
+    "row": "Top",
+    "icon": "sparkles",
+    "logo": ""
+  },
+  {
+    "slug": "perplexity",
+    "name": "Perplexity",
+    "row": "Top",
+    "icon": "message-square-quote",
+    "logo": ""
+  },
+  {
+    "slug": "ai-overviews",
+    "name": "AI Overviews",
+    "row": "Top",
+    "icon": "eye",
+    "logo": ""
+  },
+  {
+    "slug": "meta-ads",
+    "name": "Meta Ads",
+    "row": "Top",
+    "icon": "megaphone",
+    "logo": ""
+  },
+  {
+    "slug": "instagram",
+    "name": "Instagram",
+    "row": "Top",
+    "icon": "instagram",
+    "logo": ""
+  },
+  {
+    "slug": "facebook",
+    "name": "Facebook",
+    "row": "Top",
+    "icon": "facebook",
+    "logo": ""
+  },
+  {
+    "slug": "linkedin",
+    "name": "LinkedIn",
+    "row": "Top",
+    "icon": "linkedin",
+    "logo": ""
+  },
+  {
+    "slug": "youtube",
+    "name": "YouTube",
+    "row": "Top",
+    "icon": "youtube",
+    "logo": ""
+  },
+  {
+    "slug": "tiktok",
+    "name": "TikTok",
+    "row": "Top",
+    "icon": "play-circle",
+    "logo": ""
+  },
+  {
+    "slug": "web-design-development",
+    "name": "Web Design & Development",
+    "row": "Bottom",
+    "icon": "code-2",
+    "logo": ""
+  },
+  {
+    "slug": "wordpress",
+    "name": "WordPress",
+    "row": "Bottom",
+    "icon": "layout-dashboard",
+    "logo": ""
+  },
+  {
+    "slug": "woocommerce",
+    "name": "WooCommerce",
+    "row": "Bottom",
+    "icon": "shopping-cart",
+    "logo": ""
+  },
+  {
+    "slug": "mobile-apps",
+    "name": "Mobile Apps",
+    "row": "Bottom",
+    "icon": "smartphone",
+    "logo": ""
+  },
+  {
+    "slug": "ai-agents",
+    "name": "AI Agents",
+    "row": "Bottom",
+    "icon": "bot",
+    "logo": ""
+  },
+  {
+    "slug": "automation-workflows",
+    "name": "Automation Workflows",
+    "row": "Bottom",
+    "icon": "workflow",
+    "logo": ""
+  },
+  {
+    "slug": "zapier",
+    "name": "Zapier",
+    "row": "Bottom",
+    "icon": "zap",
+    "logo": ""
+  },
+  {
+    "slug": "make",
+    "name": "Make",
+    "row": "Bottom",
+    "icon": "repeat",
+    "logo": ""
+  },
+  {
+    "slug": "custom-software",
+    "name": "Custom Software",
+    "row": "Bottom",
+    "icon": "cpu",
+    "logo": ""
+  },
+  {
+    "slug": "shopify",
+    "name": "Shopify",
+    "row": "Bottom",
+    "icon": "",
+    "logo": "/Shopify.png"
+  },
+  {
+    "slug": "amazon",
+    "name": "Amazon",
+    "row": "Bottom",
+    "icon": "",
+    "logo": "/amazon-logo-amazon-icon-transparent-free-png.webp"
+  },
+  {
+    "slug": "ebay",
+    "name": "eBay",
+    "row": "Bottom",
+    "icon": "",
+    "logo": "/Ebay.png"
+  },
+  {
+    "slug": "etsy",
+    "name": "Etsy",
+    "row": "Bottom",
+    "icon": "",
+    "logo": "/Etsy-circular.png"
+  },
+  {
+    "slug": "onbuy",
+    "name": "OnBuy",
+    "row": "Bottom",
+    "icon": "",
+    "logo": "/OnBuy.png"
+  },
+  {
+    "slug": "tiktok-shop",
+    "name": "TikTok Shop",
+    "row": "Bottom",
+    "icon": "",
+    "logo": "/TikTok.png"
+  }
+]

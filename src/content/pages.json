@@ -1,28 +1,28 @@
 {
   "services": {
     "eyebrow": "Our Services",
-    "title": "E-commerce, digital marketing, website design & development",
-    "description": "One partner to run your marketplace stores, grow your search visibility and build the software your business needs.",
-    "image": "/images/case-tech.jpg",
-    "video": "/videos/page-services.mp4",
-    "poster": "/videos/posters/page-services.jpg",
+    "title": "Digital marketing, website design & development, e-commerce",
+    "description": "One partner to grow your search visibility, build the website or software your business needs, and run your marketplace stores.",
+    "image": "/images/hero-marketing.jpg",
+    "video": "/videos/hero-marketing.mp4",
+    "poster": "/images/hero-marketing.jpg",
     "ctaTitle": "Not sure which service you need?",
     "ctaDescription": ""
   },
   "caseStudies": {
     "eyebrow": "Case Studies",
-    "title": "Stores we've grown",
+    "title": "Brands we've grown",
     "description": "Real marketplace results across Amazon, eBay, Etsy, Shopify and TikTok Shop. Filter by channel and open any project.",
     "image": "/images/case-home.jpg",
     "video": "/videos/page-case-studies.mp4",
     "poster": "/videos/posters/page-case-studies.jpg",
-    "ctaTitle": "Want to see your store here?",
+    "ctaTitle": "Want to see your business here?",
     "ctaDescription": ""
   },
   "about": {
     "eyebrow": "Our Story",
     "title": "We help businesses sell, get found and scale",
-    "description": "Since 2021 we've helped 1,200+ brands launch and scale on the world's biggest marketplaces.",
+    "description": "Since 2021 we've helped businesses get found, win customers and scale online.",
     "image": "/images/about-team.jpg",
     "video": "/videos/page-about.mp4",
     "poster": "/videos/posters/page-about.jpg",
@@ -32,8 +32,8 @@
   "blog": {
     "eyebrow": "Knowledge",
     "title": "Growth insights & guides",
-    "description": "Practical playbooks from the team that runs stores, campaigns and software projects every day.",
-    "image": "/images/insight-amazon.jpg",
+    "description": "Practical playbooks from the team that runs campaigns, builds websites and manages stores every day.",
+    "image": "/images/hero-marketing.jpg",
     "video": "/videos/page-blog.mp4",
     "poster": "/videos/posters/page-blog.jpg",
     "ctaTitle": "Want this handled for you?",
@@ -64,7 +64,7 @@
     "title": "Book a 60-minute strategy session",
     "text": "Hop on a call with one of our specialists and walk away with a plan you can act on — whether you work with us or not.",
     "points": [
-      "A clear review of where your store, marketing or systems stand today",
+      "A clear review of where your marketing, website or store stands today",
       "Honest advice on scope, pricing and the fastest path to growth",
       "A clear next step — no pressure, no jargon, no obligation"
     ],

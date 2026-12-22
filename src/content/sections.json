@@ -7,18 +7,10 @@
     "contact": "Contact"
   },
   "categories": {
-    "ecommerce": {
-      "name": "E-Commerce",
-      "heroTitle": "Sell More with\nExpert E-Commerce",
-      "description": "We set up and run your stores on Amazon, eBay, Etsy, OnBuy, TikTok Shop and Shopify, from listings and ads to orders and account health.",
-      "heroVideo": "/videos/hero-ecommerce.mp4",
-      "heroPoster": "/images/case-home.jpg",
-      "heroText": "We manage high-converting stores on Amazon, eBay, Shopify, OnBuy, TikTok Shop."
-    },
     "marketing": {
       "name": "Digital Marketing",
       "heroTitle": "Get Found Everywhere with\nExpert Digital Marketing",
-      "description": "SEO, AI search, social media and paid ads that bring the right people to your store or website, and keep them coming.",
+      "description": "SEO, AI search, social media and paid ads that bring the right people to your website or store, and keep them coming.",
       "heroVideo": "/videos/hero-marketing.mp4",
       "heroPoster": "/images/hero-marketing.jpg",
       "heroText": "We grow your traffic and sales through social media marketing, search engine optimization, conversion-focused content, and AI search visibility."
@@ -30,28 +22,36 @@
       "heroVideo": "/videos/hero-software.mp4",
       "heroPoster": "/images/hero-software.jpg",
       "heroText": "We build fast, modern websites and smart software that win customers and save you time."
+    },
+    "ecommerce": {
+      "name": "E-Commerce",
+      "heroTitle": "Sell More with\nExpert E-Commerce",
+      "description": "We set up and run your stores on Amazon, eBay, Etsy, OnBuy, TikTok Shop and Shopify, from listings and ads to orders and account health.",
+      "heroVideo": "/videos/hero-ecommerce.mp4",
+      "heroPoster": "/images/case-home.jpg",
+      "heroText": "We manage high-converting stores on Amazon, eBay, Shopify, OnBuy, TikTok Shop."
     }
   },
   "marqueeLine": "Everything Your Online Business Needs in One Place",
   "services": {
     "eyebrow": "What we offer",
-    "title": "Stores Managed, Traffic Driven, and Software Built. All Under One Roof.",
-    "description": "Get one dedicated team to manage your stores, drive more traffic, and build the website or software your business needs."
+    "title": "Traffic Driven, Websites Built, and Stores Managed. All Under One Roof.",
+    "description": "Get one dedicated team to drive more traffic, build the website or software your business needs, and manage your stores."
   },
   "whyUs": {
     "eyebrow": "Why Alpha",
     "title": "Everything your business needs, handled by one team",
-    "description": "From your first store to custom software, every part of your online growth is covered by specialists who treat your business like their own."
+    "description": "From your first campaign to custom software, every part of your online growth is covered by specialists who treat your business like their own."
   },
   "platformTabs": {
     "eyebrow": "What we handle",
-    "title": "From storefront to software, managed end to end",
+    "title": "From search to software, managed end to end",
     "description": "Scroll through everything we take off your plate."
   },
   "caseStudies": {
     "eyebrow": "Case studies",
-    "title": "Real stores, real results",
-    "description": "A look at the stores we've launched, fixed and scaled."
+    "title": "Real brands, real results",
+    "description": "A look at the businesses we've launched, fixed and scaled."
   },
   "testimonials": {
     "eyebrow": "Client Results",
@@ -62,7 +62,7 @@
   "insights": {
     "eyebrow": "Insights & Resources",
     "title": "Growth Playbooks & Guides",
-    "description": "Practical moves on marketplaces, SEO and AI search that you can put to work today."
+    "description": "Practical moves on SEO, AI search, paid ads and marketplaces that you can put to work today."
   },
   "faq": {
     "eyebrow": "FAQ",
@@ -83,7 +83,7 @@
   "performance": {
     "eyebrow": "Proof, Not Promises",
     "title": "Results You Can Measure",
-    "description": "Real numbers from brands we have launched, ranked, and scaled across global marketplaces and search."
+    "description": "Real numbers from brands we have ranked, launched, and scaled across search and global marketplaces."
   },
   "buttons": {
     "allServices": "All services",
