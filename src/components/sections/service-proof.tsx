@@ -1,10 +1,10 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 import { projects, testimonials, type Marketplace, type Project } from "@/lib/content";
 import { Reveal } from "@/components/shared/reveal";
 import { Section } from "@/components/shared/section";
+import { CardArt } from "@/components/visuals/card-art";
 
 /**
  * Which case study backs up a service whose name isn't a portfolio
@@ -48,19 +48,9 @@ export function ServiceProof({ project, tone }: { project: Project; tone: "white
     <Section tone={tone}>
       <Reveal>
         <div className="overflow-hidden rounded-3xl border border-border bg-surface shadow-card lg:grid lg:grid-cols-12">
-          {/* The client and their store */}
-          <div className="relative aspect-[16/10] sm:aspect-[21/10] lg:col-span-5 lg:aspect-auto">
-            <Image
-              src={project.image}
-              alt={project.imageAlt?.trim() || `${project.title} — ${project.category} case study`}
-              fill
-              sizes="(min-width: 1024px) 26rem, 100vw"
-              className="object-cover"
-            />
-            <div
-              className="absolute inset-0 bg-[linear-gradient(10deg,rgba(4,29,39,0.92)_0%,rgba(4,29,39,0.45)_48%,rgba(4,29,39,0.06)_78%)]"
-              aria-hidden
-            />
+          {/* The client, on the site gradient */}
+          <div className="relative isolate aspect-[16/10] overflow-hidden sm:aspect-[21/10] lg:col-span-5 lg:aspect-auto">
+            <CardArt variant={projects.indexOf(project)} wash="bottom" />
             <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
               <p className="text-2xl font-bold text-white">{project.title}</p>
               <p className="mt-1.5 max-w-md leading-relaxed text-white/85">{project.excerpt}</p>

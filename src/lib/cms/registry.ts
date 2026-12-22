@@ -999,7 +999,7 @@ const defs: Omit<Collection, "validate">[] = [
       },
       {
         key: "cardImage",
-        label: "Photo on this service's card in the menu and on the Services page (empty uses the screenshot, then a photo picked for the service)",
+        label: "Photo on this service's card in the menu and on the Services page (optional: empty shows the site gradient, like the other cards)",
         type: "string",
       },
       {
@@ -1304,7 +1304,12 @@ const defs: Omit<Collection, "validate">[] = [
       { key: "tags", label: "Tags (the card shows the first three)", type: "string[]", required: true },
       { key: "excerpt", label: "Short text on the card and in the menu", type: "text", required: true },
       { key: "description", label: "Longer text shown when the project is opened", type: "text", required: true },
-      { key: "image", label: "Photo", type: "string", required: true },
+      {
+        key: "image",
+        label: "Photo (shown when the project is opened; the card itself shows the site gradient)",
+        type: "string",
+        required: true,
+      },
       {
         key: "imageAlt",
         label: "Photo description (alt text). Empty uses the title and marketplace",
@@ -1313,7 +1318,7 @@ const defs: Omit<Collection, "validate">[] = [
       },
       {
         key: "results",
-        label: "Results. The first one is the badge on the card's photo; all show when the project is opened",
+        label: "Results. The first one is the badge on the card; all show when the project is opened",
         type: "object[]",
         itemLabel: "Result",
         fields: [

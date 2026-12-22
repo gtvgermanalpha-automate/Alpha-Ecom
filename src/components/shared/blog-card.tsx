@@ -35,24 +35,15 @@ export function BlogCard({
       )}
     >
       {/* Covers come in every shape, so the whole picture is shown (never cropped); any
-          space left in the frame is filled by a soft, blurred copy of the same picture. */}
+          space left in the frame shows the site's petrol-to-cyan gradient. */}
       <div
         className={cn(
-          "relative isolate overflow-hidden bg-petrol-900",
+          "relative isolate overflow-hidden bg-accent-fill",
           featured
             ? "aspect-[3/2] border-b border-luster-100 md:aspect-auto md:min-h-[21rem] md:w-[56%] md:border-b-0 md:border-r"
             : "aspect-[3/2] border-b border-luster-100"
         )}
       >
-        <Image
-          src={post.image}
-          alt=""
-          aria-hidden
-          fill
-          quality={20}
-          sizes="12rem"
-          className="-z-10 scale-125 object-cover opacity-70 blur-2xl"
-        />
         <Image
           src={post.image}
           alt={post.imageAlt?.trim() || post.title}

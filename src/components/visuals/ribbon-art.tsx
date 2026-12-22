@@ -47,9 +47,12 @@ export function RibbonArt({
   variant = 0,
   className,
   animated = false,
+  soft = false,
 }: {
   variant?: number;
   className?: string;
+  /** Pale bands become a faint tint, so the gradient carries the picture and text over it stays readable. */
+  soft?: boolean;
   /** Slow drift on the bands (disabled automatically for reduced motion). */
   animated?: boolean;
 }) {
@@ -86,7 +89,12 @@ export function RibbonArt({
       <rect width="400" height="220" fill={`url(#${id}-bg)`} />
       <g className={animated ? "ribbon-drift" : undefined}>
         {VARIANTS[v].map((band, i) => (
-          <path key={i} d={band.d} fill={`url(#${id}-${band.fill})`} opacity={band.opacity ?? 1} />
+          <path
+            key={i}
+            d={band.d}
+            fill={`url(#${id}-${band.fill})`}
+            opacity={(band.opacity ?? 1) * (soft && band.fill === "light" ? 0.22 : 1)}
+          />
         ))}
       </g>
     </svg>

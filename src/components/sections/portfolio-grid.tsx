@@ -11,6 +11,7 @@ import { buttonLabels, projects, portfolioFilters, projectSelection, serviceOf, 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { SectionHeading, TwoTone } from "@/components/shared/section-heading";
+import { CardArt } from "@/components/visuals/card-art";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -145,15 +146,15 @@ export function PortfolioGrid({
                 aria-label={`View ${project.title} case study`}
                 className="surface surface-hover card-navy card-lift group flex cursor-pointer flex-col overflow-hidden text-left"
               >
-                <div className="relative aspect-[16/10] overflow-hidden border-b border-luster-100">
-                  <Image
-                    src={project.image}
-                    alt={project.imageAlt?.trim() || `${project.title} — ${project.category} project`}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                {/* The site gradient with the client's name on it; the project photo is in the pop-up. */}
+                <div className="relative isolate aspect-[2/1] overflow-hidden border-b border-luster-100">
+                  <CardArt
+                    variant={projects.indexOf(project)}
+                    className="transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                   />
-                  <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-midnight/60 via-transparent to-transparent" aria-hidden />
+                  <h3 className="absolute inset-y-0 left-6 flex max-w-[60%] items-center text-[clamp(1.5rem,1.15rem+1.3vw,2.125rem)] font-semibold leading-[1.1] tracking-tight text-white [text-shadow:0_1px_12px_rgba(11,11,46,0.45)] sm:left-7">
+                    {project.title}
+                  </h3>
                   {project.results[0] ? (
                     <span className="card-stat absolute bottom-4 right-4">
                       <strong>{project.results[0].value}</strong>
@@ -164,12 +165,11 @@ export function PortfolioGrid({
 
                 <div className="flex flex-1 flex-col p-6 sm:p-7">
                   <div className="flex items-start justify-between gap-4">
-                    <h3 className="display-3 text-navy">{project.title}</h3>
-                    <span className="arrow-badge mt-1 size-9 border border-navy/15 text-navy transition-colors duration-200 group-hover:border-[#0a5e67] group-hover:bg-(image:--accent-fill) group-hover:text-white">
+                    <p className="max-w-xl leading-relaxed text-muted-foreground">{project.excerpt}</p>
+                    <span className="arrow-badge size-9 shrink-0 border border-navy/15 text-navy transition-colors duration-200 group-hover:border-[#0a5e67] group-hover:bg-(image:--accent-fill) group-hover:text-white">
                       <Icon name="arrow-up-right" className="size-4" />
                     </span>
                   </div>
-                  <p className="mt-3 max-w-xl leading-relaxed text-muted-foreground">{project.excerpt}</p>
                   <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-aster-100 pt-5">
                     <Image
                       src={project.marketplaceLogo}

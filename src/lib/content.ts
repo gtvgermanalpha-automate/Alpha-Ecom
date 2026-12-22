@@ -209,9 +209,9 @@ export type NavChild = {
   description?: string;
   logo?: string;
   icon?: IconKey;
-  /** Photo on the item's card. */
+  /** Photo on the item's card. Without one the card shows the site gradient. */
   image?: string;
-  /** Small label on a photo card (a case study's marketplace, an article's topic). */
+  /** Small label on a photo card (a case study's service, an article's topic). */
   tag?: string;
   /** Show the whole picture inside its frame instead of cropping it to fill the card (article covers). */
   fit?: boolean;
@@ -246,43 +246,13 @@ export const CAPABILITY_IMAGES = [
   "/images/insight-amazon.jpg",
 ];
 
-/** Photo on a service's card in the menu. */
-const SERVICE_CARD_IMAGES: Record<string, string> = {
-  amazon: "/videos/posters/service-amazon.jpg",
-  ebay: "/videos/posters/service-ebay.jpg",
-  etsy: "/videos/posters/service-etsy.jpg",
-  onbuy: "/videos/posters/service-onbuy.jpg",
-  "tiktok-shop": "/videos/posters/service-tiktok-shop.jpg",
-  shopify: "/videos/posters/service-shopify.jpg",
-  "seo-services": "/images/hero-marketing.jpg",
-  "aeo-and-geo-services": "/images/about-team.jpg",
-  "social-media-marketing": "/images/insight-tiktok.jpg",
-  "ppc-and-paid-social": "/images/insight-amazon.jpg",
-  "seo-services-for-ecommerce": "/images/hero-marketing.jpg",
-  "seo-services-for-shopify": "/images/insight-amazon.jpg",
-  "automation-workflows": "/images/service-automation-workflows.jpg",
-  "web-development": "/images/service-web-development.jpg",
-  "ai-agents": "/images/service-ai-agents.jpg",
-  "mobile-app-development": "/images/service-mobile-app-development.jpg",
-  "custom-software": "/images/service-custom-software.jpg",
-};
-/** Services without a photo of their own (new ones added in the CMS) use their area's. */
-const AREA_CARD_IMAGES: Record<CategoryKey, string> = {
-  ecommerce: "/images/case-warehouse.jpg",
-  marketing: "/images/hero-marketing.jpg",
-  software: "/images/hero-software.jpg",
-};
-
-/** The photo on a service's cards (menu and hub) when it has no real screenshot. */
-export const serviceCardImage = (m: Marketplace): string =>
-  m.cardImage?.trim() || SERVICE_CARD_IMAGES[m.slug] || AREA_CARD_IMAGES[categoryOf(m)];
-
 const menuItem = (m: Marketplace): NavChild => ({
   label: m.name,
   href: `/services/${m.slug}`,
   description: m.blurb,
   logo: m.logo,
-  image: serviceCardImage(m),
+  // The card shows the site gradient unless a photo was chosen for it in the CMS.
+  image: m.cardImage?.trim() || undefined,
 });
 
 /** Menu titles, edited under "Section headings" in the CMS. Page breadcrumbs use them too. */
@@ -555,8 +525,7 @@ export const mainNav: NavItem[] = [
         label: p.title,
         href: `/portfolio#${p.slug}`,
         description: p.excerpt,
-        image: p.image,
-        logo: p.marketplaceLogo,
+        // The label names the service only: no marketplace logo beside it.
         tag: serviceOf(p),
         native: true,
       })),
@@ -587,11 +556,12 @@ export const mainNav: NavItem[] = [
     href: "/about",
     menu: {
       items: [
-        { label: navLabels.about, href: "/about", image: pagesData.about.image },
-        { label: sectionsData.whyUs.eyebrow, href: "/about#why-us", image: "/images/hero-marketing.jpg" },
-        { label: sectionsData.process.eyebrow, href: "/#process", image: "/images/hero-software.jpg" },
+        { label: navLabels.about, href: "/about" },
+        { label: sectionsData.whyUs.eyebrow, href: "/about#why-us" },
+        { label: sectionsData.process.eyebrow, href: "/#process" },
         // Contact has no place of its own in the bar; this card is its way in.
-        { label: navLabels.contact, href: "/contact", image: "/videos/posters/page-contact.jpg" },
+        // It is the one menu card that keeps a photo.
+        { label: navLabels.contact, href: "/contact", image: "/images/contact-card.jpg" },
       ],
     },
   },

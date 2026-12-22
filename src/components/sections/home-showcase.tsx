@@ -13,8 +13,8 @@ export function HomeShowcase() {
       <Container>
         <Reveal>
           <Clip
-            src={homeContent.showcaseVideo || "/videos/home-showcase.mp4"}
-            poster={homeContent.showcasePoster || "/videos/posters/home-showcase.jpg"}
+            src={homeContent.showcaseVideo || "/videos/home-showcase-hd.mp4"}
+            poster={homeContent.showcasePoster || "/videos/posters/home-showcase-hd.jpg"}
             label={homeContent.showcaseLabel}
             className="frame aspect-[2/1] w-full rounded-3xl shadow-[0_30px_60px_-40px_rgba(17,17,68,0.45)]"
           />

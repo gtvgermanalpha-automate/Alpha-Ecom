@@ -11,6 +11,7 @@ import { buttonLabels, mainNav, type NavChild, type NavItem, type NavMenu } from
 import { Container } from "@/components/shared/container";
 import { Logo } from "@/components/layout/logo";
 import { MobileNav } from "@/components/layout/mobile-nav";
+import { CardArt } from "@/components/visuals/card-art";
 
 export function Header() {
   const [scrolled, setScrolled] = React.useState(false);
@@ -174,7 +175,7 @@ function MenuCta({ href, children }: { href: string; children: React.ReactNode }
 
 /**
  * The services menu: the areas listed on the left, the services of the area being
- * pointed at as photo cards on the right.
+ * pointed at as cards on the right.
  */
 function AreasMenu({ item, showImages }: { item: NavItem; showImages: boolean }) {
   const columns = item.columns ?? [];
@@ -256,7 +257,7 @@ function AreasMenu({ item, showImages }: { item: NavItem; showImages: boolean })
                     className="min-w-0"
                     style={many ? { gridColumn: `span ${n < perRow ? below : perRow}` } : undefined}
                   >
-                    <MediaCard child={child} showImage={showImages} compact={many} />
+                    <MediaCard child={child} index={n} showImage={showImages} compact={many} />
                   </li>
                 ))}
               </ul>
@@ -292,7 +293,7 @@ function MenuLink({ child, className, children }: { child: NavChild; className?:
   );
 }
 
-/** Hover menu of a single-page item: headline and accent button, then a photo card per link. */
+/** Hover menu of a single-page item: headline and accent button, then a card per link. */
 function MenuPanel({ menu, showImages }: { menu: NavMenu; showImages: boolean }) {
   const intro = Boolean(menu.title || menu.cta);
   return (
@@ -317,9 +318,9 @@ function MenuPanel({ menu, showImages }: { menu: NavMenu; showImages: boolean })
       ) : null}
 
       <ul className={cn("grid gap-3", MENU_GRID[Math.min(menu.items.length, 4)])}>
-        {menu.items.map((child) => (
+        {menu.items.map((child, n) => (
           <li key={child.href + child.label} className="min-w-0">
-            <MediaCard child={child} showImage={showImages} />
+            <MediaCard child={child} index={n} showImage={showImages} />
           </li>
         ))}
       </ul>
@@ -327,35 +328,32 @@ function MenuPanel({ menu, showImages }: { menu: NavMenu; showImages: boolean })
   );
 }
 
-/** A full photo with a petrol-to-cyan wash; a label on top, the title along the bottom. */
+/**
+ * A menu card: the site gradient (or the item's photo, when it has one) under a dark
+ * wash; a label on top, the title along the bottom.
+ */
 function MediaCard({
   child,
+  index,
   showImage,
   compact = false,
 }: {
   child: NavChild;
+  /** Place in its row: picks the gradient artwork, so neighbouring cards differ. */
+  index: number;
   showImage: boolean;
   /** Half height: two rows of these stand as tall as one row of full cards. */
   compact?: boolean;
 }) {
   // Article covers come in every shape, so show each one whole in its frame
-  // (over a blurred copy of itself) with the title on a strip below.
+  // (on the site gradient) with the title on a strip below.
   if (child.fit && showImage && child.image) {
     return (
       <MenuLink
         child={child}
         className="group relative isolate flex h-[clamp(13rem,44vh,22rem)] flex-col overflow-hidden rounded-2xl bg-petrol-900 ring-1 ring-luster-100 transition-shadow duration-200 hover:shadow-[0_18px_36px_-22px_rgba(11,11,46,0.55)]"
       >
-        <span className="relative isolate block min-h-0 flex-1 overflow-hidden bg-petrol-800">
-          <Image
-            src={child.image}
-            alt=""
-            aria-hidden
-            fill
-            quality={20}
-            sizes="8rem"
-            className="-z-10 scale-125 object-cover opacity-70 blur-2xl"
-          />
+        <span className="relative isolate block min-h-0 flex-1 overflow-hidden bg-accent-fill">
           <Image
             src={child.image}
             alt=""
@@ -392,19 +390,29 @@ function MediaCard({
         compact ? "h-[calc((clamp(13rem,44vh,22rem)-0.75rem)/2)]" : "h-[clamp(13rem,44vh,22rem)]"
       )}
     >
-      {showImage && child.image ? (
-        <Image
-          src={child.image}
-          alt=""
-          fill
-          sizes="24rem"
-          className="-z-20 object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]"
+      {child.image ? (
+        <>
+          {showImage ? (
+            <Image
+              src={child.image}
+              alt=""
+              fill
+              sizes="24rem"
+              className="-z-20 object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]"
+            />
+          ) : null}
+          <span
+            aria-hidden
+            className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(4,29,39,0.95)_5%,rgba(6,40,54,0.5)_40%,transparent_70%),linear-gradient(60deg,rgba(6,40,54,0.35)_0%,transparent_55%,rgba(28,222,225,0.18)_100%)]"
+          />
+        </>
+      ) : (
+        <CardArt
+          variant={index}
+          wash="bottom"
+          className="transition-transform duration-500 ease-out group-hover:scale-[1.05]"
         />
-      ) : null}
-      <span
-        aria-hidden
-        className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(4,29,39,0.95)_5%,rgba(6,40,54,0.5)_40%,transparent_70%),linear-gradient(60deg,rgba(6,40,54,0.35)_0%,transparent_55%,rgba(28,222,225,0.18)_100%)]"
-      />
+      )}
       <span className="flex items-start justify-between gap-3">
         {child.tag ? (
           <span className="inline-flex w-fit items-center gap-1.5 rounded-lg bg-white/95 px-2.5 py-1 text-xs font-semibold text-midnight shadow-sm">

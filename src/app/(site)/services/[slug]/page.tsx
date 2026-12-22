@@ -67,8 +67,12 @@ const POSTERS: Record<string, string> = {
   shopify: "/videos/posters/service-shopify.jpg",
 };
 // Services without a clip of their own (new ones added in the CMS) use their area's.
+// The area clips' first frames are the area photos, except the e-commerce one.
+const AREA_POSTERS: Partial<Record<keyof typeof AREA_IMAGES, string>> = {
+  ecommerce: "/videos/posters/hero-ecommerce-hd.jpg",
+};
 const AREA_CLIPS = {
-  ecommerce: "/videos/hero-ecommerce.mp4",
+  ecommerce: "/videos/hero-ecommerce-hd.mp4",
   marketing: "/videos/hero-marketing.mp4",
   software: "/videos/hero-software.mp4",
 };
@@ -133,7 +137,8 @@ export default async function ServiceDetailPage({
         video={m.heroVideo || (CLIPS[m.slug] ?? AREA_CLIPS[categoryOf(m)])}
         poster={
           m.heroPoster ||
-          (m.heroVideo ? undefined : (POSTERS[m.slug] ?? (CLIPS[m.slug] ? undefined : AREA_IMAGES[categoryOf(m)])))
+          (m.heroVideo ? undefined : (POSTERS[m.slug] ??
+              (CLIPS[m.slug] ? undefined : (AREA_POSTERS[categoryOf(m)] ?? AREA_IMAGES[categoryOf(m)]))))
         }
         mediaCaption={copy.mediaCaption}
       />
