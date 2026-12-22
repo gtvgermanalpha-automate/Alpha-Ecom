@@ -406,9 +406,26 @@ export function projectSelection(limit: number): Project[] {
 /* Testimonials                                                        */
 /* ------------------------------------------------------------------ */
 
-export type Testimonial = { slug?: string; quote: string; name: string; role: string; company: string; rating: number; initials: string };
+export type Testimonial = {
+  slug?: string;
+  quote: string;
+  /** Optional: the service the review is about. */
+  service?: string;
+  name: string;
+  role: string;
+  company: string;
+  rating: number;
+  initials: string;
+};
 
-export const testimonials = testimonialsData as Testimonial[];
+/** A review's place by its service: digital services first, then E-Commerce, then reviews with no service. */
+const reviewRank = (t: Testimonial) => {
+  const i = (portfolioServices as readonly string[]).indexOf(t.service ?? "");
+  return i < 0 ? portfolioServices.length : i;
+};
+
+/** Client reviews, digital services first; inside a service they keep the CMS order. */
+export const testimonials = [...(testimonialsData as Testimonial[])].sort((a, b) => reviewRank(a) - reviewRank(b));
 
 /* ------------------------------------------------------------------ */
 /* Insights / blog                                                     */

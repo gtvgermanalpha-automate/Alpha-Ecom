@@ -114,7 +114,8 @@ export const COLLECTION_GUIDES: Record<string, Guide> = {
     diagram: "testimonial",
     title: "Testimonials: the client review cards",
     steps: [
-      "Quote.",
+      "Quote: the client's own words. Add only reviews that real clients gave.",
+      "Service: pick what the review is about (SEO, PPC & Paid Social and so on). Reviews for digital services show first.",
       "Rating: the number of stars (1 to 5).",
       "Name, role and company. Initials show in the round badge.",
       "The heading and the line beside the Google stars are edited under Section headings > Testimonials.",

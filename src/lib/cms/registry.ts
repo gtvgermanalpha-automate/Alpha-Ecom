@@ -1375,13 +1375,22 @@ const defs: Omit<Collection, "validate">[] = [
   {
     id: "testimonials",
     label: "Testimonials",
-    description: "Client quotes in the slider on the home, Our Story and Case Studies pages.",
+    description:
+      "Client reviews in the slider on the home, Our Story and Case Studies pages. Only add reviews real clients gave. Reviews for digital services show first. With no reviews in the list, the section is hidden.",
     file: "src/content/testimonials.json",
     mode: "list",
     titleField: "name",
     fields: [
       { key: "slug", type: "string", format: "slug", required: true },
-      { key: "quote", type: "text", required: true },
+      { key: "quote", label: "Review (the client's own words)", type: "text", required: true },
+      {
+        key: "service",
+        label:
+          "Service the review is about (optional): shown as a small label on the review. Digital services show before E-Commerce and before reviews with None",
+        type: "string",
+        enum: PORTFOLIO_SERVICES,
+        emptyLabel: "None",
+      },
       { key: "name", type: "string", required: true },
       { key: "role", type: "string", required: true },
       { key: "company", type: "string", required: true },

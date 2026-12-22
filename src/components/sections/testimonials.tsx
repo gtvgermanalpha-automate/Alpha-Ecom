@@ -26,12 +26,15 @@ export function Testimonials() {
   const next = useCallback(() => goTo(index + 1), [goTo, index]);
 
   useEffect(() => {
-    if (paused) return;
+    if (paused || count < 2) return;
     const id = window.setInterval(() => {
       setIndex((i) => (i + 1) % count);
     }, AUTOPLAY_MS);
     return () => window.clearInterval(id);
   }, [paused, count]);
+
+  // No reviews in the CMS yet: the section stays off the page.
+  if (count === 0) return null;
 
   return (
     <section id="testimonials" className="scroll-mt-16 bg-luster-50 py-[clamp(4rem,3rem+5vw,7rem)]">
@@ -94,18 +97,23 @@ export function Testimonials() {
                     aria-hidden="true"
                   />
 
-                  <div
-                    className="flex items-center gap-1"
-                    aria-label={`Rated ${t.rating} out of 5`}
-                  >
-                    {Array.from({ length: t.rating }).map((_, s) => (
-                      <Star
-                        key={s}
-                        className="size-5 fill-current"
-                        style={{ color: "#FBBC05" }}
-                        aria-hidden="true"
-                      />
-                    ))}
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                    <div className="flex items-center gap-1" aria-label={`Rated ${t.rating} out of 5`}>
+                      {Array.from({ length: t.rating }).map((_, s) => (
+                        <Star
+                          key={s}
+                          className="size-5 fill-current"
+                          style={{ color: "#FBBC05" }}
+                          aria-hidden="true"
+                        />
+                      ))}
+                    </div>
+                    {/* What the review is about, when the CMS entry names a service */}
+                    {t.service?.trim() ? (
+                      <span className="rounded-md bg-petrol-900 px-2.5 py-1 text-xs font-semibold text-white">
+                        {t.service}
+                      </span>
+                    ) : null}
                   </div>
 
                   <blockquote className="relative mt-6 text-xl font-medium text-navy sm:text-2xl">
