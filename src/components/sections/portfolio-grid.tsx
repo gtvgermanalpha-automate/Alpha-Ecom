@@ -354,14 +354,33 @@ export function PortfolioGrid({
 
 /** What a case study card shows, whether it opens the pop-up or the project's own page. */
 function CardFace({ project }: { project: Project }) {
+  // The site gradient unless a card picture was uploaded for this project in the CMS.
+  const picture = project.cardImage?.trim();
   return (
     <>
-      {/* The site gradient with the client's name on it; the project photo is in the pop-up. */}
-      <div className="relative isolate aspect-[2/1] w-full overflow-hidden border-b border-luster-100">
-        <CardArt
-          variant={projects.indexOf(project)}
-          className="transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-        />
+      {/* The client's name on the gradient or the card picture; the project photo is in the pop-up. */}
+      <div className="relative isolate aspect-[2/1] w-full overflow-hidden border-b border-luster-100 bg-habanero">
+        {picture ? (
+          <>
+            {/* The picture always fills the frame; the wash keeps the name readable over it. */}
+            <Image
+              src={picture}
+              alt=""
+              fill
+              sizes="(min-width: 768px) 36rem, 100vw"
+              className="-z-20 object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+            />
+            <span
+              className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(60deg,rgba(6,40,54,0.94)_0%,rgba(6,40,54,0.62)_45%,rgba(6,40,54,0.1)_100%)]"
+              aria-hidden
+            />
+          </>
+        ) : (
+          <CardArt
+            variant={projects.indexOf(project)}
+            className="transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+          />
+        )}
         <h3 className="absolute inset-y-0 left-6 flex max-w-[60%] items-center text-[clamp(1.5rem,1.15rem+1.3vw,2.125rem)] font-semibold leading-[1.1] tracking-tight text-white [text-shadow:0_1px_12px_rgba(11,11,46,0.45)] sm:left-7">
           {project.title}
         </h3>

@@ -356,6 +356,8 @@ export type Project = {
   tags: string[];
   excerpt: string;
   description: string;
+  /** Optional picture on the project's card (and its menu card). Empty = the site gradient. */
+  cardImage?: string;
   image: string;
   /** Optional description of the photo (alt text). Empty = built from the title and marketplace. */
   imageAlt?: string;
@@ -538,6 +540,7 @@ export const mainNav: NavItem[] = [
       items: projectSelection(3).map((p) => ({
         label: p.title,
         href: projectHref(p),
+        image: p.cardImage?.trim() || undefined,
         description: p.excerpt,
         // The label names the service only: no marketplace logo beside it.
         tag: serviceOf(p),

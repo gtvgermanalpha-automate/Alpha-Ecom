@@ -1,42 +1,27 @@
 [
   {
+    "slug": "google-partner",
+    "title": "Google Partner",
+    "subtitle": "Google Ads",
+    "icon": "badge-check",
+    "logo": "/google.png"
+  },
+  {
+    "slug": "meta-business-partner",
+    "title": "Meta Business Partner",
+    "subtitle": "Facebook & Instagram Ads",
+    "icon": "megaphone"
+  },
+  {
+    "slug": "certified-team",
+    "title": "Certified Specialists",
+    "subtitle": "Digital Marketing Certifications",
+    "icon": "award"
+  },
+  {
     "slug": "5-0-on-clutch",
     "title": "5.0 on Clutch",
     "subtitle": "Client reviews",
     "icon": "star"
-  },
-  {
-    "slug": "top-rated-2026",
-    "title": "Top Rated 2026",
-    "subtitle": "Marketplace Agency",
-    "icon": "award"
-  },
-  {
-    "slug": "shopify-partner",
-    "title": "Shopify Partner",
-    "subtitle": "Certified Store Builder",
-    "icon": "store",
-    "logo": "/Shopify.png"
-  },
-  {
-    "slug": "tiktok-partner",
-    "title": "TikTok Shop Partner",
-    "subtitle": "Certified Ads Partner",
-    "icon": "megaphone",
-    "logo": "/TikTok.png"
-  },
-  {
-    "slug": "amazon-spn",
-    "title": "Amazon SPN",
-    "subtitle": "Verified Service Provider",
-    "icon": "shield-check",
-    "logo": "/amazon-logo-amazon-icon-transparent-free-png.webp"
-  },
-  {
-    "slug": "ebay-approved",
-    "title": "eBay Approved",
-    "subtitle": "Marketplace Partner",
-    "icon": "badge-check",
-    "logo": "/Ebay.png"
   }
 ]

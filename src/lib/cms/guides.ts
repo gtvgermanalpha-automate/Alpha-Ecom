@@ -102,7 +102,7 @@ export const COLLECTION_GUIDES: Record<string, Guide> = {
     diagram: "caseStudy",
     title: "Case studies: the project cards",
     steps: [
-      "The top of the card: the site gradient with the title and the first result (for example +212% Revenue) as a badge. The photo shows when the project is opened.",
+      "The top of the card: the title and the first result (for example +212% Revenue) as a badge, on the site gradient or, when you upload one, on the Card picture. The Photo shows when the project is opened.",
       "Service: the dark label on the card and the filter button on the Case Studies page. The marketplace or platform and its logo are optional and show only when the project is opened: for a website or SEO project choose Website or Google, or None.",
       "Title.",
       "Short text on the card. The longer text shows when the project is opened.",

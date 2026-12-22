@@ -1331,8 +1331,14 @@ const defs: Omit<Collection, "validate">[] = [
         longTextNoun: "case study",
       },
       {
+        key: "cardImage",
+        label:
+          "Card picture (optional): shown on the project's card and its menu card. Best shape: 2:1, for example 1200 x 600 px; it always fills the card. Empty shows the site gradient",
+        type: "string",
+      },
+      {
         key: "image",
-        label: "Photo (shown when the project is opened; the card itself shows the site gradient)",
+        label: "Photo (shown when the project is opened, and as the banner of its own page)",
         type: "string",
         required: true,
       },
@@ -1524,8 +1530,7 @@ const defs: Omit<Collection, "validate">[] = [
   {
     id: "awards",
     label: "Awards & badges",
-    description: "Not shown on the site at present. Recognition badges, kept in case that strip returns.",
-    unused: true,
+    description: "The moving Recognition strip of badges on the Our Story and Contact pages, in this order.",
     file: "src/content/awards.json",
     mode: "list",
     titleField: "title",
