@@ -1,3 +1,5 @@
+import * as React from "react";
+
 import { cn } from "@/lib/utils";
 
 /**
@@ -57,7 +59,10 @@ export function RibbonArt({
   animated?: boolean;
 }) {
   const v = ((variant % VARIANTS.length) + VARIANTS.length) % VARIANTS.length;
-  const id = `rib-${v}`;
+  // Each copy needs gradient names of its own. With shared names the browser resolves them to
+  // the first copy in the page, and when that copy is hidden (a closed menu column) every
+  // other copy loses its artwork and shows the flat colour behind it.
+  const id = `rib-${v}-${React.useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   return (
     <svg
       viewBox="0 0 400 220"
