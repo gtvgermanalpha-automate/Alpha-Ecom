@@ -3,10 +3,10 @@
     "slug": "manchester-accounting-firm-website-seo",
     "title": "Manchester Accounting Firm Website & SEO",
     "service": "Website Design & Development",
-    "category": "Website",
-    "marketplaceLogo": "",
+    "category": "",
+    "marketplaceLogo": "/uploads/laptop-showing-a-modern-accounting-firm-website-design-1-ovh2k4.png",
     "tags": [
-      "Web Design",
+      "SEO",
       "Local SEO",
       "Conversion Optimisation"
     ],
@@ -54,7 +54,7 @@
       "| **Google Map Pack Visibility** | Outside Top 10 | **Top 3 for 12 local terms** | Captures high-intent \"accountant near me\" searches |",
       "| **Page-1 Commercial Keywords** | 3 branded terms | **28+ service & tax terms** | Driven by niche service pages & MTD hubs |"
     ],
-    "image": "/images/placeholder.svg",
+    "image": "/uploads/laptop-showing-a-modern-accounting-firm-website-design-1-ovh2k4.png",
     "imageAlt": "",
     "results": [
       {
@@ -62,7 +62,7 @@
         "label": "Qualified consultation bookings per month"
       },
       {
-        "value": "17 → 850+",
+        "value": "850+",
         "label": "Monthly organic search clicks"
       },
       {
