@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { insights, marketplaces } from "@/lib/content";
+import { hasCasePage, insights, marketplaces, projects } from "@/lib/content";
 import { siteConfig } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -17,6 +17,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // One entry per service page and per blog article, straight from the CMS.
     ...marketplaces.map((m) => ({ path: `/services/${m.slug}`, priority: 0.8 })),
     ...insights.filter((p) => p.slug).map((p) => ({ path: `/blog/${p.slug}`, priority: 0.6 })),
+    // Case studies that have a full write-up, and so a page of their own.
+    ...projects.filter(hasCasePage).map((p) => ({ path: `/portfolio/${p.slug}`, priority: 0.6 })),
   ];
 
   return routes.map(({ path, priority }) => ({

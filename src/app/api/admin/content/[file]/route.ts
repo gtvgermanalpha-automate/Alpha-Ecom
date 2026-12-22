@@ -35,7 +35,9 @@ function defaultValue(f: FieldSpec): unknown {
       if (f.format === "slug") return "new-entry";
       if (f.format === "email" || f.format === "url") return "";
       if (f.format === "path") return "/";
-      return f.enum ? f.enum[0] : f.required ? "Untitled" : "";
+      // A dropdown with a named empty choice (for example None) starts on that choice.
+      if (f.enum) return f.emptyLabel !== undefined && !f.required ? "" : f.enum[0];
+      return f.required ? "Untitled" : "";
     case "number":
       return 0;
     case "boolean":
@@ -129,6 +131,18 @@ export async function PUT(req: Request, { params }: Params) {
         from: original,
         to: newId,
       });
+    }
+    // An entry with a write-up also has a page of its own: forward its old address too.
+    const hasBodyPage = Array.isArray(entry.body) && entry.body.some((b) => typeof b === "string" && b.trim());
+    if (renamed && col.bodyPagePath && hasBodyPage) {
+      const more = await applyRename({
+        skipFile: col.file,
+        prefix: col.bodyPagePath,
+        redirect: true,
+        from: original,
+        to: newId,
+      });
+      updated = [...new Set([...updated, ...more])];
     }
     return json({ ok: true, updated });
   } catch (e) {

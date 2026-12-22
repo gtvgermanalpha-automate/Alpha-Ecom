@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 
-import { projects } from "@/lib/content";
+import { projectHref, projects } from "@/lib/content";
 import { Container } from "@/components/shared/container";
 import { Reveal, RevealGroup, RevealItem } from "@/components/shared/reveal";
 
@@ -23,26 +23,28 @@ export function FeaturedCase() {
             <div className="frame relative aspect-[4/3] overflow-hidden rounded-xl lg:aspect-auto lg:min-h-[24rem]">
               <Image
                 src={project.image}
-                alt={`${project.title} — ${project.category} project`}
+                alt={project.imageAlt?.trim() || `${project.title} project`}
                 fill
                 sizes="(min-width: 1024px) 36rem, 100vw"
                 className="object-cover"
               />
             </div>
             <div className="flex flex-col justify-center p-6 sm:p-10">
-              <span className="inline-flex h-10 items-center self-start rounded-lg bg-luster-50 px-3">
-                <Image
-                  src={project.marketplaceLogo}
-                  alt={`${project.category} logo`}
-                  width={150}
-                  height={44}
-                  className="h-5 w-auto max-w-[6rem] object-contain"
-                />
-              </span>
+              {project.marketplaceLogo?.trim() ? (
+                <span className="inline-flex h-10 items-center self-start rounded-lg bg-luster-50 px-3">
+                  <Image
+                    src={project.marketplaceLogo}
+                    alt={project.category ? `${project.category} logo` : ""}
+                    width={150}
+                    height={44}
+                    className="h-5 w-auto max-w-[6rem] object-contain"
+                  />
+                </span>
+              ) : null}
               <h3 className="display-3 mt-6 text-navy">{project.title}</h3>
               <p className="mt-4 max-w-md leading-relaxed text-muted-foreground">{project.description}</p>
               <Link
-                href="/portfolio"
+                href={projectHref(project)}
                 className="group mt-8 inline-flex h-12 items-center gap-2.5 self-start rounded-lg bg-accent-fill pl-5 pr-3 text-[0.95rem] font-semibold text-white transition-[background-color,transform] duration-200 ease-out hover:bg-habanero-700 active:scale-[0.97]"
               >
                 Read case study

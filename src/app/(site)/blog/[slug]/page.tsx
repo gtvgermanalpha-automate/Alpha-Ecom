@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import * as React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, CalendarDays, Check, Clock } from "lucide-react";
+import { ArrowLeft, ArrowRight, CalendarDays, Clock } from "lucide-react";
 
 import { insights, navLabels } from "@/lib/content";
 import { slugify } from "@/lib/cms/limits";
@@ -17,8 +16,7 @@ import { PageHero } from "@/components/sections/page-hero";
 import { CTA } from "@/components/sections/cta";
 import { Button } from "@/components/ui/button";
 import { Sized } from "@/components/shared/sized";
-import { RichInline, parseImageLine } from "@/components/shared/rich-text";
-import { ComparisonTable, isTableLine, parseTableLines } from "@/components/shared/comparison-table";
+import { ArticleBody } from "@/components/shared/article-body";
 
 export function generateStaticParams() {
   return insights.filter((p) => p.slug).map((p) => ({ slug: p.slug as string }));
@@ -40,73 +38,6 @@ export async function generateMetadata({
     alternates: { canonical: `/blog/${post.slug}` },
     ...shareMeta(`/blog/${post.slug}`, title, description, post.image),
   };
-}
-
-/** Render the article body: "## …" = heading, consecutive "- …" = bullet list, else paragraph. */
-function ArticleBody({ blocks }: { blocks: string[] }) {
-  const out: React.ReactNode[] = [];
-  for (let i = 0; i < blocks.length; ) {
-    const block = blocks[i];
-    if (isTableLine(block)) {
-      const lines: string[] = [];
-      while (i < blocks.length && isTableLine(blocks[i])) lines.push(blocks[i++]);
-      const { columns, rows } = parseTableLines(lines);
-      out.push(<ComparisonTable key={out.length} columns={columns} rows={rows} className="mt-8" />);
-      continue;
-    }
-    const image = parseImageLine(block);
-    if (image) {
-      out.push(
-        <figure key={out.length} className="mt-8">
-          {/* Uploaded through the CMS: size is unknown at build time, so a plain <img> is used. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={image.src}
-            alt={image.alt}
-            loading="lazy"
-            className="w-full rounded-2xl border border-border"
-          />
-        </figure>
-      );
-      i++;
-    } else if (block.startsWith("## ")) {
-      const text = block.slice(3);
-      out.push(
-        <h2 key={out.length} id={slugify(text)} className="mt-12 scroll-mt-28 text-2xl font-bold text-navy">
-          {text}
-        </h2>
-      );
-      i++;
-    } else if (block.startsWith("- ")) {
-      const items: string[] = [];
-      while (i < blocks.length && blocks[i].startsWith("- ")) {
-        items.push(blocks[i].slice(2));
-        i++;
-      }
-      out.push(
-        <ul key={out.length} className="mt-5 space-y-3">
-          {items.map((it, j) => (
-            <li key={j} className="flex items-start gap-3 text-navy/80">
-              <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-aster-100 text-aster-700">
-                <Check className="size-3.5" strokeWidth={3} />
-              </span>
-              <span>
-                <RichInline text={it} />
-              </span>
-            </li>
-          ))}
-        </ul>
-      );
-    } else {
-      out.push(
-        <p key={out.length} className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
-          <RichInline text={block} />
-        </p>
-      );
-      i++;
-    }
-  }
-  return <>{out}</>;
 }
 
 export default async function BlogPostPage({

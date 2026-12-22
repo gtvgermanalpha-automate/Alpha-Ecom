@@ -1,4 +1,4 @@
-import { categories, insights, projects, serviceOf } from "@/lib/content";
+import { categories, hasCasePage, insights, projects, serviceOf } from "@/lib/content";
 import { siteConfig } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -33,7 +33,12 @@ export function GET() {
   lines.push("## Case studies", "");
   lines.push(`- [All case studies](${url("/portfolio")})`);
   for (const p of projects) {
-    lines.push(`- ${p.title} (${serviceOf(p)}, ${p.category}): ${p.excerpt}`);
+    const filed = [serviceOf(p), p.category].filter(Boolean).join(", ");
+    lines.push(
+      hasCasePage(p)
+        ? `- [${p.title}](${url(`/portfolio/${p.slug}`)}) (${filed}): ${p.excerpt}`
+        : `- ${p.title} (${filed}): ${p.excerpt}`
+    );
   }
 
   lines.push("", "## Guides", "");

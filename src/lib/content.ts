@@ -72,6 +72,8 @@ export type Marketplace = {
   ctaLabel?: string;
   sections?: ServiceSection[];
   faqTitle?: string;
+  /** Optional page text written in one box, in the same blocks as an article body. */
+  body?: string[];
   faqs?: { question: string; answer: string }[];
   ctaTitle?: string;
   ctaDescription?: string;
@@ -327,7 +329,7 @@ export const processSteps = processData as ProcessStep[];
 /* Case studies / success stories (carousel)                          */
 /* ------------------------------------------------------------------ */
 
-export const portfolioCategories = ["All", "Amazon", "eBay", "Etsy", "Shopify", "TikTok Shop"] as const;
+export const portfolioCategories = ["All", "Website", "Google", "Amazon", "eBay", "Etsy", "Shopify", "TikTok Shop"] as const;
 export type PortfolioCategory = (typeof portfolioCategories)[number];
 
 /** The services a case study can show, in the order they appear everywhere: digital services first. */
@@ -347,9 +349,10 @@ export type Project = {
   title: string;
   /** The service the project shows: the label on its card and its filter button. Empty counts as E-Commerce. */
   service?: string;
-  /** The marketplace or platform the work was done on, shown beside its logo. */
-  category: Exclude<PortfolioCategory, "All">;
-  marketplaceLogo: string;
+  /** The marketplace or platform the work was done on, shown beside its logo. Optional. */
+  category?: Exclude<PortfolioCategory, "All"> | "";
+  /** Optional: no logo is shown when empty. */
+  marketplaceLogo?: string;
   tags: string[];
   excerpt: string;
   description: string;
@@ -357,7 +360,18 @@ export type Project = {
   /** Optional description of the photo (alt text). Empty = built from the title and marketplace. */
   imageAlt?: string;
   results: { label: string; value: string }[];
+  /** Optional full write-up, in the same blocks as an article body. Filled in, the project has its own page. */
+  body?: string[];
+  /** Optional SEO overrides for that page. */
+  seoTitle?: string;
+  seoDescription?: string;
 };
+
+/** A case study with a full write-up has a page of its own. */
+export const hasCasePage = (p: Project) => (p.body ?? []).some((b) => typeof b === "string" && b.trim());
+
+/** Where a case study opens: its own page, or the pop-up on the Case Studies page. */
+export const projectHref = (p: Project) => (hasCasePage(p) ? `/portfolio/${p.slug}` : `/portfolio#${p.slug}`);
 
 /** The service a case study is filed under. */
 export const serviceOf = (p: Project): PortfolioService =>
@@ -523,11 +537,12 @@ export const mainNav: NavItem[] = [
       // Three case studies, one per service; each link opens that project on the Case Studies page.
       items: projectSelection(3).map((p) => ({
         label: p.title,
-        href: `/portfolio#${p.slug}`,
+        href: projectHref(p),
         description: p.excerpt,
         // The label names the service only: no marketplace logo beside it.
         tag: serviceOf(p),
-        native: true,
+        // A pop-up link needs a plain anchor, so the open Case Studies page sees the #project change.
+        native: !hasCasePage(p),
       })),
     },
   },

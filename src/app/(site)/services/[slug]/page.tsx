@@ -19,6 +19,7 @@ import { ScreenshotFrame,
   ServiceFaq,
 } from "@/components/sections/service-sections";
 import { proofFor, ServiceProof } from "@/components/sections/service-proof";
+import { ArticleBody, bodyBlocks } from "@/components/shared/article-body";
 
 // Per-service header photo (also the still frame behind the service's clip).
 const IMAGES: Record<string, string> = {
@@ -113,6 +114,9 @@ export default async function ServiceDetailPage({
   const faqs = (m.faqs ?? []).filter(
     (f) => f.question?.trim() && f.answer?.trim(),
   );
+  // Page text written in one box (like an article); it sits between the overview and the sections.
+  const body = bodyBlocks(m.body);
+  const shift = body.length ? 1 : 0;
   const proof = proofFor(m);
   // Sections alternate background tone, starting after the (light) overview;
   // when the results band is shown it takes the first dark slot.
@@ -226,8 +230,17 @@ export default async function ServiceDetailPage({
         {/* One real case study with its measured results */}
         {proof ? <ServiceProof project={proof} tone="luster-strong" /> : null}
 
-        {/* Default feature grid: shown until custom sections are added in the CMS */}
-        {sections.length === 0 ? (
+        {body.length ? (
+          <Section tone={toneAt(0)} containerClassName="max-w-3xl">
+            {/* The first block needs no gap above it: the section's own padding is the gap. */}
+            <div className="[&>*:first-child]:mt-0">
+              <ArticleBody blocks={body} />
+            </div>
+          </Section>
+        ) : null}
+
+        {/* Default feature grid: shown until page text or custom sections are added in the CMS */}
+        {sections.length === 0 && !body.length ? (
           <Section tone={toneAt(0)}>
             <SectionHeading
               eyebrow="What we handle"
@@ -254,7 +267,7 @@ export default async function ServiceDetailPage({
           <ServiceContentSection
             key={section.title}
             section={section}
-            tone={toneAt(i)}
+            tone={toneAt(i + shift)}
           />
         ))}
 
@@ -262,7 +275,7 @@ export default async function ServiceDetailPage({
           <ServiceFaq
             title={copy.faqTitle}
             faqs={faqs}
-            tone={toneAt(Math.max(sections.length, 1))}
+            tone={toneAt(Math.max(sections.length + shift, 1))}
           />
         ) : null}
 

@@ -19,6 +19,8 @@ export type Collection = {
   pagePath?: string;
   /** The page path is a real page, so a changed slug leaves a redirect from the old address. */
   pageRedirects?: boolean;
+  /** Entries with a filled-in body also get a page of their own here (its address is this followed by the slug). */
+  bodyPagePath?: string;
   titleField?: string; // which field to show as an entry's title in lists
   fields: FieldSpec[];
   guide?: FieldSpec["guide"]; // picture + directions shown at the top of the section
@@ -202,6 +204,8 @@ const PORTFOLIO_SERVICES = [
   "E-Commerce",
 ] as const;
 const PORTFOLIO_CATEGORIES = [
+  "Website",
+  "Google",
   "Amazon",
   "eBay",
   "Etsy",
@@ -1092,6 +1096,14 @@ const defs: Omit<Collection, "validate">[] = [
         max: 60,
       },
       {
+        key: "body",
+        label:
+          "Service page: page text in one box (optional). Shown under the overview, above the content sections. Use it in place of the sections below, or together with them",
+        type: "string[]",
+        longText: true,
+        longTextNoun: "page text",
+      },
+      {
         key: "sections",
         guide: {
           diagram: "layouts",
@@ -1277,10 +1289,11 @@ const defs: Omit<Collection, "validate">[] = [
     id: "case-studies",
     label: "Case studies",
     description:
-      "The project cards on the Case Studies page, grouped by service with digital services first. One per service also appears in the Case Studies menu and on the home page.",
+      "The project cards on the Case Studies page, grouped by service with digital services first. One per service also appears in the Case Studies menu and on the home page. A case study with a full write-up gets a page of its own.",
     file: "src/content/case-studies.json",
     mode: "list",
     pagePath: "/portfolio#",
+    bodyPagePath: "/portfolio/",
     titleField: "title",
     fields: [
       { key: "slug", type: "string", format: "slug", required: true },
@@ -1295,15 +1308,28 @@ const defs: Omit<Collection, "validate">[] = [
       },
       {
         key: "category",
-        label: "Marketplace or platform the work was done on (shown when the project is opened)",
+        label:
+          "Marketplace or platform the work was done on (optional: shown when the project is opened; None leaves it out)",
         type: "string",
-        required: true,
         enum: PORTFOLIO_CATEGORIES,
+        emptyLabel: "None",
       },
-      { key: "marketplaceLogo", label: "Marketplace logo (shown when the project is opened, not on the card)", type: "string", required: true },
+      {
+        key: "marketplaceLogo",
+        label: "Marketplace or platform logo (optional: shown when the project is opened; empty shows no logo)",
+        type: "string",
+      },
       { key: "tags", label: "Tags (the card shows the first three)", type: "string[]", required: true },
       { key: "excerpt", label: "Short text on the card and in the menu", type: "text", required: true },
       { key: "description", label: "Longer text shown when the project is opened", type: "text", required: true },
+      {
+        key: "body",
+        label:
+          "Full case study (optional). Filled in, the project gets a page of its own and its card opens that page. Empty, the card opens the short pop-up",
+        type: "string[]",
+        longText: true,
+        longTextNoun: "case study",
+      },
       {
         key: "image",
         label: "Photo (shown when the project is opened; the card itself shows the site gradient)",
@@ -1325,6 +1351,18 @@ const defs: Omit<Collection, "validate">[] = [
           { key: "value", label: "Figure (for example +212%)", type: "string", required: true },
           { key: "label", label: "What it measures (for example Revenue)", type: "string", required: true },
         ],
+      },
+      {
+        key: "seoTitle",
+        label: "SEO title of the case study's own page (optional - empty uses the title)",
+        type: "string",
+        max: 90,
+      },
+      {
+        key: "seoDescription",
+        label: "Meta description of the case study's own page (optional - empty uses the short text)",
+        type: "text",
+        max: 220,
       },
     ],
   },

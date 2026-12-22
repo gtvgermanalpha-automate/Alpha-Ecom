@@ -103,9 +103,10 @@ export const COLLECTION_GUIDES: Record<string, Guide> = {
     title: "Case studies: the project cards",
     steps: [
       "The top of the card: the site gradient with the title and the first result (for example +212% Revenue) as a badge. The photo shows when the project is opened.",
-      "Service: the dark label on the card and the filter button on the Case Studies page. The marketplace or platform and its logo show only when the project is opened.",
+      "Service: the dark label on the card and the filter button on the Case Studies page. The marketplace or platform and its logo are optional and show only when the project is opened: for a website or SEO project choose Website or Google, or None.",
       "Title.",
       "Short text on the card. The longer text shows when the project is opened.",
+      "Full case study: paste the whole write-up from Google Docs, as with an article. The project then gets a page of its own, and its card and menu link open that page.",
       "Cards are grouped by service, digital services first, then E-Commerce. Inside a service they follow the order of this list. The menu and the home page show one per service.",
     ],
   },

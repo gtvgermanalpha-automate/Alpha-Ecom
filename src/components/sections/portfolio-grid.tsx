@@ -7,7 +7,19 @@ import { AnimatePresence, motion } from "framer-motion";
 
 import { cn } from "@/lib/utils";
 import { Icon } from "@/lib/icons";
-import { buttonLabels, projects, portfolioFilters, projectSelection, serviceOf, testimonials, type PortfolioService, sectionCopy } from "@/lib/content";
+import { useRouter } from "next/navigation";
+import {
+  buttonLabels,
+  hasCasePage,
+  projects,
+  portfolioFilters,
+  projectSelection,
+  serviceOf,
+  testimonials,
+  type PortfolioService,
+  type Project,
+  sectionCopy,
+} from "@/lib/content";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { SectionHeading, TwoTone } from "@/components/shared/section-heading";
@@ -26,6 +38,7 @@ export function PortfolioGrid({
 }) {
   const [category, setCategory] = React.useState<"All" | PortfolioService>("All");
   const [activeIndex, setActiveIndex] = React.useState<number | null>(null);
+  const router = useRouter();
 
   const filtered = React.useMemo(() => {
     // A selection shows one case study per service first, so every service is represented.
@@ -52,13 +65,18 @@ export function PortfolioGrid({
       const slug = decodeURIComponent(window.location.hash.slice(1));
       const index = slug ? projects.findIndex((p) => p.slug === slug) : -1;
       if (index < 0) return;
+      // A case study with a full write-up has its own page: older #links go there.
+      if (hasCasePage(projects[index])) {
+        router.replace(`/portfolio/${slug}`);
+        return;
+      }
       setCategory("All");
       setActiveIndex(index);
     };
     openFromHash();
     window.addEventListener("hashchange", openFromHash);
     return () => window.removeEventListener("hashchange", openFromHash);
-  }, [limit]);
+  }, [limit, router]);
 
   // Keyboard controls + body scroll-lock while the lightbox is open.
   React.useEffect(() => {
@@ -133,57 +151,40 @@ export function PortfolioGrid({
 
         <motion.div layout className="grid gap-x-8 gap-y-11 md:grid-cols-2">
           <AnimatePresence mode="popLayout">
-            {filtered.map((project, i) => (
-              <motion.button
-                key={project.slug}
-                layout
-                type="button"
-                onClick={() => setActiveIndex(i)}
-                initial={{ opacity: 0, scale: 0.94 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.94 }}
-                transition={{ duration: 0.35, ease: EASE }}
-                aria-label={`View ${project.title} case study`}
-                className="surface surface-hover card-navy card-lift group flex cursor-pointer flex-col overflow-hidden text-left"
-              >
-                {/* The site gradient with the client's name on it; the project photo is in the pop-up. */}
-                <div className="relative isolate aspect-[2/1] overflow-hidden border-b border-luster-100">
-                  <CardArt
-                    variant={projects.indexOf(project)}
-                    className="transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-                  />
-                  <h3 className="absolute inset-y-0 left-6 flex max-w-[60%] items-center text-[clamp(1.5rem,1.15rem+1.3vw,2.125rem)] font-semibold leading-[1.1] tracking-tight text-white [text-shadow:0_1px_12px_rgba(11,11,46,0.45)] sm:left-7">
-                    {project.title}
-                  </h3>
-                  {project.results[0] ? (
-                    <span className="card-stat absolute bottom-4 right-4">
-                      <strong>{project.results[0].value}</strong>
-                      {project.results[0].label}
-                    </span>
-                  ) : null}
-                </div>
-
-                <div className="flex flex-1 flex-col p-6 sm:p-7">
-                  <div className="flex items-start justify-between gap-4">
-                    <p className="max-w-xl leading-relaxed text-muted-foreground">{project.excerpt}</p>
-                    <span className="arrow-badge size-9 shrink-0 border border-navy/15 text-navy transition-colors duration-200 group-hover:border-[#0a5e67] group-hover:bg-(image:--accent-fill) group-hover:text-white">
-                      <Icon name="arrow-up-right" className="size-4" />
-                    </span>
-                  </div>
-                  {/* The service, then the first two tags. The marketplace logo shows only in the pop-up. */}
-                  <div className="mt-6 border-t border-aster-100 pt-5">
-                    <ul className="flex flex-wrap gap-2">
-                      <li className="rounded-md bg-petrol-900 px-2.5 py-1 text-xs font-semibold text-white">{serviceOf(project)}</li>
-                      {project.tags.slice(0, 2).map((tag) => (
-                        <li key={tag} className="rounded-md bg-aster-50 px-2.5 py-1 text-xs font-medium text-aster-700">
-                          {tag}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </motion.button>
-            ))}
+            {filtered.map((project, i) => {
+              const cardCls =
+                "surface surface-hover card-navy card-lift group flex cursor-pointer flex-col overflow-hidden text-left";
+              const motionProps = {
+                layout: true,
+                initial: { opacity: 0, scale: 0.94 },
+                animate: { opacity: 1, scale: 1 },
+                exit: { opacity: 0, scale: 0.94 },
+                transition: { duration: 0.35, ease: EASE },
+              } as const;
+              // A case study with a full write-up opens its own page; the others open the pop-up.
+              return hasCasePage(project) ? (
+                <motion.div key={project.slug} {...motionProps} className="flex">
+                  <Link
+                    href={`/portfolio/${project.slug}`}
+                    aria-label={`Read the ${project.title} case study`}
+                    className={cn(cardCls, "w-full")}
+                  >
+                    <CardFace project={project} />
+                  </Link>
+                </motion.div>
+              ) : (
+                <motion.button
+                  key={project.slug}
+                  {...motionProps}
+                  type="button"
+                  onClick={() => setActiveIndex(i)}
+                  aria-label={`View ${project.title} case study`}
+                  className={cardCls}
+                >
+                  <CardFace project={project} />
+                </motion.button>
+              );
+            })}
           </AnimatePresence>
         </motion.div>
 
@@ -265,7 +266,7 @@ export function PortfolioGrid({
                 <div className="relative aspect-[4/3] lg:aspect-auto">
                   <Image
                     src={active.image}
-                    alt={active.imageAlt?.trim() || `${active.title} — ${active.category} project`}
+                    alt={active.imageAlt?.trim() || [active.title, active.category && `${active.category} project`].filter(Boolean).join(" — ")}
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover"
@@ -274,25 +275,28 @@ export function PortfolioGrid({
 
                 {/* Details */}
                 <div className="flex flex-col p-7 sm:p-9">
-                  <div className="flex items-center gap-2.5">
-                    <span className="grid size-9 place-items-center rounded-lg bg-white p-1 ring-1 ring-border">
-                      <Image
-                        src={active.marketplaceLogo}
-                        alt={`${active.category} logo`}
-                        width={28}
-                        height={28}
-                        className="size-7 object-contain"
-                      />
-                    </span>
+                  {/* The logo and the marketplace are optional: a website or SEO project may have neither. */}
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    {active.marketplaceLogo?.trim() ? (
+                      <span className="grid size-9 place-items-center rounded-lg bg-white p-1 ring-1 ring-border">
+                        <Image
+                          src={active.marketplaceLogo}
+                          alt={active.category ? `${active.category} logo` : ""}
+                          width={28}
+                          height={28}
+                          className="size-7 object-contain"
+                        />
+                      </span>
+                    ) : null}
                     <Badge variant="secondary">{serviceOf(active)}</Badge>
-                    <Badge variant="outline">{active.category}</Badge>
+                    {active.category ? <Badge variant="outline">{active.category}</Badge> : null}
                   </div>
 
                   <h3 className="mt-5 text-2xl font-bold text-navy">{active.title}</h3>
                   <p className="mt-3 leading-relaxed text-muted-foreground">{active.description}</p>
 
                   <div className="mt-6 grid grid-cols-2 gap-4">
-                    {active.results.map((r) => (
+                    {(active.results ?? []).map((r) => (
                       <div key={r.label} className="rounded-xl bg-aster-50 p-4 ring-1 ring-aster-100">
                         <p className="bg-accent-fill bg-clip-text font-display text-2xl font-extrabold text-transparent">
                           {r.value}
@@ -317,15 +321,22 @@ export function PortfolioGrid({
                   ) : null}
 
                   <div className="mt-6 flex flex-wrap gap-2">
-                    {active.tags.map((tag) => (
+                    {(active.tags ?? []).map((tag) => (
                       <Badge key={tag} variant="outline">
                         {tag}
                       </Badge>
                     ))}
                   </div>
 
-                  <div className="mt-auto pt-7">
-                    <Button asChild className="w-full sm:w-auto">
+                  <div className="mt-auto flex flex-wrap gap-3 pt-7">
+                    {hasCasePage(active) ? (
+                      <Button asChild className="w-full sm:w-auto">
+                        <Link href={`/portfolio/${active.slug}`}>
+                          Read the full case study <Icon name="arrow-up-right" className="size-4" />
+                        </Link>
+                      </Button>
+                    ) : null}
+                    <Button asChild variant={hasCasePage(active) ? "outline" : "default"} className="w-full sm:w-auto">
                       <Link href="/contact">
                         Start a similar project <Icon name="arrow-up-right" className="size-4" />
                       </Link>
@@ -338,5 +349,49 @@ export function PortfolioGrid({
         ) : null}
       </AnimatePresence>
     </section>
+  );
+}
+
+/** What a case study card shows, whether it opens the pop-up or the project's own page. */
+function CardFace({ project }: { project: Project }) {
+  return (
+    <>
+      {/* The site gradient with the client's name on it; the project photo is in the pop-up. */}
+      <div className="relative isolate aspect-[2/1] w-full overflow-hidden border-b border-luster-100">
+        <CardArt
+          variant={projects.indexOf(project)}
+          className="transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+        />
+        <h3 className="absolute inset-y-0 left-6 flex max-w-[60%] items-center text-[clamp(1.5rem,1.15rem+1.3vw,2.125rem)] font-semibold leading-[1.1] tracking-tight text-white [text-shadow:0_1px_12px_rgba(11,11,46,0.45)] sm:left-7">
+          {project.title}
+        </h3>
+        {project.results?.[0] ? (
+          <span className="card-stat absolute bottom-4 right-4">
+            <strong>{project.results[0].value}</strong>
+            {project.results[0].label}
+          </span>
+        ) : null}
+      </div>
+
+      <div className="flex w-full flex-1 flex-col p-6 sm:p-7">
+        <div className="flex items-start justify-between gap-4">
+          <p className="max-w-xl leading-relaxed text-muted-foreground">{project.excerpt}</p>
+          <span className="arrow-badge size-9 shrink-0 border border-navy/15 text-navy transition-colors duration-200 group-hover:border-[#0a5e67] group-hover:bg-(image:--accent-fill) group-hover:text-white">
+            <Icon name="arrow-up-right" className="size-4" />
+          </span>
+        </div>
+        {/* The service, then the first two tags. The marketplace logo shows only in the pop-up. */}
+        <div className="mt-6 border-t border-aster-100 pt-5">
+          <ul className="flex flex-wrap gap-2">
+            <li className="rounded-md bg-petrol-900 px-2.5 py-1 text-xs font-semibold text-white">{serviceOf(project)}</li>
+            {(project.tags ?? []).slice(0, 2).map((tag) => (
+              <li key={tag} className="rounded-md bg-aster-50 px-2.5 py-1 text-xs font-medium text-aster-700">
+                {tag}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </>
   );
 }

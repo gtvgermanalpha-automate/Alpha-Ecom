@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-import { projects, testimonials, type Marketplace, type Project } from "@/lib/content";
+import { projectHref, projects, testimonials, type Marketplace, type Project } from "@/lib/content";
 import { Reveal } from "@/components/shared/reveal";
 import { Section } from "@/components/shared/section";
 import { CardArt } from "@/components/visuals/card-art";
@@ -84,7 +84,7 @@ export function ServiceProof({ project, tone }: { project: Project; tone: "white
             ) : null}
 
             <Link
-              href={`/portfolio#${project.slug}`}
+              href={projectHref(project)}
               className="mt-8 inline-flex items-center gap-2 font-semibold text-habanero-600 transition-colors hover:text-petrol-700"
             >
               See the full case study <ArrowRight className="size-4" aria-hidden />

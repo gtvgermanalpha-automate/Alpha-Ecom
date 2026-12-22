@@ -6,7 +6,7 @@ import { Bold, ImageUp, Italic, Link2, Loader2, Table } from "lucide-react";
 import { uploadImage } from "@/components/admin/cms-client";
 
 /**
- * One big text box for a list of text blocks (the blog article body).
+ * One big text box for a list of text blocks (an article, a case study or a service page).
  * Every line is one block: a paragraph, a "## " heading, a "- " bullet point
  * or an image line "![description](/uploads/x.jpg)". Inside a line:
  * **bold**, *italic* and [link text](https://...).
@@ -124,10 +124,13 @@ export function LongTextField({
   values,
   onChange,
   max,
+  noun = "article",
 }: {
   values: string[];
   onChange: (v: string[]) => void;
   max: number;
+  /** What the box holds, named in its hints. */
+  noun?: string;
 }) {
   const [text, setText] = React.useState(() => blocksToText(values));
   const [busy, setBusy] = React.useState(false);
@@ -239,14 +242,14 @@ export function LongTextField({
         className="min-h-96 w-full resize-y rounded-lg border border-border bg-white px-3 py-2 text-sm leading-relaxed text-navy outline-none transition-colors focus:border-aster focus:ring-2 focus:ring-aster/30"
         value={text}
         placeholder={
-          "Paste or type the whole article here.\n\n## A heading\n\nA paragraph with **bold text** and a [link](https://example.com).\n\n- A bullet point"
+          `Paste or type the whole ${noun} here.\n\n## A heading\n\nA paragraph with **bold text** and a [link](https://example.com).\n\n- A bullet point`
         }
         onChange={(e) => update(e.target.value)}
         onPaste={onPaste}
       />
       {err ? <p className="mt-1 text-xs text-destructive">{err}</p> : null}
       <p className="mt-1.5 text-xs text-muted-foreground">
-        Paste the whole article from Google Docs: headings, bullet points, tables, bold, italics and links are kept.
+        Paste the whole {noun} from Google Docs: headings, bullet points, tables, bold, italics and links are kept.
         Images are not pasted; put the cursor where the image should go and use <b>Insert image</b>. Each
         line is one paragraph. By hand: <b>##</b> heading, <b>-</b> bullet, <b>**bold**</b>, <b>*italic*</b>,{" "}
         <b>[text](link)</b>. A table is lines like <b>| Feature | SEO | AEO |</b>: the first line is the heading row. {words} words, {blocks.length} blocks.

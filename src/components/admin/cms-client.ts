@@ -9,9 +9,11 @@ export type FieldSpec = {
   format?: "email" | "url" | "slug" | "hex" | "path";
   max?: number;
   enum?: string[];
+  emptyLabel?: string; // optional dropdown: what its empty choice is called (default "Default")
   fields?: FieldSpec[];
   itemLabel?: string;
   longText?: boolean; // string[] edited as one big text box (one block per line)
+  longTextNoun?: string; // what that box holds, for its hints (default "article")
   guide?: { diagram: string; title: string; steps: string[] }; // picture + directions shown above the field
 };
 

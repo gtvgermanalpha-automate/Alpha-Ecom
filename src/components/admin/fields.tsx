@@ -84,7 +84,7 @@ export function FieldInput({
           <FieldShell field={field} value={value}>
             <select className={inputCls} value={(value as string) ?? ""} onChange={(e) => onChange(e.target.value)}>
               {/* Optional dropdowns get an explicit empty choice, so an unset value is never shown as the first option. */}
-              {field.required ? null : <option value="">Default</option>}
+              {field.required ? null : <option value="">{field.emptyLabel ?? "Default"}</option>}
               {field.enum.map((o) => (
                 <option key={o} value={o}>
                   {o}
@@ -140,6 +140,7 @@ export function FieldInput({
               values={(value as string[]) ?? []}
               onChange={onChange}
               max={field.max ?? limitFor(field.key)}
+              noun={field.longTextNoun}
             />
           </FieldShell>
         );
