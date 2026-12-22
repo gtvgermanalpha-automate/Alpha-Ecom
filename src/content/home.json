@@ -18,19 +18,19 @@
     },
     {
       "prefix": "$",
-      "value": 9,
+      "value": 1,
       "suffix": "M+",
-      "label": "Monthly sales managed"
+      "label": "Revenue generated"
     },
     {
       "prefix": "",
-      "value": 1200,
+      "value": 100,
       "suffix": "+",
       "label": "Stores launched"
     },
     {
       "prefix": "",
-      "value": 6,
+      "value": 10,
       "suffix": "",
       "label": "Marketplaces mastered"
     }
