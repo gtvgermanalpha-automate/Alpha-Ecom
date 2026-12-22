@@ -170,14 +170,8 @@ export function PortfolioGrid({
                       <Icon name="arrow-up-right" className="size-4" />
                     </span>
                   </div>
-                  <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-aster-100 pt-5">
-                    <Image
-                      src={project.marketplaceLogo}
-                      alt={`${project.category} logo`}
-                      width={150}
-                      height={44}
-                      className="h-8 w-auto max-w-[7rem] rounded-md bg-white object-contain px-2 py-1.5"
-                    />
+                  {/* The service, then the first two tags. The marketplace logo shows only in the pop-up. */}
+                  <div className="mt-6 border-t border-aster-100 pt-5">
                     <ul className="flex flex-wrap gap-2">
                       <li className="rounded-md bg-petrol-900 px-2.5 py-1 text-xs font-semibold text-white">{serviceOf(project)}</li>
                       {project.tags.slice(0, 2).map((tag) => (
