@@ -1732,7 +1732,7 @@
   },
   {
     "slug": "social-media-marketing",
-    "name": "Social Media Marketing",
+    "name": "Social Media Marketing Serices",
     "category": "Digital Marketing",
     "heroImage": "/images/hero-marketing.jpg",
     "heroVideo": "/videos/hero-marketing.mp4",
@@ -1781,12 +1781,12 @@
         "intro": "Everything needed to run your accounts well, handled by one team.",
         "items": [
           {
-            "title": "Monthly Content Calendar",
+            "title": "Account Check and Plan",
             "text": "We go through your pages, your old posts and what your competitors are up to. Then we write a plan that says who we’re talking to, what we’ll post and why.",
             "icon": "calendar-clock"
           },
           {
-            "title": "Account Check and Plan",
+            "title": "Monthly Content Calendar",
             "text": "We review your accounts, audience and competitors, then set goals, content themes and a posting plan that fit your brand.",
             "icon": "target"
           },
@@ -1807,7 +1807,7 @@
           },
           {
             "title": "Monthly Performance Tracking and Adjustments",
-            "text": "You get a breakdown of reach, clicks, and inquiries so we can double down on what works. ",
+            "text": "You'll see your reach, clicks and enquiries, what flopped, and what we're changing next month.",
             "icon": "bar-chart"
           }
         ],
@@ -1933,16 +1933,16 @@
         "answer": "Give it around three to six months. You may see more comments and profile visits sooner, but trust and regular sales take longer. If you need sales this week, paid ads are the quicker route."
       },
       {
-        "question": "How long before social media brings results?",
-        "answer": "Engagement usually improves within the first couple of months. Steady follower growth and sales from social take longer, and we track both so you can see the trend."
-      },
-      {
         "question": "How does social media marketing pricing work? ",
         "answer": "It depends on how many platforms you want, how often you post and how much video you need. We'll give you a quote after the free call. "
       },
       {
         "question": "Can you run ads as well?",
         "answer": "Yes, our team handles paid social too. It’s worth fixing the page first, though, because people who see an ad often check your profile before they buy."
+      },
+      {
+        "question": "Do you offer social media marketing services for small businesses?",
+        "answer": "Yes. We usually start with one or two platforms, so the cost and the work stay manageable. Once enquiries come in, we can add more. "
       }
     ],
     "ctaTitle": "Ready to Get Social Media Off Your To-Do List?",
