@@ -103,10 +103,10 @@ export const COLLECTION_GUIDES: Record<string, Guide> = {
     title: "Case studies: the project cards",
     steps: [
       "Photo. The first result (for example +212% Revenue) shows as a badge on it.",
-      "Marketplace and its logo. The marketplace is also the filter button on the Case Studies page.",
+      "Service: the dark label on the card and the filter button on the Case Studies page. Then the marketplace or platform and its logo.",
       "Title.",
       "Short text on the card. The longer text shows when the project is opened.",
-      "Order matters: cards follow the order of this list, and the first three also appear in the Case Studies menu. Use the arrows in the list to move an entry.",
+      "Cards are grouped by service, digital services first, then E-Commerce. Inside a service they follow the order of this list. The menu and the home page show one per service.",
     ],
   },
   testimonials: {
@@ -156,9 +156,9 @@ export const COLLECTION_GUIDES: Record<string, Guide> = {
   },
   "logo-bar": {
     diagram: "badges",
-    title: "Moving bars: under the home page banner",
+    title: "Moving bar: under the home page banner",
     steps: [
-      "Each entry is one tool in a bar: its logo with its name beside it. Top holds the search and AI tools; Bottom holds social, web and automation tools.",
+      "Each entry is one tool in the bar: its logo with its name beside it.",
       "Upload the tool's own logo (SVG, or a PNG at least 512 pixels wide). Without one, the stand-in icon shows.",
       "The order of this list is the order in the bar.",
     ],

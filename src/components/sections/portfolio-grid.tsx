@@ -7,7 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 
 import { cn } from "@/lib/utils";
 import { Icon } from "@/lib/icons";
-import { buttonLabels, projects, portfolioCategories, testimonials, type PortfolioCategory, sectionCopy } from "@/lib/content";
+import { buttonLabels, projects, portfolioFilters, projectSelection, serviceOf, testimonials, type PortfolioService, sectionCopy } from "@/lib/content";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { SectionHeading, TwoTone } from "@/components/shared/section-heading";
@@ -23,12 +23,13 @@ export function PortfolioGrid({
   showFilters?: boolean;
   heading?: boolean;
 }) {
-  const [category, setCategory] = React.useState<PortfolioCategory>("All");
+  const [category, setCategory] = React.useState<"All" | PortfolioService>("All");
   const [activeIndex, setActiveIndex] = React.useState<number | null>(null);
 
   const filtered = React.useMemo(() => {
-    const matched =
-      category === "All" ? projects : projects.filter((p) => p.category === category);
+    // A selection shows one case study per service first, so every service is represented.
+    if (typeof limit === "number" && category === "All") return projectSelection(limit);
+    const matched = category === "All" ? projects : projects.filter((p) => serviceOf(p) === category);
     return typeof limit === "number" ? matched.slice(0, limit) : matched;
   }, [category, limit]);
 
@@ -104,7 +105,7 @@ export function PortfolioGrid({
 
         {showFilters ? (
           <div className="mb-10 flex flex-wrap justify-center gap-2.5">
-            {portfolioCategories.map((cat) => {
+            {portfolioFilters.map((cat) => {
               const isActive = cat === category;
               return (
                 <button
@@ -178,7 +179,8 @@ export function PortfolioGrid({
                       className="h-8 w-auto max-w-[7rem] rounded-md bg-white object-contain px-2 py-1.5"
                     />
                     <ul className="flex flex-wrap gap-2">
-                      {project.tags.slice(0, 3).map((tag) => (
+                      <li className="rounded-md bg-petrol-900 px-2.5 py-1 text-xs font-semibold text-white">{serviceOf(project)}</li>
+                      {project.tags.slice(0, 2).map((tag) => (
                         <li key={tag} className="rounded-md bg-aster-50 px-2.5 py-1 text-xs font-medium text-aster-700">
                           {tag}
                         </li>
@@ -288,7 +290,8 @@ export function PortfolioGrid({
                         className="size-7 object-contain"
                       />
                     </span>
-                    <Badge variant="secondary">{active.category}</Badge>
+                    <Badge variant="secondary">{serviceOf(active)}</Badge>
+                    <Badge variant="outline">{active.category}</Badge>
                   </div>
 
                   <h3 className="mt-5 text-2xl font-bold text-navy">{active.title}</h3>

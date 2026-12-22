@@ -166,11 +166,11 @@ export const categories: Category[] = CATEGORY_KEYS.map((key) => ({
 }));
 
 /**
- * The two moving bars under the hero: the tools we work with. Each entry shows its
+ * The moving bar under the hero: the tools we work with. Each entry shows its
  * logo beside its name; one without a logo shows a stand-in icon.
- * Edited under "Moving bars" in the CMS; the order in the list is the order on the page.
+ * Edited under "Moving bar" in the CMS; the order in the list is the order on the page.
  */
-export type LogoBarItem = { slug?: string; name: string; row: string; icon?: IconKey; logo?: string };
+export type LogoBarItem = { slug?: string; name: string; icon?: IconKey; logo?: string };
 
 export const logoBar = logoBarData as LogoBarItem[];
 
@@ -360,9 +360,24 @@ export const processSteps = processData as ProcessStep[];
 export const portfolioCategories = ["All", "Amazon", "eBay", "Etsy", "Shopify", "TikTok Shop"] as const;
 export type PortfolioCategory = (typeof portfolioCategories)[number];
 
+/** The services a case study can show, in the order they appear everywhere: digital services first. */
+export const portfolioServices = [
+  "SEO",
+  "AEO & GEO",
+  "Social Media Marketing",
+  "PPC & Paid Social",
+  "Website Design & Development",
+  "AI & Automation",
+  "E-Commerce",
+] as const;
+export type PortfolioService = (typeof portfolioServices)[number];
+
 export type Project = {
   slug: string;
   title: string;
+  /** The service the project shows: the label on its card and its filter button. Empty counts as E-Commerce. */
+  service?: string;
+  /** The marketplace or platform the work was done on, shown beside its logo. */
   category: Exclude<PortfolioCategory, "All">;
   marketplaceLogo: string;
   tags: string[];
@@ -374,7 +389,32 @@ export type Project = {
   results: { label: string; value: string }[];
 };
 
-export const projects = caseStudiesData as Project[];
+/** The service a case study is filed under. */
+export const serviceOf = (p: Project): PortfolioService =>
+  (portfolioServices as readonly string[]).includes(p.service ?? "") ? (p.service as PortfolioService) : "E-Commerce";
+
+const serviceRank = (p: Project) => portfolioServices.indexOf(serviceOf(p));
+
+/** Case studies in service order (digital services first); inside a service they keep the CMS order. */
+export const projects = [...(caseStudiesData as Project[])].sort((a, b) => serviceRank(a) - serviceRank(b));
+
+/** Filter buttons on the Case Studies page: only services that have a case study, in service order. */
+export const portfolioFilters: ("All" | PortfolioService)[] = [
+  "All",
+  ...portfolioServices.filter((s) => projects.some((p) => serviceOf(p) === s)),
+];
+
+/** A short selection (home page, menu): one case study per service first, then the rest. */
+export function projectSelection(limit: number): Project[] {
+  const seen = new Set<string>();
+  const first = projects.filter((p) => {
+    const s = serviceOf(p);
+    if (seen.has(s)) return false;
+    seen.add(s);
+    return true;
+  });
+  return [...first, ...projects.filter((p) => !first.includes(p))].slice(0, limit);
+}
 
 /* ------------------------------------------------------------------ */
 /* Testimonials                                                        */
@@ -510,14 +550,14 @@ export const mainNav: NavItem[] = [
       title: sectionsData.caseStudies.title,
       description: sectionsData.caseStudies.description,
       cta: { label: sectionsData.buttons.viewAllCaseStudies, href: "/portfolio" },
-      // The first three case studies; each link opens that project on the Case Studies page.
-      items: projects.slice(0, 3).map((p) => ({
+      // Three case studies, one per service; each link opens that project on the Case Studies page.
+      items: projectSelection(3).map((p) => ({
         label: p.title,
         href: `/portfolio#${p.slug}`,
         description: p.excerpt,
         image: p.image,
         logo: p.marketplaceLogo,
-        tag: p.category,
+        tag: serviceOf(p),
         native: true,
       })),
     },

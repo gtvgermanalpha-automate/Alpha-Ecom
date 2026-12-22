@@ -191,6 +191,16 @@ const sizeFields: FieldSpec[] = [
     enum: TEXT_SIZES,
   },
 ];
+// Keep in step with `portfolioServices` in lib/content.
+const PORTFOLIO_SERVICES = [
+  "SEO",
+  "AEO & GEO",
+  "Social Media Marketing",
+  "PPC & Paid Social",
+  "Website Design & Development",
+  "AI & Automation",
+  "E-Commerce",
+] as const;
 const PORTFOLIO_CATEGORIES = [
   "Amazon",
   "eBay",
@@ -1267,7 +1277,7 @@ const defs: Omit<Collection, "validate">[] = [
     id: "case-studies",
     label: "Case studies",
     description:
-      "The project cards on the Case Studies page. The first three also appear in the Case Studies menu.",
+      "The project cards on the Case Studies page, grouped by service with digital services first. One per service also appears in the Case Studies menu and on the home page.",
     file: "src/content/case-studies.json",
     mode: "list",
     pagePath: "/portfolio#",
@@ -1276,8 +1286,16 @@ const defs: Omit<Collection, "validate">[] = [
       { key: "slug", type: "string", format: "slug", required: true },
       { key: "title", type: "string", required: true },
       {
+        key: "service",
+        label:
+          "Service the project shows (the dark label on the card and the filter button). Digital services are listed before E-Commerce on the site",
+        type: "string",
+        required: true,
+        enum: PORTFOLIO_SERVICES,
+      },
+      {
         key: "category",
-        label: "Marketplace (the label on the photo and the filter button)",
+        label: "Marketplace or platform the work was done on (shown with its logo)",
         type: "string",
         required: true,
         enum: PORTFOLIO_CATEGORIES,
@@ -1404,22 +1422,15 @@ const defs: Omit<Collection, "validate">[] = [
   },
   {
     id: "logo-bar",
-    label: "Moving bars",
+    label: "Moving bar",
     description:
-      "The two moving bars under the home page banner: the tools you work with. The order here is the order on the page.",
+      "The moving bar under the home page banner: the tools you work with. The order here is the order on the page.",
     file: "src/content/logo-bar.json",
     mode: "list",
     titleField: "name",
     fields: [
       { key: "slug", type: "string", format: "slug", required: true },
       { key: "name", label: "Name shown beside the logo", type: "string", required: true, max: 40 },
-      {
-        key: "row",
-        label: "Which bar it moves in (Top = search and AI tools, Bottom = social, web and automation tools)",
-        type: "string",
-        required: true,
-        enum: ["Top", "Bottom"],
-      },
       {
         key: "icon",
         label: "Stand-in icon (used only when there is no logo)",

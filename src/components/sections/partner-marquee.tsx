@@ -24,36 +24,24 @@ function BarItem({ item }: { item: LogoBarItem }) {
   );
 }
 
-/** A bar repeats its entries until it is wider than a large screen, so the loop never shows a gap. */
-function fill(items: LogoBarItem[]) {
-  const passes = Math.max(1, Math.ceil(12 / Math.max(items.length, 1)));
-  return Array.from({ length: passes }, () => items).flat();
-}
-
 /**
- * Two moving bars directly under the hero, drifting in opposite directions:
- * the tools we work with. The top bar holds the search and AI tools; the
- * bottom one holds social, web and automation tools.
+ * Moving bar directly under the hero: the tools we work with, drifting slowly
+ * from right to left in a single line.
  */
 export function PartnerMarquee() {
-  const top = logoBar.filter((item) => item.row !== "Bottom");
-  const bottom = logoBar.filter((item) => item.row === "Bottom");
-  const rows = [top, bottom].filter((row) => row.length > 0);
-  if (!rows.length) return null;
+  if (!logoBar.length) return null;
+  // A short list is repeated until the bar is wider than a large screen, so the loop never shows a gap.
+  const passes = Math.max(1, Math.ceil(12 / logoBar.length));
+  const run = Array.from({ length: passes }, () => logoBar).flat();
 
   return (
-    <section className="border-b border-luster-100 bg-white py-8" aria-label={sectionCopy.marqueeLine}>
-      <Container className="space-y-5">
-        {rows.map((row, r) => {
-          const run = fill(row);
-          return (
-            <Marquee key={r} reverse={r % 2 === 1} duration={Math.max(36, run.length * 3.4)} itemClassName="gap-14 pr-14">
-              {run.map((item, i) => (
-                <BarItem key={`${item.slug ?? item.name}-${i}`} item={item} />
-              ))}
-            </Marquee>
-          );
-        })}
+    <section className="border-b border-luster-100 bg-white py-9" aria-label={sectionCopy.marqueeLine}>
+      <Container>
+        <Marquee duration={Math.max(36, run.length * 3.4)} itemClassName="gap-14 pr-14">
+          {run.map((item, i) => (
+            <BarItem key={`${item.slug ?? item.name}-${i}`} item={item} />
+          ))}
+        </Marquee>
       </Container>
     </section>
   );

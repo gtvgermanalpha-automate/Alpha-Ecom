@@ -2,147 +2,102 @@
   {
     "slug": "google",
     "name": "Google",
-    "row": "Top",
     "icon": "",
     "logo": "/images/tools/google.svg"
   },
   {
     "slug": "google-ads",
     "name": "Google Ads",
-    "row": "Top",
     "icon": "",
     "logo": "/images/tools/google-ads.svg"
   },
   {
     "slug": "google-analytics",
     "name": "Google Analytics",
-    "row": "Top",
     "icon": "",
     "logo": "/images/tools/google-analytics.svg"
   },
   {
     "slug": "search-console",
     "name": "Search Console",
-    "row": "Top",
     "icon": "",
     "logo": "/images/tools/google-search-console.svg"
   },
   {
     "slug": "google-business-profile",
     "name": "Google Business Profile",
-    "row": "Top",
     "icon": "",
     "logo": "/images/tools/google-business-profile.png"
   },
   {
     "slug": "chatgpt",
     "name": "ChatGPT",
-    "row": "Top",
     "icon": "",
     "logo": "/images/tools/chatgpt.svg"
   },
   {
     "slug": "gemini",
     "name": "Gemini",
-    "row": "Top",
     "icon": "",
     "logo": "/images/tools/gemini.svg"
   },
   {
     "slug": "perplexity",
     "name": "Perplexity",
-    "row": "Top",
     "icon": "",
     "logo": "/images/tools/perplexity.svg"
   },
   {
-    "slug": "claude",
-    "name": "Claude",
-    "row": "Top",
-    "icon": "",
-    "logo": "/images/tools/claude.svg"
-  },
-  {
-    "slug": "microsoft-copilot",
-    "name": "Microsoft Copilot",
-    "row": "Top",
-    "icon": "",
-    "logo": "/images/tools/microsoft-copilot.svg"
-  },
-  {
-    "slug": "bing",
-    "name": "Bing",
-    "row": "Top",
-    "icon": "",
-    "logo": "/images/tools/bing.svg"
-  },
-  {
     "slug": "meta",
     "name": "Meta",
-    "row": "Bottom",
     "icon": "",
     "logo": "/images/tools/meta.svg"
   },
   {
     "slug": "instagram",
     "name": "Instagram",
-    "row": "Bottom",
     "icon": "",
     "logo": "/images/tools/instagram.svg"
   },
   {
     "slug": "facebook",
     "name": "Facebook",
-    "row": "Bottom",
     "icon": "",
     "logo": "/images/tools/facebook.svg"
   },
   {
     "slug": "linkedin",
     "name": "LinkedIn",
-    "row": "Bottom",
     "icon": "",
     "logo": "/images/tools/linkedin.svg"
   },
   {
     "slug": "youtube",
     "name": "YouTube",
-    "row": "Bottom",
     "icon": "",
     "logo": "/images/tools/youtube.svg"
   },
   {
     "slug": "tiktok",
     "name": "TikTok",
-    "row": "Bottom",
     "icon": "",
     "logo": "/images/tools/tiktok.svg"
   },
   {
-    "slug": "pinterest",
-    "name": "Pinterest",
-    "row": "Bottom",
-    "icon": "",
-    "logo": "/images/tools/pinterest.svg"
-  },
-  {
     "slug": "wordpress",
     "name": "WordPress",
-    "row": "Bottom",
     "icon": "",
     "logo": "/images/tools/wordpress.svg"
   },
   {
     "slug": "zapier",
     "name": "Zapier",
-    "row": "Bottom",
     "icon": "",
     "logo": "/images/tools/zapier.svg"
   },
   {
     "slug": "make",
     "name": "Make",
-    "row": "Bottom",
     "icon": "",
     "logo": "/images/tools/make.svg"
   }

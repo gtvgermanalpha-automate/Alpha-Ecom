@@ -2,6 +2,7 @@
   {
     "slug": "northwind-home",
     "title": "Northwind Home",
+    "service": "PPC & Paid Social",
     "category": "Amazon",
     "marketplaceLogo": "/amazon-logo-amazon-icon-transparent-free-png.webp",
     "tags": [
@@ -27,6 +28,7 @@
   {
     "slug": "vintage-loft",
     "title": "Vintage Loft",
+    "service": "SEO",
     "category": "eBay",
     "marketplaceLogo": "/Ebay.png",
     "tags": [
@@ -51,6 +53,7 @@
   {
     "slug": "maker-and-moss",
     "title": "Maker & Moss",
+    "service": "SEO",
     "category": "Etsy",
     "marketplaceLogo": "/Etsy-circular.png",
     "tags": [
@@ -75,6 +78,7 @@
   {
     "slug": "brightline-tech",
     "title": "Brightline Tech",
+    "service": "Website Design & Development",
     "category": "Shopify",
     "marketplaceLogo": "/Shopify.png",
     "tags": [
@@ -99,6 +103,7 @@
   {
     "slug": "glow-collective",
     "title": "Glow Collective",
+    "service": "Social Media Marketing",
     "category": "TikTok Shop",
     "marketplaceLogo": "/TikTok.png",
     "tags": [
@@ -123,6 +128,7 @@
   {
     "slug": "harbor-goods",
     "title": "Harbor Goods",
+    "service": "E-Commerce",
     "category": "Amazon",
     "marketplaceLogo": "/amazon-logo-amazon-icon-transparent-free-png.webp",
     "tags": [
