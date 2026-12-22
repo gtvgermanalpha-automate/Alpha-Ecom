@@ -1750,23 +1750,23 @@
     "logo": "/images/service-social-media.svg",
     "screenshot": "",
     "screenshotAlt": "",
-    "blurb": "Grow an audience that engages and buys, with a content plan, creative and community management run for you.",
-    "description": "We plan, create and publish content across Instagram, Facebook, TikTok, LinkedIn and more, then manage the conversation and report on what it earns.",
+    "blurb": "Make your social media work harder for your business with content, planning and day-to-day management that keep your brand active and connected with the right audience. ",
+    "description": "Stop guessing what to post every day. Our team plans, designs, writes, and manages your social channels to bring real buyers to your business. ",
     "seoTitle": "Social Media Marketing Services",
-    "seoDescription": "Social media marketing that builds an engaged audience and drives sales. Strategy, content, community management and reporting across Instagram, Facebook, TikTok and LinkedIn.",
+    "seoDescription": "Need steady leads from social? Our social media marketing services handle strategy, posts, and inbox replies for growing brands. Book a free 60-minute call.",
     "heroTitle": "Social Media Marketing",
-    "overviewTitle": "Social Media Marketing That Turns Followers Into Customers",
+    "overviewTitle": "Looking for Social Media Marketing Services You Don’t Have to Chase?",
     "intro": [
-      "Your customers spend hours on social platforms every week. Our social media marketing puts your brand in front of them with content they actually want to watch, share and act on.",
-      "We handle the strategy, creative, publishing and replies, so your accounts stay active and consistent without taking over your week.",
-      "Want to see what that could look like for your brand? Book a free consultation."
+      "Your customers are scrolling right now. If your last post was three weeks ago, they're looking at someone else. in front of them with content they actually want to watch, share and act on.",
+      "Our social media marketing services cover the planning, the posts, the videos and the replies. Your pages stay busy, and you get your evenings back.",
+      "Want to see what we'd do with your page? "
     ],
     "sections": [
       {
         "style": "Text",
-        "eyebrow": "Why it matters",
-        "title": "Why Social Media Matters for Your Brand",
-        "intro": "Shoppers now discover products through short videos, creators and recommendations from people they follow.\nA store that shows up there regularly builds trust before the customer ever opens a search engine.\nSocial also gives you a direct line to your audience: they comment, ask questions and tell you what they want next.\nDone well, it supports every other channel, from search to email to paid ads.",
+        "eyebrow": "NO TIME TO POST?",
+        "title": "Is Social Media the Job You Keep Leaving for Later?",
+        "intro": "Most owners we talk to know what they should be posting. They just never get to it. An order goes wrong, a supplier calls, and the Instagram post you meant to put up on Monday is still in your drafts on Friday.\nThen a customer looks you up, sees your last post was in August, and wonders if you’re still open.\nOur social media marketing services fix that. Alpha Digital Solutions takes over the weekly work on Instagram, Facebook, TikTok, LinkedIn, YouTube and Pinterest, so your pages stay active while you get on with your day.",
         "items": [],
         "tableColumns": [],
         "tableRows": [],
@@ -1776,38 +1776,38 @@
       },
       {
         "style": "Cards",
-        "eyebrow": "What we do",
-        "title": "What Our Social Media Marketing Includes",
+        "eyebrow": "\tWHAT YOU GET",
+        "title": "What Do Our Social Media Marketing Services Include?",
         "intro": "Everything needed to run your accounts well, handled by one team.",
         "items": [
           {
-            "title": "Strategy and Audit",
+            "title": "Monthly Content Calendar",
+            "text": "We go through your pages, your old posts and what your competitors are up to. Then we write a plan that says who we’re talking to, what we’ll post and why.",
+            "icon": "calendar-clock"
+          },
+          {
+            "title": "Account Check and Plan",
             "text": "We review your accounts, audience and competitors, then set goals, content themes and a posting plan that fit your brand.",
             "icon": "target"
           },
           {
-            "title": "Content Calendar",
-            "text": "A clear plan for what goes out and when, agreed with you in advance so nothing is left to the last minute.",
-            "icon": "calendar-clock"
-          },
-          {
-            "title": "Creative and Short Video",
-            "text": "Branded graphics, product posts, carousels and short-form video made for how each platform works.",
+            "title": "Graphics, Captions and Short Videos",
+            "text": "We design the posts, write the captions and edit the Reels and TikToks. Phone clips from your shop or warehouse are welcome. They often beat the polished stuff.",
             "icon": "palette"
           },
           {
-            "title": "Publishing and Scheduling",
-            "text": "We publish at the times your audience is online, with captions and hashtags written for each network.",
+            "title": "Posting and Scheduling",
+            "text": "Posts go out on set days, at the times your followers are online. Nobody on your side has to remember a thing.",
             "icon": "clock"
           },
           {
-            "title": "Community Management",
-            "text": "We reply to comments and messages in your brand voice and flag anything that needs your attention.",
+            "title": " Comments and Messages",
+            "text": "Someone asks “do you have this in blue?” and they get a reply. We handle the everyday questions and pass you the ones that need you.",
             "icon": "users-round"
           },
           {
-            "title": "Reporting and Growth",
-            "text": "Reach, engagement, follower growth and traffic to your store, summarised each month with what we will try next.",
+            "title": "Monthly Performance Tracking and Adjustments",
+            "text": "You get a breakdown of reach, clicks, and inquiries so we can double down on what works. ",
             "icon": "bar-chart"
           }
         ],
@@ -1818,10 +1818,10 @@
         "ctaHref": ""
       },
       {
-        "style": "List",
-        "eyebrow": "Where we work",
-        "title": "Platforms We Manage",
-        "intro": "We choose the platforms where your customers are, instead of spreading your effort thin.",
+        "style": "Text",
+        "eyebrow": "SOCIAL + SEO",
+        "title": "How Does Working With an SEO and Social Media Marketing Company Boost Growth?",
+        "intro": "People see you on Instagram, then Google you before they buy. \n\nWe're an SEO and social media marketing company, so we work on both.\n\nWhen a post takes off organically, we can turn it into a paid ad to reach thousands more buyers. \n\nOur social media marketing specialists also align your content topics with what shoppers search for on Google and AI tools, making sure your brand looks active and trustworthy wherever a buyer checks you out.",
         "items": [
           {
             "title": "Instagram and Facebook",
@@ -1853,29 +1853,25 @@
       },
       {
         "style": "Steps",
-        "eyebrow": "Our process",
-        "title": "How We Work",
-        "intro": "A steady monthly rhythm that keeps your brand active:",
+        "eyebrow": "HOW IT WORKS",
+        "title": "What Is Our 4-Step Process for Social Media Marketing?",
+        "intro": "We keep our social media marketing services simple and structured so your accounts start moving without endless back-and-forth. ",
         "items": [
           {
             "title": "Free Consultation",
-            "text": "We learn about your brand, products and audience, and what you want social media to achieve."
+            "text": "Book a free 60-minute call. Tell us what you sell, what you've tried and what you want from social media."
           },
           {
             "title": "Audit and Strategy",
-            "text": "We review your accounts and competitors, then agree on platforms, content themes and goals."
+            "text": "A social media marketing consultant checks your past posts and competitors, then builds your first 30-day calendar."
           },
           {
-            "title": "Plan and Create",
-            "text": "We build your content calendar and produce the posts, graphics and short videos."
+            "title": "Create and Approve",
+            "text": "We make the graphics, videos and captions. Nothing goes live until you've said yes.\n"
           },
           {
-            "title": "Publish and Engage",
-            "text": "We post on schedule and manage comments and messages in your brand voice."
-          },
-          {
-            "title": "Report and Refine",
-            "text": "Each month we share what worked, then tune the plan around it."
+            "title": "Post and Improve",
+            "text": "We post on schedule, answer comments and DMs, and adjust the plan every month."
           }
         ],
         "tableColumns": [],
@@ -1886,28 +1882,28 @@
       },
       {
         "style": "Cards",
-        "eyebrow": "Why us",
-        "title": "Why Choose Alpha Digital Solutions for Social Media",
-        "intro": "Social that supports sales, not just a feed that looks busy.",
+        "eyebrow": "WHY ALPHA",
+        "title": "Why Choose Alpha Digital Solutions for Social Media Marketing",
+        "intro": "Any social media marketing agency can fill a page with posts. Here's what's different about working with us. \n",
         "items": [
           {
-            "title": "Built for Online Sellers",
-            "text": "We run social for stores and marketplace brands, so content is tied to products and orders.",
+            "title": "One Dedicated Manager",
+            "text": "You get one person who knows your business. You won't explain your products from scratch on every call.",
             "icon": "store"
           },
           {
-            "title": "Consistent, Reliable Output",
-            "text": "Posts go out on schedule every week, so your brand never goes quiet.",
+            "title": "Posts That Sound Like You",
+            "text": "We make every graphic, video and caption around your products and the way you talk. Nobody gets a template with their logo dropped on top.",
             "icon": "calendar-clock"
           },
           {
-            "title": "Works With Your Other Channels",
-            "text": "Social content feeds your SEO, ads and marketplace listings instead of living on its own.",
+            "title": "No Chasing Us",
+            "text": "Your calendar comes every month and your posts go out every week. If something changes, you'll hear it from us first.",
             "icon": "layers"
           },
           {
-            "title": "Clear Monthly Reporting",
-            "text": "Simple reports that show what the work achieved, in plain language.",
+            "title": "Enquiries Over Likes",
+            "text": "A post with 40 likes and three new enquiries beats one with 400 likes and none. That's how we judge our own work. ",
             "icon": "list-checks"
           }
         ],
@@ -1921,32 +1917,36 @@
     "faqTitle": "Frequently Asked Questions About Social Media Marketing",
     "faqs": [
       {
-        "question": "Which social platforms should my business be on?",
-        "answer": "The ones where your customers already spend time. For most online stores that means Instagram, Facebook and TikTok, with LinkedIn added for B2B brands. We recommend the right mix after reviewing your audience and competitors."
+        "question": "What does a social media marketing agency do?",
+        "answer": "It plans your content, makes it, posts it, replies to your followers and tracks what brings in customers. Some agencies run ads as well, and we’re one of them."
       },
       {
-        "question": "How often will you post for us?",
-        "answer": "That depends on the platform and your plan. We agree a posting schedule and a content calendar with you up front, then deliver it consistently."
+        "question": "Are social media marketing services worth it for a small business?",
+        "answer": "They are if social media brings you customers, or could, and you don’t have the hours to do it well. If your work comes almost entirely from referrals, a tidy page and a post now and then may be enough."
       },
       {
-        "question": "Do you create the content, or do we?",
-        "answer": "We can do either or both. Most clients let us handle the graphics, captions and short video, while sharing product photos and news from their side. We make it simple to approve everything before it goes live."
+        "question": "How often should a business post on social media?",
+        "answer": "Three to five times a week is a sensible start for most small businesses. A steady three is better than ten in one week and silence for the next month."
       },
       {
-        "question": "Will you reply to comments and messages?",
-        "answer": "Yes. Community management is part of the service. We reply in your brand voice and pass anything sensitive to you."
+        "question": "How long do social media marketing services take to work?",
+        "answer": "Give it around three to six months. You may see more comments and profile visits sooner, but trust and regular sales take longer. If you need sales this week, paid ads are the quicker route."
       },
       {
         "question": "How long before social media brings results?",
         "answer": "Engagement usually improves within the first couple of months. Steady follower growth and sales from social take longer, and we track both so you can see the trend."
       },
       {
-        "question": "Can social media marketing work with paid ads?",
-        "answer": "Yes, and they work best together. Organic content builds trust and proof, while paid social puts your best content in front of more of the right people. See our PPC and paid social service for details."
+        "question": "How does social media marketing pricing work? ",
+        "answer": "It depends on how many platforms you want, how often you post and how much video you need. We'll give you a quote after the free call. "
+      },
+      {
+        "question": "Can you run ads as well?",
+        "answer": "Yes, our team handles paid social too. It’s worth fixing the page first, though, because people who see an ad often check your profile before they buy."
       }
     ],
-    "ctaTitle": "Ready to Grow Your Brand on Social?",
-    "ctaDescription": "Tell us about your brand and we will map out the platforms, content and plan that fit."
+    "ctaTitle": "Ready to Get Social Media Off Your To-Do List?",
+    "ctaDescription": "Book a free 60-minute call and tell us about your business. We'll look at your pages, tell you what we'd fix first, and you can decide from there. "
   },
   {
     "slug": "ppc-and-paid-social",
