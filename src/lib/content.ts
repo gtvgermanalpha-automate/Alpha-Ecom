@@ -571,11 +571,11 @@ export const mainNav: NavItem[] = [
     href: "/about",
     menu: {
       items: [
-        { label: navLabels.about, href: "/about" },
-        { label: sectionsData.whyUs.eyebrow, href: "/about#why-us" },
-        { label: sectionsData.process.eyebrow, href: "/#process" },
+        // The cards of this menu keep their photos (the other menus show the site gradient).
+        { label: navLabels.about, href: "/about", image: pagesData.about.image },
+        { label: sectionsData.whyUs.eyebrow, href: "/about#why-us", image: "/images/hero-marketing.jpg" },
+        { label: sectionsData.process.eyebrow, href: "/#process", image: "/images/hero-software.jpg" },
         // Contact has no place of its own in the bar; this card is its way in.
-        // It is the one menu card that keeps a photo.
         { label: navLabels.contact, href: "/contact", image: "/images/contact-card.jpg" },
       ],
     },

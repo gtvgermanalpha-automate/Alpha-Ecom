@@ -1410,7 +1410,13 @@ const defs: Omit<Collection, "validate">[] = [
         type: "text",
         required: true,
       },
-      { key: "image", label: "Image (the card picture and the article banner)", type: "string", required: true },
+      {
+        key: "image",
+        label:
+          "Image (the card picture and the article banner). Best shape: 16:9, for example 1600 x 900 px. The picture always fills its frame, so other shapes are trimmed at the edges",
+        type: "string",
+        required: true,
+      },
       {
         key: "imageAlt",
         label: "Image description (alt text). Empty uses the title",

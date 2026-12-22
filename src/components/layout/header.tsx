@@ -345,21 +345,21 @@ function MediaCard({
   /** Half height: two rows of these stand as tall as one row of full cards. */
   compact?: boolean;
 }) {
-  // Article covers come in every shape, so show each one whole in its frame
-  // (on the site gradient) with the title on a strip below.
+  // Article covers: the picture fills a 16:9 frame (the shape of the designed covers,
+  // so those show whole) with the title on a strip below.
   if (child.fit && showImage && child.image) {
     return (
       <MenuLink
         child={child}
-        className="group relative isolate flex h-[clamp(13rem,44vh,22rem)] flex-col overflow-hidden rounded-2xl bg-petrol-900 ring-1 ring-luster-100 transition-shadow duration-200 hover:shadow-[0_18px_36px_-22px_rgba(11,11,46,0.55)]"
+        className="group relative isolate flex h-full flex-col overflow-hidden rounded-2xl bg-petrol-900 ring-1 ring-luster-100 transition-shadow duration-200 hover:shadow-[0_18px_36px_-22px_rgba(11,11,46,0.55)]"
       >
-        <span className="relative isolate block min-h-0 flex-1 overflow-hidden bg-accent-fill">
+        <span className="relative isolate block aspect-video shrink-0 overflow-hidden bg-accent-fill">
           <Image
             src={child.image}
             alt=""
             fill
             sizes="24rem"
-            className="object-contain transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
           />
           <span className="absolute inset-x-0 top-0 flex items-start justify-between gap-3 p-3">
             {child.tag ? (
