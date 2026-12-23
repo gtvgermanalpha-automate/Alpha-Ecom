@@ -392,7 +392,7 @@
     "readingTime": "9 min read",
     "date": "",
     "excerpt": "Google's Search Generative Experience (SGE) officially evolved into AI Overviews and AI Mode. Here is how these AI summaries change search rankings and how your business can get cited at the top of Google.",
-    "image": "/uploads/search-generative-experience-co6gob.webp",
+    "image": "/uploads/google-ai-overview-1-w7lfos.png",
     "body": [
       "Search Generative Experience, or SGE, was Google's 2023 test of AI-written answers at the top of search results. It doesn't go by that name anymore. SGE grew into AI Overviews, which launched in the US in May 2024, and into AI Mode.",
       "In May 2026, Google connected the two so users can jump straight from an AI Overview into a follow-up conversation in AI Mode.",
@@ -471,7 +471,8 @@
       "In SEO, SGE refers to Google's AI-generated answers and the work of getting your content used in them. Today the same idea is usually called AI Overview optimization, AEO or GEO. It builds on normal SEO and focuses on clear answers, trusted content and brand presence."
     ],
     "seoTitle": "What Is Search Generative Experience (Now AI Overviews)? [2026]",
-    "seoDescription": "Google SGE is now AI Overviews and AI Mode. Learn how Google's AI search works, what it means for your website traffic, and how to get cited in 2026."
+    "seoDescription": "Google SGE is now AI Overviews and AI Mode. Learn how Google's AI search works, what it means for your website traffic, and how to get cited in 2026.",
+    "imageAlt": "Google AI Overview"
   },
   {
     "slug": "ecommerce-seo-strategy-9-steps-to-boost-traffic",
