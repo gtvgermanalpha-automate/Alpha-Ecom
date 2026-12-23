@@ -899,18 +899,23 @@
         "imageAlt": "",
         "items": [],
         "tableColumns": [
-          "",
+          "Compare",
           "PPC",
           "Paid social"
         ],
         "tableRows": [
           {
             "label": "Where ads show",
-            "cells": []
+            "cells": [
+              "Google Search, Maps and Google Search, Maps and partner siteefefews",
+              ""
+            ]
           },
           {
-            "label": "Who sees them",
-            "cells": []
+            "label": "Where ads show",
+            "cells": [
+              "gbrgbrtbrtgrrgr"
+            ]
           },
           {
             "label": "Works well for",
