@@ -899,14 +899,11 @@
         "imageAlt": "",
         "items": [],
         "tableColumns": [
+          "",
           "PPC",
           "Paid social"
         ],
         "tableRows": [
-          {
-            "label": "Feature",
-            "cells": []
-          },
           {
             "label": "Where ads show",
             "cells": []
