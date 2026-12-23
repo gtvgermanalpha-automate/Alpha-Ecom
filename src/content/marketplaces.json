@@ -774,239 +774,98 @@
     "logo": "/images/service-ppc.svg",
     "screenshot": "",
     "screenshotAlt": "",
-    "blurb": "Paid campaigns on Google, Meta and TikTok, set up and managed to bring buyers at a cost you can profit from.",
-    "description": "We plan, launch and optimise search, shopping and social ads, track what each pound or dollar earns, and keep improving the return.",
-    "seoTitle": "PPC & Paid Social Advertising Services",
-    "seoDescription": "PPC and paid social management for businesses of every kind. Google Ads, Shopping, Meta and TikTok campaigns built to bring profitable sales. Book a free ad account review.",
-    "heroTitle": "PPC & Paid Social",
-    "overviewTitle": "PPC & Paid Social That Pays for Itself",
+    "blurb": "Capture high-intent buyers on search engines and social feeds with conversion-focused PPC services and paid social ad management. \n",
+    "description": "Get more calls, bookings and sales from Google and social ads with our PPC services and know what every lead costs you.",
+    "seoTitle": "PPC Services & Paid Social Ads ",
+    "seoDescription": "Drive qualified leads and lower your ad costs with data-backed PPC services. Book a free ad account review now.",
+    "heroTitle": "PPC Services & Paid Social Ads",
+    "overviewTitle": "Are Your Ads Bringing Customers or Just Clicks?",
     "intro": [
-      "Paid ads can bring buyers the same day you switch them on, but only if the campaigns are built and tuned well. Poorly run ads simply burn budget.",
-      "Our team plans, launches and manages your campaigns across Google, Meta and TikTok, with tracking in place so every pound or dollar is measured against the orders it brings.",
-      "Already spending on ads? We will review your account for free and show you where money is being wasted."
+      "Clicks are easy to buy. Calls, bookings and sales are harder, and those are what you’re paying for.",
+      "Our PPC services put you in front of people who are searching for what you do. Our paid social ads reach the ones who haven’t started looking yet.",
+      "Want to know where your budget is going?"
     ],
-    "sections": [
-      {
-        "style": "Cards",
-        "eyebrow": "What we do",
-        "title": "What Our PPC & Paid Social Services Include",
-        "intro": "A full service from first setup to ongoing optimisation.",
-        "items": [
-          {
-            "title": "Google Search and Shopping Ads",
-            "text": "Put your business or products at the top of Google when customers are searching, with keyword targeting and product feeds that keep waste low.",
-            "icon": "search"
-          },
-          {
-            "title": "Performance Max and Display",
-            "text": "Reach buyers across Google's wider network, with creative and audience signals that give the system the right direction.",
-            "icon": "globe"
-          },
-          {
-            "title": "Meta Ads on Facebook and Instagram",
-            "text": "Prospecting and retargeting campaigns with creative built to stop the scroll and drive clicks.",
-            "icon": "megaphone"
-          },
-          {
-            "title": "TikTok Ads",
-            "text": "Short video campaigns that reach a younger, shopping-ready audience.",
-            "icon": "rocket"
-          },
-          {
-            "title": "Retargeting",
-            "text": "Bring back visitors who looked at products but did not buy, with reminders that match what they viewed.",
-            "icon": "target"
-          },
-          {
-            "title": "Tracking and Reporting",
-            "text": "Conversion tracking set up properly, then reporting on spend, revenue and return so you can see what each channel earns.",
-            "icon": "bar-chart"
-          }
-        ],
-        "tableColumns": [],
-        "tableRows": [],
-        "outro": "",
-        "ctaLabel": "",
-        "ctaHref": ""
-      },
-      {
-        "style": "Table",
-        "eyebrow": "Compare",
-        "title": "PPC vs Paid Social: Where Each One Fits",
-        "intro": "They work differently and suit different jobs. The best results usually come from using both.",
-        "items": [],
-        "tableColumns": [
-          "Factor",
-          "PPC (Search and Shopping)",
-          "Paid Social"
-        ],
-        "tableRows": [
-          {
-            "label": "Best for",
-            "cells": [
-              "Capturing people already searching to buy",
-              "Creating demand and reaching new audiences"
-            ]
-          },
-          {
-            "label": "Where ads appear",
-            "cells": [
-              "Google Search, Shopping and partner sites",
-              "Facebook, Instagram, TikTok and other feeds"
-            ]
-          },
-          {
-            "label": "Buyer mindset",
-            "cells": [
-              "Looking for a specific product or answer",
-              "Browsing, not yet looking to buy"
-            ]
-          },
-          {
-            "label": "What we optimise",
-            "cells": [
-              "Keywords, bids, product feeds, landing pages",
-              "Audiences, creative, offers, retargeting"
-            ]
-          },
-          {
-            "label": "How we measure it",
-            "cells": [
-              "Cost per sale, revenue and return on ad spend",
-              "Cost per sale, reach, engagement and return on ad spend"
-            ]
-          }
-        ],
-        "outro": "We plan search and social together, so each one feeds the other.",
-        "ctaLabel": "",
-        "ctaHref": ""
-      },
-      {
-        "style": "List",
-        "eyebrow": "Marketplace ads",
-        "title": "Beyond Google and Social",
-        "intro": "If you also sell on marketplaces, we can manage the ads there too.",
-        "items": [
-          {
-            "title": "Amazon Advertising",
-            "text": "Sponsored product ads managed with a focus on profit, not just sales volume.",
-            "href": "/services/amazon",
-            "icon": "shopping-cart"
-          },
-          {
-            "title": "eBay and Etsy Ads",
-            "text": "Promoted listings and shop ads tuned so the spend pays back.",
-            "icon": "tag"
-          },
-          {
-            "title": "Shopify Store Campaigns",
-            "text": "Ads that send traffic to a store built to convert it.",
-            "href": "/services/shopify",
-            "icon": "store"
-          }
-        ],
-        "tableColumns": [],
-        "tableRows": [],
-        "outro": "",
-        "ctaLabel": "",
-        "ctaHref": ""
-      },
-      {
-        "style": "Steps",
-        "eyebrow": "Our process",
-        "title": "How We Work",
-        "intro": "We keep it straightforward, with you in control of the budget:",
-        "items": [
-          {
-            "title": "Free Account Review",
-            "text": "We look at your current ads, tracking and goals, or plan from scratch if you are new to paid advertising."
-          },
-          {
-            "title": "Strategy and Budget",
-            "text": "We agree on channels, audiences and a budget, and set a target cost per sale that makes sense for your margins."
-          },
-          {
-            "title": "Build and Launch",
-            "text": "We set up tracking, product feeds, campaigns and creative, then launch with your approval."
-          },
-          {
-            "title": "Optimise Every Week",
-            "text": "We adjust bids, audiences and creative based on real results, and cut what is not paying back."
-          },
-          {
-            "title": "Report and Scale",
-            "text": "Clear reports on spend and return, then we put more budget behind what works."
-          }
-        ],
-        "tableColumns": [],
-        "tableRows": [],
-        "outro": "",
-        "ctaLabel": "",
-        "ctaHref": ""
-      },
-      {
-        "style": "Cards",
-        "eyebrow": "Why us",
-        "title": "Why Choose Alpha Digital Solutions for Paid Advertising",
-        "intro": "We manage ads like it is our own money.",
-        "items": [
-          {
-            "title": "Profit First",
-            "text": "We aim for customers you make money on, not just a high number of clicks.",
-            "icon": "dollar-sign"
-          },
-          {
-            "title": "Your Budget, Your Control",
-            "text": "You approve the spend. No long contracts and no surprise charges.",
-            "icon": "shield-check"
-          },
-          {
-            "title": "Tracking Done Properly",
-            "text": "We make sure conversions are counted correctly, so decisions rest on real data.",
-            "icon": "line-chart"
-          },
-          {
-            "title": "Search, Social and Marketplaces",
-            "text": "One team plans your ads across channels, so spend works together.",
-            "icon": "layers"
-          }
-        ],
-        "tableColumns": [],
-        "tableRows": [],
-        "outro": "",
-        "ctaLabel": "",
-        "ctaHref": ""
-      }
-    ],
+    "sections": [],
     "faqTitle": "Frequently Asked Questions About PPC & Paid Social",
-    "faqs": [
-      {
-        "question": "What is PPC?",
-        "answer": "PPC stands for pay per click. You pay only when someone clicks your ad, and the most familiar example is Google Search and Shopping ads. Paid social uses the same idea on platforms such as Facebook, Instagram and TikTok."
-      },
-      {
-        "question": "How much should I spend on ads?",
-        "answer": "It depends on your margins, your market and your goals. We help you set a budget you are comfortable with, start with a focused test and increase spend once the numbers show a healthy return."
-      },
-      {
-        "question": "Do you charge a percentage of ad spend?",
-        "answer": "We agree a clear management fee with you in writing before we start, so you know exactly what you pay. Your ad spend goes straight to the ad platforms from your own account."
-      },
-      {
-        "question": "How quickly will I see results?",
-        "answer": "Ads can bring traffic within days of launch. The first few weeks are about learning what works, so results usually improve as we optimise. We share progress every week."
-      },
-      {
-        "question": "Do I own my ad accounts?",
-        "answer": "Yes. Your ad accounts, data and creative stay yours, and you can see everything at any time."
-      },
-      {
-        "question": "Should I choose PPC or paid social?",
-        "answer": "It depends on your goal. PPC captures people already searching, while paid social builds demand and reaches new audiences. Most stores benefit from both, and we help you decide where to start."
-      }
-    ],
-    "ctaTitle": "Ready to Get More From Your Ad Budget?",
-    "ctaDescription": "Send us your ad account details and we will tell you where the money is going, for free."
+    "faqs": [],
+    "ctaTitle": "Ready to Stop Wasting Ad Money?",
+    "ctaDescription": "Book a free call, tell us about your business, and we’ll take it from there.",
+    "body": [
+      "*Small text: SOUND FAMILIAR?*",
+      "## Why Does Your Ad Budget Run Out So Fast?",
+      "You set up a campaign, Google spent the money, and the phone rang twice. One of those calls was someone looking for a job.",
+      "It happens a lot. The ads show for the wrong searches, the click lands on your homepage, or nobody checks the account after week one.",
+      "We find the leaks first, then spend your money on the searches and people that bring in work.",
+      "*Small text: WHO WE HELP*",
+      "## Who Are Our PPC Services For?",
+      "Any business that knows what a new customer is worth. Here are a few examples.",
+      "## Home Services",
+      "HVAC, plumbers, electricians and roofers. When someone’s heating breaks, they call one of the first names they see.",
+      "## Professional Firms",
+      "Lawyers, accountants and consultants. Clicks cost more here, so we’re strict about which searches you pay for.",
+      "## Health and Beauty",
+      "Med spas, salons, dentists and clinics. Paid social works well when people can see the result.",
+      "## Online and B2B",
+      "Online stores, software companies and suppliers. We track the sale or the demo request, so you know which ad earned it.",
+      "*Small text: WHAT YOU GET*",
+      "## What Do Our PPC Services Include?",
+      "You can start with one platform or run several together.",
+      "## 1. Google Search Ads",
+      "You show up when someone types in what you sell. We pick the searches, write the ads and block the ones that waste money.",
+      "## 2. Google Maps and Local Ads",
+      "We help you get seen by people nearby who need someone today.",
+      "## 3. Facebook and Instagram Ads",
+      "We make the images, videos and copy, then test them on the people most likely to buy from you.",
+      "## 4. TikTok and LinkedIn Ads",
+      "TikTok suits things people enjoy watching. LinkedIn suits B2B, where the job title matters more than the hobby.",
+      "## 5. Retargeting",
+      "Most visitors leave without calling. We show them a reminder, and stop before it gets annoying.",
+      "## 6. Tracking and Reports",
+      "We track calls, forms and sales. You’ll see what you spent, what came back and what we’re changing.",
+      "*Small text: PPC OR SOCIAL?*",
+      "## Should You Choose PPC or Paid Social?",
+      "Choose PPC if people already search for what you do. Choose paid social if they need to see it first.",
+      "|  | **PPC** | **Paid social** |",
+      "| Where ads show | Google Search, Maps and partner sites | Facebook, Instagram, TikTok, LinkedIn |",
+      "| Who sees them | People searching right now | People who match your customers |",
+      "| Works well for | Urgent jobs, local services, legal help | Beauty, events, new products, offers |",
+      "| What matters most | The right searches and a good landing page | A strong image or video |",
+      "| How soon | Calls can start in the first week | Usually needs a few weeks of testing |",
+      "Not sure? Start with one, see what it brings in, then add the other. As a Facebook and Google ads agency, we can run both from one budget.",
+      "*Small text: HOW IT WORKS*",
+      "## What Is Our 4-Step PPC Process?",
+      "All our PPC services start with a plan, and we don’t spend anything until you’ve agreed it.",
+      "- **Free Consultation.** Book a free 60-minute call. Tell us what you sell, what a customer is worth and what you’ve tried.",
+      "- **Plan and Budget.** We choose the platforms, the searches and the areas, and agree a monthly limit with you.",
+      "- **Build and Launch.** We write the ads, set up tracking and check the landing page. You see everything before it goes live.",
+      "- **Cut and Grow.** Every week we cut what isn’t working and move the money to what is.",
+      "*Small text: WHY ALPHA*",
+      "## Why Choose Alpha Digital Solutions for PPC Services?",
+      "Any PPC service provider can switch your ads on. This is what we do after that.",
+      "- **We Fix the Page Too.** A good ad can’t save a bad page. We build websites as well, so we can sort out the page your ads send people to.",
+      "- **We Check Real Searches.** We read the actual words people typed before they clicked, and block the ones you shouldn’t pay for.",
+      "- **SEO and Ads Work Together.** With our SEO and PPC services in one place, the searches that bring sales from ads also shape your [SEO](https://www.alphadigitalsol.com/services/seo-services) plan.",
+      "- **You Know What a Lead Costs.** We show you the cost of each call, form or sale, so you can tell if it’s worth it.",
+      "*Small text: GOOD TO KNOW*",
+      "## Frequently Asked Questions About PPC and Paid Social",
+      "These come up on almost every first call.",
+      "## What is PPC?",
+      "PPC means pay per click. You put an ad on Google or another platform, and you pay when someone clicks it.",
+      "## How much do PPC services cost?",
+      "There are two costs: the money that goes to Google or Facebook, and our fee for running the ads. Both depend on how many platforms you use and how competitive your market is. We’ll give you a quote after the free call.",
+      "## Do you offer affordable PPC services for small businesses?",
+      "Yes. Our affordable PPC management services start with one platform, a small area and your most profitable service. Once that pays for itself, you can add more.",
+      "## What does a Google Ads management agency do?",
+      "It picks the searches you show up for, writes the ads, sets the bids and checks the results every week. The aim is to get you more customers without spending more than you need to.",
+      "## What does a paid social agency do?",
+      "It plans, makes and runs your ads on Facebook, Instagram, TikTok and LinkedIn. It also tests different images, videos and audiences to see which ones bring in customers.",
+      "## Does Alpha Digital Solutions run ads for service-based businesses?",
+      "Yes. We can help HVAC companies, plumbers, lawyers, accountants, salons, med spas and most other businesses that want more calls or bookings.",
+      "## How soon will I see results from PPC?",
+      "Clicks can start on the first day. Give it four to eight weeks to see steady results, because we need real data to know what to cut and what to keep.",
+      "## Should I run ads or do SEO?",
+      "Ads are quicker and stop when you stop paying. SEO is slower and keeps working. If you need customers this month, start with ads."
+    ]
   },
   {
     "slug": "seo-services-for-ecommerce",
