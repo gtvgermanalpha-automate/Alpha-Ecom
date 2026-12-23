@@ -785,87 +785,270 @@
       "Our PPC services put you in front of people who are searching for what you do. Our paid social ads reach the ones who haven’t started looking yet.",
       "Want to know where your budget is going?"
     ],
-    "sections": [],
+    "sections": [
+      {
+        "style": "Text",
+        "eyebrow": "SOUND FAMILIAR?",
+        "title": "Why Does Your Ad Budget Run Out So Fast?",
+        "intro": "You set up a campaign, Google spent the money, and the phone rang twice. One of those calls was someone looking for a job.\n\nIt happens a lot. The ads show for the wrong searches, the click lands on your homepage, or nobody checks the account after week one.\n\nWe find the leaks first, then spend your money on the searches and people that bring in work.",
+        "image": "",
+        "imageAlt": "",
+        "items": [],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "List",
+        "eyebrow": "WHO WE HELP",
+        "title": "Who Are Our PPC Services For?",
+        "intro": "Any business that knows what a new customer is worth. Here are a few examples.\n",
+        "image": "",
+        "imageAlt": "",
+        "items": [
+          {
+            "title": "Home Services",
+            "text": "HVAC, plumbers, electricians and roofers. When someone’s heating breaks, they call one of the first names they see.\n",
+            "href": "",
+            "icon": ""
+          },
+          {
+            "title": "Professional Firms",
+            "text": "Lawyers, accountants and consultants. Clicks cost more here, so we’re strict about which searches you pay for.\n",
+            "href": "",
+            "icon": ""
+          },
+          {
+            "title": "Health and Beauty",
+            "text": "Med spas, salons, dentists and clinics. Paid social works well when people can see the result.\n",
+            "href": "",
+            "icon": ""
+          },
+          {
+            "title": "Online and B2B",
+            "text": "Online stores, software companies and suppliers. We track the sale or the demo request, so you know which ad earned it.\n",
+            "href": "",
+            "icon": ""
+          }
+        ],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Cards",
+        "eyebrow": "WHAT YOU GET",
+        "title": "What Do Our PPC Services Include?",
+        "intro": "You can start with one platform or run several together.",
+        "image": "",
+        "imageAlt": "",
+        "items": [
+          {
+            "title": "Google Search Ads",
+            "text": "You show up when someone types in what you sell. We pick the searches, write the ads and block the ones that waste money.",
+            "href": "",
+            "icon": ""
+          },
+          {
+            "title": "Google Maps and Local Ads",
+            "text": "We help you get seen by people nearby who need someone today.\n",
+            "href": "",
+            "icon": ""
+          },
+          {
+            "title": "Facebook and Instagram Ads",
+            "text": "We make the images, videos and copy, then test them on the people most likely to buy from you.\n",
+            "href": "",
+            "icon": ""
+          },
+          {
+            "title": "TikTok and LinkedIn Ads",
+            "text": "TikTok suits things people enjoy watching. LinkedIn suits B2B, where the job title matters more than the hobby.",
+            "href": "",
+            "icon": ""
+          },
+          {
+            "title": "Retargeting",
+            "text": "Most visitors leave without calling. We show them a reminder, and stop before it gets annoying.\n",
+            "href": "",
+            "icon": ""
+          },
+          {
+            "title": "Tracking and Reports",
+            "text": "We track calls, forms and sales. You’ll see what you spent, what came back and what we’re changing.",
+            "href": "",
+            "icon": ""
+          }
+        ],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Table",
+        "eyebrow": "PPC OR SOCIAL?",
+        "title": "Should You Choose PPC or Paid Social?",
+        "intro": "Choose PPC if people already search for what you do. Choose paid social if they need to see it first.\n",
+        "image": "",
+        "imageAlt": "",
+        "items": [],
+        "tableColumns": [
+          "PPC",
+          "Paid social"
+        ],
+        "tableRows": [
+          {
+            "label": "Feature",
+            "cells": []
+          },
+          {
+            "label": "Where ads show",
+            "cells": []
+          },
+          {
+            "label": "Who sees them",
+            "cells": []
+          },
+          {
+            "label": "Works well for",
+            "cells": []
+          },
+          {
+            "label": "What matters most",
+            "cells": []
+          },
+          {
+            "label": "How soon",
+            "cells": []
+          }
+        ],
+        "outro": "Not sure? Start with one, see what it brings in, then add the other. As a Facebook and Google ads agency, we can run both from one budget.",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Steps",
+        "eyebrow": "HOW IT WORKS",
+        "title": "What Is Our 4-Step PPC Process?",
+        "intro": "All our PPC services start with a plan, and we don’t spend anything until you’ve agreed to it.",
+        "image": "",
+        "imageAlt": "",
+        "items": [
+          {
+            "title": "Free Consultation",
+            "text": "Book a free 60-minute call. Tell us what you sell, what a customer is worth and what you’ve tried.",
+            "href": "",
+            "icon": ""
+          },
+          {
+            "title": "Plan and Budget",
+            "text": "We choose the platforms, the searches and the areas, and agree a monthly limit with you.",
+            "href": "",
+            "icon": ""
+          },
+          {
+            "title": "Build and Launch",
+            "text": "We write the ads, set up tracking and check the landing page. You see everything before it goes live.",
+            "href": "",
+            "icon": ""
+          },
+          {
+            "title": "Cut and Grow",
+            "text": "Every week we cut what isn’t working and move the money to what is.",
+            "href": "",
+            "icon": ""
+          }
+        ],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Cards",
+        "eyebrow": "WHY ALPHA",
+        "title": "Why Choose Alpha Digital Solutions for PPC Services?",
+        "intro": "Any PPC service provider can switch your ads on. This is what we do after that.\n",
+        "image": "",
+        "imageAlt": "",
+        "items": [
+          {
+            "title": "We Fix the Page Too",
+            "text": "A good ad can’t save a bad page. We build websites as well, so we can sort out the page your ads send people to.",
+            "href": "",
+            "icon": ""
+          },
+          {
+            "title": "We Check Real Searches",
+            "text": "We read the actual words people typed before they clicked, and block the ones you shouldn’t pay for.",
+            "href": "",
+            "icon": ""
+          },
+          {
+            "title": "SEO and Ads Work Together",
+            "text": "With our SEO and PPC services in one place, the searches that bring sales from ads also shape your SEO plan.",
+            "href": "",
+            "icon": ""
+          },
+          {
+            "title": "You Know What a Lead Costs",
+            "text": "We show you the cost of each call, form or sale, so you can tell if it’s worth it.",
+            "href": "",
+            "icon": ""
+          }
+        ],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      }
+    ],
     "faqTitle": "Frequently Asked Questions About PPC & Paid Social",
-    "faqs": [],
+    "faqs": [
+      {
+        "question": "What is PPC?",
+        "answer": "PPC means pay per click. You put an ad on Google or another platform, and you pay when someone clicks it.\n"
+      },
+      {
+        "question": "How much do PPC services cost?",
+        "answer": "There are two costs: the money that goes to Google or Facebook, and our fee for running the ads. Both depend on how many platforms you use and how competitive your market is. We’ll give you a quote after the free call.\n"
+      },
+      {
+        "question": "Do you offer affordable PPC services for small businesses?",
+        "answer": "Yes. Our affordable PPC management services start with one platform, a small area and your most profitable service. Once that pays for itself, you can add more.\n"
+      },
+      {
+        "question": "What does a Google Ads management agency do?",
+        "answer": "It picks the searches you show up for, writes the ads, sets the bids and checks the results every week. The aim is to get you more customers without spending more than you need to.\n"
+      },
+      {
+        "question": "What does a paid social agency do?",
+        "answer": "It plans, makes and runs your ads on Facebook, Instagram, TikTok and LinkedIn. It also tests different images, videos and audiences to see which ones bring in customers.\n"
+      },
+      {
+        "question": "Does Alpha Digital Solutions run ads for service-based businesses?",
+        "answer": "Yes. We can help HVAC companies, plumbers, lawyers, accountants, salons, med spas and most other businesses that want more calls or bookings.\n"
+      },
+      {
+        "question": "How soon will I see results from PPC?",
+        "answer": "Clicks can start on the first day. Give it four to eight weeks to see steady results, because we need real data to know what to cut and what to keep.\n"
+      },
+      {
+        "question": "Should I run ads or do SEO?",
+        "answer": "Ads are quicker and stop when you stop paying. SEO is slower and keeps working. If you need customers this month, start with ads.\n"
+      }
+    ],
     "ctaTitle": "Ready to Stop Wasting Ad Money?",
     "ctaDescription": "Book a free call, tell us about your business, and we’ll take it from there.",
-    "body": [
-      "*Small text: SOUND FAMILIAR?*",
-      "## Why Does Your Ad Budget Run Out So Fast?",
-      "You set up a campaign, Google spent the money, and the phone rang twice. One of those calls was someone looking for a job.",
-      "It happens a lot. The ads show for the wrong searches, the click lands on your homepage, or nobody checks the account after week one.",
-      "We find the leaks first, then spend your money on the searches and people that bring in work.",
-      "*Small text: WHO WE HELP*",
-      "## Who Are Our PPC Services For?",
-      "Any business that knows what a new customer is worth. Here are a few examples.",
-      "## Home Services",
-      "HVAC, plumbers, electricians and roofers. When someone’s heating breaks, they call one of the first names they see.",
-      "## Professional Firms",
-      "Lawyers, accountants and consultants. Clicks cost more here, so we’re strict about which searches you pay for.",
-      "## Health and Beauty",
-      "Med spas, salons, dentists and clinics. Paid social works well when people can see the result.",
-      "## Online and B2B",
-      "Online stores, software companies and suppliers. We track the sale or the demo request, so you know which ad earned it.",
-      "*Small text: WHAT YOU GET*",
-      "## What Do Our PPC Services Include?",
-      "You can start with one platform or run several together.",
-      "## 1. Google Search Ads",
-      "You show up when someone types in what you sell. We pick the searches, write the ads and block the ones that waste money.",
-      "## 2. Google Maps and Local Ads",
-      "We help you get seen by people nearby who need someone today.",
-      "## 3. Facebook and Instagram Ads",
-      "We make the images, videos and copy, then test them on the people most likely to buy from you.",
-      "## 4. TikTok and LinkedIn Ads",
-      "TikTok suits things people enjoy watching. LinkedIn suits B2B, where the job title matters more than the hobby.",
-      "## 5. Retargeting",
-      "Most visitors leave without calling. We show them a reminder, and stop before it gets annoying.",
-      "## 6. Tracking and Reports",
-      "We track calls, forms and sales. You’ll see what you spent, what came back and what we’re changing.",
-      "*Small text: PPC OR SOCIAL?*",
-      "## Should You Choose PPC or Paid Social?",
-      "Choose PPC if people already search for what you do. Choose paid social if they need to see it first.",
-      "|  | **PPC** | **Paid social** |",
-      "| Where ads show | Google Search, Maps and partner sites | Facebook, Instagram, TikTok, LinkedIn |",
-      "| Who sees them | People searching right now | People who match your customers |",
-      "| Works well for | Urgent jobs, local services, legal help | Beauty, events, new products, offers |",
-      "| What matters most | The right searches and a good landing page | A strong image or video |",
-      "| How soon | Calls can start in the first week | Usually needs a few weeks of testing |",
-      "Not sure? Start with one, see what it brings in, then add the other. As a Facebook and Google ads agency, we can run both from one budget.",
-      "*Small text: HOW IT WORKS*",
-      "## What Is Our 4-Step PPC Process?",
-      "All our PPC services start with a plan, and we don’t spend anything until you’ve agreed it.",
-      "- **Free Consultation.** Book a free 60-minute call. Tell us what you sell, what a customer is worth and what you’ve tried.",
-      "- **Plan and Budget.** We choose the platforms, the searches and the areas, and agree a monthly limit with you.",
-      "- **Build and Launch.** We write the ads, set up tracking and check the landing page. You see everything before it goes live.",
-      "- **Cut and Grow.** Every week we cut what isn’t working and move the money to what is.",
-      "*Small text: WHY ALPHA*",
-      "## Why Choose Alpha Digital Solutions for PPC Services?",
-      "Any PPC service provider can switch your ads on. This is what we do after that.",
-      "- **We Fix the Page Too.** A good ad can’t save a bad page. We build websites as well, so we can sort out the page your ads send people to.",
-      "- **We Check Real Searches.** We read the actual words people typed before they clicked, and block the ones you shouldn’t pay for.",
-      "- **SEO and Ads Work Together.** With our SEO and PPC services in one place, the searches that bring sales from ads also shape your [SEO](https://www.alphadigitalsol.com/services/seo-services) plan.",
-      "- **You Know What a Lead Costs.** We show you the cost of each call, form or sale, so you can tell if it’s worth it.",
-      "*Small text: GOOD TO KNOW*",
-      "## Frequently Asked Questions About PPC and Paid Social",
-      "These come up on almost every first call.",
-      "## What is PPC?",
-      "PPC means pay per click. You put an ad on Google or another platform, and you pay when someone clicks it.",
-      "## How much do PPC services cost?",
-      "There are two costs: the money that goes to Google or Facebook, and our fee for running the ads. Both depend on how many platforms you use and how competitive your market is. We’ll give you a quote after the free call.",
-      "## Do you offer affordable PPC services for small businesses?",
-      "Yes. Our affordable PPC management services start with one platform, a small area and your most profitable service. Once that pays for itself, you can add more.",
-      "## What does a Google Ads management agency do?",
-      "It picks the searches you show up for, writes the ads, sets the bids and checks the results every week. The aim is to get you more customers without spending more than you need to.",
-      "## What does a paid social agency do?",
-      "It plans, makes and runs your ads on Facebook, Instagram, TikTok and LinkedIn. It also tests different images, videos and audiences to see which ones bring in customers.",
-      "## Does Alpha Digital Solutions run ads for service-based businesses?",
-      "Yes. We can help HVAC companies, plumbers, lawyers, accountants, salons, med spas and most other businesses that want more calls or bookings.",
-      "## How soon will I see results from PPC?",
-      "Clicks can start on the first day. Give it four to eight weeks to see steady results, because we need real data to know what to cut and what to keep.",
-      "## Should I run ads or do SEO?",
-      "Ads are quicker and stop when you stop paying. SEO is slower and keeps working. If you need customers this month, start with ads."
-    ]
+    "body": []
   },
   {
     "slug": "seo-services-for-ecommerce",
