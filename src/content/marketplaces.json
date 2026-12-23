@@ -907,27 +907,37 @@
           {
             "label": "Where ads show",
             "cells": [
-              "Google Search, Maps and Google Search, Maps and partner siteefefews",
-              ""
+              "Google Search, Maps and partner sites",
+              "Facebook, Instagram, TikTok, LinkedIn"
             ]
           },
           {
             "label": "Where ads show",
             "cells": [
-              "gbrgbrtbrtgrrgr"
+              "People searching right nowgbrgbrtbrtgrrgr",
+              "People who match your customers"
             ]
           },
           {
             "label": "Works well for",
-            "cells": []
+            "cells": [
+              "Urgent jobs, local services, legal help",
+              "Beauty, events, new products, offers"
+            ]
           },
           {
             "label": "What matters most",
-            "cells": []
+            "cells": [
+              "The right searches and a good landing page",
+              "A strong image or video"
+            ]
           },
           {
             "label": "How soon",
-            "cells": []
+            "cells": [
+              "Calls can start in the first week",
+              "Usually needs a few weeks of testing"
+            ]
           }
         ],
         "outro": "Not sure? Start with one, see what it brings in, then add the other. As a Facebook and Google ads agency, we can run both from one budget.",
