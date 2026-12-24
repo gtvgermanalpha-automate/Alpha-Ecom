@@ -362,27 +362,22 @@ export type Project = {
   /** Optional description of the photo (alt text). Empty = built from the title and marketplace. */
   imageAlt?: string;
   results: { label: string; value: string }[];
-  /** Optional full write-up, in the same blocks as an article body. Filled in, the project has its own page. */
+  /** Optional full write-up, in the same blocks as an article body, shown on the project's page. */
   body?: string[];
   /** Optional SEO overrides for that page. */
   seoTitle?: string;
   seoDescription?: string;
 };
 
-/** A case study with a full write-up has a page of its own. */
-export const hasCasePage = (p: Project) => (p.body ?? []).some((b) => typeof b === "string" && b.trim());
-
-/** Where a case study opens: its own page, or the pop-up on the Case Studies page. */
-export const projectHref = (p: Project) => (hasCasePage(p) ? `/portfolio/${p.slug}` : `/portfolio#${p.slug}`);
+/** Every case study has a page of its own; its cards and links open it. */
+export const projectHref = (p: Project) => `/portfolio/${p.slug}`;
 
 /** The service a case study is filed under. */
 export const serviceOf = (p: Project): PortfolioService =>
   (portfolioServices as readonly string[]).includes(p.service ?? "") ? (p.service as PortfolioService) : "E-Commerce";
 
-const serviceRank = (p: Project) => portfolioServices.indexOf(serviceOf(p));
-
-/** Case studies in service order (digital services first); inside a service they keep the CMS order. */
-export const projects = [...(caseStudiesData as Project[])].sort((a, b) => serviceRank(a) - serviceRank(b));
+/** Case studies in the order of the CMS list: the dashboard decides which card comes first. */
+export const projects = caseStudiesData as Project[];
 
 /** Filter buttons on the Case Studies page: only services that have a case study, in service order. */
 export const portfolioFilters: ("All" | PortfolioService)[] = [
@@ -390,17 +385,8 @@ export const portfolioFilters: ("All" | PortfolioService)[] = [
   ...portfolioServices.filter((s) => projects.some((p) => serviceOf(p) === s)),
 ];
 
-/** A short selection (home page, menu): one case study per service first, then the rest. */
-export function projectSelection(limit: number): Project[] {
-  const seen = new Set<string>();
-  const first = projects.filter((p) => {
-    const s = serviceOf(p);
-    if (seen.has(s)) return false;
-    seen.add(s);
-    return true;
-  });
-  return [...first, ...projects.filter((p) => !first.includes(p))].slice(0, limit);
-}
+/** A short selection (home page, menu): the first ones in the CMS list. */
+export const projectSelection = (limit: number): Project[] => projects.slice(0, limit);
 
 /* ------------------------------------------------------------------ */
 /* Testimonials                                                        */
@@ -553,7 +539,7 @@ export const mainNav: NavItem[] = [
       title: sectionsData.caseStudies.title,
       description: sectionsData.caseStudies.description,
       cta: { label: sectionsData.buttons.viewAllCaseStudies, href: "/portfolio" },
-      // Three case studies, one per service; each link opens that project on the Case Studies page.
+      // The first three case studies of the CMS list; each link opens that project's page.
       items: projectSelection(3).map((p) => ({
         label: p.title,
         href: projectHref(p),
@@ -561,8 +547,6 @@ export const mainNav: NavItem[] = [
         description: p.excerpt,
         // The label names the service only: no marketplace logo beside it.
         tag: serviceOf(p),
-        // A pop-up link needs a plain anchor, so the open Case Studies page sees the #project change.
-        native: !hasCasePage(p),
       })),
     },
   },
@@ -591,12 +575,12 @@ export const mainNav: NavItem[] = [
     href: "/about",
     menu: {
       items: [
-        // The cards of this menu keep their photos (the other menus show the site gradient).
-        { label: navLabels.about, href: "/about", image: pagesData.about.image },
-        { label: sectionsData.whyUs.eyebrow, href: "/about#why-us", image: "/images/hero-marketing.jpg" },
-        { label: sectionsData.process.eyebrow, href: "/#process", image: "/images/hero-software.jpg" },
+        // No photos: these cards show the site gradient, like the cards of the other menus.
+        { label: navLabels.about, href: "/about" },
+        { label: sectionsData.whyUs.eyebrow, href: "/about#why-us" },
+        { label: sectionsData.process.eyebrow, href: "/#process" },
         // Contact has no place of its own in the bar; this card is its way in.
-        { label: navLabels.contact, href: "/contact", image: "/images/contact-card.jpg" },
+        { label: navLabels.contact, href: "/contact" },
       ],
     },
   },

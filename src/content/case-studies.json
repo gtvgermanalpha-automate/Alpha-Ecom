@@ -1,5 +1,106 @@
 [
   {
+    "slug": "vintage-loft",
+    "title": "Vintage Loft",
+    "service": "SEO",
+    "category": "eBay",
+    "marketplaceLogo": "/Ebay.png",
+    "tags": [
+      "Bulk Listing",
+      "Promoted Listings"
+    ],
+    "excerpt": "Turned a hobby eBay store into a full-time business.",
+    "description": "Bulk-listing automation, SEO-rich titles and a tuned Promoted Listings strategy took this reseller from a few sales a week to consistent daily order volume.",
+    "image": "/images/case-vintage.jpg",
+    "results": [
+      {
+        "label": "Monthly orders",
+        "value": "6x"
+      },
+      {
+        "label": "Search visibility",
+        "value": "+73%"
+      }
+    ],
+    "imageAlt": "Colourful shirts and dresses hanging on a clothes rail in the Vintage Loft studio"
+  },
+  {
+    "slug": "maker-and-moss",
+    "title": "Maker & Moss",
+    "service": "SEO",
+    "category": "Etsy",
+    "marketplaceLogo": "/Etsy-circular.png",
+    "tags": [
+      "Etsy SEO",
+      "Etsy Ads"
+    ],
+    "excerpt": "Helped a handmade brand hit Star Seller status.",
+    "description": "A full shop rebrand, listing-SEO overhaul and disciplined Etsy Ads management lifted conversion and earned this maker Star Seller status within two quarters.",
+    "image": "/images/case-handmade.jpg",
+    "results": [
+      {
+        "label": "Conversion",
+        "value": "+41%"
+      },
+      {
+        "label": "Star Seller",
+        "value": "Achieved"
+      }
+    ],
+    "imageAlt": "A maker shaping a handmade piece at the workbench in the Maker & Moss workshop"
+  },
+  {
+    "slug": "glow-collective",
+    "title": "Glow Collective",
+    "service": "Social Media Marketing",
+    "category": "TikTok Shop",
+    "marketplaceLogo": "/TikTok.png",
+    "tags": [
+      "TikTok Shop",
+      "Creators"
+    ],
+    "excerpt": "Launched a beauty brand to viral TikTok sales.",
+    "description": "We set up TikTok Shop, recruited an affiliate creator network and ran LIVE shopping events that turned a new beauty brand into a repeatable, viral revenue channel.",
+    "image": "/images/case-beauty.jpg",
+    "results": [
+      {
+        "label": "Units / month",
+        "value": "18k+"
+      },
+      {
+        "label": "Creator ROAS",
+        "value": "4.6x"
+      }
+    ],
+    "imageAlt": "Glow Collective skincare — serum drops and cream textures arranged for a product shoot"
+  },
+  {
+    "slug": "northwind-home",
+    "title": "Northwind Home",
+    "service": "PPC & Paid Social",
+    "category": "Amazon",
+    "marketplaceLogo": "/amazon-logo-amazon-icon-transparent-free-png.webp",
+    "tags": [
+      "FBA",
+      "PPC",
+      "A+ Content"
+    ],
+    "excerpt": "Scaled a homeware brand from launch to 7 figures on Amazon.",
+    "description": "We rebuilt this homeware brand's Seller Central from the ground up — new A+ content, a restructured catalog and a profit-focused PPC program that tripled revenue in nine months.",
+    "image": "/images/case-home.jpg",
+    "results": [
+      {
+        "label": "Revenue",
+        "value": "+212%"
+      },
+      {
+        "label": "ACoS",
+        "value": "-34%"
+      }
+    ],
+    "imageAlt": "Styled homeware — candlesticks and a vase on a wooden sideboard in a Northwind Home product shot"
+  },
+  {
     "slug": "manchester-accounting-firm-website-seo",
     "title": "Manchester Accounting Firm Website & SEO",
     "service": "Website Design & Development",
@@ -78,82 +179,6 @@
     "seoDescription": "How we rebuilt a Manchester accountancy practice's website and SEO, growing organic clicks from 17 to 850+ and generating 25+ qualified consultation bookings a month."
   },
   {
-    "slug": "northwind-home",
-    "title": "Northwind Home",
-    "service": "PPC & Paid Social",
-    "category": "Amazon",
-    "marketplaceLogo": "/amazon-logo-amazon-icon-transparent-free-png.webp",
-    "tags": [
-      "FBA",
-      "PPC",
-      "A+ Content"
-    ],
-    "excerpt": "Scaled a homeware brand from launch to 7 figures on Amazon.",
-    "description": "We rebuilt this homeware brand's Seller Central from the ground up — new A+ content, a restructured catalog and a profit-focused PPC program that tripled revenue in nine months.",
-    "image": "/images/case-home.jpg",
-    "results": [
-      {
-        "label": "Revenue",
-        "value": "+212%"
-      },
-      {
-        "label": "ACoS",
-        "value": "-34%"
-      }
-    ],
-    "imageAlt": "Styled homeware — candlesticks and a vase on a wooden sideboard in a Northwind Home product shot"
-  },
-  {
-    "slug": "vintage-loft",
-    "title": "Vintage Loft",
-    "service": "SEO",
-    "category": "eBay",
-    "marketplaceLogo": "/Ebay.png",
-    "tags": [
-      "Bulk Listing",
-      "Promoted Listings"
-    ],
-    "excerpt": "Turned a hobby eBay store into a full-time business.",
-    "description": "Bulk-listing automation, SEO-rich titles and a tuned Promoted Listings strategy took this reseller from a few sales a week to consistent daily order volume.",
-    "image": "/images/case-vintage.jpg",
-    "results": [
-      {
-        "label": "Monthly orders",
-        "value": "6x"
-      },
-      {
-        "label": "Search visibility",
-        "value": "+73%"
-      }
-    ],
-    "imageAlt": "Colourful shirts and dresses hanging on a clothes rail in the Vintage Loft studio"
-  },
-  {
-    "slug": "maker-and-moss",
-    "title": "Maker & Moss",
-    "service": "SEO",
-    "category": "Etsy",
-    "marketplaceLogo": "/Etsy-circular.png",
-    "tags": [
-      "Etsy SEO",
-      "Etsy Ads"
-    ],
-    "excerpt": "Helped a handmade brand hit Star Seller status.",
-    "description": "A full shop rebrand, listing-SEO overhaul and disciplined Etsy Ads management lifted conversion and earned this maker Star Seller status within two quarters.",
-    "image": "/images/case-handmade.jpg",
-    "results": [
-      {
-        "label": "Conversion",
-        "value": "+41%"
-      },
-      {
-        "label": "Star Seller",
-        "value": "Achieved"
-      }
-    ],
-    "imageAlt": "A maker shaping a handmade piece at the workbench in the Maker & Moss workshop"
-  },
-  {
     "slug": "brightline-tech",
     "title": "Brightline Tech",
     "service": "Website Design & Development",
@@ -177,31 +202,6 @@
       }
     ],
     "imageAlt": "Brightline Tech product photography — wireless headphones, keyboard and mouse on a white desk"
-  },
-  {
-    "slug": "glow-collective",
-    "title": "Glow Collective",
-    "service": "Social Media Marketing",
-    "category": "TikTok Shop",
-    "marketplaceLogo": "/TikTok.png",
-    "tags": [
-      "TikTok Shop",
-      "Creators"
-    ],
-    "excerpt": "Launched a beauty brand to viral TikTok sales.",
-    "description": "We set up TikTok Shop, recruited an affiliate creator network and ran LIVE shopping events that turned a new beauty brand into a repeatable, viral revenue channel.",
-    "image": "/images/case-beauty.jpg",
-    "results": [
-      {
-        "label": "Units / month",
-        "value": "18k+"
-      },
-      {
-        "label": "Creator ROAS",
-        "value": "4.6x"
-      }
-    ],
-    "imageAlt": "Glow Collective skincare — serum drops and cream textures arranged for a product shoot"
   },
   {
     "slug": "harbor-goods",

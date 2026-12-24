@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
-import { hasCasePage, navLabels, projects, serviceOf, testimonials } from "@/lib/content";
+import { navLabels, projects, serviceOf, testimonials } from "@/lib/content";
 import { slugify } from "@/lib/cms/limits";
 import { siteConfig } from "@/lib/site";
 import { shareMeta } from "@/lib/og";
@@ -15,8 +15,8 @@ import { Button } from "@/components/ui/button";
 import { Sized } from "@/components/shared/sized";
 import { ArticleBody, bodyBlocks, bodyHeadings } from "@/components/shared/article-body";
 
-/** Only case studies with a full write-up have a page; the others open as a pop-up on /portfolio. */
-const pages = () => projects.filter(hasCasePage);
+/** Every case study has a page: its summary, results and, when one is written, the full write-up. */
+const pages = () => projects;
 
 export function generateStaticParams() {
   return pages().map((p) => ({ slug: p.slug }));

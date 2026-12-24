@@ -27,6 +27,8 @@ export type CollectionMeta = {
   fields: FieldSpec[];
   label: string;
   guide?: FieldSpec["guide"];
+  /** How the order of a list shows on the site. */
+  orderNote?: string;
 };
 
 async function parse(res: Response) {
@@ -74,11 +76,12 @@ export const createEntry = (id: string, title: string): Promise<{ slug: string }
   }).then(parse);
 
 /** Move a list entry up, down or to the top; pages show entries in list order. */
-export const moveEntry = (id: string, slug: string, move: "up" | "down" | "top") =>
+/** Move an entry one step, to the top, or to a position in the list (0 = first). */
+export const moveEntry = (id: string, slug: string, move: "up" | "down" | "top" | number) =>
   fetch(`/api/admin/content/${id}`, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ slug, move }),
+    body: JSON.stringify(typeof move === "number" ? { slug, to: move } : { slug, move }),
   }).then(parse);
 
 export const deleteEntry = (id: string, slug: string) =>

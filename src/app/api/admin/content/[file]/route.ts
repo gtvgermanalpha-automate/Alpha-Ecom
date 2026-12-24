@@ -68,6 +68,7 @@ export async function GET(_req: Request, { params }: Params) {
       fields: col.fields,
       label: col.label,
       guide: col.guide,
+      orderNote: col.orderNote,
     });
   } catch (e) {
     return handle(e);
@@ -132,18 +133,6 @@ export async function PUT(req: Request, { params }: Params) {
         to: newId,
       });
     }
-    // An entry with a write-up also has a page of its own: forward its old address too.
-    const hasBodyPage = Array.isArray(entry.body) && entry.body.some((b) => typeof b === "string" && b.trim());
-    if (renamed && col.bodyPagePath && hasBodyPage) {
-      const more = await applyRename({
-        skipFile: col.file,
-        prefix: col.bodyPagePath,
-        redirect: true,
-        from: original,
-        to: newId,
-      });
-      updated = [...new Set([...updated, ...more])];
-    }
     return json({ ok: true, updated });
   } catch (e) {
     return handle(e);
@@ -188,10 +177,14 @@ export async function POST(req: Request, { params }: Params) {
 export async function PATCH(req: Request, { params }: Params) {
   const col = getCollection((await params).file);
   if (!col || col.mode !== "list") return json({ error: "unsupported" }, 400);
-  const body = (await req.json().catch(() => null)) as { slug?: unknown; move?: unknown } | null;
+  const body = (await req.json().catch(() => null)) as { slug?: unknown; move?: unknown; to?: unknown } | null;
   const slug = typeof body?.slug === "string" ? body.slug : "";
   const move = body?.move;
-  if (!slug || (move !== "up" && move !== "down" && move !== "top")) return json({ error: "invalid_move" }, 400);
+  // Either a step (up, down, top) or a position to move to (0 = first).
+  const position = typeof body?.to === "number" && Number.isInteger(body.to) ? body.to : null;
+  if (!slug || (position === null && move !== "up" && move !== "down" && move !== "top")) {
+    return json({ error: "invalid_move" }, 400);
+  }
   const idField = col.idField ?? "slug";
 
   try {
@@ -199,7 +192,14 @@ export async function PATCH(req: Request, { params }: Params) {
     const arr = Array.isArray(data) ? data.slice() : [];
     const from = arr.findIndex((e) => e?.[idField] === slug);
     if (from < 0) return json({ error: "unknown_entry" }, 404);
-    const to = move === "top" ? 0 : move === "up" ? from - 1 : from + 1;
+    const to =
+      position !== null
+        ? Math.min(Math.max(position, 0), arr.length - 1)
+        : move === "top"
+          ? 0
+          : move === "up"
+            ? from - 1
+            : from + 1;
     // Already first or last: nothing to write.
     if (to < 0 || to >= arr.length || to === from) return json({ ok: true });
 

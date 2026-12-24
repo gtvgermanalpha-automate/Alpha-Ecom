@@ -19,8 +19,8 @@ export type Collection = {
   pagePath?: string;
   /** The page path is a real page, so a changed slug leaves a redirect from the old address. */
   pageRedirects?: boolean;
-  /** Entries with a filled-in body also get a page of their own here (its address is this followed by the slug). */
-  bodyPagePath?: string;
+  /** How the order of this list shows on the site (the line under the list's title in the dashboard). */
+  orderNote?: string;
   titleField?: string; // which field to show as an entry's title in lists
   fields: FieldSpec[];
   guide?: FieldSpec["guide"]; // picture + directions shown at the top of the section
@@ -953,6 +953,8 @@ const defs: Omit<Collection, "validate">[] = [
     mode: "list",
     pagePath: "/services/",
     pageRedirects: true,
+    orderNote:
+      "Cards are grouped by service area. Inside an area the site shows them in this order; set a card's position with the number box or the arrows.",
     titleField: "name",
     fields: [
       { key: "slug", type: "string", format: "slug", required: true },
@@ -1289,11 +1291,13 @@ const defs: Omit<Collection, "validate">[] = [
     id: "case-studies",
     label: "Case studies",
     description:
-      "The project cards on the Case Studies page, grouped by service with digital services first. One per service also appears in the Case Studies menu and on the home page. A case study with a full write-up gets a page of its own.",
+      "The project cards on the Case Studies page, in the order of this list. The first three also show in the Case Studies menu and the first four on the home page. Every card opens the project's own page.",
     file: "src/content/case-studies.json",
     mode: "list",
-    pagePath: "/portfolio#",
-    bodyPagePath: "/portfolio/",
+    pagePath: "/portfolio/",
+    pageRedirects: true,
+    orderNote:
+      "The site shows the cards in exactly this order: number 1 comes first. The first three also show in the Case Studies menu and the first four on the home page. Set a card's position with the number box or the arrows.",
     titleField: "title",
     fields: [
       { key: "slug", type: "string", format: "slug", required: true },
@@ -1301,7 +1305,7 @@ const defs: Omit<Collection, "validate">[] = [
       {
         key: "service",
         label:
-          "Service the project shows (the dark label on the card and the filter button). Digital services are listed before E-Commerce on the site",
+          "Service the project shows (the dark label on the card and the filter button on the Case Studies page)",
         type: "string",
         required: true,
         enum: PORTFOLIO_SERVICES,
@@ -1309,23 +1313,23 @@ const defs: Omit<Collection, "validate">[] = [
       {
         key: "category",
         label:
-          "Marketplace or platform the work was done on (optional: shown when the project is opened; None leaves it out)",
+          "Marketplace or platform the work was done on (optional: shown on the project's page; None leaves it out)",
         type: "string",
         enum: PORTFOLIO_CATEGORIES,
         emptyLabel: "None",
       },
       {
         key: "marketplaceLogo",
-        label: "Marketplace or platform logo (optional: shown when the project is opened; empty shows no logo)",
+        label: "Marketplace or platform logo (optional: shown on the project's page; empty shows no logo)",
         type: "string",
       },
       { key: "tags", label: "Tags (the card shows the first three)", type: "string[]", required: true },
       { key: "excerpt", label: "Short text on the card and in the menu", type: "text", required: true },
-      { key: "description", label: "Longer text shown when the project is opened", type: "text", required: true },
+      { key: "description", label: "Longer text: the opening paragraph of the project's page", type: "text", required: true },
       {
         key: "body",
         label:
-          "Full case study (optional). Filled in, the project gets a page of its own and its card opens that page. Empty, the card opens the short pop-up",
+          "Full case study (optional): the write-up on the project's page, under the results and the opening paragraph. Empty, the page shows those alone",
         type: "string[]",
         longText: true,
         longTextNoun: "case study",
@@ -1338,7 +1342,7 @@ const defs: Omit<Collection, "validate">[] = [
       },
       {
         key: "image",
-        label: "Photo (shown when the project is opened, and as the banner of its own page)",
+        label: "Photo (the banner of the project's page)",
         type: "string",
         required: true,
       },
@@ -1350,7 +1354,7 @@ const defs: Omit<Collection, "validate">[] = [
       },
       {
         key: "results",
-        label: "Results. The first one is the badge on the card; all show when the project is opened",
+        label: "Results. The first one is the badge on the card; all show on the project's page",
         type: "object[]",
         itemLabel: "Result",
         fields: [
@@ -1379,6 +1383,8 @@ const defs: Omit<Collection, "validate">[] = [
       "Client reviews in the slider on the home, Our Story and Case Studies pages. Only add reviews real clients gave. Reviews for digital services show first. With no reviews in the list, the section is hidden.",
     file: "src/content/testimonials.json",
     mode: "list",
+    orderNote:
+      "Reviews for digital services show first, then E-Commerce, then reviews with no service. Inside each group the site shows them in this order.",
     titleField: "name",
     fields: [
       { key: "slug", type: "string", format: "slug", required: true },
@@ -1407,6 +1413,8 @@ const defs: Omit<Collection, "validate">[] = [
     mode: "list",
     pagePath: "/blog/",
     pageRedirects: true,
+    orderNote:
+      "The site shows the articles in exactly this order: number 1 is the large featured card, and the first three show in the Knowledge menu. Set an article's position with the number box or the arrows.",
     titleField: "title",
     fields: [
       { key: "slug", type: "string", format: "slug", required: true },

@@ -102,12 +102,12 @@ export const COLLECTION_GUIDES: Record<string, Guide> = {
     diagram: "caseStudy",
     title: "Case studies: the project cards",
     steps: [
-      "The top of the card: the title and the first result (for example +212% Revenue) as a badge, on the site gradient or, when you upload one, on the Card picture. The Photo shows when the project is opened.",
-      "Service: the dark label on the card and the filter button on the Case Studies page. The marketplace or platform and its logo are optional and show only when the project is opened: for a website or SEO project choose Website or Google, or None.",
+      "The top of the card: the title and the first result (for example +212% Revenue) as a badge, on the site gradient or, when you upload one, on the Card picture. The Photo is the banner of the project's page.",
+      "Service: the dark label on the card and the filter button on the Case Studies page. The marketplace or platform and its logo are optional and show on the project's page: for a website or SEO project choose Website or Google, or None.",
       "Title.",
-      "Short text on the card. The longer text shows when the project is opened.",
-      "Full case study: paste the whole write-up from Google Docs, as with an article. The project then gets a page of its own, and its card and menu link open that page.",
-      "Cards are grouped by service, digital services first, then E-Commerce. Inside a service they follow the order of this list. The menu and the home page show one per service.",
+      "Short text on the card. The longer text opens the project's page.",
+      "Every card opens the project's own page. Full case study: paste the whole write-up from Google Docs, as with an article; it shows on that page.",
+      "Order: the cards show in the order of the Case studies list. In that list, set a card's position with the number box or the arrows. The menu shows the first three and the home page the first four.",
     ],
   },
   testimonials: {

@@ -190,7 +190,7 @@ export function CollectionIndex({ id }: { id: string }) {
     }
   }
 
-  async function onMove(slug: string, move: "up" | "down" | "top") {
+  async function onMove(slug: string, move: "up" | "down" | "top" | number) {
     setBusy(true);
     setError(null);
     try {
@@ -217,7 +217,9 @@ export function CollectionIndex({ id }: { id: string }) {
         <div>
           <h1 className="text-2xl font-bold text-navy">{meta.label}</h1>
           <p className="text-sm text-muted-foreground">
-            {entries.length} entries. The site shows them in this order; use the arrows to move one.
+            {entries.length} entries.{" "}
+            {meta.orderNote ??
+              "The site shows them in this order. Set an entry's position with the number box or the arrows."}
           </p>
         </div>
         <button
@@ -245,7 +247,22 @@ export function CollectionIndex({ id }: { id: string }) {
             "grid size-9 place-items-center rounded-lg border border-border text-navy transition-colors hover:border-aster hover:text-aster-700 disabled:pointer-events-none disabled:opacity-35";
           return (
             <li key={slug} className="flex items-center justify-between gap-3 px-4 py-3">
-              <div className="min-w-0">
+              {/* The entry's place in the list: choosing another number moves it there. */}
+              <select
+                value={i}
+                onChange={(ev) => onMove(slug, Number(ev.target.value))}
+                disabled={busy || entries.length < 2}
+                aria-label={`Position of ${String(e[titleField] ?? slug)}`}
+                title="Position on the site: choose a number to move this entry there"
+                className="h-9 w-14 shrink-0 cursor-pointer rounded-lg border border-border bg-white px-1.5 text-center text-sm font-semibold text-navy outline-none transition-colors hover:border-aster focus:border-aster focus:ring-2 focus:ring-aster/30 disabled:cursor-default disabled:opacity-60"
+              >
+                {entries.map((_, n) => (
+                  <option key={n} value={n}>
+                    {n + 1}
+                  </option>
+                ))}
+              </select>
+              <div className="min-w-0 flex-1">
                 <p className="truncate font-semibold text-navy">{String(e[titleField] ?? slug)}</p>
                 <p className="truncate text-xs text-muted-foreground">{slug}</p>
               </div>
