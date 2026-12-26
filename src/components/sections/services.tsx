@@ -9,6 +9,7 @@ import { SectionHeading } from "@/components/shared/section-heading";
 import { RevealGroup, RevealItem } from "@/components/shared/reveal";
 import { Button } from "@/components/ui/button";
 import { CardArt } from "@/components/visuals/card-art";
+import { RichInline } from "@/components/shared/rich-text";
 
 /**
  * Services, grouped by service area (e-commerce, digital marketing, software
@@ -39,7 +40,9 @@ export function ServicesGrid({
           {compactHeading ? (
             <div className="max-w-2xl">
               <h2 className="display-3 text-navy">{sectionCopy.marqueeLine}</h2>
-              <p className="mt-3 leading-relaxed text-muted-foreground">{sectionCopy.services.description}</p>
+              <p className="mt-3 leading-relaxed text-muted-foreground">
+                <RichInline text={sectionCopy.services.description} />
+              </p>
             </div>
           ) : (
             <SectionHeading
@@ -81,7 +84,9 @@ export function ServicesGrid({
                     <span className="h-9 w-1.5 shrink-0 rounded-full bg-accent-gradient" aria-hidden />
                     {area.name}
                   </h3>
-                  <p className="max-w-xl leading-relaxed text-muted-foreground sm:text-right">{area.description}</p>
+                  <p className="max-w-xl leading-relaxed text-muted-foreground sm:text-right">
+            <RichInline text={area.description} />
+          </p>
                 </div>
                 {/* Four cards sit as a 2 x 2; three, five or six flow across three columns. */}
                 <RevealGroup
@@ -123,7 +128,9 @@ function AreaCard({ area, index }: { area: Category; index: number }) {
       </Link>
 
       <div className="flex flex-1 flex-col px-4 pb-4 pt-5">
-        <p className="text-[0.95rem] leading-relaxed text-muted-foreground">{area.description}</p>
+        <p className="text-[0.95rem] leading-relaxed text-muted-foreground">
+            <RichInline text={area.description} />
+          </p>
 
         <ul className="mt-4 border-t border-luster-100">
           {area.services.map((m) => (
@@ -188,7 +195,9 @@ function ServiceCard({ marketplace: m, index }: { marketplace: Marketplace; inde
         </h3>
       </Link>
 
-      <p className="mt-5 px-4 text-[0.95rem] leading-relaxed text-muted-foreground">{m.blurb}</p>
+      <p className="mt-5 px-4 text-[0.95rem] leading-relaxed text-muted-foreground">
+        <RichInline text={m.blurb} />
+      </p>
 
       {points.length ? (
         <ul className="mt-4 space-y-2.5 border-t border-luster-100 px-4 pt-4">

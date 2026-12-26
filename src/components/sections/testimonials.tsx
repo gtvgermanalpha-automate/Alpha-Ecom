@@ -9,6 +9,7 @@ import { testimonials, sectionCopy } from "@/lib/content";
 import { Container } from "@/components/shared/container";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { Reveal } from "@/components/shared/reveal";
+import { RichInline } from "@/components/shared/rich-text";
 
 const AUTOPLAY_MS = 4500;
 
@@ -89,6 +90,8 @@ export function Testimonials() {
               <figure
                 key={t.name}
                 className="w-full shrink-0 px-1"
+                // A slide out of view is skipped by the keyboard too (a review can hold a link).
+                inert={i !== index}
                 aria-hidden={i !== index}
               >
                 <div className="relative overflow-hidden card-navy rounded-3xl border border-border bg-surface p-8 shadow-soft sm:p-12">
@@ -117,7 +120,7 @@ export function Testimonials() {
                   </div>
 
                   <blockquote className="relative mt-6 text-xl font-medium text-navy sm:text-2xl">
-                    &ldquo;{t.quote}&rdquo;
+                    &ldquo;<RichInline text={t.quote} />&rdquo;
                   </blockquote>
 
                   <figcaption className="mt-8 flex items-center gap-4">

@@ -8,6 +8,7 @@ import { Reveal } from "@/components/shared/reveal";
 import { Marquee } from "@/components/shared/marquee";
 import { RibbonArt } from "@/components/visuals/ribbon-art";
 import { WordReveal } from "@/components/shared/word-reveal";
+import { RichInline } from "@/components/shared/rich-text";
 
 /**
  * About statement on cream: a large centred headline whose opening words take
@@ -36,7 +37,9 @@ export function HomeAbout() {
           <h2 className="display-2 mx-auto max-w-4xl text-navy">
             <WordReveal parts={[{ text: lead, accent: true }, { text: rest }]} />
           </h2>
-          <p className="lead mx-auto mt-6 max-w-2xl text-muted-foreground">{aboutContent.paragraphs[0]}</p>
+          <p className="lead mx-auto mt-6 max-w-2xl text-muted-foreground">
+            <RichInline text={aboutContent.paragraphs[0] ?? ""} />
+          </p>
           <Link
             href={aboutContent.cta.href}
             className="group mt-8 inline-flex h-12 items-center gap-2.5 rounded-lg bg-accent-fill pl-5 pr-3 text-[0.95rem] font-semibold text-white transition-[background-color,transform] duration-200 ease-out hover:bg-habanero-700 active:scale-[0.97]"

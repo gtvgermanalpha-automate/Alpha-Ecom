@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { projectHref, projects } from "@/lib/content";
 import { Container } from "@/components/shared/container";
 import { Reveal, RevealGroup, RevealItem } from "@/components/shared/reveal";
+import { RichInline } from "@/components/shared/rich-text";
 
 /**
  * Featured case study on a cream band: a large image card with the project's
@@ -42,7 +43,9 @@ export function FeaturedCase() {
                 </span>
               ) : null}
               <h3 className="display-3 mt-6 text-navy">{project.title}</h3>
-              <p className="mt-4 max-w-md leading-relaxed text-muted-foreground">{project.description}</p>
+              <p className="mt-4 max-w-md leading-relaxed text-muted-foreground">
+                <RichInline text={project.description} />
+              </p>
               <Link
                 href={projectHref(project)}
                 className="group mt-8 inline-flex h-12 items-center gap-2.5 self-start rounded-lg bg-accent-fill pl-5 pr-3 text-[0.95rem] font-semibold text-white transition-[background-color,transform] duration-200 ease-out hover:bg-habanero-700 active:scale-[0.97]"

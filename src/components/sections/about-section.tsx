@@ -6,6 +6,7 @@ import { aboutContent } from "@/lib/content";
 import { Section } from "@/components/shared/section";
 import { Reveal } from "@/components/shared/reveal";
 import { Button } from "@/components/ui/button";
+import { RichInline } from "@/components/shared/rich-text";
 
 export function AboutSection() {
   return (
@@ -21,7 +22,7 @@ export function AboutSection() {
               key={paragraph}
               className={`${i === 0 ? "mt-5" : "mt-4"} text-base leading-relaxed text-muted-foreground`}
             >
-              {paragraph}
+              <RichInline text={paragraph} />
             </p>
           ))}
 

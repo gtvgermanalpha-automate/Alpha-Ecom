@@ -5,6 +5,7 @@ import { projectHref, projects, testimonials, type Marketplace, type Project } f
 import { Reveal } from "@/components/shared/reveal";
 import { Section } from "@/components/shared/section";
 import { CardArt } from "@/components/visuals/card-art";
+import { RichInline } from "@/components/shared/rich-text";
 
 /**
  * Which case study backs up a service whose name isn't a portfolio
@@ -53,7 +54,9 @@ export function ServiceProof({ project, tone }: { project: Project; tone: "white
             <CardArt variant={projects.indexOf(project)} wash="bottom" />
             <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
               <p className="text-2xl font-bold text-white">{project.title}</p>
-              <p className="mt-1.5 max-w-md leading-relaxed text-white/85">{project.excerpt}</p>
+              <p className="mt-1.5 max-w-md leading-relaxed text-white/85">
+                <RichInline text={project.excerpt} light />
+              </p>
             </div>
           </div>
 
@@ -75,7 +78,9 @@ export function ServiceProof({ project, tone }: { project: Project; tone: "white
               <figure className="mt-9 flex gap-4">
                 <span className="w-1 shrink-0 rounded-full bg-accent-gradient" aria-hidden />
                 <div>
-                  <blockquote className="leading-relaxed text-navy">&ldquo;{quote.quote}&rdquo;</blockquote>
+                  <blockquote className="leading-relaxed text-navy">
+                    &ldquo;<RichInline text={quote.quote} />&rdquo;
+                  </blockquote>
                   <figcaption className="mt-2.5 text-sm font-semibold text-muted-foreground">
                     {quote.name}, {quote.role}, {quote.company}
                   </figcaption>

@@ -7,8 +7,9 @@ import { cn } from "@/lib/utils";
 import { limitFor } from "@/lib/cms/limits";
 import { uploadImage, type FieldSpec } from "@/components/admin/cms-client";
 import { GuidePanel } from "@/components/admin/guide";
-import { LinkTool } from "@/components/admin/link-tool";
+import { FormatBar, formatHint } from "@/components/admin/format-bar";
 import { LongTextField } from "@/components/admin/long-text";
+import { isRichField, plainInline } from "@/lib/inline-text";
 
 const inputCls =
   "w-full rounded-lg border border-border bg-white px-3 py-2 text-sm text-navy outline-none transition-colors focus:border-aster focus:ring-2 focus:ring-aster/30";
@@ -38,9 +39,13 @@ function FieldShell({
 }) {
   const label = field.label ?? field.key;
   const max = field.max ?? limitFor(field.key);
-  const len = typeof value === "string" ? value.length : null;
+  const rich = isRichField(field);
+  const len = typeof value === "string" ? (rich ? plainInline(value) : value).length : null;
+  // A <label> passes clicks on to the first control inside it. In a box with buttons that would
+  // be Bold, so those use a plain block and name their text box themselves.
+  const Shell = rich || field.type === "object[]" ? "div" : "label";
   return (
-    <label className="block">
+    <Shell className="block">
       <span className="mb-1.5 flex items-center justify-between gap-2">
         <span className="text-sm font-semibold capitalize text-navy">
           {label}
@@ -56,7 +61,7 @@ function FieldShell({
       {field.format ? (
         <span className="mt-1 block text-xs text-muted-foreground">format: {field.format}</span>
       ) : null}
-    </label>
+    </Shell>
   );
 }
 
@@ -103,7 +108,15 @@ export function FieldInput({
     case "text":
       return (
         <FieldShell field={field} value={value}>
-          <TextBox value={(value as string) ?? ""} onChange={onChange} links={field.links} />
+          {field.plain ? (
+            <textarea
+              className={cn(inputCls, "min-h-24 resize-y")}
+              value={(value as string) ?? ""}
+              onChange={(e) => onChange(e.target.value)}
+            />
+          ) : (
+            <TextBox value={(value as string) ?? ""} onChange={onChange} label={field.label ?? field.key} />
+          )}
         </FieldShell>
       );
     case "number":
@@ -144,7 +157,7 @@ export function FieldInput({
       }
       return (
         <FieldShell field={field}>
-          <StringList values={(value as string[]) ?? []} onChange={onChange} max={field.max ?? limitFor(field.key)} links={field.links} />
+          <StringList values={(value as string[]) ?? []} onChange={onChange} max={field.max ?? limitFor(field.key)} rich={field.rich} />
         </FieldShell>
       );
     case "object":
@@ -178,45 +191,38 @@ export function FieldInput({
   }
 }
 
-const linkHint = "To link words, select them and press Link. They show as [words](address) here and as a link on the page.";
-
-function TextBox({ value, onChange, links }: { value: string; onChange: (v: string) => void; links?: boolean }) {
+function TextBox({ value, onChange, label }: { value: string; onChange: (v: string) => void; label: string }) {
   const ref = React.useRef<HTMLTextAreaElement>(null);
   return (
     <>
+      <FormatBar target={ref} value={value} onChange={onChange} />
       <textarea
         ref={ref}
+        aria-label={label}
         className={cn(inputCls, "min-h-24 resize-y")}
         value={value}
         onChange={(e) => onChange(e.target.value)}
       />
-      {links ? (
-        <span className="mt-1.5 flex items-center gap-2.5">
-          <LinkTool target={ref} value={value} onChange={onChange} />
-          <span className="text-xs text-muted-foreground">{linkHint}</span>
-        </span>
-      ) : null}
+      <p className="mt-1 text-xs text-muted-foreground">{formatHint}</p>
     </>
   );
 }
 
-function ListInput({
-  value,
-  onChange,
-  max,
-  links,
-}: {
-  value: string;
-  onChange: (v: string) => void;
-  max: number;
-  links?: boolean;
-}) {
-  const ref = React.useRef<HTMLInputElement>(null);
+/** One paragraph of a list. It stays one paragraph, so a line break becomes a space. */
+function ParagraphItem({ value, onChange, label }: { value: string; onChange: (v: string) => void; label: string }) {
+  const ref = React.useRef<HTMLTextAreaElement>(null);
   return (
-    <>
-      <input ref={ref} className={inputCls} value={value} maxLength={max + 20} onChange={(e) => onChange(e.target.value)} />
-      {links ? <LinkTool target={ref} value={value} onChange={onChange} /> : null}
-    </>
+    <div className="min-w-0 flex-1">
+      <FormatBar target={ref} value={value} onChange={onChange} />
+      <textarea
+        ref={ref}
+        aria-label={label}
+        rows={Math.min(6, Math.max(2, Math.ceil(value.length / 80)))}
+        className={cn(inputCls, "resize-y")}
+        value={value}
+        onChange={(e) => onChange(e.target.value.replace(/\s*\r?\n\s*/g, " "))}
+      />
+    </div>
   );
 }
 
@@ -224,12 +230,13 @@ function StringList({
   values,
   onChange,
   max,
-  links,
+  rich,
 }: {
   values: string[];
   onChange: (v: string[]) => void;
   max: number;
-  links?: boolean;
+  /** The items are paragraphs, each with the formatting buttons. */
+  rich?: boolean;
 }) {
   const set = (i: number, v: string) => onChange(values.map((x, j) => (j === i ? v : x)));
   const remove = (i: number) => onChange(values.filter((_, j) => j !== i));
@@ -243,8 +250,12 @@ function StringList({
   return (
     <div className="space-y-2">
       {values.map((v, i) => (
-        <div key={i} className="flex items-center gap-1.5">
-          <ListInput value={v} onChange={(x) => set(i, x)} max={max} links={links} />
+        <div key={i} className={cn("flex gap-1.5", rich ? "items-start" : "items-center")}>
+          {rich ? (
+            <ParagraphItem value={v} onChange={(x) => set(i, x)} label={`Paragraph ${i + 1}`} />
+          ) : (
+            <input className={inputCls} value={v} maxLength={max + 20} onChange={(e) => set(i, e.target.value)} />
+          )}
           <IconBtn onClick={() => move(i, -1)} title="Move up"><ArrowUp className="size-4" /></IconBtn>
           <IconBtn onClick={() => move(i, 1)} title="Move down"><ArrowDown className="size-4" /></IconBtn>
           <IconBtn onClick={() => remove(i)} title="Remove" danger><Trash2 className="size-4" /></IconBtn>
@@ -257,7 +268,7 @@ function StringList({
       >
         <Plus className="size-4" /> Add item
       </button>
-      {links ? <p className="text-xs text-muted-foreground">{linkHint}</p> : null}
+      {rich ? <p className="text-xs text-muted-foreground">{formatHint}</p> : null}
     </div>
   );
 }

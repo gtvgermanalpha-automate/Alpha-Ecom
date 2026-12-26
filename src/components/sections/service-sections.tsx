@@ -15,7 +15,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { ComparisonTable } from "@/components/shared/comparison-table";
 import { Reveal } from "@/components/shared/reveal";
-import { plainInline, RichInline } from "@/components/shared/rich-text";
+import { RichInline } from "@/components/shared/rich-text";
+import { plainInline } from "@/lib/inline-text";
 import { Section } from "@/components/shared/section";
 import { SectionHeading } from "@/components/shared/section-heading";
 
@@ -129,7 +130,7 @@ function CardsSection({ section, tone }: { section: ServiceSection; tone: Tone }
       <SectionHeading
         eyebrow={section.eyebrow || undefined}
         title={section.title}
-        description={section.intro ? <RichInline text={section.intro} /> : undefined}
+        description={section.intro || undefined}
         className="mb-14"
       />
       <SectionImage section={section} />
@@ -238,7 +239,7 @@ function StepsSection({ section, tone }: { section: ServiceSection; tone: Tone }
       <SectionHeading
         eyebrow={section.eyebrow || undefined}
         title={section.title}
-        description={section.intro ? <RichInline text={section.intro} /> : undefined}
+        description={section.intro || undefined}
         className="mb-14"
       />
       <SectionImage section={section} />

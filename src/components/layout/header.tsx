@@ -12,6 +12,7 @@ import { Container } from "@/components/shared/container";
 import { Logo } from "@/components/layout/logo";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { CardArt } from "@/components/visuals/card-art";
+import { RichInline } from "@/components/shared/rich-text";
 
 export function Header() {
   const [scrolled, setScrolled] = React.useState(false);
@@ -307,7 +308,9 @@ function MenuPanel({ menu, showImages }: { menu: NavMenu; showImages: boolean })
             <p className="font-display text-2xl font-semibold leading-tight tracking-tight text-navy">{menu.title}</p>
           ) : null}
           {menu.description ? (
-            <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-navy/65">{menu.description}</p>
+            <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-navy/65">
+              <RichInline text={menu.description} />
+            </p>
           ) : null}
           {menu.cta ? (
             <div className="mt-5">
@@ -437,7 +440,9 @@ function MediaCard({
       <span className="block [text-shadow:0_1px_3px_rgba(4,29,39,0.6)]">
         <span className="line-clamp-2 text-lg font-semibold leading-snug text-white">{child.label}</span>
         {child.description && !compact ? (
-          <span className="mt-1 line-clamp-2 text-sm leading-snug text-white/90">{child.description}</span>
+          <span className="mt-1 line-clamp-2 text-sm leading-snug text-white/90">
+            <RichInline text={child.description} light links={false} />
+          </span>
         ) : null}
       </span>
     </MenuLink>

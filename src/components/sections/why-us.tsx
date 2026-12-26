@@ -8,6 +8,7 @@ import { SectionHeading } from "@/components/shared/section-heading";
 import { RevealGroup, RevealItem } from "@/components/shared/reveal";
 import { Button } from "@/components/ui/button";
 import { EcosystemVisual } from "@/components/visuals/ecosystem-visual";
+import { RichInline } from "@/components/shared/rich-text";
 
 /**
  * Why choose Alpha: an editorial split. The heading stays pinned on the left
@@ -49,7 +50,9 @@ export function WhyUs() {
                 </span>
                 <div>
                   <h3 className="text-xl font-bold leading-snug text-navy">{feature.title}</h3>
-                  <p className="mt-2 max-w-xl leading-relaxed text-muted-foreground">{feature.description}</p>
+                  <p className="mt-2 max-w-xl leading-relaxed text-muted-foreground">
+                    <RichInline text={feature.description} />
+                  </p>
                 </div>
               </div>
             </RevealItem>

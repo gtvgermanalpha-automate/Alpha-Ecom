@@ -4,6 +4,7 @@ import { ArrowRight, Clock } from "lucide-react";
 
 import { buttonLabels, type Insight } from "@/lib/content";
 import { cn } from "@/lib/utils";
+import { RichInline } from "@/components/shared/rich-text";
 
 /**
  * Blog/insight preview card — links to the full article at /blog/[slug].
@@ -79,7 +80,7 @@ export function BlogCard({
             compact && "line-clamp-2"
           )}
         >
-          {post.excerpt}
+          <RichInline text={post.excerpt} links={false} />
         </p>
         <span className={cn("inline-flex items-center gap-2 text-sm font-semibold text-navy", featured ? "mt-7" : compact ? "mt-4" : "mt-5")}>
           {buttonLabels.readMore}

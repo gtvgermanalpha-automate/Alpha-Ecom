@@ -14,7 +14,8 @@ export type FieldSpec = {
   itemLabel?: string;
   longText?: boolean; // string[] edited as one big text box (one block per line)
   longTextNoun?: string; // what that box holds, for its hints (default "article")
-  links?: boolean; // text or string[] whose [text](address) links work on the site: shows a Link button
+  plain?: boolean; // text without the Bold/Italic/Underline/Link buttons (headlines, search descriptions)
+  rich?: boolean; // string[] whose items are paragraphs with those buttons
   guide?: { diagram: string; title: string; steps: string[] }; // picture + directions shown above the field
 };
 

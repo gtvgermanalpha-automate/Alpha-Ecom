@@ -8,6 +8,7 @@ import { ArrowRight, ChevronRight, Code2, Megaphone, Pause, Play, ShoppingCart, 
 
 import { cn } from "@/lib/utils";
 import { categories, hero, type Category, type CategoryKey } from "@/lib/content";
+import { RichInline } from "@/components/shared/rich-text";
 
 /**
  * The headline of a slide, one entry per rendered line; the last line takes
@@ -306,7 +307,7 @@ export function Hero() {
               exit={{ opacity: 0, transition: { duration: 0.12 } }}
               transition={{ duration: 0.3, ease: EASE }}
             >
-              {active.heroText.trim() || active.description}
+              <RichInline text={active.heroText.trim() || active.description} light />
             </motion.p>
           </AnimatePresence>
 

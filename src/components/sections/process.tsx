@@ -7,6 +7,7 @@ import { SectionHeading } from "@/components/shared/section-heading";
 import { Reveal, RevealGroup, RevealItem } from "@/components/shared/reveal";
 import { Button } from "@/components/ui/button";
 import { OperationsVisual } from "@/components/visuals/operations-visual";
+import { RichInline } from "@/components/shared/rich-text";
 
 /**
  * "How Alpha works": the process steps on the left, the operations
@@ -33,7 +34,7 @@ export function Process() {
                   <div>
                     <h3 className="text-lg font-bold leading-snug text-navy">{step.title}</h3>
                     <p className="mt-1.5 text-[0.95rem] leading-relaxed text-muted-foreground">
-                      {step.description}
+                      <RichInline text={step.description} />
                     </p>
                   </div>
                 </div>

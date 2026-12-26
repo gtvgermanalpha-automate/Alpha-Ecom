@@ -5,6 +5,7 @@ import { Footer } from "@/components/layout/footer";
 import { WhatsAppButton } from "@/components/layout/whatsapp-button";
 import { Analytics } from "@/components/layout/analytics";
 import { ScrollProgress } from "@/components/shared/scroll-progress";
+import { plainInline } from "@/lib/inline-text";
 
 /** Public marketing chrome — header, footer, scroll progress, Organization JSON-LD. */
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
@@ -14,7 +15,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
     name: siteConfig.name,
     url: siteConfig.url,
     logo: new URL("/alpha-logo-on-light.png", siteConfig.url).href,
-    description: siteConfig.description,
+    description: plainInline(siteConfig.description),
     email: siteConfig.email,
     ...(siteConfig.phone.trim() ? { telephone: siteConfig.phone } : {}),
     contactPoint: {

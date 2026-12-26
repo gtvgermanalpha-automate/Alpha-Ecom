@@ -6,6 +6,7 @@ import { BackdropClip } from "@/components/shared/backdrop-clip";
 import { Icon } from "@/lib/icons";
 import { siteConfig } from "@/lib/site";
 import { StepsArt } from "@/components/visuals/steps-art";
+import { RichInline } from "@/components/shared/rich-text";
 
 type Crumb = { label: string; href?: string };
 
@@ -123,7 +124,7 @@ export function PageHero({
           <h1 className="hero-title hero-title-lg mt-3 max-w-[46rem] text-white">{title}</h1>
           {description ? (
             <p className="mt-5 max-w-[32rem] text-lg font-medium leading-[1.35] tracking-[-0.02em] text-white/90">
-              {description}
+              <RichInline text={description} light />
             </p>
           ) : null}
           <div>

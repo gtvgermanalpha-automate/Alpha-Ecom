@@ -17,6 +17,8 @@ import { CTA } from "@/components/sections/cta";
 import { Button } from "@/components/ui/button";
 import { Sized } from "@/components/shared/sized";
 import { ArticleBody } from "@/components/shared/article-body";
+import { RichInline } from "@/components/shared/rich-text";
+import { plainInline } from "@/lib/inline-text";
 
 export function generateStaticParams() {
   return insights.filter((p) => p.slug).map((p) => ({ slug: p.slug as string }));
@@ -31,7 +33,7 @@ export async function generateMetadata({
   const post = insights.find((p) => p.slug === slug);
   if (!post) return {};
   const title = post.seoTitle?.trim() || post.title;
-  const description = post.seoDescription?.trim() || post.excerpt;
+  const description = post.seoDescription?.trim() || plainInline(post.excerpt);
   return {
     title,
     description,
@@ -71,7 +73,7 @@ export default async function BlogPostPage({
     "@context": "https://schema.org",
     "@type": "Article",
     headline: post.title,
-    description: post.excerpt,
+    description: plainInline(post.excerpt),
     image: [new URL(post.image, siteConfig.url).href],
     mainEntityOfPage: new URL(`/blog/${post.slug}`, siteConfig.url).href,
     author: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
@@ -139,7 +141,9 @@ export default async function BlogPostPage({
           {post.body && post.body.length ? (
             <ArticleBody blocks={post.body} />
           ) : (
-            <p className="mt-6 text-lg leading-relaxed text-muted-foreground">{post.excerpt}</p>
+            <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
+              <RichInline text={post.excerpt} />
+            </p>
           )}
 
           {/* footer actions */}

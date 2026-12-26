@@ -1,17 +1,18 @@
 "use client";
 
 import * as React from "react";
-import { Bold, ImageUp, Italic, Link2, Loader2, Table } from "lucide-react";
+import { ImageUp, Loader2, Table } from "lucide-react";
 
 import { uploadImage } from "@/components/admin/cms-client";
-import { askLink } from "@/components/admin/link-tool";
+import { FormatBar, toolBtn } from "@/components/admin/format-bar";
+import { plainInline } from "@/lib/inline-text";
 
 /**
  * One big text box for a list of text blocks (an article, a case study or a service page).
  * Every line is one block: a paragraph, a "## " heading, a "- " bullet point
  * or an image line "![description](/uploads/x.jpg)". Inside a line:
- * **bold**, *italic* and [link text](https://...).
- * Pasting from Google Docs or Word keeps headings, bullets, bold, italics and links.
+ * **bold**, *italic*, __underline__ and [link text](https://...).
+ * Pasting from Google Docs or Word keeps headings, bullets, bold, italics, underlines and links.
  */
 
 const BULLET = /^\s*[-*•●○▪■–—]\s+/;
@@ -71,8 +72,15 @@ function inline(node: Node): string {
   const boldTag = (tag === "B" || tag === "STRONG") && !(weight === "normal" || (weight && Number(weight) < 600));
   const italic = tag === "I" || tag === "EM" || node.style.fontStyle === "italic";
 
+  // Google Docs and Word underline every link; the site does that by itself.
+  const underlined =
+    (tag === "U" || /underline/.test(node.style.textDecoration || node.style.textDecorationLine)) &&
+    !node.closest("a") &&
+    !node.querySelector("a");
+
   if (boldStyle || boldTag) text = wrap(text, "**");
   if (italic) text = wrap(text, "*");
+  if (underlined) text = wrap(text, "__");
   if (tag === "A") {
     const href = cleanHref(node.getAttribute("href") ?? "");
     const label = text.trim();
@@ -117,9 +125,6 @@ function htmlToLines(html: string): string[] {
   });
   return lines;
 }
-
-const toolBtn =
-  "inline-flex items-center gap-1.5 rounded-lg border border-border bg-white px-2.5 py-1.5 text-xs font-semibold text-navy transition-colors hover:border-aster hover:text-aster-700 disabled:opacity-60";
 
 export function LongTextField({
   values,
@@ -180,12 +185,6 @@ export function LongTextField({
     replaceSelection(() => lines.join("\n\n"), true);
   }
 
-  function addLink() {
-    const url = askLink();
-    if (!url) return;
-    replaceSelection((sel) => `[${sel.trim() || "link text"}](${url})`);
-  }
-
   async function onImage(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     e.target.value = "";
@@ -204,21 +203,12 @@ export function LongTextField({
   }
 
   const blocks = textToBlocks(text);
-  const tooLong = blocks.filter((b) => b.length > max).length;
+  const tooLong = blocks.filter((b) => plainInline(b).length > max).length;
   const words = blocks.join(" ").split(/\s+/).filter(Boolean).length;
 
   return (
     <div>
-      <div className="mb-2 flex flex-wrap items-center gap-2">
-        <button type="button" className={toolBtn} title="Bold" onClick={() => replaceSelection((s) => `**${s.trim() || "bold text"}**`)}>
-          <Bold className="size-3.5" /> Bold
-        </button>
-        <button type="button" className={toolBtn} title="Italic" onClick={() => replaceSelection((s) => `*${s.trim() || "italic text"}*`)}>
-          <Italic className="size-3.5" /> Italic
-        </button>
-        <button type="button" className={toolBtn} title="Turn the selected text into a link" onClick={addLink}>
-          <Link2 className="size-3.5" /> Link
-        </button>
+      <FormatBar target={ref} value={text} onChange={update}>
         <button
           type="button"
           className={toolBtn}
@@ -237,9 +227,10 @@ export function LongTextField({
           {busy ? <Loader2 className="size-3.5 animate-spin" /> : <ImageUp className="size-3.5" />} Insert image
           <input type="file" accept="image/*" className="sr-only" onChange={onImage} disabled={busy} />
         </label>
-      </div>
+      </FormatBar>
       <textarea
         ref={ref}
+        aria-label={`The whole ${noun}`}
         className="min-h-96 w-full resize-y rounded-lg border border-border bg-white px-3 py-2 text-sm leading-relaxed text-navy outline-none transition-colors focus:border-aster focus:ring-2 focus:ring-aster/30"
         value={text}
         placeholder={
@@ -250,10 +241,10 @@ export function LongTextField({
       />
       {err ? <p className="mt-1 text-xs text-destructive">{err}</p> : null}
       <p className="mt-1.5 text-xs text-muted-foreground">
-        Paste the whole {noun} from Google Docs: headings, bullet points, tables, bold, italics and links are kept.
+        Paste the whole {noun} from Google Docs: headings, bullet points, tables, bold, italics, underlines and links are kept.
         Images are not pasted; put the cursor where the image should go and use <b>Insert image</b>. Each
         line is one paragraph. By hand: <b>##</b> heading, <b>-</b> bullet, <b>**bold**</b>, <b>*italic*</b>,{" "}
-        <b>[text](link)</b>. A table is lines like <b>| Feature | SEO | AEO |</b>: the first line is the heading row. {words} words, {blocks.length} blocks.
+        <b>__underline__</b>, <b>[text](link)</b>. A table is lines like <b>| Feature | SEO | AEO |</b>: the first line is the heading row. {words} words, {blocks.length} blocks.
       </p>
       {tooLong ? (
         <p className="mt-1 text-xs text-destructive">

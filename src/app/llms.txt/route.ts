@@ -1,5 +1,6 @@
 import { categories, insights, projects, serviceOf } from "@/lib/content";
 import { siteConfig } from "@/lib/site";
+import { plainInline } from "@/lib/inline-text";
 
 export const dynamic = "force-static";
 
@@ -14,7 +15,7 @@ export function GET() {
   const lines: string[] = [
     `# ${siteConfig.name}`,
     "",
-    `> ${siteConfig.description}`,
+    `> ${plainInline(siteConfig.description)}`,
     "",
     `${siteConfig.name} has been helping businesses grow online since ${siteConfig.foundedYear}. Contact: ${siteConfig.email}.`,
     "",
@@ -25,7 +26,7 @@ export function GET() {
   for (const area of categories) {
     lines.push(`### ${area.name}`, "");
     for (const m of area.services) {
-      lines.push(`- [${m.name}](${url(`/services/${m.slug}`)}): ${m.blurb}`);
+      lines.push(`- [${m.name}](${url(`/services/${m.slug}`)}): ${plainInline(m.blurb)}`);
     }
     lines.push("");
   }
@@ -34,12 +35,12 @@ export function GET() {
   lines.push(`- [All case studies](${url("/portfolio")})`);
   for (const p of projects) {
     const filed = [serviceOf(p), p.category].filter(Boolean).join(", ");
-    lines.push(`- [${p.title}](${url(`/portfolio/${p.slug}`)}) (${filed}): ${p.excerpt}`);
+    lines.push(`- [${p.title}](${url(`/portfolio/${p.slug}`)}) (${filed}): ${plainInline(p.excerpt)}`);
   }
 
   lines.push("", "## Guides", "");
   for (const p of insights) {
-    if (p.slug) lines.push(`- [${p.title}](${url(`/blog/${p.slug}`)}): ${p.excerpt}`);
+    if (p.slug) lines.push(`- [${p.title}](${url(`/blog/${p.slug}`)}): ${plainInline(p.excerpt)}`);
   }
 
   lines.push(

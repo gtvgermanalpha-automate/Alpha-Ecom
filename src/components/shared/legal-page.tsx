@@ -6,6 +6,7 @@ import { PageHero } from "@/components/sections/page-hero";
 import { Container } from "@/components/shared/container";
 import { Reveal } from "@/components/shared/reveal";
 import { Sized } from "@/components/shared/sized";
+import { RichInline } from "@/components/shared/rich-text";
 
 export type LegalSection = {
   title: string;
@@ -34,7 +35,7 @@ function LegalBody({ blocks }: { blocks: string[] }) {
         <ul key={out.length} className="mt-4 space-y-2 pl-5 text-base leading-relaxed text-muted-foreground">
           {items.map((item, j) => (
             <li key={j} className="list-disc">
-              {item}
+              <RichInline text={item} />
             </li>
           ))}
         </ul>
@@ -42,7 +43,7 @@ function LegalBody({ blocks }: { blocks: string[] }) {
     } else {
       out.push(
         <p key={out.length} className="mt-4 text-base leading-relaxed text-muted-foreground">
-          {blocks[i]}
+          <RichInline text={blocks[i]} />
         </p>
       );
       i++;

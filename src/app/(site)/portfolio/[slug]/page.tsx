@@ -14,6 +14,8 @@ import { CTA } from "@/components/sections/cta";
 import { Button } from "@/components/ui/button";
 import { Sized } from "@/components/shared/sized";
 import { ArticleBody, bodyBlocks, bodyHeadings } from "@/components/shared/article-body";
+import { RichInline } from "@/components/shared/rich-text";
+import { plainInline } from "@/lib/inline-text";
 
 /** Every case study has a page: its summary, results and, when one is written, the full write-up. */
 const pages = () => projects;
@@ -31,7 +33,7 @@ export async function generateMetadata({
   const project = pages().find((p) => p.slug === slug);
   if (!project) return {};
   const title = project.seoTitle?.trim() || `${project.title} case study`;
-  const description = project.seoDescription?.trim() || project.excerpt;
+  const description = project.seoDescription?.trim() || plainInline(project.excerpt);
   return {
     title,
     description,
@@ -62,7 +64,7 @@ export default async function CaseStudyPage({
     "@context": "https://schema.org",
     "@type": "Article",
     headline: project.title,
-    description: project.excerpt,
+    description: plainInline(project.excerpt),
     image: [new URL(project.image, siteConfig.url).href],
     mainEntityOfPage: new URL(`/portfolio/${project.slug}`, siteConfig.url).href,
     author: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
@@ -126,7 +128,9 @@ export default async function CaseStudyPage({
           ) : null}
 
           {project.description?.trim() ? (
-            <p className="mt-8 text-lg font-medium leading-relaxed text-navy sm:text-xl">{project.description}</p>
+            <p className="mt-8 text-lg font-medium leading-relaxed text-navy sm:text-xl">
+              <RichInline text={project.description} />
+            </p>
           ) : null}
 
           {/* jump links */}
@@ -158,7 +162,9 @@ export default async function CaseStudyPage({
             <figure className="mt-12 flex gap-4">
               <span className="w-1 shrink-0 rounded-full bg-accent-gradient" aria-hidden />
               <div>
-                <blockquote className="text-lg leading-relaxed text-navy">&ldquo;{quote.quote}&rdquo;</blockquote>
+                <blockquote className="text-lg leading-relaxed text-navy">
+                  &ldquo;<RichInline text={quote.quote} />&rdquo;
+                </blockquote>
                 <figcaption className="mt-2.5 text-sm font-semibold text-muted-foreground">
                   {quote.name}, {quote.role}, {quote.company}
                 </figcaption>

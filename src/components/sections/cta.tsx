@@ -6,6 +6,7 @@ import { sectionCopy } from "@/lib/content";
 import { Container } from "@/components/shared/container";
 import { Reveal } from "@/components/shared/reveal";
 import { GrowthVisual } from "@/components/visuals/growth-visual";
+import { RichInline } from "@/components/shared/rich-text";
 
 /**
  * Closing call to action, in the reference's arrangement: a cream band, a
@@ -31,7 +32,9 @@ export function CTA({
               />
               <div className="lg:col-span-7">
                 <h2 className="display-3 text-white">{title}</h2>
-                <p className="mt-3 max-w-xl leading-relaxed text-white/80">{description}</p>
+                <p className="mt-3 max-w-xl leading-relaxed text-white/80">
+                  <RichInline text={description} light />
+                </p>
 
                 <div className="mt-8 flex flex-wrap items-center gap-3">
                   <Link

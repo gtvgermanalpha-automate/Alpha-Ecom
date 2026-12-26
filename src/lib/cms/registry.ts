@@ -40,6 +40,7 @@ const areaFields: FieldSpec[] = [
     label:
       "Headline of this area's home page slide. One line per row; the last row shows in the accent colour. Empty: the shared opening line (under Home page) followed by the area's name",
     type: "text",
+    plain: true,
     max: 90,
   },
   {
@@ -77,6 +78,7 @@ const seoFields: FieldSpec[] = [
     key: "description",
     label: "Meta description (aim for 140-160 characters)",
     type: "text",
+    plain: true,
     required: true,
     max: 220,
   },
@@ -93,6 +95,7 @@ const seoOverrideFields: FieldSpec[] = [
     key: "seoDescription",
     label: "Meta description (optional - leave empty to use the default)",
     type: "text",
+    plain: true,
     max: 220,
   },
 ];
@@ -165,6 +168,7 @@ const legalDocFields: FieldSpec[] = [
         key: "body",
         label: 'Paragraphs (start a line with "- " for a bullet point)',
         type: "string[]",
+        rich: true,
         required: true,
         max: 1500,
       },
@@ -412,6 +416,7 @@ const defs: Omit<Collection, "validate">[] = [
         key: "paragraphs",
         label: "Paragraphs",
         type: "string[]",
+        rich: true,
         required: true,
         max: 800,
       },
@@ -697,6 +702,7 @@ const defs: Omit<Collection, "validate">[] = [
             key: "description",
             label: "Preview description",
             type: "text",
+            plain: true,
             required: true,
             max: 220,
           },
@@ -1089,8 +1095,8 @@ const defs: Omit<Collection, "validate">[] = [
         label:
           "Service page: opening paragraphs (empty uses the description above)",
         type: "string[]",
-        links: true,
-        max: 1200,
+        rich: true,
+        max: 800,
       },
       {
         key: "ctaLabel",
@@ -1147,8 +1153,7 @@ const defs: Omit<Collection, "validate">[] = [
             key: "intro",
             label: "Intro text (optional). In the Table and Text layouts, each new line is a paragraph",
             type: "text",
-            links: true,
-            max: 3000,
+            max: 2000,
           },
           {
             key: "image",
@@ -1174,7 +1179,7 @@ const defs: Omit<Collection, "validate">[] = [
                 required: true,
                 max: 120,
               },
-              { key: "text", label: "Point text", type: "text", links: true, max: 1000 },
+              { key: "text", label: "Point text", type: "text", max: 600 },
               {
                 key: "href",
                 label: "Link (optional): makes the whole point open this page, for example /services/seo-services-for-shopify",
@@ -1202,15 +1207,14 @@ const defs: Omit<Collection, "validate">[] = [
             itemLabel: "Row",
             fields: [
               { key: "label", label: "Row name (first column)", type: "string", required: true, max: 80 },
-              { key: "cells", label: "Values, one per remaining column, in order", type: "string[]", links: true, max: 500 },
+              { key: "cells", label: "Values, one per remaining column, in order", type: "string[]", rich: true, max: 300 },
             ],
           },
           {
             key: "outro",
             label: "Closing line (optional)",
             type: "text",
-            links: true,
-            max: 1000,
+            max: 600,
           },
           {
             key: "ctaLabel",
@@ -1247,7 +1251,7 @@ const defs: Omit<Collection, "validate">[] = [
         itemLabel: "Question",
         fields: [
           { key: "question", type: "string", required: true },
-          { key: "answer", type: "text", required: true, links: true, max: 2000 },
+          { key: "answer", type: "text", required: true },
         ],
       },
       {
@@ -1375,6 +1379,7 @@ const defs: Omit<Collection, "validate">[] = [
         key: "seoDescription",
         label: "Meta description of the case study's own page (optional - empty uses the short text)",
         type: "text",
+        plain: true,
         max: 220,
       },
     ],

@@ -7,6 +7,7 @@ import { Counter } from "@/components/shared/counter";
 import { Reveal, RevealGroup, RevealItem } from "@/components/shared/reveal";
 import { TwoTone } from "@/components/shared/section-heading";
 import { AnalyticsVisual } from "@/components/visuals/analytics-visual";
+import { RichInline } from "@/components/shared/rich-text";
 
 /**
  * Performance and expertise: the analytics dashboard illustration, on a light
@@ -41,7 +42,9 @@ export function Performance() {
             <h2 className="display-2 mx-auto mt-4 max-w-3xl text-white">
               <TwoTone text={sectionCopy.performance.title} />
             </h2>
-            <p className="lead mx-auto mt-4 max-w-2xl text-white/80">{sectionCopy.performance.description}</p>
+            <p className="lead mx-auto mt-4 max-w-2xl text-white/80">
+              <RichInline text={sectionCopy.performance.description} light />
+            </p>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <Link

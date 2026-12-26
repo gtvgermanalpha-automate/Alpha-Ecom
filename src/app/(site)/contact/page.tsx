@@ -11,6 +11,7 @@ import { Awards } from "@/components/sections/awards";
 import { FAQ } from "@/components/sections/faq";
 import { ContactForm } from "@/components/forms/contact-form";
 import { Sized } from "@/components/shared/sized";
+import { RichInline } from "@/components/shared/rich-text";
 
 const title = seo.contact.title;
 const description = seo.contact.description;
@@ -91,7 +92,9 @@ export default function ContactPage() {
                     <h2 className="mt-4 text-2xl font-extrabold leading-tight text-white sm:text-3xl">
                       {copy.title}
                     </h2>
-                    <p className="mt-3 leading-relaxed text-white/70">{copy.text}</p>
+                    <p className="mt-3 leading-relaxed text-white/70">
+                      <RichInline text={copy.text} light />
+                    </p>
 
                     <ul className="mt-7 space-y-4">
                       {copy.points.map((point) => (

@@ -3,6 +3,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/shared/reveal";
 import { WordReveal } from "@/components/shared/word-reveal";
+import { RichInline } from "@/components/shared/rich-text";
 
 /** Eyebrow + title + optional description used at the top of sections. */
 export function SectionHeading({
@@ -51,7 +52,7 @@ export function SectionHeading({
             inverted ? "text-white/70" : "text-muted-foreground"
           )}
         >
-          {description}
+          {typeof description === "string" ? <RichInline text={description} light={inverted} /> : description}
         </p>
       ) : null}
     </Reveal>

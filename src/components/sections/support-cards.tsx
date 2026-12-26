@@ -4,6 +4,7 @@ import Link from "next/link";
 import { CAPABILITY_IMAGES, capabilities, sectionCopy } from "@/lib/content";
 import { Container } from "@/components/shared/container";
 import { RevealGroup, RevealItem } from "@/components/shared/reveal";
+import { RichInline } from "@/components/shared/rich-text";
 
 // The service area each capability belongs to; its card opens that group on the Services page.
 const AREA_ANCHORS: Record<string, string> = {
@@ -46,7 +47,9 @@ export function SupportCards() {
                     {cap.label}
                   </span>
                 </div>
-                <p className="px-3 pb-4 pt-4 leading-relaxed text-navy/80">{cap.description}</p>
+                <p className="px-3 pb-4 pt-4 leading-relaxed text-navy/80">
+                  <RichInline text={cap.description} />
+                </p>
               </Link>
             </RevealItem>
           ))}

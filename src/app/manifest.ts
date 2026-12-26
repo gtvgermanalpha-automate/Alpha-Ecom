@@ -1,13 +1,14 @@
 import type { MetadataRoute } from "next";
 
 import { siteConfig } from "@/lib/site";
+import { plainInline } from "@/lib/inline-text";
 
 /** Web app manifest: name, brand colours and icons for install prompts and Android chrome. */
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: siteConfig.name,
     short_name: siteConfig.shortName || siteConfig.name,
-    description: siteConfig.description,
+    description: plainInline(siteConfig.description),
     start_url: "/",
     display: "browser",
     background_color: "#ffffff",

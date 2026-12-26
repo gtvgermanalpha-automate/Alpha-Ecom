@@ -8,6 +8,7 @@ import { NewsletterForm } from "@/components/layout/newsletter-form";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/lib/icons";
 import { LogoFull } from "@/components/layout/logo";
+import { RichInline } from "@/components/shared/rich-text";
 
 const footerLink =
   "text-[0.95rem] text-white/65 transition-colors duration-200 hover:text-white focus-visible:text-white";
@@ -45,7 +46,9 @@ export function Footer() {
           <div className="lg:col-span-5">
             {/* The full logo: the mark with the company name, above the links */}
             <LogoFull />
-            <p className="mt-7 max-w-sm text-[0.95rem] leading-relaxed text-white/65">{siteConfig.description}</p>
+            <p className="mt-7 max-w-sm text-[0.95rem] leading-relaxed text-white/65">
+              <RichInline text={siteConfig.description} light />
+            </p>
             <NewsletterForm />
           </div>
 

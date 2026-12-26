@@ -22,6 +22,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { SectionHeading, TwoTone } from "@/components/shared/section-heading";
 import { CardArt } from "@/components/visuals/card-art";
+import { RichInline } from "@/components/shared/rich-text";
+import { plainInline } from "@/lib/inline-text";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -77,7 +79,7 @@ export function PortfolioGrid({
           ) : (
             <div className="mb-10 max-w-2xl">
               <h2 className="display-3 text-navy">
-                <TwoTone text={`${sectionCopy.caseStudies.title}. ${sectionCopy.caseStudies.description}`} />
+                <TwoTone text={`${sectionCopy.caseStudies.title}. ${plainInline(sectionCopy.caseStudies.description)}`} />
               </h2>
             </div>
           )
@@ -189,7 +191,9 @@ function CardFace({ project }: { project: Project }) {
 
       <div className="flex w-full flex-1 flex-col p-6 sm:p-7">
         <div className="flex items-start justify-between gap-4">
-          <p className="max-w-xl leading-relaxed text-muted-foreground">{project.excerpt}</p>
+          <p className="max-w-xl leading-relaxed text-muted-foreground">
+            <RichInline text={project.excerpt} links={false} />
+          </p>
           <span className="arrow-badge size-9 shrink-0 border border-navy/15 text-navy transition-colors duration-200 group-hover:border-[#0a5e67] group-hover:bg-(image:--accent-fill) group-hover:text-white">
             <Icon name="arrow-up-right" className="size-4" />
           </span>

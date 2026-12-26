@@ -8,6 +8,8 @@ import {
 import { Section } from "@/components/shared/section";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { Reveal } from "@/components/shared/reveal";
+import { RichInline } from "@/components/shared/rich-text";
+import { plainInline } from "@/lib/inline-text";
 
 export function FAQ() {
   // FAQ structured data, mirroring the service pages' own FAQ schema.
@@ -17,7 +19,7 @@ export function FAQ() {
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.question,
-      acceptedAnswer: { "@type": "Answer", text: f.answer },
+      acceptedAnswer: { "@type": "Answer", text: plainInline(f.answer) },
     })),
   };
   return (
@@ -41,7 +43,9 @@ export function FAQ() {
           {faqs.map((faq) => (
             <AccordionItem key={faq.question} value={faq.question}>
               <AccordionTrigger>{faq.question}</AccordionTrigger>
-              <AccordionContent>{faq.answer}</AccordionContent>
+              <AccordionContent>
+                <RichInline text={faq.answer} />
+              </AccordionContent>
             </AccordionItem>
           ))}
         </Accordion>

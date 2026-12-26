@@ -21,6 +21,7 @@ import { ScreenshotFrame,
 import { proofFor, ServiceProof } from "@/components/sections/service-proof";
 import { ArticleBody, bodyBlocks } from "@/components/shared/article-body";
 import { RichInline } from "@/components/shared/rich-text";
+import { plainInline } from "@/lib/inline-text";
 
 // Per-service header photo (also the still frame behind the service's clip).
 const IMAGES: Record<string, string> = {
@@ -92,7 +93,7 @@ export async function generateMetadata({
   const m = marketplaces.find((x) => x.slug === slug);
   if (!m) return {};
   const title = m.seoTitle?.trim() || serviceCopy(m).heroTitle;
-  const description = m.seoDescription?.trim() || m.description;
+  const description = m.seoDescription?.trim() || plainInline(m.description);
   return {
     title,
     description,
