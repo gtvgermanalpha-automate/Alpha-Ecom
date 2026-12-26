@@ -15,6 +15,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { ComparisonTable } from "@/components/shared/comparison-table";
 import { Reveal } from "@/components/shared/reveal";
+import { plainInline, RichInline } from "@/components/shared/rich-text";
 import { Section } from "@/components/shared/section";
 import { SectionHeading } from "@/components/shared/section-heading";
 
@@ -86,11 +87,21 @@ function SectionFooter({ section }: { section: ServiceSection }) {
         .filter(Boolean)
         .map((p) => (
           <p key={p} className="text-lg leading-relaxed text-muted-foreground">
-            {p}
+            <RichInline text={p} />
           </p>
         ))}
       <SectionButton label={section.ctaLabel} href={section.ctaHref} />
     </Reveal>
+  );
+}
+
+/** A point's text. Its own links sit above the title's link, which covers the whole card. */
+function ItemText({ item, className }: { item: ServiceItem; className: string }) {
+  if (!item.text?.trim()) return null;
+  return (
+    <p className={cn("leading-relaxed text-muted-foreground [&_a]:relative [&_a]:z-10", className)}>
+      <RichInline text={item.text} />
+    </p>
   );
 }
 
@@ -118,7 +129,7 @@ function CardsSection({ section, tone }: { section: ServiceSection; tone: Tone }
       <SectionHeading
         eyebrow={section.eyebrow || undefined}
         title={section.title}
-        description={section.intro || undefined}
+        description={section.intro ? <RichInline text={section.intro} /> : undefined}
         className="mb-14"
       />
       <SectionImage section={section} />
@@ -154,9 +165,7 @@ function CardsSection({ section, tone }: { section: ServiceSection; tone: Tone }
               >
                 <ItemTitle item={item} />
               </h3>
-              {item.text?.trim() ? (
-                <p className="mt-2 leading-relaxed text-muted-foreground">{item.text}</p>
-              ) : null}
+              <ItemText item={item} className="mt-2" />
             </div>
           </Reveal>
         ))}
@@ -175,10 +184,14 @@ function ListSection({ section, tone }: { section: ServiceSection; tone: Tone })
             {section.eyebrow?.trim() ? <span className="eyebrow">{section.eyebrow}</span> : null}
             <h2 className="mt-4 text-3xl font-bold text-navy sm:text-4xl">{section.title}</h2>
             {section.intro?.trim() ? (
-              <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{section.intro}</p>
+              <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+                <RichInline text={section.intro} />
+              </p>
             ) : null}
             {section.outro?.trim() ? (
-              <p className="mt-4 leading-relaxed text-muted-foreground">{section.outro}</p>
+              <p className="mt-4 leading-relaxed text-muted-foreground">
+                <RichInline text={section.outro} />
+              </p>
             ) : null}
             {section.image?.trim() ? (
               <div className="mt-8">
@@ -207,9 +220,7 @@ function ListSection({ section, tone }: { section: ServiceSection; tone: Tone })
                   <h3 className="text-lg font-bold leading-snug text-navy">
                     <ItemTitle item={item} />
                   </h3>
-                  {item.text?.trim() ? (
-                    <p className="mt-1.5 leading-relaxed text-muted-foreground">{item.text}</p>
-                  ) : null}
+                  <ItemText item={item} className="mt-1.5" />
                 </div>
               </div>
             </Reveal>
@@ -227,7 +238,7 @@ function StepsSection({ section, tone }: { section: ServiceSection; tone: Tone }
       <SectionHeading
         eyebrow={section.eyebrow || undefined}
         title={section.title}
-        description={section.intro || undefined}
+        description={section.intro ? <RichInline text={section.intro} /> : undefined}
         className="mb-14"
       />
       <SectionImage section={section} />
@@ -244,9 +255,7 @@ function StepsSection({ section, tone }: { section: ServiceSection; tone: Tone }
                 <ItemIcon item={item} />
               </span>
               <h3 className="mt-4 text-lg font-bold leading-snug text-navy">{item.title}</h3>
-              {item.text?.trim() ? (
-                <p className="mt-2 leading-relaxed text-muted-foreground">{item.text}</p>
-              ) : null}
+              <ItemText item={item} className="mt-2" />
             </div>
             {i < items.length - 1 ? (
               <ArrowRight
@@ -278,7 +287,7 @@ function TextSection({ section, tone }: { section: ServiceSection; tone: Tone })
       <Reveal className="mx-auto max-w-3xl space-y-5 text-center">
         {paragraphs(section.intro).map((p) => (
           <p key={p} className="text-lg leading-relaxed text-muted-foreground">
-            {p}
+            <RichInline text={p} />
           </p>
         ))}
       </Reveal>
@@ -305,7 +314,7 @@ function TableSection({ section, tone }: { section: ServiceSection; tone: Tone }
         <Reveal className="mx-auto mb-10 max-w-3xl space-y-4 text-center">
           {intro.map((p) => (
             <p key={p} className="text-lg leading-relaxed text-muted-foreground">
-              {p}
+              <RichInline text={p} />
             </p>
           ))}
         </Reveal>
@@ -348,7 +357,7 @@ export function ServiceFaq({
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.question,
-      acceptedAnswer: { "@type": "Answer", text: f.answer },
+      acceptedAnswer: { "@type": "Answer", text: plainInline(f.answer) },
     })),
   };
   return (
@@ -372,7 +381,9 @@ export function ServiceFaq({
                   {half.map((faq) => (
                     <AccordionItem key={faq.question} value={faq.question}>
                       <AccordionTrigger>{faq.question}</AccordionTrigger>
-                      <AccordionContent className="sized-text">{faq.answer}</AccordionContent>
+                      <AccordionContent className="sized-text">
+                        <RichInline text={faq.answer} />
+                      </AccordionContent>
                     </AccordionItem>
                   ))}
                 </Accordion>
@@ -386,7 +397,9 @@ export function ServiceFaq({
             {faqs.map((faq) => (
               <AccordionItem key={faq.question} value={faq.question}>
                 <AccordionTrigger>{faq.question}</AccordionTrigger>
-                <AccordionContent className="sized-text">{faq.answer}</AccordionContent>
+                <AccordionContent className="sized-text">
+                        <RichInline text={faq.answer} />
+                      </AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>

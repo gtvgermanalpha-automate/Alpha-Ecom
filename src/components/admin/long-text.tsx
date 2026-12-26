@@ -4,6 +4,7 @@ import * as React from "react";
 import { Bold, ImageUp, Italic, Link2, Loader2, Table } from "lucide-react";
 
 import { uploadImage } from "@/components/admin/cms-client";
+import { askLink } from "@/components/admin/link-tool";
 
 /**
  * One big text box for a list of text blocks (an article, a case study or a service page).
@@ -180,7 +181,7 @@ export function LongTextField({
   }
 
   function addLink() {
-    const url = window.prompt("Link address (https://...)")?.trim();
+    const url = askLink();
     if (!url) return;
     replaceSelection((sel) => `[${sel.trim() || "link text"}](${url})`);
   }

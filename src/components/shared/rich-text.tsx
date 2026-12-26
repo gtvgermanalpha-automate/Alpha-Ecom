@@ -2,7 +2,7 @@ import * as React from "react";
 import Link from "next/link";
 
 /**
- * Tiny inline formatter for CMS text (blog article body):
+ * Tiny inline formatter for CMS text (article bodies and the service page texts):
  *   **bold**   *italic*   [link text](https://example.com)
  * and, as a whole line, an image:  ![description](/uploads/photo.jpg)
  * Anything else is shown as plain text, so nothing here can inject markup.
@@ -56,6 +56,11 @@ export function RichInline({ text }: { text: string }): React.ReactNode {
   }
   if (last < text.length) out.push(text.slice(last));
   return <>{out}</>;
+}
+
+/** The same text without its markers, for places that take plain text (structured data). */
+export function plainInline(text: string): string {
+  return text.replace(INLINE, (_, bold, italic, label) => plainInline(bold ?? italic ?? label));
 }
 
 /** If the whole block is an image line, return its parts. */

@@ -20,6 +20,7 @@ import { ScreenshotFrame,
 } from "@/components/sections/service-sections";
 import { proofFor, ServiceProof } from "@/components/sections/service-proof";
 import { ArticleBody, bodyBlocks } from "@/components/shared/article-body";
+import { RichInline } from "@/components/shared/rich-text";
 
 // Per-service header photo (also the still frame behind the service's clip).
 const IMAGES: Record<string, string> = {
@@ -160,7 +161,7 @@ export default async function ServiceDetailPage({
                   key={p}
                   className="mt-5 text-lg leading-relaxed text-muted-foreground"
                 >
-                  {p}
+                  <RichInline text={p} />
                 </p>
               ))}
               <div className="mt-8">

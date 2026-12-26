@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { limitFor } from "@/lib/cms/limits";
 import { uploadImage, type FieldSpec } from "@/components/admin/cms-client";
 import { GuidePanel } from "@/components/admin/guide";
+import { LinkTool } from "@/components/admin/link-tool";
 import { LongTextField } from "@/components/admin/long-text";
 
 const inputCls =
@@ -102,11 +103,7 @@ export function FieldInput({
     case "text":
       return (
         <FieldShell field={field} value={value}>
-          <textarea
-            className={cn(inputCls, "min-h-24 resize-y")}
-            value={(value as string) ?? ""}
-            onChange={(e) => onChange(e.target.value)}
-          />
+          <TextBox value={(value as string) ?? ""} onChange={onChange} links={field.links} />
         </FieldShell>
       );
     case "number":
@@ -147,7 +144,7 @@ export function FieldInput({
       }
       return (
         <FieldShell field={field}>
-          <StringList values={(value as string[]) ?? []} onChange={onChange} max={field.max ?? limitFor(field.key)} />
+          <StringList values={(value as string[]) ?? []} onChange={onChange} max={field.max ?? limitFor(field.key)} links={field.links} />
         </FieldShell>
       );
     case "object":
@@ -181,7 +178,59 @@ export function FieldInput({
   }
 }
 
-function StringList({ values, onChange, max }: { values: string[]; onChange: (v: string[]) => void; max: number }) {
+const linkHint = "To link words, select them and press Link. They show as [words](address) here and as a link on the page.";
+
+function TextBox({ value, onChange, links }: { value: string; onChange: (v: string) => void; links?: boolean }) {
+  const ref = React.useRef<HTMLTextAreaElement>(null);
+  return (
+    <>
+      <textarea
+        ref={ref}
+        className={cn(inputCls, "min-h-24 resize-y")}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+      />
+      {links ? (
+        <span className="mt-1.5 flex items-center gap-2.5">
+          <LinkTool target={ref} value={value} onChange={onChange} />
+          <span className="text-xs text-muted-foreground">{linkHint}</span>
+        </span>
+      ) : null}
+    </>
+  );
+}
+
+function ListInput({
+  value,
+  onChange,
+  max,
+  links,
+}: {
+  value: string;
+  onChange: (v: string) => void;
+  max: number;
+  links?: boolean;
+}) {
+  const ref = React.useRef<HTMLInputElement>(null);
+  return (
+    <>
+      <input ref={ref} className={inputCls} value={value} maxLength={max + 20} onChange={(e) => onChange(e.target.value)} />
+      {links ? <LinkTool target={ref} value={value} onChange={onChange} /> : null}
+    </>
+  );
+}
+
+function StringList({
+  values,
+  onChange,
+  max,
+  links,
+}: {
+  values: string[];
+  onChange: (v: string[]) => void;
+  max: number;
+  links?: boolean;
+}) {
   const set = (i: number, v: string) => onChange(values.map((x, j) => (j === i ? v : x)));
   const remove = (i: number) => onChange(values.filter((_, j) => j !== i));
   const move = (i: number, d: number) => {
@@ -195,7 +244,7 @@ function StringList({ values, onChange, max }: { values: string[]; onChange: (v:
     <div className="space-y-2">
       {values.map((v, i) => (
         <div key={i} className="flex items-center gap-1.5">
-          <input className={inputCls} value={v} maxLength={max + 20} onChange={(e) => set(i, e.target.value)} />
+          <ListInput value={v} onChange={(x) => set(i, x)} max={max} links={links} />
           <IconBtn onClick={() => move(i, -1)} title="Move up"><ArrowUp className="size-4" /></IconBtn>
           <IconBtn onClick={() => move(i, 1)} title="Move down"><ArrowDown className="size-4" /></IconBtn>
           <IconBtn onClick={() => remove(i)} title="Remove" danger><Trash2 className="size-4" /></IconBtn>
@@ -208,6 +257,7 @@ function StringList({ values, onChange, max }: { values: string[]; onChange: (v:
       >
         <Plus className="size-4" /> Add item
       </button>
+      {links ? <p className="text-xs text-muted-foreground">{linkHint}</p> : null}
     </div>
   );
 }

@@ -1089,7 +1089,8 @@ const defs: Omit<Collection, "validate">[] = [
         label:
           "Service page: opening paragraphs (empty uses the description above)",
         type: "string[]",
-        max: 800,
+        links: true,
+        max: 1200,
       },
       {
         key: "ctaLabel",
@@ -1146,7 +1147,8 @@ const defs: Omit<Collection, "validate">[] = [
             key: "intro",
             label: "Intro text (optional). In the Table and Text layouts, each new line is a paragraph",
             type: "text",
-            max: 2000,
+            links: true,
+            max: 3000,
           },
           {
             key: "image",
@@ -1172,7 +1174,7 @@ const defs: Omit<Collection, "validate">[] = [
                 required: true,
                 max: 120,
               },
-              { key: "text", label: "Point text", type: "text", max: 600 },
+              { key: "text", label: "Point text", type: "text", links: true, max: 1000 },
               {
                 key: "href",
                 label: "Link (optional): makes the whole point open this page, for example /services/seo-services-for-shopify",
@@ -1200,14 +1202,15 @@ const defs: Omit<Collection, "validate">[] = [
             itemLabel: "Row",
             fields: [
               { key: "label", label: "Row name (first column)", type: "string", required: true, max: 80 },
-              { key: "cells", label: "Values, one per remaining column, in order", type: "string[]", max: 300 },
+              { key: "cells", label: "Values, one per remaining column, in order", type: "string[]", links: true, max: 500 },
             ],
           },
           {
             key: "outro",
             label: "Closing line (optional)",
             type: "text",
-            max: 600,
+            links: true,
+            max: 1000,
           },
           {
             key: "ctaLabel",
@@ -1244,7 +1247,7 @@ const defs: Omit<Collection, "validate">[] = [
         itemLabel: "Question",
         fields: [
           { key: "question", type: "string", required: true },
-          { key: "answer", type: "text", required: true },
+          { key: "answer", type: "text", required: true, links: true, max: 2000 },
         ],
       },
       {
