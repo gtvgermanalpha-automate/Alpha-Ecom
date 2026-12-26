@@ -19,55 +19,40 @@
     "logo": "/images/service-seo-core.svg",
     "screenshot": "/images/screenshots/seo-services-for-ecommerce.jpg",
     "screenshotAlt": "Google results in the UK for a product search, with organic and sponsored listings",
-    "blurb": "Rank higher on Google, reach customers who are ready to buy or enquire and grow organic revenue without paying for every click.",
+    "blurb": "We help people find your business on Google when they need what you sell. You get a site that’s fixed, pages that answer real questions and more enquiries coming in.",
     "description": "Technical fixes, keyword research, optimised pages, content and reporting in one plan, for service businesses, brands and online stores.",
-    "seoTitle": "SEO Services for Growing Businesses",
-    "seoDescription": "SEO services that help your business rank higher on Google, attract customers who are ready to buy or enquire and grow organic revenue. Book a free SEO review with Alpha Digital Solutions.",
-    "heroTitle": "SEO Services",
-    "overviewTitle": "SEO Services That Bring Customers to Your Business",
+    "seoTitle": "SEO Services That Bring Enquiries ",
+    "seoDescription": "SEO services for businesses that want more calls, bookings and enquiries. We find what’s holding your site back and fix it. Book a free call now.",
+    "heroTitle": "SEO Services That Bring Enquiries ",
+    "overviewTitle": "Can Your Customers Find You on Google?",
     "intro": [
-      "Most customers start with a search, and most clicks go to the first few results. Our SEO services get your pages into that short list, so the traffic you earn keeps arriving month after month.",
-      "We fix what holds your site back, build the pages and content that match what people search for, and report what moved. You always know what we changed and why.",
-      "Not sure where you stand today? Book a free consultation and we will review your site with you."
+      "Someone is searching for what you do right now. If you’re on page two, they’re calling the business on page one.",
+      "Our SEO services help you show up in that search, then give people a reason to call, book or buy.",
+      "Want to know where you stand?"
     ],
     "sections": [
       {
-        "style": "Cards",
-        "eyebrow": "What we do",
-        "title": "What Our SEO Services Include",
-        "intro": "One plan covers the technical setup of your site, the pages Google ranks and the signals that tell it you can be trusted.",
-        "items": [
-          {
-            "title": "Technical SEO Audit and Fixes",
-            "text": "We crawl your whole site and fix what blocks rankings: slow pages, broken links, duplicate content, crawl errors and weak site structure.",
-            "icon": "settings"
-          },
-          {
-            "title": "Keyword and Competitor Research",
-            "text": "We find the searches your buyers actually use, see who ranks for them today and pick the ones worth winning first.",
-            "icon": "search"
-          },
-          {
-            "title": "Service, Product and Category Page Optimisation",
-            "text": "We rewrite titles, descriptions and headings on your service, product and category pages, tighten internal links and add structured data so each page earns its place in results.",
-            "icon": "tag"
-          },
-          {
-            "title": "Content That Ranks",
-            "text": "Buying guides, comparison pages and answers to the questions customers ask before they buy or enquire, written for people first and search second.",
-            "icon": "pencil-ruler"
-          },
-          {
-            "title": "Authority and Link Building",
-            "text": "We earn links and mentions from sites your market trusts, so Google sees your business as a credible name.",
-            "icon": "award"
-          },
-          {
-            "title": "Reporting You Can Read",
-            "text": "Rankings, organic traffic, enquiries, orders and revenue from search, in plain language, with the next steps clearly laid out.",
-            "icon": "bar-chart"
-          }
+        "style": "List",
+        "eyebrow": "Pick your path",
+        "title": "SEO Built Around Your Business",
+        "intro": "You paid for a website and it looks fine. But the phone doesn’t ring because of it, and most of your work still comes from people you already know.\n\nThere’s usually a simple reason. Google can’t tell what you do, your pages don’t say which areas you cover, or a competitor has answered the questions your customers ask and you haven’t.\n\nWe find out which one it is and fix it.\n",
+        "image": "/images/screenshots/pagespeed.jpg",
+        "imageAlt": "Google PageSpeed Insights on our own site: 94 performance, 100 for Best Practices and SEO",
+        "items": [],
+        "tableColumns": [
+          ""
         ],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Text",
+        "eyebrow": "SOUND FAMILIAR?",
+        "title": "Is Your Website Just Sitting There?",
+        "intro": "You paid for a website and it looks fine. But the phone doesn’t ring because of it, and most of your work still comes from people you already know.\nThere’s usually a simple reason. Google can’t tell what you do, your pages don’t say which areas you cover, or a competitor has answered the questions your customers ask and you haven’t.\nWe find out which one it is and fix it.\n",
+        "items": [],
         "tableColumns": [],
         "tableRows": [],
         "outro": "",
@@ -76,68 +61,25 @@
       },
       {
         "style": "List",
-        "eyebrow": "Pick your path",
-        "title": "SEO Built Around Your Business",
-        "intro": "The fundamentals are the same everywhere, but every kind of business has its own quirks. These pages go deeper on the three we are asked about most.",
-        "image": "/images/screenshots/pagespeed.jpg",
-        "imageAlt": "Google PageSpeed Insights on our own site: 94 performance, 100 for Best Practices and SEO",
+        "eyebrow": "WHO WE HELP",
+        "title": "Who Are Our SEO Services For?",
+        "intro": "Our SEO services are for any business whose customers search before they spend money. Here are a few examples.",
         "items": [
           {
-            "title": "SEO for Service Businesses",
-            "text": "Local SEO, service and location pages, reviews and enquiry tracking for clinics, trades, professional firms and agencies.",
-            "icon": "handshake",
-            "href": "/services/seo-services-for-service-businesses"
+            "title": "Home Services",
+            "text": "HVAC, plumbers, electricians, cleaners and builders. Home services SEO is about being there when the heating breaks and someone grabs their phone."
           },
           {
-            "title": "SEO for Ecommerce Stores",
-            "text": "Category and product page strategy, site speed, faceted navigation and the technical details that matter once a catalogue grows.",
-            "href": "/services/seo-services-for-ecommerce",
-            "icon": "shopping-cart"
+            "title": "Professional Firms",
+            "text": "Accountants, lawyers, consultants and agents. People check you out carefully before they trust you with their money or a legal problem."
           },
           {
-            "title": "SEO for Shopify Stores",
-            "text": "Collection and product page optimisation, theme and app clean-up, structured data and content planning built for Shopify.",
-            "href": "/services/seo-services-for-shopify",
-            "icon": "store"
+            "title": "Health and Beauty",
+            "text": "Salons, med spas, dentists and clinics. We help you get found by people who are ready to book."
           },
           {
-            "title": "SEO That Supports AI Search",
-            "text": "Clear answers and clean markup help the same pages get cited in ChatGPT, Gemini, Perplexity and Google AI Overviews.",
-            "href": "/services/aeo-and-geo-services",
-            "icon": "zap"
-          }
-        ],
-        "tableColumns": [],
-        "tableRows": [],
-        "outro": "",
-        "ctaLabel": "",
-        "ctaHref": ""
-      },
-      {
-        "style": "Steps",
-        "eyebrow": "Our process",
-        "title": "How We Work",
-        "intro": "A simple routine, repeated every month, so progress compounds:",
-        "items": [
-          {
-            "title": "Free Consultation",
-            "text": "We learn about your products, customers and goals, and look at how your site performs in search today."
-          },
-          {
-            "title": "Audit and Opportunity Map",
-            "text": "We review technical health, content and competitors, then rank the fixes by the revenue they can unlock."
-          },
-          {
-            "title": "Fix and Optimise",
-            "text": "We repair technical issues and improve your most valuable pages first, starting with the quick wins."
-          },
-          {
-            "title": "Create and Build Authority",
-            "text": "We publish content that answers real buyer questions and earn the links and mentions that support it."
-          },
-          {
-            "title": "Measure and Improve",
-            "text": "Each month we report on rankings, traffic and orders, then adjust the plan around what is working."
+            "title": "Online and B2B",
+            "text": "Online stores, software companies and suppliers. Your customers could be anywhere, so we go after what they search for, not where they live."
           }
         ],
         "tableColumns": [],
@@ -148,29 +90,151 @@
       },
       {
         "style": "Cards",
-        "eyebrow": "Why us",
-        "title": "Why Choose Alpha Digital Solutions for SEO",
-        "intro": "We tie SEO to enquiries and sales, not to vanity rankings.",
+        "eyebrow": "WHAT YOU GET",
+        "title": "What Do Our SEO Services Include?",
+        "intro": "We do the work ourselves, from the first check to the monthly report.",
         "items": [
           {
-            "title": "Revenue First",
-            "text": "We measure SEO by the customers it brings, whether that means calls, bookings or orders, so we know what turns a visit into business.",
-            "icon": "store"
+            "title": "Technical SEO Audit",
+            "text": "We look for slow pages, broken links and anything that stops Google reading your site. Then we fix it, so you’re not left holding a long report.",
+            "href": "",
+            "icon": ""
           },
           {
-            "title": "Plain Language Reporting",
-            "text": "You get clear updates in simple words. No jargon and no padded reports.",
-            "icon": "list-checks"
+            "title": "Keyword Research",
+            "text": "We find the words your customers type in. An accountant might say “tax advisory”, but people search “help with my tax return”.",
+            "href": "",
+            "icon": ""
           },
           {
-            "title": "One Team Across Channels",
-            "text": "SEO, AEO and GEO, social and paid ads are planned together, so each channel supports the others.",
-            "icon": "layers"
+            "title": "Better Service Pages",
+            "text": "Each service gets a clear page that says what you do, who it’s for and how to get in touch.",
+            "href": "",
+            "icon": ""
           },
           {
-            "title": "Fixes, Not Just Advice",
-            "text": "We do the work or sit with your developers to get it done, rather than handing you a long to-do list.",
-            "icon": "settings"
+            "title": "Content People Search For",
+            "text": "We write pages and articles that answer real questions, in words your customers use.",
+            "href": "",
+            "icon": ""
+          },
+          {
+            "title": "Links and Mentions",
+            "text": "We get your business mentioned on relevant sites, so Google has more reasons to trust you. We don’t buy cheap links in bulk.",
+            "href": "",
+            "icon": ""
+          },
+          {
+            "title": "Monthly Reports",
+            "text": "You’ll see your rankings, visits and enquiries, what we did, and what’s next.",
+            "href": "",
+            "icon": ""
+          }
+        ],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Text",
+        "eyebrow": "LOCAL SEARCH",
+        "title": "How Do Local SEO Services Help You Get More Calls?",
+        "intro": "Local SEO services help you show up on Google Maps and when people search for a business near them. If you work in one town or cover a few areas, this is where most of \nyour calls can come from.\n\nWe sort out your Google Business Profile, make pages for the areas you cover, and check your name, address and phone number match everywhere online. We’ll also show you an easy way to ask happy customers for reviews.\n\nIt works for a salon with one chair, and for law firms with five offices.",
+        "image": "",
+        "imageAlt": "",
+        "items": [],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Text",
+        "eyebrow": "AI SEARCH",
+        "title": "Can SEO Help You Show Up in ChatGPT and Google’s AI Answers?",
+        "intro": "Yes, it can help. AI tools pull from pages that are clear, easy to read and backed up by other sites, and good SEO covers all three.\n\nSo we put direct answers on your pages and keep your business details the same everywhere. If you want to go further, have a look at our AEO and GEO services.",
+        "image": "",
+        "imageAlt": "",
+        "items": [],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Steps",
+        "eyebrow": "HOW IT WORKS",
+        "title": "What Is Our 4-Step SEO Process?",
+        "intro": "With our SEO services, you’ll know what we’re doing at every stage, and why.\n",
+        "image": "",
+        "imageAlt": "",
+        "items": [
+          {
+            "title": "Free Consultation",
+            "text": "Book a free 60-minute call. Tell us what you do, who you want to reach and what you’ve tried.",
+            "href": "",
+            "icon": ""
+          },
+          {
+            "title": "Audit and Plan",
+            "text": "We check your site and your competitors, then show you what to fix first.",
+            "href": "",
+            "icon": ""
+          },
+          {
+            "title": "Fix and Create",
+            "text": "We sort out the problems, improve your pages and write the new ones.",
+            "href": "",
+            "icon": ""
+          },
+          {
+            "title": "Measure and Improve",
+            "text": "We check what’s bringing in enquiries every month and do more of it.",
+            "href": "",
+            "icon": ""
+          }
+        ],
+        "tableColumns": [],
+        "tableRows": [],
+        "outro": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      {
+        "style": "Cards",
+        "eyebrow": "WHY ALPHA",
+        "title": "Why Choose Alpha for SEO Services?",
+        "intro": "Lots of companies will send you an audit. Here’s what happens after ours.\n",
+        "image": "",
+        "imageAlt": "",
+        "items": [
+          {
+            "title": "Developers In-House",
+            "text": "You get web design and SEO services from the same company. If a page is slow or a form is broken, our own developers fix it.",
+            "href": "",
+            "icon": ""
+          },
+          {
+            "title": "One Dedicated Manager",
+            "text": "You get one person who knows your business. You won’t explain it from scratch on every call.",
+            "href": "",
+            "icon": ""
+          },
+          {
+            "title": "Enquiries Over Rankings",
+            "text": "Being first for a phrase nobody searches for is worthless. We go after the ones that bring in work.",
+            "href": "",
+            "icon": ""
+          },
+          {
+            "title": "Clear Monthly Reporting",
+            "text": "You always know what we did, what moved up and how many enquiries came in. ",
+            "href": "",
+            "icon": ""
           }
         ],
         "tableColumns": [],
@@ -187,52 +251,44 @@
         "answer": "Our SEO services include a technical audit and fixes, keyword and competitor research, on-page optimisation of your product, category and content pages, content creation, link building and monthly reporting. We scope the mix around your site and goals."
       },
       {
-        "question": "How long does SEO take to work?",
-        "answer": "Technical fixes and improved page titles can show an effect within weeks. Competitive searches usually take three to six months to move meaningfully, and results keep building after that. We agree realistic milestones with you at the start."
+        "question": "Do you offer SEO for service-based businesses?",
+        "answer": "Yes. We can help accountants, lawyers, HVAC companies, plumbers, salons, med spas, clinics and most other businesses that sell a service. The aim is more calls, bookings and enquiries."
+      },
+      {
+        "question": "What if my type of business isn’t on your list?",
+        "answer": "That’s fine. If people search online for what you sell, SEO can help. Tell us what you do and we’ll check how many people are looking for it."
+      },
+      {
+        "question": "Do you offer SEO services for small businesses?",
+        "answer": "Yes, and for bigger companies too. A small business might start with a few key pages and one area, then add more as enquiries come in."
       },
       {
         "question": "How much do SEO services cost?",
-        "answer": "It depends on the size of your site, how competitive your market is and how much work is needed. After a free review we give you a clear quote, so you know what is included before you commit."
+        "answer": "It depends on the state of your site, how strong your competitors are and how many services or areas you want to rank for. We’ll give you a quote after the free call."
       },
       {
-        "question": "What kinds of business do you work with?",
-        "answer": "Service businesses, online stores and brands in between. We work with HVAC and home service companies, lawyers, accountants, med spas, salons, dentists, consultants and agencies, as well as ecommerce stores. Our pages on SEO for service businesses, accountants, lawyers, HVAC companies, med spas, ecommerce stores and Shopify stores go into detail for each."
+        "question": "How long does SEO take to work?",
+        "answer": "Most sites need around three to six months before they see clear movement, and longer in a crowded market. New websites usually take more time than older ones."
       },
       {
-        "question": "Do you offer SEO for service-based businesses?",
-        "answer": "Yes. Service businesses win customers differently from stores, so we focus on local search, a page for each service, reviews and tracking the calls and enquiries that come from search. See our SEO for service businesses page for more."
+        "question": "Do you offer monthly SEO services?",
+        "answer": "Yes. SEO works best as steady monthly work, because your competitors keep changing their sites and Google keeps changing its results."
       },
       {
-        "question": "Can you do SEO for HVAC companies and other home services?",
-        "answer": "Yes. We help HVAC companies, plumbers, electricians, roofers and other local trades appear in map results and local searches, with pages for each service and area, so more urgent calls reach them."
+        "question": "Can you just advise our own team?",
+        "answer": "Yes. Our SEO consulting services are for businesses that have someone to do the work and need a clear plan to follow."
       },
       {
-        "question": "Do you do SEO for lawyers and accountants?",
-        "answer": "Yes. For law firms we build practice area pages, lawyer profiles and local presence. For accountants we build pages for each service and type of client, plus seasonal content around deadlines. You approve every page before it goes live."
+        "question": "Can you guarantee the number one spot?",
+        "answer": "No, and be careful with anyone who does. Nobody controls Google’s results. We can show you what we’re doing and whether it’s working."
       },
       {
-        "question": "Can you help salons, spas and clinics get more bookings?",
-        "answer": "Yes. We build pages for each treatment, improve your Google Business Profile, help you collect reviews and track the calls and bookings that come from search. Med spas, salons, dentists and other clinics all follow a similar approach."
-      },
-      {
-        "question": "Is SEO different for a local business?",
-        "answer": "Yes. Local businesses are found through map results, reviews and pages built around a service and a place, rather than through product pages and categories. We plan your SEO around the way your customers actually search."
-      },
-      {
-        "question": "What if my type of business is not on your list?",
-        "answer": "Tell us about it. The approach works for most businesses that customers find through search, and we will say honestly if SEO is not the right channel for you. A free consultation is the best place to start."
-      },
-      {
-        "question": "Can you guarantee a number one ranking?",
-        "answer": "No honest agency can. Google decides the rankings, and anyone promising a guaranteed first place is not telling you the whole story. What we guarantee is clear work, clear reporting and a plan tied to your sales."
-      },
-      {
-        "question": "How is SEO different from paid ads?",
-        "answer": "Paid ads stop bringing traffic the moment you stop paying. SEO takes longer to build but keeps working. Most stores do best with both, which is why we also offer PPC and paid social."
+        "question": "Should I choose SEO or Google Ads?",
+        "answer": "Ads can bring calls this week, but they stop when you stop paying. SEO takes longer and keeps working after the page is up. If you need leads now, start with ads and build SEO alongside."
       }
     ],
-    "ctaTitle": "Ready to Grow Your Organic Sales?",
-    "ctaDescription": "Tell us about your business and we will show you where search traffic is being left on the table."
+    "ctaTitle": "Ready to Get Found on Google?",
+    "ctaDescription": "Book a free call, tell us about your business, and we’ll take it from there."
   },
   {
     "slug": "aeo-and-geo-services",
