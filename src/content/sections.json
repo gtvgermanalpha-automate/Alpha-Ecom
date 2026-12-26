@@ -10,14 +10,14 @@
     "marketing": {
       "name": "Digital Marketing",
       "heroTitle": "Get Found Everywhere with\nExpert Digital Marketing",
-      "description": "SEO, AI search, social media and paid ads that bring the right people to your website or store, and keep them coming.",
+      "description": "SEO, AI search, social media and paid ads that bring the right people to you.",
       "heroVideo": "/videos/film/campaign.mp4",
       "heroPoster": "/videos/film/campaign.jpg",
       "heroText": "We grow your traffic and sales through social media marketing, search engine optimization, conversion-focused content, and AI search visibility."
     },
     "software": {
       "name": "Website Design & Development",
-      "heroTitle": "Build Smarter with Custom\nWebsite Design & Development",
+      "heroTitle": "Custom Website Design & Development",
       "description": "Websites, apps, automation workflows and AI agents, built around the way your business actually works.",
       "heroVideo": "/videos/film/code.mp4",
       "heroPoster": "/videos/film/code.jpg",
@@ -26,7 +26,7 @@
     "ecommerce": {
       "name": "E-Commerce",
       "heroTitle": "Sell More with\nExpert E-Commerce",
-      "description": "We set up and run your stores on Amazon, eBay, Etsy, OnBuy, TikTok Shop and Shopify, from listings and ads to orders and account health.",
+      "description": "We set up and run your stores on Amazon, eBay, Etsy, OnBuy, TikTok Shop and Shopify.",
       "heroVideo": "/videos/film/stitch.mp4",
       "heroPoster": "/videos/film/stitch.jpg",
       "heroText": "We manage high-converting stores on Amazon, eBay, Shopify, OnBuy, TikTok Shop."
@@ -35,17 +35,17 @@
   "marqueeLine": "Everything Your Online Business Needs in One Place",
   "services": {
     "eyebrow": "What we offer",
-    "title": "Traffic Driven, Websites Built, and Stores Managed. All Under One Roof.",
+    "title": "Traffic, Websites and Stores. All Under One Roof.",
     "description": "Get one dedicated team to drive more traffic, build the website or software your business needs, and manage your stores."
   },
   "whyUs": {
     "eyebrow": "Why Alpha",
-    "title": "Everything your business needs, handled by one team",
-    "description": "From your first campaign to custom software, every part of your online growth is covered by specialists who treat your business like their own."
+    "title": "Everything handled by one team",
+    "description": "From your first campaign to custom software, handled by specialists who treat your business like their own."
   },
   "platformTabs": {
     "eyebrow": "What we handle",
-    "title": "From search to software, managed end to end",
+    "title": "From search to software, end to end",
     "description": "Scroll through everything we take off your plate."
   },
   "caseStudies": {
@@ -70,8 +70,8 @@
     "description": "Everything you need to know about our pricing, timelines, and process before getting started."
   },
   "cta": {
-    "title": "Your Next Big Sales Month Starts with One Call",
-    "description": "Book a free 60-minute call with our team. We will look at your current setup, spot what is holding you back, and give you a clear plan to grow.",
+    "title": "Your Next Big Month Starts Here",
+    "description": "Book a free 60-minute call. We will find what is holding you back and give you a clear plan to grow.",
     "emailLabel": "Email Us"
   },
   "process": {

@@ -51,7 +51,7 @@ function text() {
       autoSplit: true,
       onSplit: (self) =>
         gsap.from(self.lines, {
-          yPercent: 118,
+          yPercent: 148,
           duration: 1.2,
           ease: "expo.out",
           stagger: 0.1,

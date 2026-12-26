@@ -13,9 +13,9 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "btn-cut text-white [--btn:#121243] [--btn-hover:#2c2c74]",
+        default: "btn-cut text-white [--btn:#07383f] [--btn-hover:#13616b]",
         cyan: "btn-cut text-petrol-900 [--btn:#1ccad0] [--btn-hover:#ffffff]",
-        navy: "btn-cut text-white [--btn:#121243] [--btn-hover:#2c2c74]",
+        navy: "btn-cut text-white [--btn:#07383f] [--btn-hover:#13616b]",
         header: "btn-cut btn-header",
         outline: "border border-line-strong bg-transparent text-ink hover:border-ink hover:bg-ink hover:text-surface",
         "outline-white": "border border-white/40 bg-transparent text-white hover:border-white hover:bg-white hover:text-midnight",

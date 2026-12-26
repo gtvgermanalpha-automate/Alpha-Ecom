@@ -47,7 +47,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   // The announcement bar's midnight, so the browser chrome blends with the top of the page.
-  themeColor: "#0b0b22",
+  themeColor: "#04262b",
   width: "device-width",
   initialScale: 1,
 };

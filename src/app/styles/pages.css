@@ -82,7 +82,7 @@
 
 /* Long text beside its contents. The text column runs to the edge of the page, so what stands
    between the paragraphs can use the room while the lines keep their length. */
-.longread { --ink-soft: #43455f; display: grid; gap: 2.5rem; padding: var(--sec-s) var(--gut); }
+.longread { --ink-soft: #355252; display: grid; gap: 2.5rem; padding: var(--sec-s) var(--gut); }
 .longread .reading > :is(figure, div) { max-width: 60rem; }
 @media (width >= 64rem) {
   .longread { grid-template-columns: minmax(0, 23vw) minmax(0, 1fr); column-gap: 8vw; padding-right: 0; }
@@ -103,7 +103,7 @@
   .contents-list a:target-current { color: var(--ink); font-weight: 550; }
 }
 
-.handover { margin-block: 5rem; padding: var(--gap-m) var(--gap-m); background: #0b0b22; color: #fff; }
+.handover { margin-block: 5rem; padding: var(--gap-m) var(--gap-m); background: #04262b; color: #fff; }
 @media (max-width: 63.99rem) { .handover { margin-inline: calc(var(--gut) * -1); padding-inline: var(--gut); } }
 
 .next-reads a { display: grid; gap: 0.75rem 3rem; padding-block: var(--gap-s); border-top: 1px solid var(--line-strong); transition: opacity 0.3s; }
@@ -125,7 +125,7 @@
 .tale-figures > div { display: flex; flex-direction: column-reverse; }
 .tale-figures dd { font-family: var(--font-serif); font-size: clamp(7.99rem, 18.06vw, 24.08rem); line-height: 0.76; letter-spacing: -0.05em; font-variant-numeric: lining-nums; color: var(--ink); margin-left: -0.03em; }
 .tale-figures dt { margin-top: 2rem; font-size: clamp(1.125rem, 1.5vw, 1.625rem); letter-spacing: -0.025em; color: var(--ink-soft); }
-.tale-film { position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: #0b0b22; }
+.tale-film { position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: #04262b; }
 @media (width >= 48rem) { .tale-film { aspect-ratio: 21 / 9; } }
 @media (width >= 64rem) {
   .tale-split { grid-template-columns: calc(47vw - var(--gut)) minmax(0, 1fr); column-gap: 8vw; }
@@ -135,11 +135,11 @@
 
 /* The three areas as one band at the logo's angle, cut across twice. Each picture stands to the
    left of the one above by exactly the lean of a row, so their edges make two straight lines. */
-.areas { padding-block: var(--sec); background: #0b0b22; color: #fff; }
+.areas { padding-block: var(--sec); background: #04262b; color: #fff; }
 .area-row { position: relative; }
 .area-row + .area-row { margin-top: 4rem; }
 .area-pic { overflow: hidden; }
-.area-row .slab { --ar: 1.962; position: relative; width: 100%; background: #14143a; }
+.area-row .slab { --ar: 1.962; position: relative; width: 100%; background: #083037; }
 .area-words { padding: 1.5rem var(--gut) 0; }
 .area-name { font-size: calc(clamp(2.25rem, 0.696rem + 2.697vw, 4.567rem) * var(--heading-scale, 1)); font-stretch: 110%; font-weight: 400; line-height: 0.98; letter-spacing: -0.05em; transition: color 0.25s; }
 .area-row:hover .area-name { color: var(--habanero); }
@@ -167,7 +167,7 @@
 .roll > li:nth-child(even) .roll-name { font-family: var(--font-serif); font-size: 1.12em; line-height: 0.85; letter-spacing: -0.035em; font-variant-numeric: lining-nums; }
 .roll-note { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.9rem; margin-top: 0.9rem; font-size: 1.125rem; letter-spacing: -0.015em; color: var(--ink-soft); }
 
-.roll-logo { box-sizing: content-box; padding-inline: 0.6rem; background: #f4f4f4; clip-path: polygon(1.3rem 0, 100% 0, calc(100% - 1.3rem) 100%, 0 100%); }
+.roll-logo { box-sizing: content-box; padding-inline: 0.6rem; background: #f3f6f5; clip-path: polygon(1.3rem 0, 100% 0, calc(100% - 1.3rem) 100%, 0 100%); }
 
 /* ── Contact ── */
 .contact-open { position: relative; }
@@ -218,9 +218,9 @@ textarea.ask-input { min-height: 9rem; }
 }
 
 /* ── 404: the question on midnight, someone looking for it beyond the logo's edge ── */
-.lost { position: relative; isolation: isolate; overflow: clip; display: flex; flex-direction: column; background: #0b0b22; color: #fff; }
+.lost { position: relative; isolation: isolate; overflow: clip; display: flex; flex-direction: column; background: #04262b; color: #fff; }
 .lost-film { position: relative; height: 68vw; margin-top: calc(var(--header-h) * -1); }
-.lost-film::after { content: ""; position: absolute; inset: 0 0 auto; height: 9rem; background: linear-gradient(rgba(11, 11, 34, 0.7), rgba(11, 11, 34, 0)); }
+.lost-film::after { content: ""; position: absolute; inset: 0 0 auto; height: 9rem; background: linear-gradient(rgba(4, 38, 43, 0.7), rgba(4, 38, 43, 0)); }
 .lost-copy { padding: 2.5rem var(--gut) 3rem; }
 .lost-copy h1 { font-size: clamp(2.82rem, 0.83rem + 6.142vw, 7.47rem); line-height: 0.92; }
 .lost-links a { display: flex; align-items: center; min-height: 3rem; padding-block: 0.5rem; border-top: 1px solid var(--line); font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.025em; color: #fff; transition: color 0.2s, padding-left 0.45s var(--ease-out); }

@@ -19,15 +19,15 @@
     "logo": "/images/service-seo-core.svg",
     "screenshot": "/images/screenshots/seo-services-for-ecommerce.jpg",
     "screenshotAlt": "Google results in the UK for a product search, with organic and sponsored listings",
-    "blurb": "We help people find your business on Google when they need what you sell. You get a site that’s fixed, pages that answer real questions and more enquiries coming in.",
+    "blurb": "We help people find your business on Google when they need what you sell, and turn those visits into enquiries.",
     "description": "Technical fixes, keyword research, optimised pages, content and reporting in one plan, for service businesses, brands and online stores.",
     "seoTitle": "SEO Services That Bring Enquiries ",
     "seoDescription": "SEO services for businesses that want more calls, bookings and enquiries. We find what’s holding your site back and fix it. Book a free call now.",
     "heroTitle": "SEO Services That Bring Enquiries ",
     "overviewTitle": "Can Your Customers Find You on Google?",
     "intro": [
-      "Someone is searching for what you do right now. If you’re on page two, they’re calling the business on page one.",
-      "Our SEO services help you show up in that search, then give people a reason to call, book or buy.",
+      "People are searching for what you do right now. If you’re on page two, they’re calling someone on page one.",
+      "Our SEO services get you into that search and give people a reason to call.",
       "Want to know where you stand?"
     ],
     "sections": [
@@ -35,7 +35,7 @@
         "style": "Text",
         "eyebrow": "SOUND FAMILIAR?",
         "title": "Is Your Website Just Sitting There?",
-        "intro": "You paid for a website and it looks fine. But the phone doesn’t ring because of it, and most of your work still comes from people you already know.\nThere’s usually a simple reason. Google can’t tell what you do, your pages don’t say which areas you cover, or a competitor has answered the questions your customers ask and you haven’t.\nWe find out which one it is and fix it.\n",
+        "intro": "Your website looks fine, but the phone doesn’t ring because of it.\nUsually Google can’t tell what you do, or a competitor answers your customers’ questions and you don’t. We find out which, and fix it.",
         "items": [],
         "tableColumns": [],
         "tableRows": [],
@@ -51,11 +51,11 @@
         "items": [
           {
             "title": "Home Services",
-            "text": "HVAC, plumbers, electricians, cleaners and builders. Home services SEO is about being there when the heating breaks and someone grabs their phone."
+            "text": "HVAC, plumbers, electricians, cleaners and builders. Be there when the heating breaks and someone grabs their phone."
           },
           {
             "title": "Professional Firms",
-            "text": "Accountants, lawyers, consultants and agents. People check you out carefully before they trust you with their money or a legal problem."
+            "text": "Accountants, lawyers, consultants and agents. People check carefully before they trust you with money or a legal problem."
           },
           {
             "title": "Health and Beauty",
@@ -63,7 +63,7 @@
           },
           {
             "title": "Online and B2B",
-            "text": "Online stores, software companies and suppliers. Your customers could be anywhere, so we go after what they search for, not where they live."
+            "text": "Online stores, software companies and suppliers. We go after what customers search for, not where they live."
           }
         ],
         "tableColumns": [],
@@ -80,19 +80,19 @@
         "items": [
           {
             "title": "Technical SEO Audit",
-            "text": "We look for slow pages, broken links and anything that stops Google reading your site. Then we fix it, so you’re not left holding a long report.",
+            "text": "We find slow pages, broken links and anything that stops Google reading your site. Then we fix it.",
             "href": "",
             "icon": ""
           },
           {
             "title": "Keyword Research",
-            "text": "We find the words your customers type in. An accountant might say “tax advisory”, but people search “help with my tax return”.",
+            "text": "You might say “tax advisory”, but people search “help with my tax return”. We find the words they type.",
             "href": "",
             "icon": ""
           },
           {
             "title": "Better Service Pages",
-            "text": "Each service gets a clear page that says what you do, who it’s for and how to get in touch.",
+            "text": "Each service gets a clear page: what you do, who it’s for and how to get in touch.",
             "href": "",
             "icon": ""
           },
@@ -104,7 +104,7 @@
           },
           {
             "title": "Links and Mentions",
-            "text": "We get your business mentioned on relevant sites, so Google has more reasons to trust you. We don’t buy cheap links in bulk.",
+            "text": "We get you mentioned on relevant sites, so Google trusts you more. No cheap links in bulk.",
             "href": "",
             "icon": ""
           },
@@ -124,8 +124,8 @@
       {
         "style": "Text",
         "eyebrow": "LOCAL SEARCH",
-        "title": "How Do Local SEO Services Help You Get More Calls?",
-        "intro": "Local SEO services help you show up on Google Maps and when people search for a business near them. If you work in one town or cover a few areas, this is where most of your calls can come from.\n\nWe sort out your Google Business Profile, make pages for the areas you cover, and check your name, address and phone number match everywhere online. We’ll also show you an easy way to ask happy customers for reviews.\n\nIt works for a salon with one chair, and for law firms with five offices.",
+        "title": "How Do Local SEO Services Bring More Calls?",
+        "intro": "Local SEO services help you show up on Google Maps and in searches near you.\n\nWe sort out your Google Business Profile, build pages for the areas you cover, keep your details the same everywhere and help you collect reviews.",
         "image": "",
         "imageAlt": "",
         "items": [],
@@ -138,8 +138,8 @@
       {
         "style": "Text",
         "eyebrow": "AI SEARCH",
-        "title": "Can SEO Help You Show Up in ChatGPT and Google’s AI Answers?",
-        "intro": "Yes, it can help. AI tools pull from pages that are clear, easy to read and backed up by other sites, and good SEO covers all three.\n\nSo we put direct answers on your pages and keep your business details the same everywhere. If you want to go further, have a look at our AEO and GEO services.",
+        "title": "Can SEO Get You Into AI Answers?",
+        "intro": "Yes, it can help. AI tools like ChatGPT pull from pages that are clear, easy to read and backed up by other sites.\n\nGood SEO covers all three. Our AEO and GEO services take it further.",
         "image": "",
         "imageAlt": "",
         "items": [],
@@ -198,7 +198,7 @@
         "items": [
           {
             "title": "Developers In-House",
-            "text": "You get web design and SEO services from the same company. If a page is slow or a form is broken, our own developers fix it.",
+            "text": "One company for web design and SEO. If a page is slow or a form breaks, our developers fix it.",
             "href": "",
             "icon": ""
           },
@@ -285,8 +285,8 @@
     "heroImage": "/images/hero-marketing.jpg",
     "heroVideo": "/videos/hero-marketing.mp4",
     "heroPoster": "",
-    "blurb": "Get your brand cited and recommended in ChatGPT, Gemini, Perplexity and Google AI Overviews, with AEO and GEO services built on solid SEO.",
-    "description": "We combine answer engine optimization (AEO) and generative engine optimization (GEO) with solid SEO, so people find you in classic search results and in AI-written answers.",
+    "blurb": "Get your brand cited and recommended in ChatGPT, Gemini, Perplexity and Google AI Overviews.",
+    "description": "We combine answer engine optimization (AEO), generative engine optimization (GEO) and solid SEO, so people find you in search and in AI answers.",
     "features": [
       "AI search visibility analysis",
       "Answer-focused content",
@@ -301,8 +301,8 @@
     "textSize": "",
     "overviewTitle": "AEO & GEO Services: Get Your Brand Recommended in AI Search",
     "intro": [
-      "Your customers are asking ChatGPT, Perplexity, Gemini and Google AI Overviews who to buy from, and those tools answer with a short list of names. Our AEO and GEO services are built to get your brand onto that list.",
-      "At Alpha Digital Solutions, we combine answer engine optimization (AEO) and generative engine optimization (GEO) with solid SEO, so people find you in classic search results and in AI-written answers.",
+      "Your customers ask ChatGPT, Perplexity and Gemini who to buy from, and get a short list of names. Our AEO and GEO services are built to put you on it.",
+      "We combine answer engine optimization (AEO), generative engine optimization (GEO) and solid SEO, so you’re found in both places.",
       "Not sure where your brand stands? Book a free consultation and we'll go through it with you."
     ],
     "ctaLabel": "Book a Free Consultation",
@@ -310,8 +310,8 @@
       {
         "style": "Text",
         "eyebrow": "Why it matters",
-        "title": "Why AI Search Visibility Matters for Your Business",
-        "intro": "More buyers now skip scrolling through pages of blue links. Instead, they open an AI tool and ask direct questions like \"which agency handles Shopify migrations\" or \"what is the best accounting software for startups.\"\nWhen an AI platform answers those questions, it typically names only a handful of brands.\nIf your business is not part of that answer, potential customers may never know you exist, even if your website ranks well on Google.\nShowing up in AI responses can build instant trust because the platform itself is recommending your brand to the user.",
+        "title": "Why AI Search Visibility Matters",
+        "intro": "More buyers now skip the blue links and ask an AI tool directly. It typically names only a handful of brands.\nIf yours isn’t one of them, those customers may never know you exist, even if you rank well on Google.",
         "items": [],
         "tableColumns": [],
         "tableRows": [],
@@ -323,7 +323,7 @@
         "style": "List",
         "eyebrow": "The basics",
         "title": "What are AEO and GEO?",
-        "intro": "Both terms, AEO and GEO, sound technical, but the ideas are simple. Both work alongside traditional SEO to support your overall online visibility.",
+        "intro": "The names sound technical, but the ideas are simple. Both work alongside traditional SEO.",
         "image": "/images/screenshots/aeo-dark.jpg",
         "imageAlt": "Google's AI Overview answering 'what is answer engine optimization', naming ChatGPT, Perplexity and Gemini",
         "items": [
@@ -340,44 +340,44 @@
         ],
         "tableColumns": [],
         "tableRows": [],
-        "outro": "The two work as a pair. AEO makes your content easy to quote. GEO makes your brand worth quoting. That is why we offer AEO and GEO services together instead of selling them as separate projects.",
+        "outro": "AEO makes your content easy to quote. GEO makes your brand worth quoting. That is why we offer them together.",
         "ctaLabel": "",
         "ctaHref": ""
       },
       {
         "style": "Cards",
         "eyebrow": "What we do",
-        "title": "Our Comprehensive AEO & GEO Optimization Services",
-        "intro": "Our AEO optimization services cover the technical, content and brand sides of AI search. Here is what we actually do.",
+        "title": "Our AEO & GEO Optimization Services",
+        "intro": "Our AEO optimization services cover the technical, content and brand sides of AI search.",
         "items": [
           {
             "title": "AI Search Visibility Analysis",
-            "text": "We test how AI tools describe your brand today. We run real buyer questions across ChatGPT, Perplexity, Gemini and Google AI Overviews and record who gets cited and where you are missing.",
+            "text": "We ask AI tools real buyer questions and record who gets cited and where you are missing.",
             "icon": "search"
           },
           {
             "title": "Answer-Focused Content Optimization",
-            "text": "We rework key pages so each one answers a real question near the top, then backs it up with detail. Clear headings and short direct answers make a page easier to quote.",
+            "text": "We rework key pages so each answers a real question near the top. Short, direct answers are easier to quote.",
             "icon": "pencil-ruler"
           },
           {
             "title": "Structured Data and Schema Markup",
-            "text": "We add schema such as Organization, Product, Service, FAQ and Review markup where it fits. This gives search engines and AI tools clean facts about who you are and what you sell.",
+            "text": "We add schema where it fits, giving search engines and AI tools clean facts about what you sell.",
             "icon": "layers"
           },
           {
             "title": "Entity and Brand Authority Building",
-            "text": "AI tools lean on what the wider web says about you. We make sure your brand name, services, locations and details are consistent across your site, profiles and listings.",
+            "text": "We keep your name, services, locations and details consistent across your site, profiles and listings.",
             "icon": "award"
           },
           {
             "title": "Citation and Brand Mention Building",
-            "text": "We help you earn mentions on the sources AI tools tend to trust in your space, such as industry sites, review platforms, directories and relevant publications.",
+            "text": "We help you earn mentions on sources AI tools tend to trust: industry sites, review platforms and directories.",
             "icon": "megaphone"
           },
           {
             "title": "AI Search Tracking and Reporting",
-            "text": "We track the prompts that matter to your business, along with mentions, citations, snippet wins and traffic from AI platforms, then report what moved and why.",
+            "text": "We track your prompts, mentions, citations and AI traffic, then report what moved and why.",
             "icon": "bar-chart"
           }
         ],
@@ -390,8 +390,8 @@
       {
         "style": "Table",
         "eyebrow": "Compare",
-        "title": "AEO vs GEO vs SEO: How They Work Together",
-        "intro": "AEO, SEO, and GEO are not rivals. They answer different questions, and the strongest results come when they run side by side. That is the idea behind our AEO and SEO services: one plan, three layers.\nHere is how the three approaches complement each other:",
+        "title": "AEO vs GEO vs SEO",
+        "intro": "They are not rivals. Each answers a different question, and they work best side by side. That is the idea behind our AEO and SEO services: one plan, three layers.",
         "items": [],
         "tableColumns": [
           "Feature",
@@ -448,37 +448,37 @@
       {
         "style": "Cards",
         "eyebrow": "Industries",
-        "title": "AEO and GEO Services for Businesses Across Different Industries",
-        "intro": "AI search is changing how customers discover businesses in almost every sector. We adapt our strategies to match how buyers research in your specific market:",
+        "title": "AEO and GEO Services by Industry",
+        "intro": "AI search is changing how customers find businesses in almost every sector. We match how buyers research in yours:",
         "items": [
           {
             "title": "eCommerce and Retail",
-            "text": "Online shoppers increasingly ask AI tools for product recommendations, gift ideas, and brand comparisons. We help stores structure product data so AI assistants can read and understand their catalog.",
+            "text": "Shoppers ask AI tools for recommendations and comparisons. We structure your product data so assistants can read your catalog.",
             "icon": "shopping-cart"
           },
           {
             "title": "Professional Services",
-            "text": "Law firms, consultants, and agencies win clients through trust. We position your expertise so AI tools cite your firm when buyers ask for reliable local or national providers.",
+            "text": "Law firms, consultants and agencies win through trust. We position your expertise so AI tools can cite it.",
             "icon": "handshake"
           },
           {
             "title": "Healthcare",
-            "text": "Patients look for clear, accurate explanations of treatments and clinics. We structure medical and wellness content clearly while respecting strict accuracy standards.",
+            "text": "Patients want clear, accurate explanations. We structure medical content clearly, to strict accuracy standards.",
             "icon": "heart-pulse"
           },
           {
             "title": "Finance and Accounting",
-            "text": "Financial buyers research carefully before choosing an advisor or software. We strengthen your brand authority signals so AI platforms recognize your credentials.",
+            "text": "Financial buyers research carefully. We strengthen the signals that help AI platforms recognize your credentials.",
             "icon": "dollar-sign"
           },
           {
             "title": "Technology and SaaS",
-            "text": "Software buyers regularly ask ChatGPT and Perplexity to compare tools and features. We optimize your comparison pages and documentation to capture those high-intent prompts.",
+            "text": "Software buyers ask AI to compare tools. We optimize your comparison pages and documentation for those prompts.",
             "icon": "zap"
           },
           {
             "title": "B2B Businesses",
-            "text": "Decision-makers use AI to shortlist vendors before ever speaking to a sales rep. We help ensure your company makes that shortlist.",
+            "text": "Decision-makers shortlist vendors with AI before speaking to sales. We help you make that shortlist.",
             "icon": "building-2"
           }
         ],
@@ -491,8 +491,8 @@
       {
         "style": "List",
         "eyebrow": "Why Alpha",
-        "title": "Why Choose Alpha Digital Solutions for AEO and GEO Services?",
-        "intro": "If you are comparing the best AEO GEO services on the market, ask every agency three things: how they test AI visibility, how they report it and what they do about SEO. Here is where we stand.",
+        "title": "Why Choose Alpha for AEO and GEO Services?",
+        "intro": "Comparing the best AEO GEO services? Ask every agency how they test AI visibility, how they report it and what they do about SEO. Here is where we stand.",
         "items": [
           {
             "title": "A Plan Built Around Your Goals",
@@ -500,13 +500,13 @@
             "icon": "target"
           },
           {
-            "title": "SEO and AI Search Under One Roof",
-            "text": "Our team already delivers SEO, eCommerce and website services, so your AEO and GEO work connects to the rest of your marketing.",
+            "title": "SEO and AI Search Together",
+            "text": "Our team already delivers SEO, eCommerce and websites, so everything connects.",
             "icon": "layers"
           },
           {
             "title": "Audience-Focused Content",
-            "text": "We write clear, factual content built for real human readers first, which is exactly what modern AI models look for when choosing sources to cite.",
+            "text": "We write clear, factual content for people first, which is what AI models look for when choosing sources.",
             "icon": "users-round"
           },
           {
@@ -529,11 +529,11 @@
         "items": [
           {
             "title": "Free Consultation",
-            "text": "We start with a conversation about your business model, target audience, and current marketing goals to see where AI search fits best."
+            "text": "We talk through your business, audience and goals to see where AI search fits best."
           },
           {
             "title": "Website and AI Visibility Audit",
-            "text": "We review your technical setup, schema markup, and existing content while testing how major AI platforms currently describe your brand."
+            "text": "We review your technical setup, schema and content, and test how AI platforms describe your brand."
           },
           {
             "title": "Strategy and Implementation",
@@ -541,7 +541,7 @@
           },
           {
             "title": "Monitor and Improve",
-            "text": "AI models update constantly. We track your brand mentions over time and refine your content to capture new buyer questions as they emerge."
+            "text": "AI models change constantly. We track your mentions and refine your content as new questions emerge."
           }
         ],
         "tableColumns": [],
@@ -575,7 +575,7 @@
       }
     ],
     "ctaTitle": "Ready to Improve Your Brand's AI Search Visibility?",
-    "ctaDescription": "People are already asking AI tools who to trust in your market. Let Alpha Digital Solutions help your business become part of the answer."
+    "ctaDescription": "People already ask AI tools who to trust in your market. Let’s help you become part of the answer."
   },
   {
     "slug": "social-media-marketing",
@@ -597,23 +597,23 @@
     "logo": "/images/service-social-media.svg",
     "screenshot": "",
     "screenshotAlt": "",
-    "blurb": "Make your social media work harder for your business with content, planning and day-to-day management that keep your brand active and connected with the right audience. ",
-    "description": "Stop guessing what to post every day. Our team plans, designs, writes, and manages your social channels to bring real buyers to your business. ",
+    "blurb": "Content, planning and day-to-day management that keep your brand active and in front of the right audience.",
+    "description": "Stop guessing what to post. We plan, design, write and manage your social channels to bring real buyers to your business.",
     "seoTitle": "Social Media Marketing Services",
     "seoDescription": "Need steady leads from social? Our social media marketing services handle strategy, posts, and inbox replies for growing brands. Book a free 60-minute call.",
     "heroTitle": "Social Media Marketing",
     "overviewTitle": "Looking for Social Media Marketing Services You Don’t Have to Chase?",
     "intro": [
       "Your customers are scrolling right now. If your last post was three weeks ago, they're looking at someone else.",
-      "Our social media marketing services cover the planning, the posts, the videos and the replies. Your pages stay busy, and you get your evenings back.",
+      "Our social media marketing services cover the planning, posts, videos and replies. You get your evenings back.",
       "Want to see what we'd do with your page? "
     ],
     "sections": [
       {
         "style": "Text",
         "eyebrow": "NO TIME TO POST?",
-        "title": "Is Social Media the Job You Keep Leaving for Later?",
-        "intro": "Most owners we talk to know what they should be posting. They just never get to it. An order goes wrong, a supplier calls, and the Instagram post you meant to put up on Monday is still in your drafts on Friday.\nThen a customer looks you up, sees your last post was in August, and wonders if you’re still open.\nOur social media marketing services fix that. Alpha Digital Solutions takes over the weekly work on Instagram, Facebook, TikTok, LinkedIn, YouTube and Pinterest, so your pages stay active while you get on with your day.",
+        "title": "Is Social Media Always Left for Later?",
+        "intro": "You know what you should be posting. Then an order goes wrong, a supplier calls, and Monday’s post is still in your drafts on Friday.\nOur social media marketing services take over the weekly work on Instagram, Facebook, TikTok, LinkedIn, YouTube and Pinterest.",
         "items": [],
         "tableColumns": [],
         "tableRows": [],
@@ -624,32 +624,32 @@
       {
         "style": "Cards",
         "eyebrow": "\tWHAT YOU GET",
-        "title": "What Do Our Social Media Marketing Services Include?",
+        "title": "What Our Social Media Marketing Services Include",
         "intro": "Everything needed to run your accounts well, handled by one team.",
         "items": [
           {
             "title": "Account Check and Plan",
-            "text": "We go through your pages, your old posts and what your competitors are up to. Then we write a plan that says who we’re talking to, what we’ll post and why.",
+            "text": "We review your pages and your competitors, then plan who we’re talking to, what we’ll post and why.",
             "icon": "calendar-clock"
           },
           {
             "title": "Monthly Content Calendar",
-            "text": "You see what’s coming before it goes out. If you’ve got a sale, a launch or a bank holiday offer, tell us and we’ll build the month around it.",
+            "text": "You see what’s coming before it goes out. Got a sale or a launch? We build the month around it.",
             "icon": "target"
           },
           {
             "title": "Graphics, Captions and Short Videos",
-            "text": "We design the posts, write the captions and edit the Reels and TikToks. Phone clips from your shop or warehouse are welcome. They often beat the polished stuff.",
+            "text": "We design posts, write captions and edit Reels and TikToks. Phone clips are welcome. They often beat the polished stuff.",
             "icon": "palette"
           },
           {
             "title": "Posting and Scheduling",
-            "text": "Posts go out on set days, at the times your followers are online. Nobody on your side has to remember a thing.",
+            "text": "Posts go out on set days, when your followers are online. Nothing for you to remember.",
             "icon": "clock"
           },
           {
             "title": " Comments and Messages",
-            "text": "Someone asks “do you have this in blue?” and they get a reply. We handle the everyday questions and pass you the ones that need you.",
+            "text": "We answer the everyday questions and pass you the ones that need you.",
             "icon": "users-round"
           },
           {
@@ -667,8 +667,8 @@
       {
         "style": "Text",
         "eyebrow": "SOCIAL + SEO",
-        "title": "How Does Working With an SEO and Social Media Marketing Company Boost Growth?",
-        "intro": "People see you on Instagram, then Google you before they buy. \n\nWe're an SEO and social media marketing company, so we work on both.\n\nWhen a post takes off organically, we can turn it into a paid ad to reach thousands more buyers. \n\nOur social media marketing specialists also align your content topics with what shoppers search for on Google and AI tools, making sure your brand looks active and trustworthy wherever a buyer checks you out.",
+        "title": "How Do SEO and Social Media Marketing Work Together?",
+        "intro": "People see you on Instagram, then Google you before they buy. As an SEO and social media marketing company, we work on both.\n\nWe match your topics to what shoppers search for, and can turn a post that takes off into a paid ad.",
         "items": [
           {
             "title": "Instagram and Facebook",
@@ -677,7 +677,7 @@
           },
           {
             "title": "TikTok",
-            "text": "Short video built around trends and real product moments. Pair it with TikTok Shop to sell straight from the feed.",
+            "text": "Short video built around trends and real product moments. Pair it with TikTok Shop to sell from the feed.",
             "href": "/services/tiktok-shop",
             "icon": "rocket"
           },
@@ -701,12 +701,12 @@
       {
         "style": "Steps",
         "eyebrow": "HOW IT WORKS",
-        "title": "What Is Our 4-Step Process for Social Media Marketing?",
+        "title": "Our 4-Step Social Media Marketing Process",
         "intro": "We keep our social media marketing services simple and structured so your accounts start moving without endless back-and-forth. ",
         "items": [
           {
             "title": "Free Consultation",
-            "text": "Book a free 60-minute call. Tell us what you sell, what you've tried and what you want from social media."
+            "text": "Book a free 60-minute call. Tell us what you sell, what you've tried and what you want."
           },
           {
             "title": "Audit and Strategy",
@@ -730,7 +730,7 @@
       {
         "style": "Cards",
         "eyebrow": "WHY ALPHA",
-        "title": "Why Choose Alpha Digital Solutions for Social Media Marketing",
+        "title": "Why Choose Alpha for Social Media Marketing",
         "intro": "Any social media marketing agency can fill a page with posts. Here's what's different about working with us. \n",
         "items": [
           {
@@ -740,17 +740,17 @@
           },
           {
             "title": "Posts That Sound Like You",
-            "text": "We make every graphic, video and caption around your products and the way you talk. Nobody gets a template with their logo dropped on top.",
+            "text": "Every graphic, video and caption is made around your products and the way you talk. No templates.",
             "icon": "calendar-clock"
           },
           {
             "title": "No Chasing Us",
-            "text": "Your calendar comes every month and your posts go out every week. If something changes, you'll hear it from us first.",
+            "text": "Your calendar comes every month and posts go out every week. If something changes, you hear it from us first.",
             "icon": "layers"
           },
           {
             "title": "Enquiries Over Likes",
-            "text": "A post with 40 likes and three new enquiries beats one with 400 likes and none. That's how we judge our own work. ",
+            "text": "40 likes and three new enquiries beats 400 likes and none. That's how we judge our own work.",
             "icon": "list-checks"
           }
         ],
@@ -793,7 +793,7 @@
       }
     ],
     "ctaTitle": "Ready to Get Social Media Off Your To-Do List?",
-    "ctaDescription": "Book a free 60-minute call and tell us about your business. We'll look at your pages, tell you what we'd fix first, and you can decide from there. "
+    "ctaDescription": "Book a free 60-minute call. We'll look at your pages and tell you what we'd fix first."
   },
   {
     "slug": "ppc-and-paid-social",
@@ -816,22 +816,22 @@
     "screenshot": "",
     "screenshotAlt": "",
     "blurb": "Get more calls, bookings and sales from Google and social ads, and know what every lead costs you.",
-    "description": "Get more calls, bookings and sales from Google and social ads with our PPC services and know what every lead costs you.",
+    "description": "Get more calls, bookings and sales from Google and social ads with PPC services that show what every lead costs.",
     "seoTitle": "PPC Services & Paid Social Ads ",
     "seoDescription": "PPC services and paid social ads that bring calls, bookings and sales. We cut wasted spend and show you what each lead costs. Book a free call.",
     "heroTitle": "PPC Services & Paid Social Ads",
     "overviewTitle": "Are Your Ads Bringing Customers or Just Clicks?",
     "intro": [
       "Clicks are easy to buy. Calls, bookings and sales are harder, and those are what you’re paying for.",
-      "Our PPC services put you in front of people who are searching for what you do. Our paid social ads reach the ones who haven’t started looking yet.",
+      "Our PPC services reach people already searching for what you do. Our paid social ads reach those who haven’t started yet.",
       "Want to know where your budget is going?"
     ],
     "sections": [
       {
         "style": "Text",
         "eyebrow": "SOUND FAMILIAR?",
-        "title": "Why Does Your Ad Budget Run Out So Fast?",
-        "intro": "You set up a campaign, Google spent the money, and the phone rang twice. One of those calls was someone looking for a job.\n\nIt happens a lot. The ads show for the wrong searches, the click lands on your homepage, or nobody checks the account after week one.\n\nWe find the leaks first, then spend your money on the searches and people that bring in work.",
+        "title": "Why Does Your Ad Budget Run Out?",
+        "intro": "Google spent the money and the phone rang twice. Usually the ads show for the wrong searches, the click lands on your homepage, or nobody checks the account after week one.\n\nWe find the leaks first, then spend on what brings in work.",
         "image": "",
         "imageAlt": "",
         "items": [],
@@ -869,7 +869,7 @@
           },
           {
             "title": "Online and B2B",
-            "text": "Online stores, software companies and suppliers. We track the sale or the demo request, so you know which ad earned it.\n",
+            "text": "Online stores, software companies and suppliers. We track the sale or demo request, so you know which ad earned it.",
             "href": "",
             "icon": ""
           }
@@ -890,7 +890,7 @@
         "items": [
           {
             "title": "Google Search Ads",
-            "text": "You show up when someone types in what you sell. We pick the searches, write the ads and block the ones that waste money.",
+            "text": "Show up when someone types in what you sell. We pick the searches, write the ads and block the wasteful ones.",
             "href": "",
             "icon": ""
           },
@@ -934,7 +934,7 @@
       {
         "style": "Table",
         "eyebrow": "PPC OR SOCIAL?",
-        "title": "Should You Choose PPC or Paid Social?",
+        "title": "PPC or Paid Social?",
         "intro": "Choose PPC if people already search for what you do. Choose paid social if they need to see it first.\n",
         "image": "",
         "imageAlt": "",
@@ -981,7 +981,7 @@
             ]
           }
         ],
-        "outro": "Not sure? Start with one, see what it brings in, then add the other. As a Facebook and Google ads agency, we can run both from one budget.",
+        "outro": "Not sure? Start with one, then add the other. As a Facebook and Google ads agency, we can run both from one budget.",
         "ctaLabel": "",
         "ctaHref": ""
       },
@@ -1027,14 +1027,14 @@
       {
         "style": "Cards",
         "eyebrow": "WHY ALPHA",
-        "title": "Why Choose Alpha Digital Solutions for PPC Services?",
+        "title": "Why Choose Alpha for PPC Services?",
         "intro": "Any PPC service provider can switch your ads on. This is what we do after that.\n",
         "image": "",
         "imageAlt": "",
         "items": [
           {
             "title": "We Fix the Page Too",
-            "text": "A good ad can’t save a bad page. We build websites as well, so we can sort out the page your ads send people to.",
+            "text": "A good ad can’t save a bad page. We build websites too, so we can fix where your ads land.",
             "href": "",
             "icon": ""
           },
@@ -1046,7 +1046,7 @@
           },
           {
             "title": "SEO and Ads Work Together",
-            "text": "With our SEO and PPC services in one place, the searches that bring sales from ads also shape your SEO plan.",
+            "text": "With SEO and PPC services in one place, the searches that sell in ads also shape your SEO plan.",
             "href": "",
             "icon": ""
           },
@@ -1114,7 +1114,7 @@
     "heroVideo": "/videos/hero-marketing.mp4",
     "heroPoster": "",
     "blurb": "Our SEO services for ecommerce help more customers find your products through search.\n",
-    "description": "From technical audits to product page optimization, we help online stores rank higher, attract ready-to-buy shoppers, and grow organic revenue.",
+    "description": "We help online stores rank higher, attract ready-to-buy shoppers and grow organic revenue.",
     "features": [],
     "accent": "#111144",
     "seoTitle": "SEO Services for Ecommerce ",
@@ -1125,22 +1125,22 @@
     "overviewTitle": "SEO Services for Ecommerce That Bring Buyers to Your Store",
     "intro": [
       "Our SEO services for ecommerce help your store show up and give your team a clear fix list.",
-      "We work on your product pages, category pages, site speed and store structure so Google understands what you sell and shoppers can find you.",
-      "Not sure why your products aren't showing up in search? Book a free consultation and we'll go through it with you."
+      "We work on your product pages, category pages, speed and structure, so Google understands what you sell.",
+      "Products not showing up in search? Book a free consultation and we'll go through it with you."
     ],
     "ctaLabel": "",
     "sections": [
       {
         "style": "Cards",
         "eyebrow": "",
-        "title": "What Our SEO Services for Ecommerce Include",
-        "intro": "Our SEO services for ecommerce cover your site's technical setup and the on-page signals Google uses to rank your pages.\n",
+        "title": "Our SEO Services for Ecommerce",
+        "intro": "They cover your site's technical setup and the on-page signals Google uses to rank your pages.",
         "image": "/images/screenshots/pagespeed.jpg",
         "imageAlt": "Google PageSpeed Insights on our own site: 94 performance, 100 for Best Practices and SEO",
         "items": [
           {
             "title": "Store Audit",
-            "text": "We check your whole site for problems that hold back your rankings, like slow pages, broken links, duplicate content and messy URLs.",
+            "text": "We check your whole site for slow pages, broken links, duplicate content and messy URLs.",
             "icon": ""
           },
           {
@@ -1150,12 +1150,12 @@
           },
           {
             "title": "Product Page Optimisation",
-            "text": "Titles, descriptions, images, reviews and internal links, all set up so each product page can rank and also convince people to buy.",
+            "text": "Titles, descriptions, images, reviews and internal links, set up so each product page can rank and sell.",
             "icon": ""
           },
           {
             "title": "Category Page Optimisation",
-            "text": "Category pages often bring the most traffic to a store. We rewrite and restructure them so they rank for the broader searches.",
+            "text": "Category pages often bring a store's most traffic. We restructure them to rank for broader searches.",
             "icon": ""
           },
           {
@@ -1165,7 +1165,7 @@
           },
           {
             "title": "Product Schema",
-            "text": "We add structured data so Google can show your price, stock status and star ratings right in the search results.",
+            "text": "Structured data lets Google show your price, stock status and star ratings in search results.",
             "icon": ""
           },
           {
@@ -1184,19 +1184,19 @@
             "icon": ""
           }
         ],
-        "outro": "All of this is part of our best ecommerce SEO services, and the scope for your store is agreed with you before any work starts. ",
+        "outro": "It is all part of our best ecommerce SEO services, with the scope agreed before work starts.",
         "ctaLabel": "",
         "ctaHref": ""
       },
       {
         "style": "List",
         "eyebrow": "",
-        "title": "Ecommerce SEO Services for New and Established Stores ",
-        "intro": "Online stores come to us at very different stages. So we adapt our SEO services for ecommerce to your catalogue size and current setup.",
+        "title": "Ecommerce SEO Services for Every Stage",
+        "intro": "We adapt our SEO services for ecommerce to your catalogue size and current setup.",
         "items": [
           {
             "title": "New Ecommerce Stores",
-            "text": "Keyword research, SEO-friendly website structure, product and category page optimisation, technical SEO setup and an initial content strategy to give your store a solid starting point.",
+            "text": "Keyword research, site structure, product and category optimisation and technical setup, for a solid starting point.",
             "icon": ""
           },
           {
@@ -1206,12 +1206,12 @@
           },
           {
             "title": "Stores With Low Organic Traffic",
-            "text": "We investigate indexing issues, weak keyword targeting, missing content, technical problems and competitor gaps to identify why your website isn't attracting enough search traffic.",
+            "text": "We look into indexing, keyword targeting, missing content and competitor gaps to find why traffic is low.",
             "icon": ""
           },
           {
             "title": "Businesses Expanding Into New Markets",
-            "text": "We research search demand in your target markets and help plan keyword targeting, relevant landing pages, international SEO and location-specific content where needed.",
+            "text": "We research demand in your target markets, then plan landing pages, international SEO and location-specific content.",
             "icon": ""
           }
         ],
@@ -1222,8 +1222,8 @@
       {
         "style": "Cards",
         "eyebrow": "",
-        "title": "Why Choose Alpha Digital as Your Ecommerce SEO Agency?",
-        "intro": "When you work with our ecommerce SEO experts, you get a team that manages online stores every day rather than applying generic blog SEO tactics to a retail site. Here's what you can expect when working with us:",
+        "title": "Why Choose Alpha as Your Ecommerce SEO Agency?",
+        "intro": "Our ecommerce SEO experts manage online stores every day. No generic blog tactics applied to a retail site.",
         "image": "/videos/film/campaign.jpg",
         "imageAlt": "A fashion campaign being photographed in a studio",
         "items": [
@@ -1239,7 +1239,7 @@
           },
           {
             "title": "Technical and Content Support",
-            "text": "Our ecommerce SEO solutions cover both the technical side of SEO and the content your website needs to be more useful to searchers. ",
+            "text": "Our ecommerce SEO solutions cover both the technical side and the content searchers find useful.",
             "icon": ""
           },
           {
@@ -1255,8 +1255,8 @@
       {
         "style": "Steps",
         "eyebrow": "",
-        "title": "How Does Our Ecommerce SEO Process Work?",
-        "intro": "For our SEO services for ecommerce, we follow a straightforward process to fix technical blockers and grow your organic sales. ",
+        "title": "Our Ecommerce SEO Process",
+        "intro": "A straightforward process to fix technical blockers and grow your organic sales.",
         "items": [
           {
             "title": "Free Consultation",
@@ -1265,7 +1265,7 @@
           },
           {
             "title": "Store and Competitor Audit",
-            "text": "We review your site speed, indexing health, category structure, and top organic competitors to see where sales are being missed.",
+            "text": "We review speed, indexing, category structure and top competitors to see where sales are being missed.",
             "icon": ""
           },
           {
@@ -1330,7 +1330,7 @@
     "heroVideo": "/videos/hero-marketing.mp4",
     "heroPoster": "",
     "blurb": "Our SEO services for Shopify help more customers find your store through Google.",
-    "description": "Our SEO services for Shopify help your store rank higher on Google and bring in ready-to-buy shoppers. We fix technical problems, improve your collection and product pages and grow your organic sales.",
+    "description": "SEO services for Shopify that help your store rank higher, bring in ready-to-buy shoppers and grow organic sales.",
     "features": [],
     "accent": "#111144",
     "seoTitle": "SEO Services for Shopify ",
@@ -1341,53 +1341,53 @@
     "overviewTitle": "SEO Services for Shopify That Bring Buyers to Your Store",
     "intro": [
       "Your Shopify store needs more than good products and an attractive design to perform well in search results.",
-      "Alpha Digital Solutions provides SEO services for Shopify that help your store show up on Google when people search for what you sell.",
-      "We fix the technical problems Shopify stores often have and improve your collection pages, product pages and site speed, so Google understands your store and shoppers can find it.",
-      "Not sure why your products aren't showing up on Google? Book a free consultation and we'll go through your store with you."
+      "Our SEO services for Shopify help your store show up on Google when people search for what you sell.",
+      "We fix the usual Shopify problems and improve your collection pages, product pages and speed.",
+      "Products not showing up on Google? Book a free consultation and we'll go through your store with you."
     ],
     "ctaLabel": "",
     "sections": [
       {
         "style": "Cards",
         "eyebrow": "",
-        "title": "What Our SEO Services for Shopify Include",
-        "intro": "Our SEO services for Shopify cover your store's technical setup and the on-page signals Google uses to rank your pages.\n",
+        "title": "Our SEO Services for Shopify",
+        "intro": "They cover your store's technical setup and the on-page signals Google uses to rank your pages.",
         "image": "/images/screenshots/shopify-stores-serp.jpg",
         "imageAlt": "Google's AI Overview naming the UK Shopify stores that rank for a home-decor search",
         "items": [
           {
             "title": "Shopify SEO Audit",
-            "text": "We check your store for problems that hold back your rankings, like slow themes, duplicate URLs, broken links and pages Google can't index.",
+            "text": "We check for slow themes, duplicate URLs, broken links and pages Google can't index.",
             "icon": ""
           },
           {
             "title": "Keyword Research for Collections and Products",
-            "text": "We find the searches your buyers actually use, then match each one to the right collection, product or blog page.",
+            "text": "We find the searches your buyers use, then match each to the right collection, product or blog page.",
             "icon": ""
           },
           {
             "title": "Collection Page Optimisation",
-            "text": "Collection pages often bring the most traffic to a Shopify store. We improve their titles, descriptions and on-page content so they can rank for the broader searches.",
+            "text": "Collection pages often bring a store's most traffic. We improve them to rank for broader searches.",
             "icon": ""
           },
           {
             "title": "Product Page Optimisation",
-            "text": "Titles, descriptions, images, reviews and internal links, all set up so each product page can rank and also convince people to buy.",
+            "text": "Titles, descriptions, images, reviews and internal links, set up so each product page can rank and sell.",
             "icon": ""
           },
           {
             "title": "Duplicate URL Fixes",
-            "text": "Shopify can create more than one URL for the same product. We make sure Google knows which page to rank.",
+            "text": "Shopify can create several URLs for one product. We make sure Google knows which to rank.",
             "icon": ""
           },
           {
             "title": "Theme and App Speed Checks",
-            "text": "We find what is slowing your store down, like heavy apps, large images and bloated theme code, and help you fix it.",
+            "text": "We find what slows your store down, like heavy apps and large images, and help you fix it.",
             "icon": ""
           },
           {
             "title": "Structured Data",
-            "text": "We check your product, review and breadcrumb schema so Google can show prices, stock status and star ratings in the search results.",
+            "text": "We check your schema so Google can show prices, stock status and star ratings.",
             "icon": ""
           },
           {
@@ -1408,17 +1408,17 @@
       {
         "style": "List",
         "eyebrow": "",
-        "title": "SEO Services for Shopify Stores at Every Stage",
+        "title": "SEO Services for Shopify at Every Stage",
         "intro": "We adapt our SEO services for Shopify to your catalogue size and current setup.\n",
         "items": [
           {
             "title": "Launching a New Shopify Store?",
-            "text": "We help new stores organise their product and collection pages, research target keywords, and address important technical SEO requirements before focusing on growth.\n",
+            "text": "We organise your product and collection pages, research keywords and cover the technical basics before growth.",
             "icon": ""
           },
           {
             "title": "Getting Traffic but Not Enough Sales?",
-            "text": "We review your product pages, search intent, content, and overall shopping experience. The aim is to attract more relevant visitors and make important pages more useful to potential buyers.\n",
+            "text": "We review your product pages, search intent and shopping experience to attract more relevant visitors.",
             "icon": ""
           },
           {
@@ -1428,7 +1428,7 @@
           },
           {
             "title": "Running an Established or Growing Store?",
-            "text": "We help improve site structure, optimise existing pages, address technical issues, and identify new keyword opportunities as your business grows.\n",
+            "text": "We improve site structure and existing pages, fix technical issues and find new keyword opportunities.",
             "icon": ""
           }
         ],
@@ -1439,12 +1439,12 @@
       {
         "style": "Cards",
         "eyebrow": "",
-        "title": "Why Choose Alpha Digital as Your Shopify SEO Agency?",
-        "intro": "When you work with a Shopify SEO agency that builds and manages stores every day, you get practical execution instead of generic blog SEO advice. Here's what you can expect when working with us: ",
+        "title": "Why Choose Alpha as Your Shopify SEO Agency?",
+        "intro": "You get a Shopify SEO agency that builds and manages stores every day, not generic blog SEO advice.",
         "items": [
           {
             "title": "Shopify-Specific Fixes",
-            "text": "We know the usual Shopify SEO problems, from duplicate product URLs to theme and app bloat, and we know which ones are worth your time.",
+            "text": "We know the usual Shopify SEO problems, and which ones are worth your time.",
             "icon": ""
           },
           {
@@ -1454,12 +1454,12 @@
           },
           {
             "title": "Technical and Content Support",
-            "text": "We help with both the technical side of SEO and the content your store needs to be more useful to searchers.",
+            "text": "We help with both the technical side and the content searchers find useful.",
             "icon": ""
           },
           {
             "title": "Easy to Work With",
-            "text": "We work remotely with Shopify stores in the US and UK, and we keep you updated by email, chat or call.",
+            "text": "We work remotely with Shopify stores in the US and UK, and keep you updated by email, chat or call.",
             "icon": ""
           }
         ],
@@ -1470,8 +1470,8 @@
       {
         "style": "Steps",
         "eyebrow": "",
-        "title": "How Does Our Shopify SEO Process Work?",
-        "intro": "For our SEO services for Shopify, we follow a simple process to fix technical blockers and grow your organic sales.\n",
+        "title": "Our Shopify SEO Process",
+        "intro": "A simple process to fix technical blockers and grow your organic sales.",
         "items": [
           {
             "title": "Free Consultation",
@@ -1480,17 +1480,17 @@
           },
           {
             "title": "Store and Competitor Audit",
-            "text": "We review your theme speed, indexing, collection structure and the competitors who rank above you, to see where sales are being missed.\n",
+            "text": "We review theme speed, indexing, collections and the competitors above you to see where sales are missed.",
             "icon": ""
           },
           {
             "title": "Strategy and Planning",
-            "text": "You get a written roadmap with priority keywords, technical fixes, a content plan, a timeline and a price agreed up front.",
+            "text": "You get a written roadmap: priority keywords, technical fixes, content plan, timeline and an agreed price.",
             "icon": ""
           },
           {
             "title": "Execution and Ongoing Growth",
-            "text": "Our team handles the technical updates, on-page optimisation and link building, and sends regular progress reports as your rankings improve.",
+            "text": "We handle technical updates, on-page work and link building, with regular progress reports.",
             "icon": ""
           }
         ],
@@ -1537,7 +1537,7 @@
     "heroImage": "/images/hero-marketing.jpg",
     "heroVideo": "/videos/hero-marketing.mp4",
     "heroPoster": "",
-    "blurb": "Be the business people find when they search for the service you offer, in the places you work, and turn those searches into calls and enquiries.",
+    "blurb": "Be the business people find when they search for your service in the places you work.",
     "description": "Local and service-page SEO for businesses that sell expertise, not products: clinics, trades, professional firms, agencies and consultants.",
     "features": [
       "Google Business Profile and local SEO",
@@ -1553,17 +1553,17 @@
     "textSize": "",
     "overviewTitle": "SEO for Service Businesses That Brings You Enquiries, Not Just Visitors",
     "intro": [
-      "When someone needs a plumber, an accountant, a dentist or an agency, they search first and choose from the few names Google shows. Our SEO for service businesses puts yours among them.",
-      "Service businesses win differently from online stores. Customers compare trust, location and proof before they ever pick up the phone, so we build your pages, profiles and reviews around exactly that.",
-      "Want to see how you show up today? Book a free consultation and we will review your search presence with you."
+      "When someone needs a plumber, an accountant or a dentist, they choose from the few names Google shows. Our SEO for service businesses puts yours among them.",
+      "Customers compare trust, location and proof before they call, so we build your pages, profiles and reviews around exactly that.",
+      "Want to see how you show up today? Book a free consultation and we will review it with you."
     ],
     "ctaLabel": "Book a Free Consultation",
     "sections": [
       {
         "style": "Text",
         "eyebrow": "Why it matters",
-        "title": "Why SEO Works Differently for Service Businesses",
-        "intro": "A store sells a product a customer can compare in seconds. A service business sells trust.\nPeople search for what you do and where you do it, read your reviews, check your website and often call before they buy anything.\nThat means the best SEO is local, specific and built to earn a phone call or an enquiry form, not a basket checkout.\nWhen your business shows up clearly for those searches, the enquiries that come in are already looking for you.",
+        "title": "Why SEO Is Different for Service Businesses",
+        "intro": "A store sells a product. A service business sells trust.\nPeople search for what you do and where, read your reviews and often call before they buy. So the best SEO is local, specific and built to earn that call.",
         "items": [],
         "tableColumns": [],
         "tableRows": [],
@@ -1574,22 +1574,22 @@
       {
         "style": "Cards",
         "eyebrow": "What we do",
-        "title": "What Our SEO for Service Businesses Includes",
+        "title": "Our SEO for Service Businesses",
         "intro": "One plan covers how you appear in local results, on your own site and across the web.",
         "items": [
           {
             "title": "Local SEO and Google Business Profile",
-            "text": "We set up and improve your Google Business Profile, keep your name, address and details consistent online and help you appear in the local map results.",
+            "text": "We improve your Google Business Profile, keep your details consistent and help you appear in local map results.",
             "icon": "globe"
           },
           {
             "title": "Service Pages That Rank",
-            "text": "One clear page for each service you offer, written around how customers search for it, so Google knows what you do and visitors know why to choose you.",
+            "text": "One clear page for each service, so Google knows what you do and visitors know why to choose you.",
             "icon": "pencil-ruler"
           },
           {
             "title": "Location and Area Pages",
-            "text": "If you serve several towns or cities, we build useful pages for each area you cover, instead of thin copies that never rank.",
+            "text": "Serve several towns or cities? We build a useful page for each, not thin copies that never rank.",
             "icon": "building-2"
           },
           {
@@ -1599,12 +1599,12 @@
           },
           {
             "title": "Calls and Enquiry Tracking",
-            "text": "We track phone calls, forms and bookings that come from search, so you can see which pages and searches bring real work.",
+            "text": "We track calls, forms and bookings from search, so you see which pages bring real work.",
             "icon": "headphones"
           },
           {
             "title": "Content That Answers Client Questions",
-            "text": "Guides and answers to the questions people ask before they hire, which build trust and bring in searchers who are still deciding.",
+            "text": "Answers to the questions people ask before they hire, which build trust with those still deciding.",
             "icon": "lightbulb"
           }
         ],
@@ -1647,7 +1647,7 @@
         ],
         "tableColumns": [],
         "tableRows": [],
-        "outro": "Not on the list? We also work with salons, dentists, consultants, agencies, real estate teams, tradespeople and many other businesses. Tell us about yours and we will build the plan around it.",
+        "outro": "Not on the list? We also work with salons, dentists, consultants, agencies, real estate teams, tradespeople and many others.",
         "ctaLabel": "",
         "ctaHref": ""
       },
@@ -1687,7 +1687,7 @@
       {
         "style": "Cards",
         "eyebrow": "Why us",
-        "title": "Why Choose Alpha Digital Solutions for Service SEO",
+        "title": "Why Choose Alpha for Service SEO",
         "intro": "We tie SEO to enquiries and booked work, not just rankings.",
         "items": [
           {
@@ -1771,8 +1771,8 @@
     "heroImage": "/images/hero-marketing.jpg",
     "heroVideo": "/videos/hero-marketing.mp4",
     "heroPoster": "",
-    "blurb": "Be the accountant people find when they search for tax, bookkeeping and advice, and turn those searches into new clients.",
-    "description": "Local and service-page SEO for accounting firms, bookkeepers and tax advisers who want a steady flow of the right clients.",
+    "blurb": "Be the accountant people find when they search for tax, bookkeeping and advice.",
+    "description": "Local and service-page SEO for accounting firms, bookkeepers and tax advisers who want the right clients.",
     "features": [
       "Google Business Profile and local SEO",
       "Pages for every service you offer",
@@ -1787,8 +1787,8 @@
     "textSize": "",
     "overviewTitle": "SEO for Accountants That Brings in Clients, Not Just Visitors",
     "intro": [
-      "People look for an accountant when something matters: a tax deadline, a new business, a letter from the tax authority. They search, compare a few firms and get in touch with the ones that look trustworthy.",
-      "Our SEO for accountants puts your firm in front of them at that moment, with pages, profiles and reviews that show you know their situation.",
+      "People look for an accountant when something matters: a deadline, a new business, a letter from the tax authority. They compare a few firms and contact the ones they trust.",
+      "Our SEO for accountants puts your firm in front of them, with pages, profiles and reviews that fit their situation.",
       "Want to see how your firm appears today? Book a free consultation and we will review it with you."
     ],
     "ctaLabel": "Book a Free Consultation",
@@ -1797,7 +1797,7 @@
         "style": "Text",
         "eyebrow": "Why it matters",
         "title": "Why SEO Matters for Accounting Firms",
-        "intro": "Most clients choose an accountant they can trust and reach easily, and they start by searching.\nThey look for what you do and where you do it, such as small business accountant, tax preparation or bookkeeping services near them.\nDemand also comes in waves around filing deadlines, so being visible before the rush matters.\nA firm that appears clearly for these searches wins enquiries without paying for every click.",
+        "intro": "Clients want an accountant they can trust and reach easily, and they start by searching for the service and the place.\nDemand comes in waves around filing deadlines. Be visible before the rush and you win enquiries without paying for every click.",
         "items": [],
         "tableColumns": [],
         "tableRows": [],
@@ -1813,17 +1813,17 @@
         "items": [
           {
             "title": "Local SEO and Google Business Profile",
-            "text": "We set up and improve your profile, keep your details consistent online and help you appear in local map results.",
+            "text": "We improve your profile, keep your details consistent and help you appear in local map results.",
             "icon": "globe"
           },
           {
             "title": "Service Pages That Rank",
-            "text": "A clear page for each service: tax preparation, bookkeeping, payroll, advisory and more, written around how clients search for them.",
+            "text": "A clear page for each service: tax preparation, bookkeeping, payroll, advisory and more.",
             "icon": "pencil-ruler"
           },
           {
             "title": "Pages for the Clients You Want",
-            "text": "Dedicated pages for the people you serve best, such as startups, contractors, landlords or online sellers, so they find a firm that understands them.",
+            "text": "Pages for the people you serve best, such as startups, contractors, landlords or online sellers.",
             "icon": "users-round"
           },
           {
@@ -1833,7 +1833,7 @@
           },
           {
             "title": "Reviews and Trust Signals",
-            "text": "We help you ask for reviews the right way and show your qualifications, memberships and client feedback where they persuade.",
+            "text": "We help you ask for reviews the right way and show your qualifications and memberships.",
             "icon": "star"
           },
           {
@@ -1957,8 +1957,8 @@
     "heroImage": "/images/hero-marketing.jpg",
     "heroVideo": "/videos/hero-marketing.mp4",
     "heroPoster": "",
-    "blurb": "Show up when people search for legal help in your practice areas and your location, and turn those searches into consultations.",
-    "description": "Local and practice-area SEO for law firms, solicitors and attorneys, with pages and profiles built to earn trust and enquiries.",
+    "blurb": "Show up when people search for legal help in your practice areas and your location.",
+    "description": "Local and practice-area SEO for law firms, solicitors and attorneys, built to earn trust and enquiries.",
     "features": [
       "Google Business Profile and local SEO",
       "Pages for every service you offer",
@@ -1973,8 +1973,8 @@
     "textSize": "",
     "overviewTitle": "SEO for Lawyers That Brings You Consultation Requests",
     "intro": [
-      "When someone needs a lawyer, they often need one quickly. They search for the legal help they need and the place they are in, then contact the firms that look credible.",
-      "Our SEO for lawyers puts your firm among those results, with practice area pages, profiles and reviews that show who you help and why you can be trusted.",
+      "People often need a lawyer quickly. They search for the help they need nearby, then contact the firms that look credible.",
+      "Our SEO for lawyers puts your firm among those results, with pages and reviews that show why you can be trusted.",
       "Book a free consultation and we will review how your firm appears in search today."
     ],
     "ctaLabel": "Book a Free Consultation",
@@ -1983,7 +1983,7 @@
         "style": "Text",
         "eyebrow": "Why it matters",
         "title": "Why SEO Matters for Law Firms",
-        "intro": "Legal clients choose carefully, and most start online.\nThey search for the practice area and the place, read about the firm and its lawyers, check reviews and then call.\nBecause so few firms can appear at the top, being clear and credible in those results has a real effect on the enquiries you receive.\nGood legal SEO shows expertise, builds trust and makes it easy to get in touch.",
+        "intro": "Legal clients choose carefully, and most start online. They read about the firm, check reviews and then call.\nFew firms can appear at the top, so being clear and credible there has a real effect on your enquiries.",
         "items": [],
         "tableColumns": [],
         "tableRows": [],
@@ -1999,7 +1999,7 @@
         "items": [
           {
             "title": "Practice Area Pages",
-            "text": "A detailed page for each area of law you handle, written around the questions clients ask and the way they search.",
+            "text": "A detailed page for each area of law, written around the questions clients ask.",
             "icon": "pencil-ruler"
           },
           {
@@ -2014,7 +2014,7 @@
           },
           {
             "title": "Lawyer Profiles and Credentials",
-            "text": "Strong profile pages that show each lawyer's experience, qualifications and approach, which helps clients and search engines trust your firm.",
+            "text": "Profile pages that show each lawyer's experience and approach, so clients and search engines trust your firm.",
             "icon": "award"
           },
           {
@@ -2143,7 +2143,7 @@
     "heroVideo": "/videos/hero-marketing.mp4",
     "heroPoster": "",
     "blurb": "Be the HVAC company people find when the heating or cooling stops, and turn urgent searches into booked jobs.",
-    "description": "Local SEO for HVAC and home service companies, built to win repair, installation and maintenance calls in the areas you serve.",
+    "description": "Local SEO for HVAC and home service companies, built to win repair, installation and maintenance calls.",
     "features": [
       "Google Business Profile and local SEO",
       "Pages for every service you offer",
@@ -2158,8 +2158,8 @@
     "textSize": "",
     "overviewTitle": "SEO for HVAC Companies That Fills Your Schedule",
     "intro": [
-      "When the air conditioning fails in summer or the heating stops in winter, people search on their phone and call one of the first companies they see.",
-      "Our SEO for HVAC companies puts your business in those results, with a strong profile, pages for each service and area, and reviews that earn the call.",
+      "When the air conditioning or heating fails, people search on their phone and call one of the first companies they see.",
+      "Our SEO for HVAC companies puts you in those results, with a strong profile, clear pages and reviews that earn the call.",
       "Book a free consultation and we will show you how you appear when customers search."
     ],
     "ctaLabel": "Book a Free Consultation",
@@ -2168,7 +2168,7 @@
         "style": "Text",
         "eyebrow": "Why it matters",
         "title": "Why SEO Matters for HVAC Companies",
-        "intro": "HVAC searches are urgent and local. People look for repair, installation or maintenance and choose among the few companies shown near them.\nMap results, reviews and a clear website decide who gets the call.\nDemand also rises with the seasons, so being visible before the first hot or cold spell gives you a head start.\nStrong local SEO means more of those calls reach you.",
+        "intro": "HVAC searches are urgent and local. Map results, reviews and a clear website decide who gets the call.\nDemand rises with the seasons, so be visible before the first hot or cold spell.",
         "items": [],
         "tableColumns": [],
         "tableRows": [],
@@ -2179,7 +2179,7 @@
       {
         "style": "Cards",
         "eyebrow": "What we do",
-        "title": "What Our SEO for HVAC Companies Includes",
+        "title": "Our SEO for HVAC Companies",
         "intro": "Built to win local calls and keep your schedule full.",
         "items": [
           {
@@ -2327,8 +2327,8 @@
     "heroImage": "/images/hero-marketing.jpg",
     "heroVideo": "/videos/hero-marketing.mp4",
     "heroPoster": "",
-    "blurb": "Be the med spa people find when they search for the treatments you offer, and turn interest into booked consultations.",
-    "description": "SEO for med spas and aesthetic clinics: treatment pages, local search, reviews and booking tracking that bring in new clients.",
+    "blurb": "Be the med spa people find when they search for your treatments, and turn interest into booked consultations.",
+    "description": "SEO for med spas and aesthetic clinics: treatment pages, local search, reviews and booking tracking.",
     "features": [
       "Google Business Profile and local SEO",
       "Pages for every service you offer",
@@ -2343,8 +2343,8 @@
     "textSize": "",
     "overviewTitle": "SEO for Med Spas That Brings Booked Consultations",
     "intro": [
-      "People research aesthetic treatments carefully. They read about what a treatment does, who performs it and what others say before they book.",
-      "Our SEO for med spas puts your clinic in front of them, with treatment pages, practitioner profiles and reviews that answer questions and build confidence.",
+      "People research aesthetic treatments carefully: what they do, who performs them and what others say.",
+      "Our SEO for med spas puts your clinic in front of them, with pages and reviews that answer questions and build confidence.",
       "Book a free consultation and we will review how your clinic appears in search today."
     ],
     "ctaLabel": "Book a Free Consultation",
@@ -2353,7 +2353,7 @@
         "style": "Text",
         "eyebrow": "Why it matters",
         "title": "Why SEO Matters for Med Spas",
-        "intro": "Aesthetic treatments are a considered purchase. Clients search for the treatment and their area, compare clinics and look closely at results, qualifications and reviews.\nA clinic with clear, helpful pages and strong local presence is far more likely to be on the shortlist.\nSearch also keeps working between campaigns, bringing in people who are already interested in what you offer.\nGood SEO helps you be found and chosen.",
+        "intro": "Aesthetic treatments are a considered purchase. Clients compare clinics and look closely at results, qualifications and reviews.\nClear pages and a strong local presence put you on the shortlist, and search keeps working between campaigns.",
         "items": [],
         "tableColumns": [],
         "tableRows": [],
@@ -2364,12 +2364,12 @@
       {
         "style": "Cards",
         "eyebrow": "What we do",
-        "title": "What Our SEO for Med Spas Includes",
+        "title": "Our SEO for Med Spas",
         "intro": "Everything needed to be found, trusted and booked.",
         "items": [
           {
             "title": "Treatment Pages",
-            "text": "A clear page for each treatment you offer, covering what it is, who it suits, what to expect and common questions, written around how clients search.",
+            "text": "A clear page for each treatment: what it is, who it suits, what to expect and common questions.",
             "icon": "pencil-ruler"
           },
           {
@@ -2510,7 +2510,7 @@
     "heroVideo": "/videos/service-automation-workflows.mp4",
     "heroPoster": "",
     "blurb": "We connect your tools and automate the repetitive work between them, so orders, leads and reports move on their own.",
-    "description": "We map the manual steps in your business, then build automation workflows that move data between your store, CRM, inbox, spreadsheets and accounting tools without anyone copying and pasting.",
+    "description": "We build automation workflows that move data between your store, CRM, inbox, spreadsheets and accounting tools. No copying and pasting.",
     "features": [
       "Process mapping and audit",
       "Tool and API integrations",
@@ -2525,9 +2525,9 @@
     "textSize": "",
     "overviewTitle": "Automation Workflows That Take Repetitive Work Off Your Team",
     "intro": [
-      "Most teams lose hours every week to the same small jobs: copying orders into a spreadsheet, chasing a lead by hand, building the same report again.",
-      "Alpha Digital Solutions builds automation workflows that do this work for you. We connect the tools you already use so information moves between them on its own, on time and without typing errors.",
-      "Tell us which task eats most of your week and we will show you how it can run by itself."
+      "Most teams lose hours every week to the same small jobs: copying orders, chasing leads, rebuilding the same report.",
+      "Alpha Digital Solutions builds automation workflows that do this for you, on time and without typing errors.",
+      "Tell us which task eats most of your week. We will show you how it can run by itself."
     ],
     "ctaLabel": "Book a Free Consultation",
     "sections": [
@@ -2546,7 +2546,7 @@
           },
           {
             "title": "Lead Capture and Follow-Up",
-            "text": "New enquiries are logged in your CRM, assigned to the right person and answered with a first reply straight away.",
+            "text": "New enquiries are logged in your CRM, assigned and answered with a first reply straight away.",
             "icon": "users-round"
           },
           {
@@ -2566,7 +2566,7 @@
           },
           {
             "title": "Alerts and Approvals",
-            "text": "Your team is told when something needs attention, such as low stock, a failed payment or a refund waiting for approval.",
+            "text": "Your team is told when something needs attention, such as low stock, a failed payment or a waiting refund.",
             "icon": "zap"
           }
         ],
@@ -2580,7 +2580,7 @@
         "style": "Steps",
         "eyebrow": "",
         "title": "How We Build an Automation Workflow",
-        "intro": "Every project follows the same four stages, so you always know what is being worked on and what comes next.",
+        "intro": "Every project follows the same four stages, so you always know what comes next.",
         "items": [
           {
             "title": "Map the Process",
@@ -2599,7 +2599,7 @@
           },
           {
             "title": "Launch and Monitor",
-            "text": "The workflow goes live with error alerts and a short guide for your team. We stay on hand to adjust it.",
+            "text": "The workflow goes live with error alerts and a short guide. We stay on hand to adjust it.",
             "icon": "rocket"
           }
         ],
@@ -2626,7 +2626,7 @@
             "icon": ""
           },
           {
-            "title": "Leads Wait Too Long for a Reply",
+            "title": "Leads Wait Too Long",
             "text": "An automated first response and a clear owner for every enquiry means fewer missed opportunities.",
             "icon": ""
           },
@@ -2667,7 +2667,7 @@
       }
     ],
     "ctaTitle": "Ready to Automate the Busywork?",
-    "ctaDescription": "Tell us about the task your team repeats most. We will map it with you and show how it can run on its own."
+    "ctaDescription": "Tell us the task your team repeats most. We will show you how it can run on its own."
   },
   {
     "slug": "web-development",
@@ -2680,7 +2680,7 @@
     "heroVideo": "/videos/service-web-development.mp4",
     "heroPoster": "",
     "blurb": "Our web design and development services give your business a fast, modern website that brings in customers.",
-    "description": "We design and build business websites, landing pages and online stores that load quickly, work on every screen and are easy for your team to update.",
+    "description": "We design and build websites, landing pages and online stores that load quickly, work on every screen and are easy to update.",
     "features": [
       "Custom website design",
       "Shopify and custom online stores",
@@ -2695,22 +2695,22 @@
     "textSize": "",
     "overviewTitle": "Web Development for Websites That Win Customers",
     "intro": [
-      "Your website should do more than look good. It should explain what you offer and make it easy for visitors to take action.",
-      "At Alpha Digital Solutions, our web design and development services handle the design, the build and the technical setup, so you work with one team from the first sketch to launch."
+      "Your website should explain what you offer and make it easy for visitors to take action.",
+      "Our web design and development services cover design, build and technical setup, so you work with one team from first sketch to launch."
     ],
     "ctaLabel": "Book a Free Consultation",
     "sections": [
       {
         "style": "Cards",
         "eyebrow": "",
-        "title": "What Our Web Design and Development Services Include",
-        "intro": "Our web design and development services build websites from the ground up rather than forcing your business into rigid, bloated templates. ",
+        "title": "Our Web Design and Development Services",
+        "intro": "We build websites from the ground up, never forcing your business into a rigid, bloated template.",
         "image": "/images/screenshots/portfolio.jpg",
         "imageAlt": "Case studies from our portfolio: stores and sites we've launched, fixed and scaled",
         "items": [
           {
             "title": "Custom UI/UX Website Design",
-            "text": "Clean and modern layouts tailored to your brand identity, built to guide visitors smoothly toward booking a call or placing an order.",
+            "text": "Clean, modern layouts in your brand's identity, built to guide visitors toward a call or an order.",
             "icon": "building-2"
           },
           {
@@ -2720,7 +2720,7 @@
           },
           {
             "title": "Mobile-First Responsive Builds",
-            "text": "Every page is tested across phones, tablets, and desktops so your layout, forms, and checkout flow work cleanly on every screen size.",
+            "text": "Every page is tested on phones, tablets and desktops, so layouts, forms and checkout work on every screen.",
             "icon": "target"
           },
           {
@@ -2730,7 +2730,7 @@
           },
           {
             "title": "SEO-Ready Architecture and Schema Setup",
-            "text": "We pair web development and SEO services from day one, setting up clean URLs, fast page speeds, proper heading hierarchy, and structured data so search engines index your site properly.",
+            "text": "We pair web development and SEO services from day one: clean URLs, fast pages, proper headings and structured data.",
             "icon": "pencil-ruler"
           },
           {
@@ -2748,12 +2748,12 @@
       {
         "style": "List",
         "eyebrow": "",
-        "title": "Web Design and Development Services for Every Type of Business",
-        "intro": "Different business models need different technical setups. Alongside our core website design & development services, we offer specialized builds tailored to your platform and goals:",
+        "title": "Web Design and Development for Every Business",
+        "intro": "Different businesses need different setups. We offer specialized builds for your platform and goals:",
         "items": [
           {
             "title": "eCommerce Website Design & Development",
-            "text": "High-converting online stores built on Shopify, WooCommerce, and custom platforms. We structure product catalogs, filters, and checkout flows to maximize sales.",
+            "text": "Online stores on Shopify, WooCommerce and custom platforms, with catalogs, filters and checkout built to sell.",
             "icon": "search"
           },
           {
@@ -2768,7 +2768,7 @@
           },
           {
             "title": "Small Business Websites",
-            "text": "Practical, focused website designers for small business owners who need a professional online presence without unnecessary bloat or confusing tech.",
+            "text": "Practical website designers for small business owners who need a professional site without the confusing tech.",
             "icon": "rocket"
           }
         ],
@@ -2781,8 +2781,8 @@
       {
         "style": "Cards",
         "eyebrow": "",
-        "title": "Why Businesses Choose Alpha for Web Development",
-        "intro": "When you work with our web designers and developers, you get a team that builds websites to bring in business, not only to look nice. Here is what you can expect:",
+        "title": "Why Choose Alpha for Web Development",
+        "intro": "Our web designers and developers build websites to bring in business, not only to look nice.",
         "items": [
           {
             "title": "Design and Development Under One Roof",
@@ -2791,7 +2791,7 @@
           },
           {
             "title": "SEO Built In",
-            "text": "We plan your structure, speed and content for search from the start, and our team also offers SEO if you want to keep growing after launch.",
+            "text": "We plan structure, speed and content for search from the start, and can keep growing your SEO after launch.",
             "icon": ""
           },
           {
@@ -2814,7 +2814,7 @@
       {
         "style": "Steps",
         "eyebrow": "",
-        "title": "How Does Our Web Design and Development Process Work?",
+        "title": "Our Web Design and Development Process",
         "intro": "For our web design and development services, we follow a straightforward process.",
         "image": "/images/screenshots/pagespeed.jpg",
         "imageAlt": "Google PageSpeed Insights on a site we built: 94 performance, 100 for Best Practices and SEO",
@@ -2826,17 +2826,17 @@
           },
           {
             "title": "Planning and Design",
-            "text": "You get a written plan with pages, timeline and price. Then we design your key pages and refine them with your feedback.",
+            "text": "You get a written plan with pages, timeline and price. Then we design and refine your key pages.",
             "icon": ""
           },
           {
             "title": "Development and Testing",
-            "text": "We build your site, add your content and set up forms and tracking. Then we test it on different devices.",
+            "text": "We build your site, add your content, set up forms and tracking, then test it on different devices.",
             "icon": ""
           },
           {
             "title": "Launch and Support",
-            "text": "We launch your site and stay available for updates. If you want to keep growing, we help with SEO and content too.",
+            "text": "We launch your site and stay available for updates, SEO and content.",
             "icon": ""
           }
         ],
@@ -2882,7 +2882,7 @@
     "heroVideo": "/videos/service-ai-agents.mp4",
     "heroPoster": "",
     "blurb": "Custom AI agents that answer customers, qualify leads and handle routine tasks using your own business knowledge.",
-    "description": "We design and build AI agents trained on your products, policies and processes. They answer questions, complete routine tasks and hand over to your team when a person is needed.",
+    "description": "We build AI agents trained on your products and policies. They answer questions, complete routine tasks and hand over when a person is needed.",
     "features": [
       "Customer support agents",
       "Lead qualification and booking",
@@ -2898,7 +2898,7 @@
     "overviewTitle": "AI Agents That Work Alongside Your Team",
     "intro": [
       "Customers expect an answer in minutes, at any hour. Most teams cannot offer that without help.",
-      "Alpha Digital Solutions builds AI agents that know your products, policies and processes. They answer common questions, collect the details your team needs and complete routine tasks, then pass the conversation to a person when it matters.",
+      "Alpha Digital Solutions builds AI agents that know your business. They answer common questions, collect details and pass the conversation to a person when it matters.",
       "Each agent is built around a specific job, with clear limits on what it can say and do."
     ],
     "ctaLabel": "Book a Free Consultation",
@@ -2952,11 +2952,11 @@
         "style": "Steps",
         "eyebrow": "",
         "title": "How We Build an AI Agent",
-        "intro": "Every project follows the same four stages, so you always know what is being worked on and what comes next.",
+        "intro": "Every project follows the same four stages, so you always know what comes next.",
         "items": [
           {
             "title": "Define the Job",
-            "text": "We agree what the agent should handle, what it must never do and when it hands over to a person.",
+            "text": "We agree what the agent handles, what it must never do and when it hands over.",
             "icon": "target"
           },
           {
@@ -3039,7 +3039,7 @@
       }
     ],
     "ctaTitle": "Ready to Put an AI Agent to Work?",
-    "ctaDescription": "Tell us which conversations or tasks take up most of your team's time. We will show you what an agent could handle."
+    "ctaDescription": "Tell us which conversations take up your team's time. We will show you what an agent could handle."
   },
   {
     "slug": "mobile-app-development",
@@ -3049,8 +3049,8 @@
     "heroImage": "/images/service-mobile-app-development.jpg",
     "heroVideo": "/videos/service-mobile-app-development.mp4",
     "heroPoster": "",
-    "blurb": "iOS and Android apps for your customers or your team, designed to be simple to use and reliable to run.",
-    "description": "We design, build and launch mobile apps for iOS and Android, from customer shopping apps to internal tools for staff, with the backend and app store release handled for you.",
+    "blurb": "iOS and Android apps for your customers or your team, simple to use and reliable to run.",
+    "description": "We design, build and launch iOS and Android apps, with the backend and app store release handled for you.",
     "features": [
       "iOS and Android apps",
       "App design and prototyping",
@@ -3065,8 +3065,8 @@
     "textSize": "",
     "overviewTitle": "Mobile App Development From Idea to App Store",
     "intro": [
-      "A good app keeps your business one tap away from your customers, or gives your team the tool they need wherever they are working.",
-      "Alpha Digital Solutions takes your app from idea to launch. We plan the features, design the screens, build for iOS and Android and handle the app store release.",
+      "A good app keeps your business one tap away from customers, or gives your team the tool they need anywhere.",
+      "Alpha Digital Solutions takes your app from idea to launch: features, screens, build and app store release.",
       "You see working versions throughout the project, so there are no surprises at the end."
     ],
     "ctaLabel": "Book a Free Consultation",
@@ -3120,7 +3120,7 @@
         "style": "Steps",
         "eyebrow": "",
         "title": "How an App Project Runs",
-        "intro": "Every project follows the same four stages, so you always know what is being worked on and what comes next.",
+        "intro": "Every project follows the same four stages, so you always know what comes next.",
         "items": [
           {
             "title": "Plan",
@@ -3207,7 +3207,7 @@
       }
     ],
     "ctaTitle": "Ready to Build Your App?",
-    "ctaDescription": "Share your idea with us. We will help you shape the first version and give you a clear plan to launch it."
+    "ctaDescription": "Share your idea. We will help you shape the first version and give you a clear plan to launch it."
   },
   {
     "slug": "custom-software",
@@ -3218,7 +3218,7 @@
     "heroVideo": "/videos/service-custom-software.mp4",
     "heroPoster": "",
     "blurb": "Dashboards, internal tools and integrations built for the way your business works, when off-the-shelf software falls short.",
-    "description": "We build custom software for businesses that have outgrown spreadsheets and generic tools: dashboards, internal systems, customer portals and the integrations that connect them.",
+    "description": "Custom software for businesses that have outgrown spreadsheets: dashboards, internal systems, customer portals and integrations.",
     "features": [
       "Dashboards and reporting tools",
       "Internal systems and portals",
@@ -3233,8 +3233,8 @@
     "textSize": "",
     "overviewTitle": "Custom Software Built Around How You Work",
     "intro": [
-      "Off-the-shelf tools are a good start. As a business grows, the gaps between them become the problem: data in five places, workarounds in spreadsheets and reports nobody trusts.",
-      "Alpha Digital Solutions builds software that fits your process instead of forcing your process to fit the software. That can be one dashboard, an internal system or the integration that finally makes two platforms work together.",
+      "Off-the-shelf tools are a good start. As you grow, you get data in five places and reports nobody trusts.",
+      "Alpha Digital Solutions builds software that fits your process: a dashboard, an internal system, or the integration that finally makes two platforms work together.",
       "We start small, deliver something useful quickly and build on it."
     ],
     "ctaLabel": "Book a Free Consultation",
@@ -3288,7 +3288,7 @@
         "style": "Steps",
         "eyebrow": "",
         "title": "How a Custom Software Project Runs",
-        "intro": "Every project follows the same four stages, so you always know what is being worked on and what comes next.",
+        "intro": "Every project follows the same four stages, so you always know what comes next.",
         "items": [
           {
             "title": "Understand",
@@ -3329,12 +3329,12 @@
             "icon": ""
           },
           {
-            "title": "Your Tools Do Not Talk to Each Other",
+            "title": "Your Tools Do Not Connect",
             "text": "Staff re-enter the same data in several systems and the numbers rarely match.",
             "icon": ""
           },
           {
-            "title": "You Pay for Features You Do Not Use",
+            "title": "You Pay for Unused Features",
             "text": "A large platform covers a fraction of what you need, and not the part that matters most.",
             "icon": ""
           },
@@ -3386,8 +3386,8 @@
     "heroImage": "",
     "heroVideo": "",
     "heroPoster": "",
-    "blurb": "Build an online store that delivers a smooth shopping experience and supports business growth. We provide ecommerce website development tailored to your products and business goals.",
-    "description": "Looking to build or upgrade your online store? We develop ecommerce websites designed for seamless shopping experiences and long-term growth.",
+    "blurb": "Ecommerce website development tailored to your products and goals, for a smooth shopping experience.",
+    "description": "We develop ecommerce websites designed for seamless shopping and long-term growth.",
     "features": [],
     "accent": "#111144",
     "category": "Website Design & Development",
@@ -3398,37 +3398,37 @@
     "textSize": "Small",
     "overviewTitle": "Ecommerce Website Development Company Built for Multi-Channel Growth",
     "intro": [
-      "Your online store should do more than just look good. It needs to load fast, rank in search, and turn browsers into repeat buyers. As a full-service ecommerce website development company, Alpha Digital Solutions designs, builds, and scales high-converting online stores.",
-      "Whether you are launching your first store, moving to a new platform or growing across several sales channels, our team handles the design, development and setup from start to finish."
+      "Your online store needs to load fast, rank in search and turn browsers into repeat buyers. As an ecommerce website development company, we design, build and scale stores that do.",
+      "First store, new platform or more sales channels: our team handles design, development and setup from start to finish."
     ],
     "ctaLabel": "",
     "sections": [
       {
         "style": "Cards",
         "eyebrow": "",
-        "title": "Our Ecommerce Website Design & Development Services",
+        "title": "Our Ecommerce Website Development Services",
         "intro": "As an end-to-end ecommerce website design & development company, we handle every stage of your store's lifecycle: ",
         "image": "",
         "imageAlt": "",
         "items": [
           {
             "title": "Custom Ecommerce Website Design",
-            "text": "A store that looks like your brand, not a template everyone else is using. We design the layout, product pages, collection pages and checkout flow around how your customers shop.\n",
+            "text": "A store that looks like your brand, not a template. We design every page around how your customers shop.",
             "icon": ""
           },
           {
             "title": "Platform Development",
-            "text": "We build on the platforms that fit your business: Not sure which platform is right? We will recommend one based on your products, budget and growth plans.",
+            "text": "We build on the platform that fits your business, and recommend one if you are not sure.",
             "icon": ""
           },
           {
             "title": "Store Migration",
-            "text": "Moving from another platform? We transfer your products, customers, orders and content, and set up redirects so you keep your search rankings. ",
+            "text": "We transfer your products, customers, orders and content, and set up redirects so you keep your rankings.",
             "icon": ""
           },
           {
             "title": "ERP, CRM & Marketplace Integrations",
-            "text": "Stop updating stock levels manually across different platforms. We connect your online store directly to your ERP, warehouse software, accounting tools, and marketplace accounts so inventory and orders stay synced automatically.",
+            "text": "We connect your store to your ERP, warehouse, accounting and marketplace accounts, so stock and orders stay synced.",
             "icon": ""
           },
           {
@@ -3438,7 +3438,7 @@
           },
           {
             "title": "Post-Launch Maintenance & Growth Support",
-            "text": "Launching your site is just step one. Once your store is live, we help you grow traffic and sales with ongoing technical maintenance, SEO services for ecommerce, and conversion rate improvements.",
+            "text": "Once your store is live, we help it grow with maintenance, SEO services for ecommerce and conversion improvements.",
             "icon": ""
           }
         ],
@@ -3451,7 +3451,7 @@
       {
         "style": "List",
         "eyebrow": "",
-        "title": "How to Pick the Best Ecommerce Website Development Company for Your Brand ",
+        "title": "How to Pick an Ecommerce Website Development Company",
         "intro": "What separates a top ecommerce website development company from a basic freelancer comes down to four things:",
         "image": "",
         "imageAlt": "",
@@ -3486,8 +3486,8 @@
       {
         "style": "",
         "eyebrow": "",
-        "title": "Why Choose Alpha Digital Solutions as Your Ecommerce Website Development Company? ",
-        "intro": "Many agencies can make a store look good. Fewer can make it sell. We already manage live stores and accounts on Shopify, Amazon, eBay, Etsy and TikTok Shop, so we know what actually drives orders, not just what looks nice in a design file.",
+        "title": "Why Choose Alpha for Ecommerce Website Development?",
+        "intro": "Many agencies can make a store look good. Fewer can make it sell. We manage live stores on Shopify, Amazon, eBay, Etsy and TikTok Shop, so we know what drives orders.",
         "image": "",
         "imageAlt": "",
         "items": [
@@ -3503,7 +3503,7 @@
           },
           {
             "title": "SEO-Ready From Day One",
-            "text": "Clean site structure, fast page speed, proper product schema and search-friendly URLs, so your store is easy for Google to find and rank.",
+            "text": "Clean structure, fast pages, product schema and search-friendly URLs, so Google can find and rank your store.",
             "icon": ""
           },
           {
@@ -3528,7 +3528,7 @@
         "items": [
           {
             "title": "Free Consultation",
-            "text": "We start with a free 60 min strategy call to review your goals, product catalog, competitors, and integration requirements so we can recommend the right platform and project roadmap. ",
+            "text": "A free 60-minute call to review your goals, catalog and integrations, so we can recommend the right platform.",
             "icon": ""
           },
           {
@@ -3543,7 +3543,7 @@
           },
           {
             "title": "Launch & Support",
-            "text": "We test mobile responsiveness, checkout flows, page speed, and technical SEO before deploying your store and training your team for ongoing growth. ",
+            "text": "We test mobile, checkout, speed and technical SEO, then launch your store and train your team.",
             "icon": ""
           }
         ],
@@ -3595,7 +3595,7 @@
     "heroVideo": "/videos/service-amazon.mp4",
     "heroPoster": "/videos/posters/service-amazon.jpg",
     "blurb": "One dedicated team for your listings, ads, stock and account health.",
-    "description": "From a brand-new Seller Central account to a fully optimized catalog, we run your Amazon channel end to end — listings, A+ content, Brand Registry, PPC and account health.",
+    "description": "We run your Amazon channel end to end: listings, A+ content, Brand Registry, PPC and account health.",
     "features": [
       "Seller Central & FBA setup",
       "Listing & A+ content optimization",
@@ -3608,37 +3608,37 @@
     "heroTitle": "Amazon Account Management Services",
     "overviewTitle": "Amazon Account Management Services That Keep Your Store Running",
     "intro": [
-      "Amazon sellers rarely get stuck because of the product. It’s usually the daily work around it: listings that need fixing, ad budgets that need watching, stock that needs ordering, and policy emails that need a reply the same day. Alpha Digital Solutions provides Amazon account management services that take over that workload, so you can concentrate on sourcing and your brand.",
-      "Whether you want a single area covered or Amazon full account management from listings to reporting, we customise  our support to fit your daily operations.",
+      "Amazon sellers rarely get stuck because of the product. It’s the daily work around it: listings, ad budgets, stock and policy emails. Our Amazon account management services take that off you.",
+      "Choose a single area or Amazon full account management. We customise our support to fit your daily operations.",
       "Not sure where your account is losing sales? Book a free consultation and we’ll look at it together."
     ],
     "sections": [
       {
         "style": "Cards",
         "eyebrow": "",
-        "title": "What Our Amazon Account Management Service Covers",
-        "intro": "Our Amazon seller account management service covers the daily running of your Seller Central account. Your account manager looks after the following.",
+        "title": "Our Amazon Account Management Service",
+        "intro": "Amazon seller account management covers the daily running of your Seller Central account. Your account manager looks after:",
         "image": "/images/screenshots/amazon-ads.jpg",
         "imageAlt": "The Amazon Ads site — the advertising platform we run campaigns on for sellers",
         "items": [
           {
             "title": "Listing Setup and Optimisation",
-            "text": "Titles, bullet points, descriptions and backend search terms are rewritten around what shoppers type into Amazon, and kept within each category’s rules",
+            "text": "Titles, bullet points, descriptions and search terms rewritten around what shoppers type, within each category’s rules.",
             "icon": ""
           },
           {
             "title": "A+ Content and Brand Stores",
-            "text": "For brands enrolled in Brand Registry, we plan and build enhanced content and storefront pages that give buyers more to go on before they add to cart.",
+            "text": "For brands in Brand Registry, we build enhanced content and storefront pages that help buyers decide.",
             "icon": ""
           },
           {
             "title": "Amazon PPC Management",
-            "text": "We run Sponsored Products, Sponsored Brands and Sponsored Display campaigns, clean up wasted search terms and move budget to the keywords that actually sell.",
+            "text": "We run Sponsored Products, Brands and Display campaigns, cut wasted terms and back the keywords that sell.",
             "icon": ""
           },
           {
             "title": "Inventory and FBA Planning",
-            "text": "We track sell-through and restock dates so you avoid stock-outs and excess storage. This works for FBA, FBM or a mix of both.",
+            "text": "We track sell-through and restock dates to avoid stock-outs and excess storage, for FBA, FBM or both.",
             "icon": ""
           },
           {
@@ -3648,7 +3648,7 @@
           },
           {
             "title": "Account Health Monitoring",
-            "text": "We check your Account Health dashboard, deal with listing violations and prepare plans of action if Amazon suspends a listing or account.",
+            "text": "We check your Account Health, deal with violations and prepare plans of action if a listing or account is suspended.",
             "icon": ""
           },
           {
@@ -3658,7 +3658,7 @@
           },
           {
             "title": "Reviews and Feedback",
-            "text": "We use only Amazon-approved methods, such as the Request a Review button and Vine where your product qualifies. We also fix the product or listing problems behind poor ratings.",
+            "text": "Only Amazon-approved methods, such as Request a Review and Vine. We also fix the problems behind poor ratings.",
             "icon": ""
           },
           {
@@ -3667,14 +3667,14 @@
             "icon": ""
           }
         ],
-        "outro": "Everything above is part of Amazon seller account management, and the scope for your store is agreed with you before work starts. ",
+        "outro": "The scope for your store is agreed with you before work starts.",
         "ctaLabel": "",
         "ctaHref": ""
       },
       {
         "style": "List",
         "eyebrow": "",
-        "title": "Amazon Account Management Services for New and Established Sellers",
+        "title": "Amazon Account Management for Every Seller",
         "intro": "Sellers come to us at very different stages, so the support changes with them.",
         "image": "/images/screenshots/amazon-fba.jpg",
         "imageAlt": "Amazon FBA on the Sell on Amazon site: parcels moving through a fulfilment centre",
@@ -3707,7 +3707,7 @@
       {
         "style": "Cards",
         "eyebrow": "",
-        "title": "Why Choose Alpha Digital for Amazon Store Management?",
+        "title": "Why Choose Alpha for Amazon Store Management?",
         "intro": "With Alpha Digital, you have one team to support your marketplace activities.",
         "items": [
           {
@@ -3717,7 +3717,7 @@
           },
           {
             "title": "Profit Over Clicks",
-            "text": "We look at ACoS and TACoS alongside Amazon fees, returns and landed cost, because sales that lose money don’t help you.",
+            "text": "We weigh ACoS and TACoS against fees, returns and landed cost. Sales that lose money don’t help you.",
             "icon": ""
           },
           {
@@ -3738,7 +3738,7 @@
       {
         "style": "Steps",
         "eyebrow": "",
-        "title": "How Does Our Amazon Account Management Process Work?",
+        "title": "Our Amazon Account Management Process",
         "intro": "Getting started is simple, and it won’t disrupt your current orders. ",
         "items": [
           {
@@ -3806,7 +3806,7 @@
     "heroVideo": "/videos/service-ebay.mp4",
     "heroPoster": "/videos/posters/service-ebay.jpg",
     "blurb": "Full eBay store setup, listing optimization and Promoted Listings.",
-    "description": "We build and manage high-performing eBay stores — bulk listing, SEO-rich titles, Promoted Listings campaigns and best-match optimization that keeps you top of search.",
+    "description": "We build and manage eBay stores: bulk listing, SEO-rich titles, Promoted Listings and best-match optimization.",
     "features": [
       "Store design & setup",
       "Bulk listing & templates",
@@ -3817,7 +3817,7 @@
     "heroTitle": "eBay Account Management Services",
     "overviewTitle": "Your eBay store, managed day to day",
     "intro": [
-      "Running an eBay store takes a lot of daily work, and it is hard to grow when you are stuck doing admin. Alpha Digital Solutions provides eBay management services to help manage your daily operations, from store setup and listing updates to ads and returns.",
+      "It is hard to grow an eBay store when you are stuck doing admin. Our eBay management services handle the daily work, from setup and listings to ads and returns.",
       "If that sounds familiar, book a free consultation and we’ll talk through what’s holding your store back."
     ],
     "ctaLabel": "Book a Free Consultation",
@@ -3825,8 +3825,8 @@
       {
         "style": "Cards",
         "eyebrow": "What's included",
-        "title": "What Our eBay Account Management Services Include",
-        "intro": "Our eBay account management services cover the whole of running your store, from the first listing to the last customer message. Here’s what your dedicated account manager looks after day to day.",
+        "title": "Our eBay Account Management Services",
+        "intro": "They cover the whole of running your store. Here’s what your dedicated account manager looks after.",
         "image": "/images/screenshots/ebay-listings.jpg",
         "imageAlt": "The eBay Seller Center guide to creating great listings",
         "items": [
@@ -3848,7 +3848,7 @@
           },
           {
             "title": "Catalogue and Inventory Management",
-            "text": "Your feeds stay clean, your variations get fixed and your stock stays in sync, so overselling is far less likely."
+            "text": "Clean feeds, fixed variations and synced stock, so overselling is far less likely."
           },
           {
             "title": "Promoted Listings and Ad Management",
@@ -3874,8 +3874,8 @@
       {
         "style": "List",
         "eyebrow": "Who we help",
-        "title": "eBay Account Management Services for New and Established Sellers",
-        "intro": "Different sellers need different levels of marketplace support. Some require help launching their first store, while others already have an established catalogue but need assistance managing daily operations. Our eBay management services can support:",
+        "title": "eBay Account Management for Every Seller",
+        "intro": "Some sellers are launching a first store. Others need help running an established one. Our eBay management services can support:",
         "image": "/images/screenshots/ebay-growth.jpg",
         "imageAlt": "The eBay Seller Center growth section: tools to grow your sales",
         "items": [
@@ -3903,8 +3903,8 @@
       {
         "style": "Cards",
         "eyebrow": "Why Alpha",
-        "title": "Why Choose Alpha Digital Solutions as Your eBay Management Agency",
-        "intro": "Many agencies lock you into long contracts or hand your account off to junior staff who barely know the platform. Here is how we work differently.",
+        "title": "Why Choose Alpha as Your eBay Management Agency",
+        "intro": "Many agencies lock you into long contracts or hand you to junior staff. Here is how we work differently.",
         "items": [
           {
             "title": "One Dedicated Account Manager",
@@ -3916,11 +3916,11 @@
           },
           {
             "title": "Focus on Profit, Not Just Traffic",
-            "text": "Getting clicks is easy, but making money matters more. We watch your fees, ad costs, and pricing so your bottom line actually grows."
+            "text": "Clicks are easy. Making money matters more, so we watch your fees, ad costs and pricing."
           },
           {
             "title": "Proactive Account Health Checks",
-            "text": "eBay rules change often. We monitor your seller metrics daily to fix small issues before they turn into account restrictions."
+            "text": "We monitor your seller metrics daily to fix small issues before they become account restrictions."
           }
         ],
         "outro": "",
@@ -3930,20 +3930,20 @@
       {
         "style": "Steps",
         "eyebrow": "How it works",
-        "title": "How Does Our eBay Store Management Process Work",
+        "title": "Our eBay Store Management Process",
         "intro": "Getting started with our eBay management service is simple and does not disrupt your current orders.",
         "items": [
           {
             "title": "Free Consultation",
-            "text": "Tell us what you sell and where you are. We spot what is holding back your sales, and talk through your goals."
+            "text": "Tell us what you sell and your goals. We spot what is holding back your sales."
           },
           {
             "title": "Custom Plan and Terms",
-            "text": "We build a clear roadmap showing which listings to fix first, how to set up your ads, and how we will handle daily tasks."
+            "text": "A clear roadmap: which listings to fix first, how to set up ads and who handles daily tasks."
           },
           {
             "title": "Safe Account Setup",
-            "text": "We arrange safe staff access to your eBay account, review what is already in place, and get everything ready to launch."
+            "text": "We arrange safe staff access to your account, review what is there and get ready to launch."
           },
           {
             "title": "Daily Management and Weekly Reports",
@@ -3979,7 +3979,7 @@
       }
     ],
     "ctaTitle": "Ready to hand over your eBay admin?",
-    "ctaDescription": "Book a free consultation and we’ll look at your store, tell you what’s holding it back and show you how we’d manage it."
+    "ctaDescription": "Book a free consultation. We’ll look at your store and tell you what’s holding it back."
   },
   {
     "slug": "etsy",
@@ -3990,7 +3990,7 @@
     "heroVideo": "/videos/service-etsy.mp4",
     "heroPoster": "/videos/posters/service-etsy.jpg",
     "blurb": "Etsy shop creation, SEO and ads for handmade & creative brands.",
-    "description": "We help makers and creative brands stand out on Etsy with keyword-rich listings, branded shop design, Etsy Ads management and a strategy tuned to the Etsy algorithm.",
+    "description": "We help makers and creative brands stand out on Etsy with keyword-rich listings, branded shop design and Etsy Ads management.",
     "features": [
       "Shop branding & setup",
       "Listing SEO & tags",
@@ -4003,37 +4003,37 @@
     "heroTitle": "",
     "overviewTitle": "Etsy Store Creation and Management Services for Your Business",
     "intro": [
-      "Etsy looks easy until the shop is live. Titles and tags need testing, messages need a reply within a day, shipping settings drift out of date, and one policy mistake can pull a listing down.",
-      "Alpha Digital Solutions provides Etsy account management services for new and existing shops. Our Etsy seller account management covers listings, ads, orders and account health, and our Etsy account creation services get a new shop open the right way. ",
+      "Etsy looks easy until the shop is live. Titles need testing, messages need a reply within a day, and one policy mistake can pull a listing down.",
+      "Our Etsy account management services cover listings, ads, orders and account health. Our Etsy account creation services get a new shop open the right way.",
       "Not sure what is holding your shop back? Book a free consultation and we’ll take a look together."
     ],
     "sections": [
       {
         "style": "Cards",
         "eyebrow": "",
-        "title": "What Do Our Etsy Account Management Services Include?",
-        "intro": "An Etsy shop needs regular attention, from the way products are presented to how listings are maintained. Our Etsy account management services cover different parts of the setup and management process.",
+        "title": "Our Etsy Account Management Services",
+        "intro": "An Etsy shop needs regular attention. Here is what we can look after for you.",
         "image": "/images/insight-etsy.jpg",
         "imageAlt": "A maker packing orders in a handmade-goods studio",
         "items": [
           {
             "title": "Shop Setup and Branding",
-            "text": "Banner, shop announcement, About section and policies, set up with you so buyers can see who they are buying from.",
+            "text": "Banner, announcement, About section and policies, so buyers can see who they are buying from.",
             "icon": ""
           },
           {
             "title": "Listing Creation",
-            "text": "Clear titles, descriptions, photos and variations, with each item labelled correctly as made, designed, sourced or handpicked, as Etsy’s Creativity Standards require.",
+            "text": "Clear titles, descriptions, photos and variations, each item labelled as Etsy’s Creativity Standards require.",
             "icon": ""
           },
           {
             "title": "Etsy SEO and Listing Optimisation",
-            "text": "Titles, tags, categories and attributes matched to what buyers actually search, since those are what Etsy reads to decide whether a listing fits a search.",
+            "text": "Titles, tags, categories and attributes matched to what buyers actually search.",
             "icon": ""
           },
           {
             "title": "Etsy Ads Support",
-            "text": "Etsy Ads Support: We review your ad results and tell you which listings to promote, what to budget and what to pause. ",
+            "text": "We review your ad results and tell you which listings to promote, what to budget and what to pause.",
             "icon": ""
           },
           {
@@ -4043,22 +4043,22 @@
           },
           {
             "title": "Customer Messages and Reviews",
-            "text": "We answer buyer messages quickly and politely. Etsy counts response rate, review rating and case rate in search, so this part is worth doing well.",
+            "text": "We answer buyers quickly and politely. Etsy counts response rate, review rating and case rate in search.",
             "icon": ""
           },
           {
             "title": "Account Health Monitoring",
-            "text": "We watch your listings and Etsy notices, including intellectual property flags, and tell you what needs fixing in your settings.",
+            "text": "We watch your listings and Etsy notices, including intellectual property flags, and tell you what needs fixing.",
             "icon": ""
           },
           {
             "title": "Star Seller Support",
-            "text": "Quick replies, on-time shipping and good reviews are what the badge rewards, so we keep an eye on those every week.",
+            "text": "The badge rewards quick replies, on-time shipping and good reviews, so we watch those every week.",
             "icon": ""
           },
           {
             "title": "Reporting",
-            "text": "A regular update on orders, listing changes and message response times, plus ad and sales figures from the stats you share with us.",
+            "text": "Regular updates on orders, listing changes and response times, plus ad and sales figures you share with us.",
             "icon": ""
           }
         ],
@@ -4069,8 +4069,8 @@
       {
         "style": "",
         "eyebrow": "",
-        "title": "Who Are Our Etsy Store Management Services For? ",
-        "intro": "Whether you're planning your first Etsy shop or looking for help with an existing one, the work required will depend on where your business currently stands.\n",
+        "title": "Who Our Etsy Store Management Is For",
+        "intro": "First Etsy shop or an existing one, the work depends on where your business stands today.",
         "items": [
           {
             "title": "New Etsy Sellers",
@@ -4100,7 +4100,7 @@
       {
         "style": "Cards",
         "eyebrow": "",
-        "title": "Why Choose Alpha Digital for Etsy Shop Management?",
+        "title": "Why Choose Alpha for Etsy Shop Management?",
         "intro": "Here is what you get when you work with us:",
         "image": "/videos/film/stitch.jpg",
         "imageAlt": "A sewing machine stitching orange material",
@@ -4133,22 +4133,22 @@
       {
         "style": "Steps",
         "eyebrow": "",
-        "title": "How Does Our Etsy Store Creation and Management Process Work?",
+        "title": "Our Etsy Store Creation and Management Process",
         "intro": "Getting your Etsy shop ready or handing over its management can be straightforward. Here's how we approach the process.",
         "items": [
           {
             "title": "Free Consultation",
-            "text": "We discuss your products, business goals and whether you need a new Etsy shop or support with an existing one.",
+            "text": "We discuss your products and goals, and whether you need a new shop or support with an existing one.",
             "icon": ""
           },
           {
             "title": "Shop Assessment and Setup",
-            "text": "For new sellers, we help prepare the shop and its initial structure. For existing sellers, we review the current listings and management requirements.\n",
+            "text": "New shop: we prepare its structure. Existing shop: we review your listings and what needs managing.",
             "icon": ""
           },
           {
             "title": "Strategy and Planning",
-            "text": "We agree on the work involved, including product uploads, listing improvements and ongoing tasks, along with the scope and pricing.",
+            "text": "We agree on the work, including uploads, listing improvements and ongoing tasks, with scope and pricing.",
             "icon": ""
           },
           {
@@ -4199,7 +4199,7 @@
     "heroVideo": "/videos/service-onbuy.mp4",
     "heroPoster": "/videos/posters/service-onbuy.jpg",
     "blurb": "Get selling fast on the UK's fastest-growing marketplace.",
-    "description": "OnBuy is one of the fastest-growing marketplaces in the UK. We handle onboarding, catalog integration, pricing strategy and Boost ads so you capture demand early.",
+    "description": "OnBuy is one of the UK's fastest-growing marketplaces. We handle onboarding, catalog integration, pricing and Boost ads.",
     "features": [
       "Seller onboarding & setup",
       "Catalog & feed integration",
@@ -4210,16 +4210,16 @@
     "heroTitle": "OnBuy Account Management Services",
     "overviewTitle": "Your OnBuy store, managed day to day",
     "intro": [
-      "Selling on OnBuy sounds simple until you’re in it. Listings get rejected. Products don’t match the catalogue. Someone else wins the Buy Box. Meanwhile, orders and messages pile up, and there’s no time left to grow.",
-      "Alpha Digital Solutions runs your OnBuy account for you. We handle the daily work, from listings and ads to orders and returns, so you can focus on your products.",
-      "If that sounds like your week, book a free consultation. We’ll look at your account and tell you what’s holding it back."
+      "Selling on OnBuy sounds simple until you’re in it. Listings get rejected, someone else wins the Buy Box, and orders and messages pile up.",
+      "We run your OnBuy account for you, from listings and ads to orders and returns, so you can focus on your products.",
+      "Sound like your week? Book a free consultation and we’ll tell you what’s holding your account back."
     ],
     "sections": [
       {
         "style": "",
         "eyebrow": "",
-        "title": "What Our OnBuy Account Management Services Include",
-        "intro": "Our OnBuy account management services cover the daily running of your store, from the first listing to the last customer message. Here’s what your dedicated account manager looks after.\n",
+        "title": "Our OnBuy Account Management Services",
+        "intro": "They cover the daily running of your store. Here’s what your dedicated account manager looks after.",
         "items": [
           {
             "title": "Seller Account Setup",
@@ -4233,12 +4233,12 @@
           },
           {
             "title": "Listing Optimisation",
-            "text": "We improve product titles, descriptions, categories and product data to help ensure your listings are accurate, clear and easy for shoppers to find. ",
+            "text": "We improve titles, descriptions, categories and product data, so listings are accurate and easy to find.",
             "icon": ""
           },
           {
             "title": "Catalogue and Product Matching",
-            "text": "We match your products to OnBuy’s catalogue, or create new listings where needed. We keep your barcodes, product data and variations accurate, so listings go live and stay live. ",
+            "text": "We match your products to OnBuy’s catalogue or create new listings, and keep barcodes and variations accurate.",
             "icon": ""
           },
           {
@@ -4274,8 +4274,8 @@
       {
         "style": "List",
         "eyebrow": "",
-        "title": "OnBuy Account Management Services for New and Established Sellers",
-        "intro": "Every seller starts from a different place. Some are new to OnBuy and don’t know where to begin. Others already sell there and just need a hand with the daily work.\n\nOur OnBuy management services can support:\n",
+        "title": "OnBuy Account Management for Every Seller",
+        "intro": "Some sellers are new to OnBuy. Others just need a hand with the daily work. Our OnBuy management services can support:",
         "image": "/images/insight-amazon.jpg",
         "imageAlt": "Managing a marketplace dashboard on a laptop",
         "items": [
@@ -4307,7 +4307,7 @@
       {
         "style": "Cards",
         "eyebrow": "",
-        "title": "Why Choose Alpha Digital Solutions as Your OnBuy Management Agency",
+        "title": "Why Choose Alpha as Your OnBuy Management Agency",
         "intro": "Here is how we do things differently. ",
         "items": [
           {
@@ -4322,12 +4322,12 @@
           },
           {
             "title": "Focus on Profit, Not Just Sales",
-            "text": "A sale isn’t worth much if fees and ads eat the margin. We watch your costs and pricing, so you actually keep more of what you earn.",
+            "text": "We watch your fees, ads and pricing, so you keep more of what you earn.",
             "icon": ""
           },
           {
             "title": "We Know How OnBuy Works",
-            "text": "Barcode matching, the Buy Box and seller performance rules all work differently from other marketplaces. We work with them every day.\n",
+            "text": "Barcode matching, the Buy Box and performance rules work differently here. We work with them every day.",
             "icon": ""
           }
         ],
@@ -4338,27 +4338,27 @@
       {
         "style": "Steps",
         "eyebrow": "",
-        "title": "How Does Our OnBuy Account Management Process Work",
+        "title": "Our OnBuy Account Management Process",
         "intro": "Getting started is simple, and it won’t disrupt your current orders.",
         "items": [
           {
             "title": "Free Consultation",
-            "text": "Tell us what you sell and how your OnBuy store is doing. We’ll point out what’s holding it back and talk through your goals.",
+            "text": "Tell us what you sell and how your store is doing. We’ll point out what’s holding it back.",
             "icon": ""
           },
           {
             "title": "Custom Plan and Terms",
-            "text": "We put together a clear plan. It shows what to fix first, how we’ll run your ads and what we’ll handle each day. We agree to the terms with you upfront.",
+            "text": "A clear plan: what to fix first, how we’ll run ads and what we handle, with terms agreed upfront.",
             "icon": ""
           },
           {
             "title": "Safe Account Access",
-            "text": "You give us safe, limited access to your OnBuy account. We review what’s already there and get everything ready to go.",
+            "text": "You give us safe, limited access. We review what’s there and get everything ready to go.",
             "icon": ""
           },
           {
             "title": "Daily Management and Weekly Reports",
-            "text": "Your account manager takes over the daily work. Every week, you get an update on how your store is doing.",
+            "text": "Your account manager takes over the daily work, with an update every week.",
             "icon": ""
           }
         ],
@@ -4402,7 +4402,7 @@
     "heroVideo": "/videos/service-tiktok-shop.mp4",
     "heroPoster": "/videos/posters/service-tiktok-shop.jpg",
     "blurb": "Set up TikTok Shop and turn short-form content into sales.",
-    "description": "We launch your TikTok Shop, connect product catalogs, set up affiliate and live-shopping, and pair it with creator partnerships that turn views into checkout.",
+    "description": "We launch your TikTok Shop, connect catalogs, set up affiliate and live shopping, and add creator partnerships that turn views into checkout.",
     "features": [
       "Shop setup & catalog sync",
       "Affiliate & creator program",
@@ -4415,16 +4415,16 @@
     "heroTitle": "TikTok Shop Management Services ",
     "overviewTitle": "TikTok Shop Management That Supports Your Business ",
     "intro": [
-      "TikTok Shop makes it easy for shoppers to buy what they see in a video. Behind the scenes, though, running a shop takes constant attention. Listings need updating, orders need handling, customers need replies, and the platform's rules need watching.",
-      "Our TikTok Shop management agency team exists for exactly that. We look after the day-to-day work of your shop, so you can focus on your products and your brand.",
-      "Every shop is different, so we start with a free consultation call. You tell us what's not working, whether that's products nobody sees, a shop that's hard to keep up with or an account you're worried about, and we tell you honestly what we would do about it."
+      "TikTok Shop makes it easy to buy what people see in a video. Behind the scenes, listings, orders, replies and platform rules need constant attention.",
+      "Our TikTok Shop management agency team looks after the day-to-day work, so you can focus on your products and brand.",
+      "We start with a free consultation call. You tell us what's not working, and we tell you honestly what we would do about it."
     ],
     "sections": [
       {
         "style": "Cards",
         "eyebrow": "",
-        "title": "What Our TikTok Shop Management Services Include?",
-        "intro": "Our TikTok Shop management services cover the work of running your shop, from setup to daily operations. Here's what your dedicated account manager looks after.\n",
+        "title": "Our TikTok Shop Management Services",
+        "intro": "They cover your shop from setup to daily operations. Here's what your dedicated account manager looks after.",
         "image": "/images/screenshots/tiktok-brands.jpg",
         "imageAlt": "TikTok for Business case studies: brands running TikTok campaigns",
         "items": [
@@ -4481,8 +4481,8 @@
       {
         "style": "List",
         "eyebrow": "",
-        "title": "Who Our TikTok Shop Management Service Is For",
-        "intro": "Our TikTok Shop management suits sellers at different stages, from first-time sellers to established brands. If one of these sounds like you, we can definitely help.",
+        "title": "Who Our TikTok Shop Management Is For",
+        "intro": "From first-time sellers to established brands. If one of these sounds like you, we can help.",
         "image": "/images/insight-tiktok.jpg",
         "imageAlt": "A creator filming short-form video content",
         "items": [
@@ -4514,12 +4514,12 @@
       {
         "style": "Cards",
         "eyebrow": "",
-        "title": "Why Choose Alpha Digital for TikTok Shop Management",
-        "intro": "There is a reason why brands choose our best TikTok Shop management services. With Alpha Digital Solutions, you get one team looking after every part of your TikTok Shop channel.",
+        "title": "Why Choose Alpha for TikTok Shop Management",
+        "intro": "One team looks after every part of your TikTok Shop channel.",
         "items": [
           {
             "title": "Creator-First Growth",
-            "text": "Most TikTok Shop orders come from authentic creator videos, so we treat affiliate recruitment and sample tracking as a daily priority.",
+            "text": "Most TikTok Shop orders come from authentic creator videos, so affiliate recruitment is a daily priority.",
             "icon": ""
           },
           {
@@ -4545,8 +4545,8 @@
       {
         "style": "List",
         "eyebrow": "",
-        "title": "How Does Our TikTok Shop Management Process Work?",
-        "intro": "Getting started doesn't have to be complicated. We follow a straightforward process to understand your store and organise the work.",
+        "title": "Our TikTok Shop Management Process",
+        "intro": "A straightforward process to understand your store and organise the work.",
         "items": [
           {
             "title": "Free Consultation",
@@ -4613,7 +4613,7 @@
     "heroVideo": "/videos/service-shopify.mp4",
     "heroPoster": "/videos/posters/service-shopify.jpg",
     "blurb": "One team to build, manage and maintain your Shopify store.",
-    "description": "Your own branded home base — we design and build fast, conversion-focused Shopify stores, integrate apps and payments, and connect every marketplace back to one dashboard.",
+    "description": "We design and build fast, conversion-focused Shopify stores, integrate apps and payments, and connect your marketplaces to one dashboard.",
     "features": [
       "Custom theme design & build",
       "App, payment & shipping setup",
@@ -4626,38 +4626,38 @@
     "heroTitle": "Shopify Store Development Services",
     "overviewTitle": "Shopify Store Development Services That Keep Your Store Selling",
     "intro": [
-      "Most Shopify stores don't struggle because of the products. The trouble starts after launch. A theme update breaks the cart, an app slows the homepage, old links lead to 404 pages, and nobody has time to fix any of it.",
-      "Alpha Digital Solutions provides Shopify store development services and ongoing management, so the build is done properly and the store stays in good shape afterwards.",
-      "You might need a new store, a rebuild, or someone to take over Shopify store development services for a store that's already live. Either way, we scope the work around how your business actually runs.",
+      "Most Shopify stores don't struggle because of the products. The trouble starts after launch: a theme update breaks the cart, an app slows the homepage, and nobody has time to fix it.",
+      "Our Shopify store development services and ongoing management get the build right and keep the store in good shape.",
+      "New store, rebuild or takeover, we scope the work around how your business actually runs.",
       "Not sure what's holding your store back? Book a free consultation and we'll go through it with you."
     ],
     "sections": [
       {
         "style": "Cards",
         "eyebrow": "",
-        "title": "What Our Shopify Store Development and Management Service Covers ",
-        "intro": "Our Shopify management services cover both the technical build of your site and the ongoing work required to keep it fast and profitable. ",
+        "title": "Our Shopify Store Development and Management Service",
+        "intro": "Our Shopify management services cover the build and the ongoing work that keeps your store fast and profitable.",
         "image": "/images/screenshots/shopify-sidekick.jpg",
         "imageAlt": "Shopify's built-in commerce AI and analytics, on the Shopify site",
         "items": [
           {
             "title": "Custom Store Design and Theme Development",
-            "text": "We build and customise Online Store 2.0 themes with clean Liquid code, responsive layouts, and custom sections so your team can edit pages easily without breaking the design.",
+            "text": "We build Online Store 2.0 themes with clean Liquid code and custom sections your team can edit easily.",
             "icon": ""
           },
           {
             "title": "Platform Migrations",
-            "text": "Moving from WooCommerce, Magento, BigCommerce, or Wix? We transfer your products, customer records, order history, and URL redirects cleanly so you protect your search rankings.",
+            "text": "Moving from WooCommerce, Magento, BigCommerce or Wix? We transfer products, customers, orders and redirects to protect your rankings.",
             "icon": ""
           },
           {
             "title": "App Integration and Custom Functionality",
-            "text": "We connect your ERP, 3PL, CRM, and email tools, or use Shopify Functions and custom APIs to build features without bloating your store with slow third-party apps.",
+            "text": "We connect your ERP, 3PL, CRM and email tools, or build custom features without slow third-party apps.",
             "icon": ""
           },
           {
             "title": "Checkout and Conversion Optimisation",
-            "text": "We streamline cart drawers in your theme and use Shopify Functions and Checkout Extensibility (for Shopify Plus) to customise shipping rules, upsells, and payment options so fewer shoppers abandon checkout. ",
+            "text": "We streamline your cart, shipping rules, upsells and payment options, including Checkout Extensibility for Shopify Plus.",
             "icon": ""
           },
           {
@@ -4667,12 +4667,12 @@
           },
           {
             "title": "Shopify Store Maintenance and Speed Updates",
-            "text": "Our ongoing Shopify store maintenance covers theme updates, app conflict fixes, Core Web Vitals speed improvements, broken link redirects, and regular backups.",
+            "text": "Theme updates, app conflict fixes, Core Web Vitals improvements, broken link redirects and regular backups.",
             "icon": ""
           },
           {
             "title": "Technical SEO and Analytics Setup",
-            "text": "We structure your collection URLs, schema markup, meta tags, and Google Tag Manager or GA4 tracking so search engines and ad platforms read your store properly.",
+            "text": "We set up URLs, schema, meta tags and GA4 tracking so search engines and ad platforms read your store properly.",
             "icon": ""
           },
           {
@@ -4686,19 +4686,19 @@
             "icon": ""
           }
         ],
-        "outro": "All of this is part of our Shopify management services, and the scope for your store is agreed with you before any work starts. ",
+        "outro": "The scope for your store is agreed with you before any work starts.",
         "ctaLabel": "",
         "ctaHref": ""
       },
       {
         "style": "List",
         "eyebrow": "",
-        "title": "Shopify Store Management Services for New and Established Businesses",
+        "title": "Shopify Store Management for Every Business",
         "intro": "Stores come to us at very different stages, so our role adapts to what you need right now.",
         "items": [
           {
             "title": "Established Ecommerce Brands",
-            "text": "Conversion audits, speed cleanups, theme upgrades, and ongoing Shopify store development services for stores that have outgrown a basic template.",
+            "text": "Conversion audits, speed cleanups, theme upgrades and ongoing development for stores that have outgrown a template.",
             "icon": ""
           },
           {
@@ -4719,8 +4719,8 @@
       {
         "style": "Cards",
         "eyebrow": "",
-        "title": "Why Choose Alpha Digital as Your Shopify Store Management Agency?",
-        "intro": "As a Shopify store management agency, we give you one team for both development and day-to-day work. Here's what you can expect when working with us:",
+        "title": "Why Choose Alpha as Your Shopify Store Management Agency?",
+        "intro": "One team for both development and day-to-day work. Here's what you can expect:",
         "items": [
           {
             "title": "Practical Ecommerce Experience",
@@ -4750,7 +4750,7 @@
       {
         "style": "Steps",
         "eyebrow": "",
-        "title": "How Does Our Shopify Store Management Process Work?",
+        "title": "Our Shopify Store Management Process",
         "intro": "",
         "items": [
           {

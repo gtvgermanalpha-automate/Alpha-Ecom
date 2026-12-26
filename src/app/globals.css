@@ -12,14 +12,14 @@
 /*
   Alpha Digital Solutions: design tokens
   ─────────────────────────────────────────────
-  The palette is the logo's own: its indigo navy for ink and dark grounds, its teal as a
-  small accent. Everything else is a cool paper white, so the colour on a page comes from
+  The palette grows from the teal D in the logo: deep teal for ink and dark grounds, the bright
+  teal as a small accent. Everything else is a soft off-white, so the colour on a page comes from
   the films and photographs.
 
-  Navy      #121243  ink, buttons
-  Midnight  #0b0b22  the ground under films
-  Paper     #f4f5f8  the page
-  Stone     #e6e8ee  the second light ground
+  Teal ink  #07383f  ink, buttons
+  Deep teal #04262b  the ground under films
+  Paper     #f5f8f7  the page
+  Stone     #dfeae8  the second light ground
   Teal      #1ccad0  accent on dark; #0a7278 where it is text on light
 
   Use the role names in new work: ink, ink-soft, accent-ink, line, line-strong, wash, paper.
@@ -55,20 +55,20 @@
   --dur-slow: 900ms;
 
   /* Roles */
-  --ink: #121243;
-  --ink-soft: #54566f; /* 6.6:1 on paper */
+  --ink: #07383f;
+  --ink-soft: #456060; /* 6.6:1 on paper */
   --accent-ink: #0a7278;
-  --line: #d6d9e2;
-  --line-strong: #a9adbd;
-  --wash: #e6e8ee;
-  --paper: #f4f5f8;
+  --line: #cbdad8;
+  --line-strong: #98b0ad;
+  --wash: #dfeae8;
+  --paper: #f5f8f7;
 
   /* The scales below keep their first names; the colours are the logo's. */
-  --navy: #121243;
-  --navy-900: #0b0b22;
-  --navy-800: #121243;
-  --navy-700: #1d1d5c;
-  --navy-600: #2c2c74;
+  --navy: #07383f;
+  --navy-900: #04262b;
+  --navy-800: #07383f;
+  --navy-700: #0c4b54;
+  --navy-600: #13616b;
 
   --habanero: #1ccad0;
   --habanero-300: #1ccad0; /* accent on a dark ground */
@@ -76,54 +76,54 @@
   --habanero-700: #12a9af;
   --habanero-100: #cdf1f2;
   --habanero-50: #eaf9f9;
-  --petrol: #121243;
-  --petrol-900: #0b0b22;
-  --petrol-800: #121243;
-  --petrol-700: #1d1d5c;
-  --petrol-600: #2c2c74;
+  --petrol: #07383f;
+  --petrol-900: #04262b;
+  --petrol-800: #07383f;
+  --petrol-700: #0c4b54;
+  --petrol-600: #13616b;
 
-  --aster: #8f92ab;
-  --aster-700: #35376a;
-  --aster-600: #54566f;
-  --aster-300: #b7bacb;
-  --aster-200: #d6d9e2;
-  --aster-100: #e6e8ee;
-  --aster-50: #f4f5f8;
+  --aster: #7f9b99;
+  --aster-700: #1f5059;
+  --aster-600: #456060;
+  --aster-300: #aec4c2;
+  --aster-200: #cbdad8;
+  --aster-100: #dfeae8;
+  --aster-50: #f5f8f7;
 
-  --luster: #d0d4de;
-  --luster-100: #dde0e8;
-  --luster-50: #e6e8ee;
+  --luster: #c5d6d3;
+  --luster-100: #d5e3e1;
+  --luster-50: #dfeae8;
 
   --surface: #ffffff;
-  --midnight: #121243;
+  --midnight: #07383f;
 
   /* shadcn semantic tokens */
-  --background: #f4f5f8;
-  --foreground: #2a2b4d;
+  --background: #f5f8f7;
+  --foreground: #1d4247;
 
   --card: #ffffff;
-  --card-foreground: #2a2b4d;
+  --card-foreground: #1d4247;
 
   --popover: #ffffff;
-  --popover-foreground: #2a2b4d;
+  --popover-foreground: #1d4247;
 
-  --primary: #121243;
+  --primary: #07383f;
   --primary-foreground: #ffffff;
 
-  --secondary: #e6e8ee;
-  --secondary-foreground: #121243;
+  --secondary: #dfeae8;
+  --secondary-foreground: #07383f;
 
-  --muted: #e6e8ee;
-  --muted-foreground: #54566f;
+  --muted: #dfeae8;
+  --muted-foreground: #456060;
 
-  --accent: #e6e8ee;
-  --accent-foreground: #121243;
+  --accent: #dfeae8;
+  --accent-foreground: #07383f;
 
   --destructive: #c23a22;
   --destructive-foreground: #ffffff;
 
-  --border: #d6d9e2;
-  --input: #83879b;
+  --border: #cbdad8;
+  --input: #6f8c89;
   --ring: #0a7278;
 }
 
@@ -162,7 +162,7 @@
   --color-line-strong: var(--line-strong);
   --color-wash: var(--wash);
   --color-paper: var(--paper);
-  --shadow-raise: 0 1px 2px rgba(11, 11, 34, 0.05), 0 24px 48px -32px rgba(11, 11, 34, 0.3);
+  --shadow-raise: 0 1px 2px rgba(4, 38, 43, 0.05), 0 24px 48px -32px rgba(4, 38, 43, 0.3);
   --color-surface: var(--surface);
   --color-midnight: var(--midnight);
   --color-navy: var(--navy);
@@ -243,7 +243,7 @@
 
   ::selection {
     background-color: var(--habanero);
-    color: #0b0b22;
+    color: #04262b;
   }
 
 :focus-visible {
@@ -353,13 +353,13 @@
   }
 
   .shadow-soft {
-    box-shadow: 0 1px 2px rgba(11,11,34, 0.04), 0 10px 28px -16px rgba(11,11,34, 0.16);
+    box-shadow: 0 1px 2px rgba(4,38,43, 0.04), 0 10px 28px -16px rgba(4,38,43, 0.16);
   }
   .shadow-card {
-    box-shadow: 0 1px 3px rgba(11,11,34, 0.05), 0 18px 44px -24px rgba(11,11,34, 0.24);
+    box-shadow: 0 1px 3px rgba(4,38,43, 0.05), 0 18px 44px -24px rgba(4,38,43, 0.24);
   }
   .shadow-glow {
-    box-shadow: 0 10px 26px -14px rgba(11, 11, 34, 0.5);
+    box-shadow: 0 10px 26px -14px rgba(4, 38, 43, 0.5);
   }
 
   .mask-fade-x {
@@ -370,12 +370,12 @@
 
 /* The solid action colour: the logo's navy, white text on it. */
 @utility bg-accent-fill {
-  background-color: #121243;
+  background-color: #07383f;
   transition-property: background-color, color, border-color;
   transition-duration: 0.3s;
   &:hover,
   :where(.group):hover & {
-    background-color: #1d1d5c;
+    background-color: #0c4b54;
   }
 }
 
@@ -440,7 +440,7 @@ body:has(.closing-cta) .footer-strip { display: none; }
     inset: 0;
     z-index: 2;
     border-radius: inherit;
-    box-shadow: inset 0 0 0 1px rgba(11,11,34, 0.1);
+    box-shadow: inset 0 0 0 1px rgba(4,38,43, 0.1);
     pointer-events: none;
   }
   .frame-light::after {
@@ -451,7 +451,7 @@ body:has(.closing-cta) .footer-strip { display: none; }
 /* Roles on a dark ground, and back to light for a light panel that stands on one. */
 .on-dark {
   --ink: #ffffff;
-  --ink-soft: #b9bbd0;
+  --ink-soft: #b2cbc9;
   --accent-ink: #1ccad0;
   --line: rgba(255, 255, 255, 0.16);
   --line-strong: rgba(255, 255, 255, 0.36);
@@ -460,13 +460,13 @@ body:has(.closing-cta) .footer-strip { display: none; }
   --ring: #1ccad0;
 }
 .on-light {
-  --ink: #121243;
-  --ink-soft: #54566f;
+  --ink: #07383f;
+  --ink-soft: #456060;
   --accent-ink: #0a7278;
-  --line: #d6d9e2;
-  --line-strong: #a9adbd;
-  --wash: #e6e8ee;
-  --paper: #f4f5f8;
+  --line: #cbdad8;
+  --line-strong: #98b0ad;
+  --wash: #dfeae8;
+  --paper: #f5f8f7;
 }
 .on-dark :focus-visible {
   outline-color: #1ccad0;
@@ -489,8 +489,8 @@ body:has(.closing-cta) .footer-strip { display: none; }
     scale 0.2s ease;
 }
 .carousel-btn:hover:not(:disabled) {
-  border-color: #121243;
-  background: #121243;
+  border-color: #07383f;
+  background: #07383f;
   color: #fff;
 }
 .carousel-btn:active:not(:disabled) {

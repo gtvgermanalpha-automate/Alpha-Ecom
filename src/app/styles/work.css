@@ -88,7 +88,7 @@
 /* ── The exhibition of case studies ── */
 .hang { display: grid; gap: clamp(4rem, 9vw, 10rem); padding-block: var(--gap-m) var(--sec); }
 .entry { position: relative; display: block; }
-.entry-picture { position: relative; overflow: hidden; background: #0b0b22; aspect-ratio: 4 / 3.4; }
+.entry-picture { position: relative; overflow: hidden; background: #04262b; aspect-ratio: 4 / 3.4; }
 .entry-picture > div > .film, .entry-picture > div > img { transition: scale 1.4s var(--ease-out); }
 .entry:hover .entry-picture > div > :is(.film, img) { scale: 1.035; }
 /* The dark ground would show as a hairline along a slanted edge. */
@@ -98,7 +98,7 @@
 .entry-title.is-long { font-size: clamp(2.125rem, 0.957rem + 2.871vw, 3.915rem); line-height: 1; }
 @media (width >= 64rem) {
   .hang-full .entry-picture { aspect-ratio: auto; height: min(88vh, 56rem); }
-  .hang-full .entry-picture::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(11, 11, 34, 0.88), rgba(11, 11, 34, 0.2) 60%, transparent); }
+  .hang-full .entry-picture::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(4, 38, 43, 0.88), rgba(4, 38, 43, 0.2) 60%, transparent); }
   .hang-full .entry-words { position: absolute; inset: auto 0 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 4rem; align-items: end; padding-bottom: 3rem; }
   .hang-full .entry-words > p:first-child { grid-column: 1 / -1; }
   .hang-full .entry-words > .lead { grid-column: 1; }
@@ -122,7 +122,7 @@
 }
 @media (max-width: 63.99rem) {
   /* On a phone the words of a full-wall entry stand under it on the page. */
-  .hang-full .entry-words { --ink: var(--navy); --ink-soft: #54566f; }
+  .hang-full .entry-words { --ink: var(--navy); --ink-soft: #456060; }
 }
 
 /* ── A project's own page ── */
@@ -136,6 +136,6 @@
   .result-figure.is-word { font-size: clamp(4.23rem, 7.47vw, 9.13rem); }
   .result-wall:has(> :nth-child(3)) .result-figure { font-size: clamp(4.7rem, 7.968vw, 9.96rem); }
 }
-.next-project { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: 78svh; overflow: hidden; color: #fff; background: #0b0b22; }
-.next-project::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(11, 11, 34, 0.85), rgba(11, 11, 34, 0.15) 70%); }
+.next-project { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: 78svh; overflow: hidden; color: #fff; background: #04262b; }
+.next-project::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(4, 38, 43, 0.85), rgba(4, 38, 43, 0.15) 70%); }
 .next-words { padding: 6rem var(--gut) clamp(2.5rem, 6vh, 4rem); }

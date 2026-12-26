@@ -28,14 +28,14 @@
 .btn-cut:hover::before { background: var(--btn-hover); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
 .btn-header { --btn: var(--navy); --btn-hover: var(--navy-600); color: #fff; }
 body:has(main .under-header) .site-header:not([data-scrolled]) .btn-header,
-.site-header[data-open] .btn-header { --btn: #fff; --btn-hover: #1ccad0; color: #0b0b22; }
+.site-header[data-open] .btn-header { --btn: #fff; --btn-hover: #1ccad0; color: #04262b; }
 
 /* ── Films ── */
 .film {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: #0b0b22;
+  background: #04262b;
 }
 .film-fill { position: absolute; inset: 0; }
 .film > :is(img, video) {
@@ -51,23 +51,23 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .btn-header,
 
 /* ── Headline entrance: each voice rises out of its own mask. Plain CSS, so it runs with the
    first paint and needs no script. */
-.rise { display: block; overflow: clip; overflow-clip-margin: 0.06em; padding-block: 0.09em 0.16em; margin-block: -0.09em -0.16em; }
+.rise { display: block; overflow: clip; overflow-clip-margin: 0.06em; padding-block: 0.09em 0.32em; margin-block: -0.09em -0.32em; }
 .rise > span { display: block; }
 @media (prefers-reduced-motion: no-preference) {
   .rise > span { animation: rise 1.15s var(--ease-out) calc(var(--i, 0) * 110ms + var(--wait, 60ms)) backwards; }
   .settle { animation: settle 0.9s var(--ease-out) calc(var(--i, 0) * 90ms + var(--wait, 420ms)) backwards; }
 }
-@keyframes rise { from { translate: 0 118%; } }
+@keyframes rise { from { translate: 0 148%; } }
 @keyframes settle { from { translate: 0 1.75rem; opacity: 0; } }
 
 /* Lines split by the motion engine keep their descenders. */
-.line-mask { padding-bottom: 0.14em; margin-bottom: -0.14em; }
+.line-mask { padding-bottom: 0.36em; margin-bottom: -0.36em; }
 
 /* ── Page change (see motion/site-motion.tsx) ──
    data-vt="cut":    the next page is cut in along the logo's edge.
    data-vt="shared": a project or article opens; its picture travels to the top of its own page.
    data-vt="list":   a filter runs; only the list moves. */
-::view-transition { background: #0b0b22; }
+::view-transition { background: #04262b; }
 html[data-vt="list"]::view-transition { background: transparent; }
 ::view-transition-old(root),
 ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
@@ -111,7 +111,7 @@ html.lenis { scroll-behavior: auto; }
   pointer-events: none;
   padding: 0.7rem 1.5rem 0.7rem 1.35rem;
   background: #1ccad0;
-  color: #0b0b22;
+  color: #04262b;
   font-size: 1rem;
   font-weight: 500;
   letter-spacing: -0.01em;

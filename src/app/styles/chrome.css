@@ -24,7 +24,7 @@
 body:has(main .under-header) .site-header:not([data-scrolled]) { --header-fg: #fff; }
 /* An open sheet turns the whole bar to midnight. */
 .site-header[data-open] { --header-fg: #fff !important; }
-.site-header[data-open] .site-header-bar { background: #0b0b22; }
+.site-header[data-open] .site-header-bar { background: #04262b; }
 
 .logo-on-dark { opacity: 0; }
 .logo-on-light, .logo-on-dark { transition: opacity 0.35s linear; }
@@ -69,7 +69,7 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-on-dark,
 .sheet {
   position: absolute;
   inset: calc(100% - 1px) 0 auto;
-  background: #0b0b22;
+  background: #04262b;
   color: #fff;
   visibility: hidden;
   clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
@@ -155,7 +155,7 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-on-dark,
   padding: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: #0b0b22;
+  background: #04262b;
   color: #fff;
   clip-path: polygon(calc(100% + 60vh) 0, calc(100% + 60vh) 0, 100% 100%, 100% 100%);
   transition: clip-path 0.6s var(--ease-in-out), overlay 0.6s allow-discrete, display 0.6s allow-discrete;
@@ -192,7 +192,7 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-on-dark,
   justify-content: flex-end;
   /* The announcement bar above takes its own line. */
   min-height: calc(100svh - 2.5rem);
-  background: #0b0b22;
+  background: #04262b;
   color: #fff;
 }
 [data-topbar="closed"] .opening { min-height: 100svh; }
@@ -203,8 +203,8 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-on-dark,
   inset: 0;
   z-index: -2;
   background:
-    linear-gradient(0deg, rgba(11, 11, 34, 0.86) 0%, rgba(11, 11, 34, 0.56) 34%, rgba(11, 11, 34, 0) 68%),
-    linear-gradient(180deg, rgba(11, 11, 34, 0.55) 0%, rgba(11, 11, 34, 0) 20%);
+    linear-gradient(0deg, rgba(4, 38, 43, 0.86) 0%, rgba(4, 38, 43, 0.56) 34%, rgba(4, 38, 43, 0) 68%),
+    linear-gradient(180deg, rgba(4, 38, 43, 0.55) 0%, rgba(4, 38, 43, 0) 20%);
 }
 /* Two leaves part along the logo's edge as the film begins. */
 .opening-gate { display: none; }
@@ -216,7 +216,7 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-on-dark,
     bottom: 0;
     left: -60vh;
     right: -60vh;
-    background: #0b0b22;
+    background: #04262b;
     animation: gate-l 1.15s var(--ease-in-out) 0.05s both;
     clip-path: polygon(0 0, calc(50% + 28.87svh) 0, calc(50% - 28.87svh) 100%, 0 100%);
   }
@@ -254,7 +254,7 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-on-dark,
 .opening .chapter:focus-visible { outline-offset: 0.02em; }
 @media (max-width: 47.99rem) {
   .opening .hero-title { font-size: calc(clamp(2.75rem, 12.6vw, 5rem) * var(--heading-scale, 1)); line-height: 0.95; }
-  .opening-shade { background: linear-gradient(0deg, rgba(11, 11, 34, 0.94) 0%, rgba(11, 11, 34, 0.72) 48%, rgba(11, 11, 34, 0.05) 82%), linear-gradient(180deg, rgba(11, 11, 34, 0.5) 0%, rgba(11, 11, 34, 0) 18%); }
+  .opening-shade { background: linear-gradient(0deg, rgba(4, 38, 43, 0.94) 0%, rgba(4, 38, 43, 0.72) 48%, rgba(4, 38, 43, 0.05) 82%), linear-gradient(180deg, rgba(4, 38, 43, 0.5) 0%, rgba(4, 38, 43, 0) 18%); }
 }
 
 /* ── The one switch for all films: a tab on the window's right edge, in the page's margin ── */
@@ -269,7 +269,7 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-on-dark,
   height: 3.5rem;
   margin-top: -1.75rem;
   color: #fff;
-  background: #0b0b22;
+  background: #04262b;
   cursor: pointer;
   clip-path: polygon(0 1rem, 100% 0, 100% 100%, 0 calc(100% - 1rem));
 }
@@ -280,7 +280,7 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-on-dark,
 @media print { .film-switch { display: none; } }
 
 /* ── Footer ── */
-.site-footer { position: relative; background: #0b0b22; color: #fff; overflow: clip; }
+.site-footer { position: relative; background: #04262b; color: #fff; overflow: clip; }
 .footer-sign { display: inline-flex; align-items: center; gap: 1.125rem; align-self: flex-start; color: #fff; transition: opacity 0.2s; }
 .footer-sign:hover { opacity: 0.85; }
 .footer-sign img { width: auto; height: 2.75rem; }
@@ -310,23 +310,23 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-on-dark,
 .page-open-copy h1 { margin-left: -0.045em; }
 .page-open-foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.75rem 3rem; margin-top: clamp(1.75rem, 4vh, 3rem); }
 
-.page-open.is-backdrop { min-height: min(100svh - var(--bar, 2.5rem), 62rem); background: #0b0b22; color: #fff; }
+.page-open.is-backdrop { min-height: min(100svh - var(--bar, 2.5rem), 62rem); background: #04262b; color: #fff; }
 .is-backdrop .page-open-media { position: absolute; inset: 0; z-index: -1; }
 .is-backdrop .page-open-media::after {
   content: ""; position: absolute; inset: 0;
-  background: linear-gradient(0deg, rgba(11, 11, 34, 0.9), rgba(11, 11, 34, 0.5) 42%, rgba(11, 11, 34, 0.05) 78%), linear-gradient(180deg, rgba(11, 11, 34, 0.6), rgba(11, 11, 34, 0) 24%);
+  background: linear-gradient(0deg, rgba(4, 38, 43, 0.9), rgba(4, 38, 43, 0.5) 42%, rgba(4, 38, 43, 0.05) 78%), linear-gradient(180deg, rgba(4, 38, 43, 0.6), rgba(4, 38, 43, 0) 24%);
 }
 .is-backdrop .page-open-copy > p, .is-split .page-open-copy > p { color: rgba(255, 255, 255, 0.92); }
 @media (width < 48rem) {
-  .is-backdrop .page-open-media::after { background: linear-gradient(0deg, rgba(11, 11, 34, 0.94), rgba(11, 11, 34, 0.74) 52%, rgba(11, 11, 34, 0.12) 82%), linear-gradient(180deg, rgba(11, 11, 34, 0.65), rgba(11, 11, 34, 0) 26%); }
+  .is-backdrop .page-open-media::after { background: linear-gradient(0deg, rgba(4, 38, 43, 0.94), rgba(4, 38, 43, 0.74) 52%, rgba(4, 38, 43, 0.12) 82%), linear-gradient(180deg, rgba(4, 38, 43, 0.65), rgba(4, 38, 43, 0) 26%); }
 }
 .is-backdrop .lead, .is-split .lead { color: rgba(255, 255, 255, 0.88); }
 .is-backdrop .page-open-trail, .is-split .page-open-trail { color: rgba(255, 255, 255, 0.82); }
 
-.page-open.is-split { background: #0b0b22; color: #fff; }
+.page-open.is-split { background: #04262b; color: #fff; }
 .is-split .page-open-media { position: relative; order: 3; height: 62vw; }
 /* The menu stays readable over a bright film. */
-.is-split .page-open-media::after { content: ""; position: absolute; inset: 0 0 auto; height: 11rem; background: linear-gradient(180deg, rgba(11, 11, 34, 0.72), rgba(11, 11, 34, 0)); }
+.is-split .page-open-media::after { content: ""; position: absolute; inset: 0 0 auto; height: 11rem; background: linear-gradient(180deg, rgba(4, 38, 43, 0.72), rgba(4, 38, 43, 0)); }
 .is-split .page-open-aside { order: 3; padding: 0 var(--gut) 3rem; }
 @media (width >= 64rem) {
   .page-open.is-split { min-height: min(100svh - var(--bar, 2.5rem), 58rem); }
