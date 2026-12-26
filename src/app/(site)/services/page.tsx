@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { categories, seo, pageCopy } from "@/lib/content";
-import { shareMeta } from "@/lib/og";
+import { pageTitle, shareMeta } from "@/lib/og";
 import { PageHero } from "@/components/sections/page-hero";
 import { AreaNav } from "@/components/sections/area-nav";
 import { ServicesGrid } from "@/components/sections/services";
@@ -13,7 +13,7 @@ const title = seo.services.title;
 const description = seo.services.description;
 
 export const metadata: Metadata = {
-  title,
+  title: pageTitle(title),
   description,
   alternates: { canonical: "/services" },
   ...shareMeta("/services", title, description),
@@ -32,7 +32,7 @@ export default function ServicesPage() {
         poster={pageCopy.services.poster || undefined}
       />
       <AreaNav areas={categories.filter((c) => c.services.length > 0).map(({ name, anchor }) => ({ name, anchor }))} />
-      <ServicesGrid heading tone="white" allLink={false} />
+      <ServicesGrid />
       <FAQ />
       <CTA
         title={pageCopy.services.ctaTitle || undefined}

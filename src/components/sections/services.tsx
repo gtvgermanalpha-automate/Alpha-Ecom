@@ -1,224 +1,258 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
 
-import { buttonLabels, categories, type Category, type Marketplace, sectionCopy } from "@/lib/content";
+import { categories, sectionCopy, type Category, type CategoryKey, type Marketplace } from "@/lib/content";
 import { cn } from "@/lib/utils";
 import { Section } from "@/components/shared/section";
-import { SectionHeading } from "@/components/shared/section-heading";
-import { RevealGroup, RevealItem } from "@/components/shared/reveal";
-import { Button } from "@/components/ui/button";
-import { CardArt } from "@/components/visuals/card-art";
 import { RichInline } from "@/components/shared/rich-text";
+import { CardArt } from "@/components/visuals/card-art";
+import { serviceMedia, storeLogo } from "@/components/services/media";
+import { ScreenshotFrame } from "@/components/services/parts";
 
 /**
- * Services, grouped by service area (e-commerce, digital marketing, software
- * development).
- *
- * - Home page (`compactHeading`): one card per area, each listing its services.
- * - Services page: every area as its own group of service cards. Each group
- *   and each card has an anchor, so menus and the footer can link straight to it.
+ * The Services page: how the three areas join, then each area in a composition of its own.
+ * Every area and every service has an anchor, so menus and the footer can link straight to it.
  */
-export function ServicesGrid({
-  heading = true,
-  tone = "white",
-  allLink = true,
-  compactHeading = false,
-}: {
-  /** Home page: a smaller left-aligned heading and the three area cards. */
-  compactHeading?: boolean;
-  heading?: boolean;
-  /** Show the "All services" button beside the heading (not needed on the Services page itself). */
-  allLink?: boolean;
-  tone?: "white" | "luster";
-}) {
+export function ServicesGrid() {
   const areas = categories.filter((c) => c.services.length > 0);
   return (
-    <Section id="services" tone={tone} className={compactHeading ? "scroll-mt-40 !pt-8 !pb-[clamp(3rem,2rem+3vw,5rem)]" : "deco-field scroll-mt-28"}>
-      {heading ? (
-        <div className="mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          {compactHeading ? (
-            <div className="max-w-2xl">
-              <h2 className="display-3 text-navy">{sectionCopy.marqueeLine}</h2>
-              <p className="mt-3 leading-relaxed text-muted-foreground">
-                <RichInline text={sectionCopy.services.description} />
-              </p>
-            </div>
-          ) : (
-            <SectionHeading
-              align="left"
-              eyebrow={sectionCopy.services.eyebrow}
-              title={sectionCopy.services.title}
-              description={sectionCopy.services.description}
-              className="max-w-3xl"
-            />
-          )}
-          {allLink ? (
-            <Button asChild variant="outline" size="lg" className="shrink-0 self-start lg:self-auto">
-              <Link href="/services">
-                {buttonLabels.allServices}
-                <span className="arrow-badge bg-navy/10 group-hover/btn:bg-white/20">
-                  <ArrowRight className="size-3.5" />
-                </span>
-              </Link>
-            </Button>
-          ) : null}
-        </div>
-      ) : null}
+    <>
+      <System areas={areas} />
+      {areas.map((area) => {
+        const Area = AREAS[area.key];
+        return <Area key={area.key} area={area} />;
+      })}
+    </>
+  );
+}
 
-      {compactHeading ? (
-        <RevealGroup as="ul" className="grid gap-6 lg:grid-cols-3" stagger={0.06}>
-          {areas.map((area, i) => (
-            <RevealItem as="li" key={area.key}>
-              <AreaCard area={area} index={i} />
-            </RevealItem>
-          ))}
-        </RevealGroup>
-      ) : (
-        <div className="space-y-[clamp(3.5rem,2.5rem+3vw,5.5rem)]">
-          {areas.map((area) => {
-            return (
-              <div key={area.key} id={area.anchor} className="scroll-mt-32">
-                <div className="mb-9 flex flex-col gap-2 border-b border-luster-100 pb-6 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
-                  <h3 className="display-3 flex items-center gap-4 text-navy">
-                    <span className="h-9 w-1.5 shrink-0 rounded-full bg-accent-gradient" aria-hidden />
-                    {area.name}
-                  </h3>
-                  <p className="max-w-xl leading-relaxed text-muted-foreground sm:text-right">
-            <RichInline text={area.description} />
+// Anchors land under the sticky header and area bar: the page's own scroll padding (5.5rem) plus a small margin.
+
+/** The opening statement beside the areas, whose lines run together into one. */
+function System({ areas }: { areas: Category[] }) {
+  const rows = areas.length;
+  const joint = (rows * 100) / 2;
+  return (
+    <Section tone="white">
+      <div className="grid items-center gap-x-16 gap-y-10 lg:grid-cols-12">
+        <div className="lg:col-span-6">
+          <h2 className="display-2">{sectionCopy.services.title}</h2>
+          <p className="lead mt-5 max-w-xl text-ink-soft">
+            <RichInline text={sectionCopy.services.description} />
           </p>
-                </div>
-                {/* Four cards sit as a 2 x 2; three, five or six flow across three columns. */}
-                <RevealGroup
-                  as="ul"
-                  className={cn(
-                    "grid gap-x-7 gap-y-11 sm:grid-cols-2",
-                    area.services.length !== 4 && "lg:grid-cols-3"
-                  )}
-                  stagger={0.05}
-                >
-                  {area.services.map((m, i) => (
-                    <RevealItem as="li" key={m.slug} id={m.slug} className="scroll-mt-28">
-                      <ServiceCard marketplace={m} index={i} />
-                    </RevealItem>
-                  ))}
-                </RevealGroup>
-              </div>
-            );
-          })}
         </div>
-      )}
+        <div className="grid sm:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] lg:col-span-6">
+          <ul className="border-l-2 border-accent-ink sm:border-l-0">
+            {areas.map((area) => (
+              <li key={area.key} className="flex h-20 items-center pl-5 sm:h-24 sm:pl-0">
+                <a
+                  href={`#${area.anchor}`}
+                  className="text-xl font-semibold leading-tight tracking-tight text-ink underline decoration-line-strong decoration-1 underline-offset-[6px] transition-colors hover:text-accent-ink hover:decoration-accent-ink"
+                >
+                  {area.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+          {/* One line per area, starting level with its name and meeting the others at the joint. */}
+          <svg
+            viewBox={`0 0 300 ${rows * 100}`}
+            preserveAspectRatio="none"
+            fill="none"
+            aria-hidden
+            className="hidden size-full text-accent-ink sm:block"
+          >
+            {areas.map((area, i) => {
+              const y = i * 100 + 50;
+              return (
+                <path
+                  key={area.key}
+                  d={`M12 ${y} C 110 ${y}, 110 ${joint}, 200 ${joint}`}
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  vectorEffect="non-scaling-stroke"
+                />
+              );
+            })}
+            <path
+              d={`M200 ${joint} C 260 ${joint}, 280 ${joint * 0.6}, 298 4`}
+              stroke="#13c4c9"
+              strokeWidth="4"
+              strokeLinecap="round"
+              vectorEffect="non-scaling-stroke"
+            />
+          </svg>
+        </div>
+      </div>
     </Section>
   );
 }
 
-/** Home page: one service area with the services inside it. */
-function AreaCard({ area, index }: { area: Category; index: number }) {
+function AreaHead({ area, className }: { area: Category; className?: string }) {
   return (
-    <article className="flex h-full flex-col card-navy card-lift rounded-2xl bg-surface p-2 ring-1 ring-luster-100 transition-[box-shadow] duration-200 ease-out hover:ring-navy/20">
-      <Link
-        href={area.href}
-        aria-label={`${area.name}: view services`}
-        className="frame frame-light group relative isolate block aspect-[2/1] overflow-hidden rounded-xl bg-habanero outline-offset-4"
-      >
-        <CardArt variant={index} className="transition-transform duration-500 ease-out group-hover:scale-[1.04]" />
-        <h3 className="absolute inset-y-0 left-6 flex max-w-[62%] items-center text-[clamp(1.4rem,1.1rem+1vw,1.9rem)] font-semibold leading-[1.1] tracking-tight text-white [text-shadow:0_1px_12px_rgba(11,11,46,0.45)]">
-          {area.name}
-        </h3>
-      </Link>
-
-      <div className="flex flex-1 flex-col px-4 pb-4 pt-5">
-        <p className="text-[0.95rem] leading-relaxed text-muted-foreground">
-            <RichInline text={area.description} />
-          </p>
-
-        <ul className="mt-4 border-t border-luster-100">
-          {area.services.map((m) => (
-            <li key={m.slug} className="border-b border-luster-100">
-              <Link
-                href={`/services/${m.slug}`}
-                className="group/row flex items-center justify-between gap-3 py-3 text-sm font-medium text-navy transition-colors duration-150 hover:text-habanero-600"
-              >
-                {m.name}
-                <ArrowRight
-                  className="size-3.5 shrink-0 text-navy/35 transition-[transform,color] duration-200 group-hover/row:translate-x-0.5 group-hover/row:text-habanero-600"
-                  aria-hidden
-                />
-              </Link>
-            </li>
-          ))}
-        </ul>
-
-        <div className="mt-auto pt-6">
-          {/* Long area names wrap rather than widen the card on a phone. */}
-          <Button asChild variant="outline" size="sm" className="h-auto min-h-9 max-w-full whitespace-normal py-2 text-left">
-            <Link href={area.href}>
-              {buttonLabels.exploreArea} {area.name} <ArrowRight className="size-3.5" aria-hidden />
-            </Link>
-          </Button>
-        </div>
-      </div>
-    </article>
+    <div className={className}>
+      <h2 className="display-1">{area.name}</h2>
+      <p className="lead mt-5 max-w-xl text-ink-soft">
+        <RichInline text={area.description} light={area.key === "software"} />
+      </p>
+    </div>
   );
 }
 
-function ServiceCard({ marketplace: m, index }: { marketplace: Marketplace; index: number }) {
-  const points = m.features.slice(0, 3);
-  // The site gradient unless a photo was chosen for this card in the CMS.
-  const photo = m.cardImage?.trim();
+const coverLink = "outline-offset-4 after:absolute after:inset-0 after:content-['']";
+
+/** Digital marketing: a report. Names set large in ruled rows, with a real search page beside them. */
+function MarketingArea({ area }: { area: Category }) {
+  const shown = area.services.find((m) => m.screenshot?.trim());
   return (
-    <article className="group flex h-full flex-col card-navy card-lift rounded-2xl bg-surface p-2 ring-1 ring-luster-100 transition-[box-shadow] duration-200 ease-out hover:ring-navy/20">
-      <Link
-        href={`/services/${m.slug}`}
-        aria-label={`${m.name}: view service`}
-        className="frame frame-light relative isolate block aspect-[2/1] overflow-hidden rounded-xl bg-habanero outline-offset-4"
-      >
-        {photo ? (
-          <>
+    <Section tone="white" id={area.anchor} className="scroll-mt-6 border-t border-line">
+      <div className="grid gap-x-16 gap-y-10 lg:grid-cols-12">
+        <div className="lg:sticky lg:top-36 lg:col-span-5 lg:self-start">
+          <AreaHead area={area} />
+          {shown?.screenshot ? (
+            <ScreenshotFrame
+              src={shown.screenshot}
+              alt={shown.screenshotAlt?.trim() || `${shown.name} screenshot`}
+              sizes="(min-width: 1024px) 29rem, 100vw"
+              className="mt-10"
+            />
+          ) : null}
+        </div>
+        <ul className="border-t-2 border-ink lg:col-span-7">
+          {area.services.map((m) => (
+            <li key={m.slug} id={m.slug} className="service-row relative scroll-mt-12 border-b border-line py-7 sm:py-9">
+              <h3 className="display-3 service-row-name">
+                <Link href={`/services/${m.slug}`} className={cn(coverLink, "hover:text-accent-ink")}>
+                  {m.name}
+                </Link>
+              </h3>
+              <p className="mt-3 max-w-xl text-lg leading-relaxed text-ink-soft">
+                <RichInline text={m.blurb} links={false} />
+              </p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Section>
+  );
+}
+
+/** Website and software: a plan on the dark drawing board. Two modules with their picture, then the rest. */
+function SoftwareArea({ area }: { area: Category }) {
+  const lead = area.services.length > 2 ? area.services.slice(0, 2) : area.services;
+  const rest = area.services.slice(lead.length);
+  return (
+    <Section tone="navy" id={area.anchor} className="drawing-board scroll-mt-6">
+      <AreaHead area={area} className="max-w-3xl" />
+      <ul className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line-strong bg-petrol-600 sm:grid-cols-2 lg:grid-cols-6">
+        {lead.map((m) => (
+          <li
+            key={m.slug}
+            id={m.slug}
+            className={cn(
+              "service-row relative isolate flex min-h-72 scroll-mt-12 flex-col justify-end overflow-hidden bg-petrol-800 p-6 sm:p-8 lg:min-h-96",
+              lead.length === 1 ? "sm:col-span-2 lg:col-span-6" : "lg:col-span-3"
+            )}
+          >
             <Image
-              src={photo}
+              src={m.cardImage?.trim() || serviceMedia(m).image}
               alt=""
               fill
-              sizes="(min-width: 1024px) 24rem, (min-width: 640px) 50vw, 100vw"
-              className="-z-20 object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+              sizes="(min-width: 1160px) 35rem, (min-width: 640px) 50vw, 100vw"
+              className="-z-20 object-cover"
             />
             <span
-              className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(60deg,rgba(6,40,54,0.94)_0%,rgba(6,40,54,0.62)_45%,rgba(6,40,54,0.1)_100%)]"
               aria-hidden
+              className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(4,29,39,0.96)_0%,rgba(4,29,39,0.82)_38%,rgba(4,29,39,0.2)_80%)]"
             />
-          </>
-        ) : (
-          <CardArt variant={index} className="transition-transform duration-500 ease-out group-hover:scale-[1.04]" />
-        )}
-        <h3 className="absolute inset-y-0 left-6 flex max-w-[75%] items-center text-[clamp(1.4rem,1.1rem+1vw,1.9rem)] font-semibold leading-[1.1] tracking-tight text-white [text-shadow:0_1px_12px_rgba(11,11,46,0.45)]">
-          {m.name}
-        </h3>
-      </Link>
-
-      <p className="mt-5 px-4 text-[0.95rem] leading-relaxed text-muted-foreground">
-        <RichInline text={m.blurb} />
-      </p>
-
-      {points.length ? (
-        <ul className="mt-4 space-y-2.5 border-t border-luster-100 px-4 pt-4">
-          {points.map((point) => (
-            <li key={point} className="flex items-start gap-2.5 text-sm font-medium text-navy">
-              <span className="mt-0.5 grid size-4.5 shrink-0 place-items-center rounded-full border border-habanero-600/60 text-habanero-600">
-                <Check className="size-3" strokeWidth={3} aria-hidden />
-              </span>
-              {point}
-            </li>
-          ))}
-        </ul>
-      ) : null}
-
-      <div className="mt-auto px-4 pb-4 pt-6">
-        <Button asChild variant="outline" size="sm">
-          <Link href={`/services/${m.slug}`}>
-            {buttonLabels.learnMore} <ArrowRight className="size-3.5" aria-hidden />
-          </Link>
-        </Button>
-      </div>
-    </article>
+            <SoftwareName m={m} />
+          </li>
+        ))}
+        {rest.map((m, i) => (
+          <li
+            key={m.slug}
+            id={m.slug}
+            className={cn(
+              "service-row relative scroll-mt-12 bg-petrol-800 p-6 transition-colors hover:bg-petrol-700 sm:p-8",
+              // Pairs stand two to a row, threes three to a row; an odd one out fills its row.
+              rest.length % 3 === 0 ? "lg:col-span-2" : "lg:col-span-3",
+              i === rest.length - 1 && rest.length % 2 === 1 && "sm:col-span-2",
+              i === rest.length - 1 && rest.length % 2 === 1 && (rest.length % 3 === 0 ? "lg:col-span-2" : "lg:col-span-6")
+            )}
+          >
+            <SoftwareName m={m} />
+          </li>
+        ))}
+      </ul>
+    </Section>
   );
 }
+
+function SoftwareName({ m }: { m: Marketplace }) {
+  return (
+    <>
+      <h3 className="display-3 service-row-name">
+        <Link href={`/services/${m.slug}`} className={cn(coverLink, "hover:text-accent-ink")}>
+          {m.name}
+        </Link>
+      </h3>
+      <p className="mt-2.5 max-w-lg leading-relaxed text-ink-soft">
+        <RichInline text={m.blurb} light links={false} />
+      </p>
+    </>
+  );
+}
+
+/** E-commerce: a shop front. The stores stand on shelves under their own signs. */
+function EcommerceArea({ area }: { area: Category }) {
+  return (
+    <Section tone="luster" id={area.anchor} className="scroll-mt-6">
+      <AreaHead area={area} className="max-w-3xl" />
+      <ul className="mt-8 grid sm:mt-12 sm:grid-cols-2 lg:grid-cols-3">
+        {area.services.map((m, i) => {
+          const logo = storeLogo(m);
+          const picture = m.cardImage?.trim();
+          return (
+            <li
+              key={m.slug}
+              id={m.slug}
+              className="service-row group relative grid scroll-mt-12 grid-cols-[6.5rem_minmax(0,1fr)] items-center gap-x-5 border-b border-line-strong py-5 sm:flex sm:flex-col sm:items-stretch sm:border-b-0 sm:py-0 sm:pb-12"
+            >
+              <div className="sm:border-b-[6px] sm:border-luster sm:px-4">
+                <div
+                  className="relative isolate h-20 overflow-hidden rounded-xl bg-white transition-transform duration-300 sm:h-48 sm:rounded-b-none sm:rounded-t-2xl motion-safe:sm:group-hover:-translate-y-1.5"
+                >
+                  {logo ? (
+                    <span className="absolute inset-3 sm:inset-x-14 sm:inset-y-12">
+                      <Image src={logo} alt="" fill sizes="16rem" className="object-contain" />
+                    </span>
+                  ) : picture ? (
+                    <Image src={picture} alt="" fill sizes="(min-width: 640px) 22rem, 7rem" className="object-cover" />
+                  ) : (
+                    <CardArt variant={i} />
+                  )}
+                </div>
+              </div>
+              <div className="sm:px-4 sm:pt-5">
+                <h3 className="text-xl leading-snug">
+                  <Link href={`/services/${m.slug}`} className={cn(coverLink, "hover:text-accent-ink")}>
+                    {m.name}
+                  </Link>
+                </h3>
+                <p className="mt-1 leading-relaxed text-ink-soft sm:mt-2">
+                  <RichInline text={m.blurb} links={false} />
+                </p>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </Section>
+  );
+}
+
+const AREAS: Record<CategoryKey, (props: { area: Category }) => React.ReactNode> = {
+  marketing: MarketingArea,
+  software: SoftwareArea,
+  ecommerce: EcommerceArea,
+};

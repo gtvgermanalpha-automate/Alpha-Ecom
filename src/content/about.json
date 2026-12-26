@@ -14,10 +14,6 @@
     "Senior, certified specialists",
     "Transparent weekly reporting"
   ],
-  "cta": {
-    "label": "More about Alpha",
-    "href": "/about"
-  },
   "image": "/images/about-team.jpg",
   "imageAlt": "Alpha Digital Solutions specialists at work",
   "statValue": "$1M+",

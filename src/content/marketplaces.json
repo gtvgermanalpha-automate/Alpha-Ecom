@@ -125,7 +125,7 @@
         "style": "Text",
         "eyebrow": "LOCAL SEARCH",
         "title": "How Do Local SEO Services Help You Get More Calls?",
-        "intro": "Local SEO services help you show up on Google Maps and when people search for a business near them. If you work in one town or cover a few areas, this is where most of \nyour calls can come from.\n\nWe sort out your Google Business Profile, make pages for the areas you cover, and check your name, address and phone number match everywhere online. We’ll also show you an easy way to ask happy customers for reviews.\n\nIt works for a salon with one chair, and for law firms with five offices.",
+        "intro": "Local SEO services help you show up on Google Maps and when people search for a business near them. If you work in one town or cover a few areas, this is where most of your calls can come from.\n\nWe sort out your Google Business Profile, make pages for the areas you cover, and check your name, address and phone number match everywhere online. We’ll also show you an easy way to ask happy customers for reviews.\n\nIt works for a salon with one chair, and for law firms with five offices.",
         "image": "",
         "imageAlt": "",
         "items": [],
@@ -1943,7 +1943,8 @@
       }
     ],
     "ctaTitle": "Ready to Win More Clients From Search?",
-    "ctaDescription": "Tell us about your firm and we will show you where clients are finding other accountants instead."
+    "ctaDescription": "Tell us about your firm and we will show you where clients are finding other accountants instead.",
+    "proofProject": "manchester-accounting-firm-website-seo"
   },
   {
     "slug": "seo-for-lawyers",
@@ -2723,7 +2724,7 @@
             "icon": "target"
           },
           {
-            "title": "Website Redesign and Speed OptimizationWebsite Redesign and Speed Optimization",
+            "title": "Website Redesign and Speed Optimization",
             "text": "We rebuild outdated, slow websites to improve Core Web Vitals, cut load times, and fix broken user journeys.",
             "icon": "palette"
           },
@@ -4409,7 +4410,7 @@
       "Spark Ads management"
     ],
     "accent": "#111111",
-    "seoTitle": "ikTok Shop Management Services",
+    "seoTitle": "TikTok Shop Management Services",
     "seoDescription": "Hand your TikTok Shop to a dedicated account manager. We handle listings, orders and daily operations, so you can focus on your products. Book a free call.",
     "heroTitle": "TikTok Shop Management Services ",
     "overviewTitle": "TikTok Shop Management That Supports Your Business ",
@@ -4680,7 +4681,7 @@
             "icon": ""
           },
           {
-            "title": "Regular Updates:",
+            "title": "Regular Updates",
             "text": "You receive regular reports covering site speed, conversion rates, completed updates, and technical priorities for the month ahead.",
             "icon": ""
           }
@@ -4695,11 +4696,6 @@
         "title": "Shopify Store Management Services for New and Established Businesses",
         "intro": "Stores come to us at very different stages, so our role adapts to what you need right now.",
         "items": [
-          {
-            "title": "Established Ecommerce Brands",
-            "text": "Conversion audits, speed cleanups, theme upgrades, and ongoing Shopify store development services for stores that have outgrown a basic template.",
-            "icon": ""
-          },
           {
             "title": "Established Ecommerce Brands",
             "text": "Conversion audits, speed cleanups, theme upgrades, and ongoing Shopify store development services for stores that have outgrown a basic template.",

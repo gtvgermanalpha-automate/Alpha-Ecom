@@ -5,20 +5,21 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 /*
-  Palette rule: primary buttons are Habanero and deepen on hover; secondary
-  buttons are navy or outlined. Only the four brand colours are used. Every
-  button gives press feedback (scale 0.97).
+  One primary button per view. On a light ground it is the petrol-to-cyan fill ("default");
+  on a dark ground it is solid cyan with petrol text ("cyan"). Everything else is outlined.
+  Every button gives press feedback (scale 0.97).
 */
 const buttonVariants = cva(
-  "group/btn inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold transition-[background-color,border-color,color,box-shadow,transform] duration-200 ease-out active:scale-[0.97] cursor-pointer disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-[3px] focus-visible:ring-aster/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+  "group/btn inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-lg text-sm font-semibold transition-[background-color,border-color,color,box-shadow,transform] duration-200 ease-out active:scale-[0.97] cursor-pointer disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
   {
     variants: {
       variant: {
         default:
-          "border border-[#0a5e67] bg-accent-fill text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] hover:shadow-glow",
+          "border border-[#0a5e67] bg-accent-fill text-white",
+        cyan: "bg-habanero text-petrol-900 hover:bg-[#6cf0f2]",
         navy: "border border-navy-900 bg-midnight text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] hover:bg-navy-700",
         outline:
-          "border border-navy/20 bg-transparent text-navy hover:border-navy hover:bg-navy hover:text-background",
+          "border border-line-strong bg-transparent text-ink hover:border-ink hover:bg-ink hover:text-surface",
         "outline-white":
           "border border-white/30 bg-white/5 text-white hover:border-white hover:bg-white hover:text-midnight",
         soft: "border border-aster-200 bg-aster-100 text-navy hover:bg-aster-200",

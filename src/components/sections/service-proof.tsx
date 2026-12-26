@@ -1,11 +1,10 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 
 import { projectHref, projects, testimonials, type Marketplace, type Project } from "@/lib/content";
-import { Reveal } from "@/components/shared/reveal";
+import { cn } from "@/lib/utils";
 import { Section } from "@/components/shared/section";
-import { CardArt } from "@/components/visuals/card-art";
 import { RichInline } from "@/components/shared/rich-text";
+import { flushClass, paragraphs, type Tone } from "@/components/services/parts";
 
 /**
  * Which case study backs up a service whose name isn't a portfolio
@@ -39,64 +38,66 @@ export function proofFor(m: Marketplace): Project | null {
 }
 
 /**
- * Client-results band: one real case study with its measured results and,
- * when that client left a testimonial, their quote beside the numbers.
+ * One real case study with its measured results set large and, when that client left a
+ * testimonial, their quote beside the story.
  */
-export function ServiceProof({ project, tone }: { project: Project; tone: "white" | "luster-strong" }) {
+export function ServiceProof({ project, tone, flush }: { project: Project; tone: Tone; flush?: boolean }) {
+  const results = (project.results ?? []).filter((r) => r.value?.trim() && r.label?.trim());
   const quote = testimonials.find((t) => t.company === project.title);
 
   return (
-    <Section tone={tone}>
-      <Reveal>
-        <div className="overflow-hidden rounded-3xl border border-border bg-surface shadow-card lg:grid lg:grid-cols-12">
-          {/* The client, on the site gradient */}
-          <div className="relative isolate aspect-[16/10] overflow-hidden sm:aspect-[21/10] lg:col-span-5 lg:aspect-auto">
-            <CardArt variant={projects.indexOf(project)} wash="bottom" />
-            <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
-              <p className="text-2xl font-bold text-white">{project.title}</p>
-              <p className="mt-1.5 max-w-md leading-relaxed text-white/85">
-                <RichInline text={project.excerpt} light />
-              </p>
-            </div>
-          </div>
+    <Section tone={tone} className={flushClass(flush)}>
+      <div className="border-t-2 border-ink pt-8 sm:pt-10">
+        <h2 className="display-3">Results our clients measured</h2>
 
-          {/* What they measured */}
-          <div className="p-7 sm:p-10 lg:col-span-7">
-            <span className="eyebrow">Results our clients measured</span>
-            <div className="mt-7 grid max-w-lg grid-cols-2 gap-x-8 gap-y-7">
-              {project.results.map((r) => (
-                <div key={r.label}>
-                  <div className="bg-accent-fill bg-clip-text text-4xl font-extrabold tracking-tight text-transparent sm:text-5xl">
-                    {r.value}
-                  </div>
-                  <div className="mt-1.5 font-semibold text-muted-foreground">{r.label}</div>
-                </div>
-              ))}
-            </div>
+        {results.length ? (
+          <dl
+            className={cn(
+              "mt-9 grid gap-x-10 gap-y-8 min-[26rem]:grid-cols-2",
+              results.length === 3 && "lg:grid-cols-3",
+              results.length > 3 && "lg:grid-cols-4"
+            )}
+          >
+            {results.map((r, i) => (
+              // The label comes first in the page, as a term should, and shows under its figure.
+              <div key={i} className="flex flex-col-reverse justify-end gap-2.5">
+                <dt className="max-w-[16rem] leading-snug text-ink-soft">{r.label}</dt>
+                {/* A word such as "Achieved" is longer than a figure, so it is set a size smaller. */}
+                <dd className={cn("text-ink", r.value.trim().length > 6 ? "display-1" : "figure")}>{r.value}</dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
 
-            {quote ? (
-              <figure className="mt-9 flex gap-4">
-                <span className="w-1 shrink-0 rounded-full bg-accent-gradient" aria-hidden />
-                <div>
-                  <blockquote className="leading-relaxed text-navy">
-                    &ldquo;<RichInline text={quote.quote} />&rdquo;
-                  </blockquote>
-                  <figcaption className="mt-2.5 text-sm font-semibold text-muted-foreground">
-                    {quote.name}, {quote.role}, {quote.company}
-                  </figcaption>
-                </div>
-              </figure>
-            ) : null}
-
+        <div className={cn("mt-10 grid gap-x-16 gap-y-9 border-t border-line pt-8", quote && "lg:grid-cols-2")}>
+          <div>
+            <h3 className="text-xl">{project.title}</h3>
+            <p className="mt-2 max-w-2xl text-lg leading-relaxed text-ink-soft">
+              <RichInline text={project.excerpt} />
+            </p>
             <Link
               href={projectHref(project)}
-              className="mt-8 inline-flex items-center gap-2 font-semibold text-habanero-600 transition-colors hover:text-petrol-700"
+              className="mt-5 inline-flex min-h-11 items-center font-semibold text-accent-ink underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-accent-ink"
             >
-              See the full case study <ArrowRight className="size-4" aria-hidden />
+              Read the {project.title} case study
             </Link>
           </div>
+          {quote ? (
+            <figure>
+              <blockquote className="space-y-3 text-lg leading-relaxed text-ink">
+                {paragraphs(`\u201c${quote.quote.trim()}\u201d`).map((p, i) => (
+                  <p key={i}>
+                    <RichInline text={p} />
+                  </p>
+                ))}
+              </blockquote>
+              <figcaption className="mt-4 text-ink-soft">
+                <span className="font-semibold text-ink">{quote.name}</span>, {quote.role}, {quote.company}
+              </figcaption>
+            </figure>
+          ) : null}
         </div>
-      </Reveal>
+      </div>
     </Section>
   );
 }

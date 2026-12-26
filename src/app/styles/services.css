@@ -1,0 +1,164 @@
+/* ─── Services page and service pages ──────────────────────── */
+
+/* Marketing process: a staircase. On a phone it is a plain line read downward. */
+.rise {
+  display: grid;
+}
+.rise-step {
+  position: relative;
+  border-left: 2px solid var(--line-strong);
+  padding: 0 0 2.5rem 1.5rem;
+}
+.rise-step:last-child {
+  padding-bottom: 0;
+  border-left-color: var(--accent-ink);
+}
+@media (width >= 1024px) {
+  .rise {
+    --riser: 2.5rem;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+  .rise-step,
+  .rise-step:last-child {
+    margin-top: calc(var(--below) * var(--riser));
+    border-left: 0;
+    border-top: 2px solid var(--accent-ink);
+    padding: 1.25rem 1.5rem 0;
+  }
+  .rise-step:first-child {
+    padding-left: 0;
+  }
+  /* The upright between a step and the lower one before it */
+  .rise-step:not(:first-child)::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: -2px;
+    width: 2px;
+    height: calc(var(--riser) + 2px);
+    background: var(--accent-ink);
+  }
+}
+
+/* Software process: numbered nodes on one line, downward on a phone, across on a desktop. */
+.pipe {
+  display: grid;
+}
+.pipe-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  column-gap: 1.25rem;
+  padding-bottom: 2.5rem;
+}
+.pipe-step:last-child {
+  padding-bottom: 0;
+}
+.pipe-node {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1.5px solid var(--accent-ink);
+  border-radius: 0.625rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--accent-ink);
+}
+.pipe-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(1.5rem - 0.75px);
+  top: 3rem;
+  bottom: 0;
+  width: 1.5px;
+  background: var(--accent-ink);
+  opacity: 0.55;
+}
+@media (width >= 1024px) {
+  .pipe {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+  .pipe-step,
+  .pipe-step:last-child {
+    display: block;
+    padding: 0 2rem 0 0;
+  }
+  .pipe-node {
+    margin-bottom: 1.75rem;
+  }
+  .pipe-step:not(:last-child)::after {
+    left: 3rem;
+    right: 0;
+    top: calc(1.5rem - 0.75px);
+    bottom: auto;
+    width: auto;
+    height: 1.5px;
+  }
+}
+
+/* E-commerce process: the stops of a parcel's tracking line. */
+.track-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  column-gap: 1.25rem;
+  padding-bottom: 2.75rem;
+}
+.track-step:last-child {
+  padding-bottom: 0;
+}
+.track-step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: calc(1.25rem - 1px);
+  top: 2.5rem;
+  bottom: 0;
+  border-left: 2px dashed var(--line-strong);
+}
+.track-stop {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  background: var(--petrol-800);
+  font-weight: 600;
+  color: #fff;
+}
+.track-step:last-child .track-stop {
+  background: var(--habanero);
+  color: var(--petrol-900);
+}
+
+/* A shelf: the thick edge the points of one row stand on. */
+.shelf-item {
+  border-bottom: 1px solid var(--line-strong);
+}
+@media (width >= 640px) {
+  .shelf-item {
+    border-bottom: 5px solid var(--luster);
+  }
+}
+
+/* Services page: the row of a service brightens a little and its name moves when pointed at. */
+.service-row-name {
+  transition: translate var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .service-row:hover .service-row-name {
+    translate: 6px 0;
+  }
+}
+
+/* The dark ground of the software process and of the software group on the Services page */
+.drawing-board {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: center top;
+}

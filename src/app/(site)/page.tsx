@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 
 import { seo } from "@/lib/content";
+import { websiteData } from "@/lib/structured-data";
 import { Hero } from "@/components/sections/hero";
 import { PartnerMarquee } from "@/components/sections/partner-marquee";
-import { HomeIntro } from "@/components/sections/home-intro";
-import { HomeShowcase } from "@/components/sections/home-showcase";
-import { ServicesGrid } from "@/components/sections/services";
+import { ServiceAreas } from "@/components/home/service-areas";
 import { Performance } from "@/components/sections/performance";
+import { Work } from "@/components/home/work";
 import { Process } from "@/components/sections/process";
-import { PortfolioGrid } from "@/components/sections/portfolio-grid";
 import { Testimonials } from "@/components/sections/testimonials";
 import { Insights } from "@/components/sections/insights";
 import { FAQ } from "@/components/sections/faq";
@@ -22,17 +21,16 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <Sized page="home">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteData()) }} />
       <Hero />
       <PartnerMarquee />
-      <HomeIntro />
-      <HomeShowcase />
-      <ServicesGrid compactHeading />
+      <ServiceAreas />
       <Performance />
+      <Work />
       <Process />
-      <Insights />
-      <PortfolioGrid heading showFilters={false} limit={4} />
       <Testimonials />
-      <FAQ />
+      <Insights />
+      <FAQ structuredData tone="mist" />
       <CTA />
     </Sized>
   );

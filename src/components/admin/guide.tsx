@@ -9,7 +9,7 @@ export type FieldGuide = { diagram: string; title: string; steps: string[] };
 
 const BG = "#f4f6fd";
 const BLOCK = "#d9dff2";
-const DARK = "#111144";
+const DARK = "#062836";
 const HOT = "#0a7c84";
 
 function Marker({ x, y, n }: { x: number; y: number; n: number }) {

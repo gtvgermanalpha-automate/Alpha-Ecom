@@ -2,64 +2,50 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 import { homeContent, processSteps, sectionCopy } from "@/lib/content";
+import { Button } from "@/components/ui/button";
+import { RichInline } from "@/components/shared/rich-text";
 import { Section } from "@/components/shared/section";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { Reveal, RevealGroup, RevealItem } from "@/components/shared/reveal";
-import { Button } from "@/components/ui/button";
-import { OperationsVisual } from "@/components/visuals/operations-visual";
-import { RichInline } from "@/components/shared/rich-text";
+import { Icon } from "@/lib/icons";
 
-/**
- * "How Alpha works": the process steps on the left, the operations
- * dashboard illustration pinned on the right while the steps scroll.
- */
+/** How the work runs, as stages on one line that fills while it scrolls by. */
 export function Process() {
+  if (!processSteps.length) return null;
   return (
-    <Section tone="white" id="process">
-      <div className="grid gap-x-14 gap-y-12 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <SectionHeading
-            align="left"
-            titleClassName="is-compact"
-            eyebrow={sectionCopy.process.eyebrow}
-            title={sectionCopy.process.title}
-            description={sectionCopy.process.description}
-          />
-
-          <RevealGroup as="ul" className="mt-10 border-t border-navy/12" stagger={0.06}>
-            {processSteps.map((step) => (
-              <RevealItem as="li" key={step.title} className="border-b border-navy/12">
-                <div className="grid grid-cols-[0.25rem_1fr] gap-x-5 py-6">
-                  <span className="mt-1 h-10 w-1 rounded-full bg-accent-gradient" aria-hidden />
-                  <div>
-                    <h3 className="text-lg font-bold leading-snug text-navy">{step.title}</h3>
-                    <p className="mt-1.5 text-[0.95rem] leading-relaxed text-muted-foreground">
-                      <RichInline text={step.description} />
-                    </p>
-                  </div>
-                </div>
-              </RevealItem>
-            ))}
-          </RevealGroup>
-
-          <Reveal className="mt-9">
-            <Button asChild variant="navy" size="lg">
-              <Link href={homeContent.processCta.href}>
-                {homeContent.processCta.label}
-                <span className="arrow-badge bg-white/15">
-                  <ArrowRight className="size-3.5" />
-                </span>
-              </Link>
-            </Button>
-          </Reveal>
-        </div>
-
-        <div className="lg:col-span-7">
-          <Reveal direction="left" className="lg:sticky lg:top-28">
-            <OperationsVisual className="w-full" />
-          </Reveal>
-        </div>
+    <Section tone="mist" id="process">
+      <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+        <SectionHeading
+          title={sectionCopy.process.title}
+          description={sectionCopy.process.description}
+          className="max-w-[40rem]"
+        />
+        <Button asChild size="lg" className="self-start lg:self-auto">
+          <Link href={homeContent.processCta.href}>
+            {homeContent.processCta.label} <ArrowRight aria-hidden />
+          </Link>
+        </Button>
       </div>
+
+      <ol
+        className="stages mt-[clamp(2.5rem,2rem+3vw,5rem)] grid gap-y-10 lg:grid-cols-[repeat(var(--steps),minmax(0,1fr))] lg:gap-x-10"
+        style={{ "--steps": processSteps.length } as React.CSSProperties}
+      >
+        {processSteps.map((step, i) => (
+          <li key={step.slug ?? i} className="relative z-10 grid grid-cols-[3rem_minmax(0,1fr)] gap-x-5 lg:block">
+            <span className="grid size-12 place-items-center rounded-full bg-petrol-800 text-habanero ring-8 ring-wash">
+              <Icon name={step.icon} className="size-5" aria-hidden />
+            </span>
+            <div className="pt-1.5 lg:pt-8">
+              <h3 className="text-xl font-semibold leading-tight tracking-tight text-ink sm:text-2xl">
+                <span className="text-accent-ink">{i + 1}.</span> {step.title}
+              </h3>
+              <p className="mt-3 max-w-[22rem] leading-relaxed text-ink-soft">
+                <RichInline text={step.description} />
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
     </Section>
   );
 }

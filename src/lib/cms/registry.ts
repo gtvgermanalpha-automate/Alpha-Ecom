@@ -38,26 +38,26 @@ const areaFields: FieldSpec[] = [
   {
     key: "heroTitle",
     label:
-      "Headline of this area's home page slide. One line per row; the last row shows in the accent colour. Empty: the shared opening line (under Home page) followed by the area's name",
+      "Headline shown on this area's clip on the home page. One line per row. Empty: the area's name",
     type: "text",
     plain: true,
     max: 90,
   },
   {
     key: "heroText",
-    label: "Line under the headline on this area's home page slide. Empty: the summary below is used",
+    label: "Text shown when this area is opened on the home page. Empty: the summary below is used",
     type: "text",
     max: 220,
   },
-  { key: "description", label: "Summary (Services page, and the home page slide when the line above is empty)", type: "text", required: true, max: 220 },
-  { key: "heroVideo", label: "Clip behind this area's home page slide", type: "string" },
-  { key: "heroPoster", label: "Slide clip's still frame (shown until the clip plays)", type: "string" },
+  { key: "description", label: "Summary (Services page, and the home page when the text above is empty)", type: "text", required: true, max: 220 },
+  { key: "heroVideo", label: "Clip shown when this area is opened on the home page", type: "string" },
+  { key: "heroPoster", label: "The clip's still frame (shown until it plays)", type: "string" },
 ];
 
 const headingFields: FieldSpec[] = [
   {
     key: "eyebrow",
-    label: "Small label",
+    label: "Small label (used in the menus; most sections no longer show it above the title)",
     type: "string",
     required: true,
     max: 60,
@@ -313,48 +313,39 @@ const defs: Omit<Collection, "validate">[] = [
     mode: "object",
     fields: [
       {
-        key: "titleLead",
-        label: "Hero headline: first line (the name of the service area follows it)",
+        key: "headline",
+        label: "First screen: the headline (short; about 45 characters looks best)",
         type: "string",
         required: true,
+        max: 90,
       },
-      {
-        key: "titleTail",
-        label: "Hero headline: words after the service area name (optional)",
-        type: "string",
-      },
-      { key: "primaryCta", label: "Hero: first button (white)", type: "object", required: true, fields: ctaFields },
-      {
-        key: "exploreLabel",
-        label: "Hero: second button text (it always opens the service area on show)",
-        type: "string",
-        required: true,
-        max: 40,
-      },
+      { key: "intro", label: "First screen: the sentences under the headline", type: "text", required: true, max: 260 },
+      { key: "primaryCta", label: "First screen: main button (cyan)", type: "object", required: true, fields: ctaFields },
+      { key: "secondaryCta", label: "First screen: second button (outlined)", type: "object", required: true, fields: ctaFields },
       {
         key: "showcaseLabel",
-        label: "Wide video under the opening statement: what it shows (read aloud by screen readers)",
+        label: "Our Story page, wide video: what it shows (read aloud by screen readers)",
         type: "string",
         max: 160,
       },
-      { key: "showcaseVideo", label: "Wide video under the opening statement: the clip", type: "string" },
+      { key: "showcaseVideo", label: "Our Story page, wide video: the clip", type: "string" },
       {
         key: "showcasePoster",
-        label: "Wide video: its first frame, shown until it plays",
+        label: "Our Story page, wide video: its first frame, shown until it plays",
         type: "string",
       },
       {
         key: "stats",
         guide: {
           diagram: "stats",
-          title: "Figures panel: the navy block under the dashboard picture",
+          title: "Results: the dark section with the four large figures",
           steps: [
-            "Small label, title and intro line. These are edited under Section headings > Performance and expertise.",
+            "Title and intro line. These are edited under Section headings > Results.",
             "The two buttons.",
             "The figures. Each has a number that counts up, optional characters before and after it, and a caption. Four fit the row.",
           ],
         },
-        label: "Figures panel: the numbers (four fit the row)",
+        label: "Results: the figures (four fit the row)",
         type: "object[]",
         itemLabel: "Figure",
         required: true,
@@ -367,12 +358,12 @@ const defs: Omit<Collection, "validate">[] = [
       },
       {
         key: "performanceCtas",
-        label: "Figures panel: buttons",
+        label: "Results: buttons",
         type: "object",
         required: true,
         fields: [
-          { key: "primary", label: "White button", type: "object", required: true, fields: ctaFields },
-          { key: "secondary", label: "Dark button", type: "object", required: true, fields: ctaFields },
+          { key: "primary", label: "Main button (cyan)", type: "object", required: true, fields: ctaFields },
+          { key: "secondary", label: "Second button (outlined)", type: "object", required: true, fields: ctaFields },
         ],
       },
       {
@@ -426,13 +417,6 @@ const defs: Omit<Collection, "validate">[] = [
         type: "string[]",
         required: true,
         max: 80,
-      },
-      {
-        key: "cta",
-        label: "Button",
-        type: "object",
-        required: true,
-        fields: ctaFields,
       },
       { key: "image", type: "string", required: true },
       {
@@ -501,14 +485,14 @@ const defs: Omit<Collection, "validate">[] = [
       },
       {
         key: "marqueeLine",
-        label: "Home: heading above the three service area cards",
+        label: "Home: heading above the three service areas",
         type: "string",
         required: true,
         max: 120,
       },
       {
         key: "performance",
-        label: "Home: figures panel (the navy block under the dashboard picture). The numbers are under Home page",
+        label: "Home: Results (the dark section). The figures are under Home page",
         type: "object",
         required: true,
         fields: headingFields,
@@ -537,7 +521,7 @@ const defs: Omit<Collection, "validate">[] = [
       },
       {
         key: "insights",
-        label: "Articles: heading above the moving row on the home page, and inside the Knowledge menu",
+        label: "Articles: heading on the home page, and inside the Knowledge menu",
         type: "object",
         required: true,
         fields: headingFields,
@@ -557,7 +541,6 @@ const defs: Omit<Collection, "validate">[] = [
         fields: [
           { key: "title", type: "string", required: true },
           { key: "description", label: "Text", type: "text", required: true, max: 300 },
-          { key: "buttonLabel", label: "White button text (opens the Contact page)", type: "string", required: true, max: 40 },
           { key: "emailLabel", label: "Email button text", type: "string", required: true, max: 40 },
         ],
       },
@@ -581,7 +564,7 @@ const defs: Omit<Collection, "validate">[] = [
         type: "object",
         required: true,
         fields: [
-          { key: "allServices", label: "Home: button beside the service areas heading", type: "string", required: true, max: 40 },
+          { key: "consultation", label: "The main button, on every page (opens the contact form)", type: "string", required: true, max: 32 },
           {
             key: "exploreArea",
             label: "Home: button on each area card (the area name is added after it)",
@@ -589,7 +572,6 @@ const defs: Omit<Collection, "validate">[] = [
             required: true,
             max: 24,
           },
-          { key: "learnMore", label: "Services page: button on each service card", type: "string", required: true, max: 40 },
           { key: "viewAllServices", label: "Services menu: link under the list", type: "string", required: true, max: 40 },
           { key: "viewAllCaseStudies", label: "Case Studies menu: button", type: "string", required: true, max: 40 },
           {
@@ -600,13 +582,6 @@ const defs: Omit<Collection, "validate">[] = [
             max: 40,
           },
           { key: "readMore", label: "Article cards: link text", type: "string", required: true, max: 30 },
-          {
-            key: "featured",
-            label: "Knowledge page: tag on the large first article",
-            type: "string",
-            required: true,
-            max: 24,
-          },
           { key: "talkToUs", label: "Our Story page: button in the Why Alpha block", type: "string", required: true, max: 40 },
         ],
       },

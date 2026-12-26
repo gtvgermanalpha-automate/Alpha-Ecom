@@ -8,12 +8,13 @@ import { Pause, Play } from "lucide-react";
  * small play / pause control in the lower-right corner.
  *
  * The parent must be `relative isolate`: the clip sits behind the section's
- * content and the control sits above it. The clip plays only while the section
+ * content and the control sits above it, and the section puts its own still picture
+ * behind the clip. The clip plays only while the section
  * is on screen and never plays sound. Visitors who prefer reduced motion, or
  * who are on Data Saver or a 2G connection, get the still frame and the clip is
  * not downloaded unless they press play.
  */
-export function BackdropClip({ src, poster, label }: { src: string; poster?: string; label: string }) {
+export function BackdropClip({ src, label }: { src: string; label: string }) {
   const ref = React.useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = React.useState(false);
   const wanted = React.useRef(true); // false once the visitor pauses it themselves, or never started it
@@ -34,22 +35,32 @@ export function BackdropClip({ src, poster, label }: { src: string; poster?: str
     if (!video) return;
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } })
       .connection;
-    const frugal =
+    if (
       window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      Boolean(connection?.saveData) ||
-      /(^|-)2g$/.test(connection?.effectiveType ?? "");
-    if (frugal) wanted.current = false;
-    else attach();
+      connection?.saveData ||
+      /(^|-)2g$/.test(connection?.effectiveType ?? "")
+    ) {
+      wanted.current = false;
+    }
 
+    // The clip is fetched when its section is first on screen, and never before the page itself
+    // has loaded, so it does not compete with the text and pictures.
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting && wanted.current) video.play().catch(() => {});
-        else video.pause();
+        if (entry.isIntersecting && wanted.current) {
+          attach();
+          video.play().catch(() => {});
+        } else video.pause();
       },
       { threshold: 0.15 }
     );
-    observer.observe(video);
-    return () => observer.disconnect();
+    const watch = () => observer.observe(video);
+    if (document.readyState === "complete") watch();
+    else window.addEventListener("load", watch, { once: true });
+    return () => {
+      window.removeEventListener("load", watch);
+      observer.disconnect();
+    };
   }, [attach]);
 
   const toggle = () => {
@@ -70,7 +81,6 @@ export function BackdropClip({ src, poster, label }: { src: string; poster?: str
       <video
         ref={ref}
         className="absolute inset-0 -z-20 size-full object-cover"
-        poster={poster}
         muted
         loop
         playsInline

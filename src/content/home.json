@@ -1,11 +1,14 @@
 {
-  "titleLead": "Grow faster with expert",
-  "titleTail": "",
+  "headline": "Marketing, websites and stores that grow as one",
+  "intro": "One team brings you the traffic, builds the website or software it lands on, and runs the stores that sell. Each part feeds the next.",
   "primaryCta": {
-    "label": "Get a Free Quote",
+    "label": "Book a free consultation",
     "href": "/contact"
   },
-  "exploreLabel": "Explore Services",
+  "secondaryCta": {
+    "label": "See our work",
+    "href": "/portfolio"
+  },
   "showcaseLabel": "A presenter walking through performance charts on a large screen",
   "showcaseVideo": "/videos/home-showcase-hd.mp4",
   "showcasePoster": "/videos/posters/home-showcase-hd.jpg",
@@ -37,7 +40,7 @@
   ],
   "performanceCtas": {
     "primary": {
-      "label": "Book a Free Consultation",
+      "label": "Book a free consultation",
       "href": "/contact"
     },
     "secondary": {
@@ -46,7 +49,7 @@
     }
   },
   "processCta": {
-    "label": "Start with a free consultation",
+    "label": "Book a free consultation",
     "href": "/contact"
   },
   "interestOptions": [
@@ -57,6 +60,8 @@
     "More than one service"
   ],
   "budgetOptions": [
+    "Not sure yet",
+    "One-off project",
     "Under $1,000 / mo",
     "$1,000 – $2,500 / mo",
     "$2,500 – $5,000 / mo",

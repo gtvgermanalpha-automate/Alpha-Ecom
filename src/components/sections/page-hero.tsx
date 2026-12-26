@@ -1,12 +1,14 @@
+import * as React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronRight } from "lucide-react";
 
-import { BackdropClip } from "@/components/shared/backdrop-clip";
-import { Icon } from "@/lib/icons";
+import { cn } from "@/lib/utils";
 import { siteConfig } from "@/lib/site";
-import { StepsArt } from "@/components/visuals/steps-art";
+import { buttonLabels, contactHref } from "@/lib/content";
+import { BackdropClip } from "@/components/shared/backdrop-clip";
 import { RichInline } from "@/components/shared/rich-text";
+import { Button } from "@/components/ui/button";
 
 type Crumb = { label: string; href?: string };
 
@@ -25,10 +27,10 @@ function breadcrumbJsonLd(crumbs: Crumb[]) {
 }
 
 /**
- * Banner at the top of inner pages. The page's clip fills the whole banner as
- * its background (its photo when the page has no clip), with the title and one
- * button over it on the left. A page with neither gets the solid brand-colour
- * stage with the stepped blocks.
+ * Banner at the top of inner pages, always on the dark ground, in one of three layouts:
+ *  - "backdrop": the page's clip or photo fills the banner, the copy stands on it
+ *  - "split": the copy on the left, the clip or photo in a frame on the right
+ *  - "plain": copy only, low, for pages where the content below is the point
  */
 export function PageHero({
   eyebrow,
@@ -39,78 +41,97 @@ export function PageHero({
   video,
   poster,
   mediaCaption,
+  layout = "backdrop",
+  cta = { label: buttonLabels.consultation, href: contactHref() },
+  aside,
+  children,
 }: {
   eyebrow?: string;
   title: string;
   description?: string;
   breadcrumbs?: Crumb[];
-  /** Kept for callers that pass it; the artwork no longer varies per page. */
-  variant?: string;
-  /** Background photo (also the still frame shown before the clip plays). */
+  /** Photo (also the still frame shown before the clip plays). */
   image?: string;
-  /** Looping background clip. */
+  /** Looping clip. */
   video?: string;
   /** The clip's own first frame, shown until it plays. Defaults to the photo. */
   poster?: string;
   /** What the clip shows, for screen readers. Defaults to the page title. */
   mediaCaption?: string;
+  layout?: "backdrop" | "split" | "plain";
+  /** The banner's button; null leaves it out. */
+  cta?: { label: string; href: string } | null;
+  /** "split" only: shown in the right half instead of the clip or photo. */
+  aside?: React.ReactNode;
+  /** Extra content under the button (dates, figures, tags). */
+  children?: React.ReactNode;
 }) {
-  const hasMedia = Boolean(video || image);
+  const still = poster || image;
+  const media =
+    layout !== "plain" && (still || video) ? (
+      <>
+        {still ? (
+          <Image
+            src={still}
+            alt=""
+            fill
+            priority
+            sizes={layout === "split" ? "(min-width: 1024px) 50vw, 100vw" : "100vw"}
+            className="-z-20 object-cover"
+          />
+        ) : null}
+        {video ? <BackdropClip src={video} label={mediaCaption ?? title} /> : null}
+      </>
+    ) : null;
+  const split = layout === "split" && Boolean(aside || media);
+
   return (
-    <section className="under-header on-dark relative isolate overflow-hidden border-b border-navy/10 bg-petrol-700 text-white">
-      {video ? (
-        <BackdropClip src={video} poster={poster ?? image} label={mediaCaption ?? title} />
-      ) : image ? (
-        <Image src={image} alt="" fill priority sizes="100vw" className="-z-20 object-cover" />
-      ) : (
+    <section className="under-header on-dark relative isolate overflow-clip bg-petrol-800 text-white">
+      {layout === "backdrop" && media ? (
         <>
-          {/* Stepped blocks */}
-          <div className="pointer-events-none absolute inset-y-0 right-0 -z-10 w-full sm:w-[72%]" aria-hidden>
-            <StepsArt />
-          </div>
-          {/* Keeps the copy clear of the artwork on narrow screens */}
+          {media}
+          {/* Darkest behind the copy, clear on the right, and a soft foot. */}
           <div
-            className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-petrol-700 via-petrol-700/80 to-transparent lg:hidden"
+            className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(4,29,39,0.88)_0%,rgba(4,29,39,0.6)_45%,rgba(4,29,39,0.12)_80%),linear-gradient(0deg,rgba(4,29,39,0.6)_0%,transparent_45%)]"
             aria-hidden
           />
         </>
-      )}
-      {hasMedia ? (
-        // The same neutral shade as the home hero: darkest behind the copy on the left,
-        // clear on the right, plus a soft foot. No colour wash over the footage.
+      ) : (
         <div
-          className="pointer-events-none absolute inset-0 -z-10"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(10,94,103,0.18), rgba(10,94,103,0.18)), linear-gradient(90deg, rgba(4,29,39,0.66) 0%, rgba(4,29,39,0.3) 50%, rgba(4,29,39,0) 78%), linear-gradient(0deg, rgba(4,29,39,0.55) 0%, rgba(4,29,39,0) 50%)",
-          }}
+          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_90%_at_100%_0%,rgba(28,222,225,0.16),transparent_70%)]"
           aria-hidden
         />
-      ) : null}
+      )}
 
-      <div className="hero-frame flex min-h-[clamp(26rem,20rem+26vw,40rem)] flex-col pb-12 pt-8">
+      <div
+        className={cn(
+          "mx-auto grid w-full max-w-[72.5rem] items-center gap-x-14 gap-y-10 px-5 pb-[clamp(3rem,2rem+4vw,6rem)] pt-6 sm:px-6",
+          layout === "backdrop" && "min-h-[clamp(26rem,18rem+26vw,40rem)]",
+          split && "lg:grid-cols-12"
+        )}
+      >
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(breadcrumbJsonLd(breadcrumbs)).replace(/</g, "\\u003c"),
           }}
         />
-        <nav aria-label="Breadcrumb">
-          <ol className="flex flex-wrap items-center gap-1.5 text-sm text-white/75">
+        <nav aria-label="Breadcrumb" className={cn("self-start", split && "lg:col-span-12")}>
+          <ol className="flex flex-wrap items-center gap-x-1.5 text-sm text-white/75">
             <li>
-              <Link href="/" className="transition-colors hover:text-white">
+              <Link href="/" className="inline-flex min-h-8 items-center transition-colors hover:text-white">
                 Home
               </Link>
             </li>
             {breadcrumbs.map((c) => (
-              <li key={c.label} className="flex items-center gap-1.5">
-                <Icon name="chevron-right" className="size-3.5 text-white/50" aria-hidden />
+              <li key={c.label} className="flex min-w-0 items-center gap-1.5">
+                <ChevronRight className="size-3.5 shrink-0 text-white/50" aria-hidden />
                 {c.href ? (
-                  <Link href={c.href} className="transition-colors hover:text-white">
+                  <Link href={c.href} className="inline-flex min-h-8 items-center transition-colors hover:text-white">
                     {c.label}
                   </Link>
                 ) : (
-                  <span className="text-white" aria-current="page">
+                  <span className="line-clamp-1 text-white" aria-current="page">
                     {c.label}
                   </span>
                 )}
@@ -119,26 +140,30 @@ export function PageHero({
           </ol>
         </nav>
 
-        <div className={hasMedia ? "hero-copy flex flex-1 flex-col justify-center pt-12 lg:pt-16" : "flex flex-1 flex-col justify-center pt-12 lg:pt-16"}>
-          {eyebrow ? <p className="text-base font-medium text-white/90">{eyebrow}</p> : null}
-          <h1 className="hero-title hero-title-lg mt-3 max-w-[46rem] text-white">{title}</h1>
+        <div className={cn(split && "lg:col-span-6")}>
+          {eyebrow ? <p className="text-lg font-medium text-habanero">{eyebrow}</p> : null}
+          <h1 className={cn("hero-title-lg max-w-[46rem] text-white", eyebrow && "mt-3")}>{title}</h1>
           {description ? (
-            <p className="mt-5 max-w-[32rem] text-lg font-medium leading-[1.35] tracking-[-0.02em] text-white/90">
+            <p className="lead mt-6 max-w-[36rem] text-white/85">
               <RichInline text={description} light />
             </p>
           ) : null}
-          <div>
-            <Link
-              href="/contact"
-              className="group mt-9 inline-flex h-14 items-center gap-3 key-light rounded-xl bg-white pl-5 pr-4 text-base font-medium text-midnight transition-[background-color,transform] duration-200 ease-out [text-shadow:none] hover:bg-white/90 active:scale-[0.97]"
-            >
-              Get a Free Quote
-              <span className="arrow-badge bg-accent-fill text-white">
-                <ArrowRight className="size-3.5" />
-              </span>
-            </Link>
-          </div>
+          {cta ? (
+            <Button asChild variant="cyan" size="xl" className="mt-9">
+              <Link href={cta.href}>
+                {cta.label}
+                <ArrowRight aria-hidden />
+              </Link>
+            </Button>
+          ) : null}
+          {children}
         </div>
+
+        {split ? (
+          <div className="lg:col-span-6">
+            {aside ?? <div className="frame frame-light relative isolate aspect-[4/3] overflow-hidden rounded-2xl">{media}</div>}
+          </div>
+        ) : null}
       </div>
     </section>
   );

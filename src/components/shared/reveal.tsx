@@ -1,125 +1,48 @@
-"use client";
-
-import { motion, type Variants } from "framer-motion";
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
 
-type Direction = "up" | "down" | "left" | "right" | "zoom" | "fade";
-
-const offset: Record<Direction, { x?: number; y?: number; scale?: number }> = {
-  up: { y: 34 },
-  down: { y: -34 },
-  left: { x: 48 },
-  right: { x: -48 },
-  zoom: { scale: 0.9 },
-  fade: {},
-};
-
-const EASE = [0.22, 1, 0.36, 1] as const;
+type Direction = "up" | "left" | "right" | "zoom" | "fade";
+type Tag = "div" | "li" | "span" | "section" | "article" | "ul";
 
 /**
- * Scroll-triggered reveal. Animates once when scrolled into view and honors
- * prefers-reduced-motion automatically (Framer Motion no-ops the transform).
+ * Settles its content into place as it scrolls into view. Pure CSS (see `.reveal` in
+ * globals.css): it moves the block a little and never hides it, so the page reads the same
+ * without scripts, and visitors who ask for less motion get none.
  */
 export function Reveal({
   children,
   className,
   direction = "up",
-  delay = 0,
-  duration = 0.65,
-  amount = 0.2,
-  as = "div",
+  id,
+  as: Tag = "div",
 }: {
   children: React.ReactNode;
   className?: string;
   direction?: Direction;
-  /** index-based stagger; multiplied internally for a gentle cascade */
-  delay?: number;
-  duration?: number;
-  amount?: number;
-  as?: "div" | "li" | "span" | "section" | "article" | "ul";
+  id?: string;
+  as?: Tag;
 }) {
-  const o = offset[direction];
-  const variants: Variants = {
-    hidden: { opacity: 0, x: o.x ?? 0, y: o.y ?? 0, scale: o.scale ?? 1 },
-    visible: {
-      opacity: 1,
-      x: 0,
-      y: 0,
-      scale: 1,
-      transition: { duration, ease: EASE, delay: delay * 0.09 },
-    },
-  };
-  const MotionTag = motion[as];
   return (
-    <MotionTag
-      className={cn(className)}
-      variants={variants}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount }}
-    >
+    <Tag id={id} data-from={direction} className={cn("reveal", className)}>
       {children}
-    </MotionTag>
+    </Tag>
   );
 }
 
-/**
- * Staggers direct children into view. Wrap a list/grid; children use <RevealItem>.
- */
+/** A plain wrapper for a list or grid whose items are RevealItems. */
 export function RevealGroup({
   children,
   className,
-  stagger = 0.09,
-  amount = 0.15,
-  as = "div",
+  as: Tag = "div",
 }: {
   children: React.ReactNode;
   className?: string;
-  stagger?: number;
-  amount?: number;
-  as?: "div" | "ul";
+  as?: "div" | "ul" | "ol";
 }) {
-  const MotionTag = motion[as];
-  return (
-    <MotionTag
-      className={cn(className)}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount }}
-      variants={{ visible: { transition: { staggerChildren: stagger } } }}
-    >
-      {children}
-    </MotionTag>
-  );
+  return <Tag className={className}>{children}</Tag>;
 }
 
-export function RevealItem({
-  children,
-  className,
-  id,
-  direction = "up",
-  as = "div",
-}: {
-  children: React.ReactNode;
-  className?: string;
-  id?: string;
-  direction?: Direction;
-  as?: "div" | "li";
-}) {
-  const o = offset[direction];
-  const MotionTag = motion[as];
-  return (
-    <MotionTag
-      id={id}
-      className={cn(className)}
-      variants={{
-        hidden: { opacity: 0, x: o.x ?? 0, y: o.y ?? 0, scale: o.scale ?? 1 },
-        visible: { opacity: 1, x: 0, y: 0, scale: 1, transition: { duration: 0.6, ease: EASE } },
-      }}
-    >
-      {children}
-    </MotionTag>
-  );
+export function RevealItem(props: React.ComponentProps<typeof Reveal>) {
+  return <Reveal {...props} />;
 }

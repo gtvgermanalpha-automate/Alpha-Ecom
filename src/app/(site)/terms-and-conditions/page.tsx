@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 
 import { legal, pageCopy, seo } from "@/lib/content";
-import { shareMeta } from "@/lib/og";
+import { pageTitle, shareMeta } from "@/lib/og";
 import { LegalPage } from "@/components/shared/legal-page";
 
 const title = seo.terms.title;
 const description = seo.terms.description;
 
 export const metadata: Metadata = {
-  title,
+  title: pageTitle(title),
   description,
   alternates: { canonical: "/terms-and-conditions" },
   ...shareMeta("/terms-and-conditions", title, description),

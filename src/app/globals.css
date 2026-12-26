@@ -1,16 +1,23 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "./styles/hero.css";
+@import "./styles/home.css";
+@import "./styles/services.css";
+@import "./styles/work.css";
 
 @custom-variant dark (&:is(.dark *));
 
 /*
-  Alpha Digital Solutions — strict four-colour system
+  Alpha Digital Solutions: design tokens
   ─────────────────────────────────────────────
-  Navy Blue   #111144  → headings, dark sections, body text
-  Aster Blue  #9BACD8  → hovers, focus, soft accents
-  Luster White#DAD1C8  → section backgrounds
-  Accent      #0E9E91  → buttons / primary accents
-  (white is the neutral base/card colour)
+  Petrol   #062836  ink, dark grounds
+  Cyan     #1cdee1  the current: marks, active states, accents on dark
+  Teal     #0a7c84  accent text and icons on a light ground
+  Luster   #dad1c8  the one warm neutral (its light tints carry editorial sections)
+  Mist     #eef4f4  the one cool neutral (panels, wells, quiet fills)
+
+  Use the role names in new work: ink, ink-soft, accent-ink, line, line-strong, wash, paper.
+  They change by themselves inside .on-dark, .card-navy and .on-light.
 */
 
 :root {
@@ -23,12 +30,21 @@
   --dur-base: 240ms;
   --dur-slow: 480ms;
 
-  /* Navy scale */
-  --navy: #111144;
-  --navy-900: #0b0b2e;
-  --navy-800: #15153f;
-  --navy-700: #1d1d5e;
-  --navy-600: #2a2a78;
+  /* Roles */
+  --ink: #062836;
+  --ink-soft: #49626d; /* 6.4:1 on white, 5.7:1 on paper */
+  --accent-ink: #0a7078;
+  --line: #dde6e7;
+  --line-strong: #b4c7ca;
+  --wash: #eef4f4;
+  --paper: #f5f1ec;
+
+  /* Ink scale (the names are older than the colour) */
+  --navy: #062836;
+  --navy-900: #041d27;
+  --navy-800: #0b2f3d;
+  --navy-700: #0a3a46;
+  --navy-600: #0b4b56;
 
   /* Habanero scale */
   /* The accent: cyan, with a deep petrol it rises from (as on the reference site).
@@ -48,23 +64,22 @@
   --petrol-600: #0b4b56;
   /* The cyan gradient: deep petrol to cyan, for washes and decorative marks */
   --accent-gradient: linear-gradient(60deg, #062836 0%, #1cdee1 100%);
-  /* The fill version: petrol holds longer so white text stays readable, and the
-     bright cyan arrives at the far end (under a button's arrow). */
-  --accent-fill: linear-gradient(60deg, #062836 0%, #0a5e67 55%, #1cdee1 100%);
+  /* The fill version ends at teal, so white text is readable along its whole length. */
+  --accent-fill: linear-gradient(60deg, #062836 0%, #0a5e67 60%, #0a7c84 100%);
   /* Gradient for accent WORDS. On a light ground it stays in the deep range (each
      end at least 3.4:1 on white or cream, for headline sizes); on a dark ground it
      runs from a mid cyan to the bright one. */
   --accent-text: linear-gradient(60deg, #062836 0%, #0a7c84 55%, #0a8f97 100%);
   --accent-text-dark: linear-gradient(60deg, #14a5ab 0%, #1cdee1 70%);
 
-  /* Aster scale (light tints for surfaces, deep shades for legible accents) */
-  --aster: #9bacd8;
-  --aster-700: #3f5489;
-  --aster-600: #5b6fa6;
-  --aster-300: #b4c1e2;
-  --aster-200: #cdd7ec;
-  --aster-100: #e7ecf6;
-  --aster-50: #f2f5fb;
+  /* Neutrals in the petrol family: tints for surfaces, shades for quiet text */
+  --aster: #8fb3ba;
+  --aster-700: #2f5a66;
+  --aster-600: #47707c;
+  --aster-300: #a9c8cd;
+  --aster-200: #cfdfe2;
+  --aster-100: #e6eff0;
+  --aster-50: #f3f7f7;
 
   /* Luster scale */
   --luster: #dad1c8;
@@ -73,36 +88,36 @@
 
   /* Card fill, and the brand navy as a fixed colour (text-navy follows the theme; this does not) */
   --surface: #ffffff;
-  --midnight: #111144;
+  --midnight: #062836;
 
   /* shadcn semantic tokens mapped to the strict palette */
   --background: #ffffff;
-  --foreground: #15153f;
+  --foreground: #0b2f3d;
 
   --card: #ffffff;
-  --card-foreground: #15153f;
+  --card-foreground: #0b2f3d;
 
   --popover: #ffffff;
-  --popover-foreground: #15153f;
+  --popover-foreground: #0b2f3d;
 
   --primary: #1cdee1;
-  --primary-foreground: #111144;
+  --primary-foreground: #062836;
 
-  --secondary: #9bacd8;
-  --secondary-foreground: #111144;
+  --secondary: #8fb3ba;
+  --secondary-foreground: #062836;
 
-  --muted: #f2f5fb;
-  --muted-foreground: #5a5a78;
+  --muted: #eef4f4;
+  --muted-foreground: #49626d;
 
-  --accent: #e7ecf6;
-  --accent-foreground: #111144;
+  --accent: #e6eff0;
+  --accent-foreground: #062836;
 
   --destructive: #d8472b;
   --destructive-foreground: #ffffff;
 
-  --border: #e7e1d8;
-  --input: #ddd6cc;
-  --ring: #9bacd8;
+  --border: #dde6e7;
+  --input: #7f989f;
+  --ring: #0a7c84;
 }
 
 @theme inline {
@@ -132,6 +147,14 @@
   --color-ring: var(--ring);
 
   /* Brand colours as first-class utilities */
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-accent-ink: var(--accent-ink);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-wash: var(--wash);
+  --color-paper: var(--paper);
+  --shadow-raise: 0 1px 2px rgba(6, 40, 54, 0.05), 0 24px 48px -32px rgba(6, 40, 54, 0.3);
   --color-surface: var(--surface);
   --color-midnight: var(--midnight);
   --color-navy: var(--navy);
@@ -171,12 +194,6 @@
   /* Animation tokens */
   --animate-marquee: marquee 32s linear infinite;
   --animate-marquee-rev: marquee-rev 32s linear infinite;
-  --animate-float: float 6s ease-in-out infinite;
-  --animate-float-slow: float 9s ease-in-out infinite;
-  --animate-spin-slow: spin 22s linear infinite;
-  --animate-shimmer: shimmer 2.5s linear infinite;
-  --animate-gradient: gradient-pan 8s ease infinite;
-  --animate-pulse-ring: pulse-ring 2.4s ease-out infinite;
 }
 
 /* ─── Keyframes ─────────────────────────────────────────── */
@@ -188,28 +205,6 @@
   from { transform: translateX(-50%); }
   to { transform: translateX(0); }
 }
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-14px); }
-}
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-@keyframes gradient-pan {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
-@keyframes pulse-ring {
-  0% { box-shadow: 0 0 0 0 rgba(28, 222, 225, 0.5); }
-  70% { box-shadow: 0 0 0 18px rgba(28, 222, 225, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(28, 222, 225, 0); }
-}
-@keyframes caret-blink {
-  0%, 50% { opacity: 1; }
-  50.01%, 100% { opacity: 0; }
-}
-
 /* ─── Base ──────────────────────────────────────────────── */
 @layer base {
   * {
@@ -218,6 +213,7 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -228,7 +224,8 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-display font-semibold text-navy;
+    @apply font-display font-semibold;
+    color: var(--ink);
     letter-spacing: -0.025em;
     text-wrap: balance;
   }
@@ -238,11 +235,11 @@
 
   ::selection {
     background-color: var(--habanero);
-    color: #111144;
+    color: #062836;
   }
 
-  :focus-visible {
-    outline: 2px solid var(--habanero-600);
+:focus-visible {
+    outline: 2px solid var(--ring);
     outline-offset: 3px;
     border-radius: 4px;
   }
@@ -259,63 +256,45 @@
 
 /* ─── Component helpers ─────────────────────────────────── */
 @layer components {
-  .text-gradient {
-    background: linear-gradient(96deg, #062836 0%, #0a8f97 50%, #062836 100%);
-    background-size: 200% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: gradient-pan 6s ease infinite;
-  }
-
-  /* Blinking caret used after the rotating hero word */
-  .caret {
-    display: inline-block;
-    width: 0.07em;
-    align-self: stretch;
-    background: currentColor;
-    border-radius: 2px;
-    animation: caret-blink 1.05s steps(1) infinite;
-  }
-
+  /* A quiet label over a heading. Used only where it adds something the heading does not say. */
   .eyebrow {
-    @apply inline-flex items-center gap-2.5 text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-aster-700;
-  }
-  .eyebrow::before {
-    content: "";
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 2px;
-    background: var(--accent-gradient);
-    flex: none;
+    @apply inline-flex items-center gap-2.5 text-[0.9375rem] font-semibold;
+    color: var(--accent-ink);
   }
   .eyebrow-light {
-    color: var(--aster-300);
+    color: var(--habanero-300);
   }
 
   /* Fluid display type. --heading-scale comes from the CMS "Text sizes" setting. */
   .display-1 {
-    font-size: calc(clamp(2.25rem, 1.5rem + 2.6vw, 3.5rem) * var(--heading-scale, 1));
+    font-size: calc(clamp(2.25rem, 1.3rem + 3.2vw, 4rem) * var(--heading-scale, 1));
     line-height: 1.06;
     letter-spacing: -0.042em;
     font-weight: 600;
   }
-  /* Home headline: sized so the longest rotating name still fits on one line */
-  /* The reference's banner headline: 32px on a phone, 46.7px on a 1366 laptop, 48px from 1440 up. */
+  /* Home headline: the largest type on the site. */
   .hero-title {
-    font-size: calc(clamp(2rem, 1.64rem + 1.5vw, 3rem) * var(--heading-scale, 1));
-    line-height: 1.09;
-    letter-spacing: -2px;
+    font-size: calc(clamp(2.375rem, 1.35rem + 3.7vw, 4.75rem) * var(--heading-scale, 1));
+    line-height: 1.01;
+    letter-spacing: -0.045em;
     font-weight: 600;
   }
-  /* Sub-page banners: no rotating word to fit, so the title runs at display scale. */
+  /* Sub-page banners */
   .hero-title-lg {
-    font-size: calc(clamp(2.125rem, 1.45rem + 2.8vw, 3.75rem) * var(--heading-scale, 1));
-    line-height: 1.05;
-    letter-spacing: -0.038em;
+    font-size: calc(clamp(2.125rem, 1.4rem + 2.7vw, 3.625rem) * var(--heading-scale, 1));
+    line-height: 1.04;
+    letter-spacing: -0.04em;
+  }
+  /* A figure set as a headline */
+  .figure {
+    font-size: calc(clamp(2.75rem, 1.9rem + 3.2vw, 4.75rem) * var(--heading-scale, 1));
+    line-height: 1;
+    letter-spacing: -0.05em;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
   }
   .display-2 {
-    font-size: calc(clamp(1.875rem, 1.4rem + 1.9vw, 3rem) * var(--heading-scale, 1));
+    font-size: calc(clamp(1.875rem, 1.35rem + 1.8vw, 2.875rem) * var(--heading-scale, 1));
     line-height: 1.09;
     letter-spacing: -0.042em;
     font-weight: 600;
@@ -340,29 +319,17 @@
   /* Accent words are painted with the cyan gradient. The solid colour stays as the
      fallback (and as currentColor), and a little bottom padding keeps descenders inside
      the painted box. */
-  .tone-accent,
   .tone-accent-dark {
     padding-bottom: 0.1em;
     margin-bottom: -0.1em;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
   }
-  .tone-accent {
-    color: var(--habanero-600);
-  }
   /* On a dark ground the accent is its brighter range, so it carries over a photo */
-  .on-dark .tone-accent,
   .tone-accent-dark {
     color: var(--habanero-300);
   }
   @supports ((-webkit-background-clip: text) or (background-clip: text)) {
-    .tone-accent {
-      background-image: var(--accent-text);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .on-dark .tone-accent,
     .tone-accent-dark {
       background-image: var(--accent-text-dark);
     }
@@ -377,82 +344,15 @@
   .surface {
     @apply rounded-2xl border border-luster-100 bg-surface;
   }
-  /* Cream card used on white sections */
-  .surface-cream {
-    @apply rounded-2xl bg-luster-50;
-  }
-  .surface-hover {
-    transition:
-      border-color var(--dur-base) var(--ease-out),
-      box-shadow var(--dur-base) var(--ease-out),
-      transform var(--dur-base) var(--ease-out);
-  }
-  .surface-hover:hover {
-    border-color: var(--aster);
-    box-shadow: 0 18px 40px -22px rgba(17, 17, 68, 0.28);
-    transform: translateY(-2px);
-  }
-
-  /* Arrow badge used at the end of buttons and text links */
-  .arrow-badge {
-    @apply grid size-6 shrink-0 place-items-center rounded-full;
-    transition: transform var(--dur-base) var(--ease-out);
-  }
-  .group\/btn:hover .arrow-badge,
-  .group:hover .arrow-badge {
-    transform: translateX(3px);
-  }
-
-  .bg-dots {
-    background-image: radial-gradient(rgba(17, 17, 68, 0.08) 1.2px, transparent 1.2px);
-    background-size: 22px 22px;
-  }
-  .bg-dots-light {
-    background-image: radial-gradient(rgba(255, 255, 255, 0.10) 1.2px, transparent 1.2px);
-    background-size: 22px 22px;
-  }
-  .bg-grid {
-    background-image:
-      linear-gradient(to right, rgba(17, 17, 68, 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(17, 17, 68, 0.05) 1px, transparent 1px);
-    background-size: 46px 46px;
-  }
-  .bg-grid-light {
-    background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-    background-size: 46px 46px;
-  }
 
   .shadow-soft {
-    box-shadow: 0 1px 2px rgba(17, 17, 68, 0.04), 0 10px 28px -16px rgba(17, 17, 68, 0.16);
+    box-shadow: 0 1px 2px rgba(6,40,54, 0.04), 0 10px 28px -16px rgba(6,40,54, 0.16);
   }
   .shadow-card {
-    box-shadow: 0 1px 3px rgba(17, 17, 68, 0.05), 0 18px 44px -24px rgba(17, 17, 68, 0.24);
+    box-shadow: 0 1px 3px rgba(6,40,54, 0.05), 0 18px 44px -24px rgba(6,40,54, 0.24);
   }
   .shadow-glow {
     box-shadow: 0 10px 26px -12px rgba(28, 222, 225, 0.7);
-  }
-
-  /* Animated underline for nav links */
-  .link-underline {
-    position: relative;
-  }
-  .link-underline::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -3px;
-    height: 2px;
-    width: 100%;
-    transform: scaleX(0);
-    transform-origin: right;
-    background: var(--aster);
-    transition: transform 0.3s ease;
-  }
-  .link-underline:hover::after {
-    transform: scaleX(1);
-    transform-origin: left;
   }
 
   /* Header links: an accent bar grows from the left under the active/hovered link */
@@ -472,7 +372,7 @@
     z-index: -1;
     pointer-events: none;
     opacity: 0;
-    background: linear-gradient(to bottom, rgba(11, 11, 46, 0.5), rgba(11, 11, 46, 0.22) 55%, rgba(11, 11, 46, 0));
+    background: linear-gradient(to bottom, rgba(4,29,39, 0.5), rgba(4,29,39, 0.22) 55%, rgba(4,29,39, 0));
     transition: opacity 0.3s ease;
   }
   body:has(main .under-header) .site-header:not([data-scrolled]) .site-header-bar::before {
@@ -515,19 +415,6 @@
     filter: brightness(1.12);
   }
 }
-/* The reference's petrol-to-cyan gradient, for decorative panels */
-@utility bg-accent-gradient {
-  background-image: var(--accent-gradient);
-}
-
-@utility container-page {
-  margin-inline: auto;
-  width: 100%;
-  max-width: 80rem;
-  padding-inline: 1rem;
-  @media (width >= 640px) { padding-inline: 1.5rem; }
-  @media (width >= 1024px) { padding-inline: 2rem; }
-}
 
 /* Heading / paragraph size chosen in the CMS (see components/shared/sized.tsx).
    Tailwind's text-* utilities read these variables, so re-declaring them on the
@@ -557,20 +444,56 @@
 .sized[data-heading-size="Small"] :is(h1, h2, h3, h4) { --heading-scale: 0.86; }
 .sized[data-heading-size="Large"] :is(h1, h2, h3, h4) { --heading-scale: 1.14; }
 
-/* Scroll-driven reveal for images: a soft un-mask as the block enters the viewport. */
-@keyframes image-reveal {
-  from { clip-path: inset(8% 6% 8% 6% round 16px); transform: scale(1.04); opacity: 0.4; }
-  to { clip-path: inset(0 round 12px); transform: scale(1); opacity: 1; }
+/* Sections settle into place as they scroll in. Position only, never opacity, so nothing is
+   hidden before the page's scripts have run or in a browser without scroll timelines. */
+@keyframes settle {
+  from { translate: var(--from-x, 0) var(--from-y, 0); scale: var(--from-scale, 1); }
 }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .image-reveal {
-      animation: image-reveal linear both;
+    .reveal {
+      animation: settle cubic-bezier(0.22, 1, 0.36, 1) backwards;
       animation-timeline: view();
-      animation-range: entry 0% cover 32%;
+      animation-range: entry 0% entry 90%;
     }
   }
 }
+.reveal { --from-y: 32px; }
+.reveal[data-from="left"] { --from-y: 0; --from-x: 32px; }
+.reveal[data-from="right"] { --from-y: 0; --from-x: -32px; }
+.reveal[data-from="zoom"] { --from-y: 0; --from-scale: 0.96; }
+.reveal[data-from="fade"] { --from-y: 0; }
+
+/* A page settles in when it is opened. */
+@keyframes page-in { from { translate: 0 8px; } }
+.page-in { animation: page-in 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* The announcement bar was closed earlier in this visit (set before the page is drawn). */
+[data-topbar="closed"] #site-topbar { display: none; }
+
+/* Mobile menu: the browser's own dialog, so focus stays in it and returns to the button. */
+.mobile-menu { translate: 100% 0; transition: translate 0.3s var(--ease-out), overlay 0.3s allow-discrete, display 0.3s allow-discrete; }
+.mobile-menu[open] { translate: 0 0; }
+@starting-style { .mobile-menu[open] { translate: 100% 0; } }
+.mobile-menu::backdrop { background: rgba(4, 29, 39, 0.6); }
+
+/* A pulse travelling along a drawn line (path with pathLength 100). Still without motion. */
+.stream {
+  stroke: #1cdee1;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 5 95;
+  stroke-dashoffset: 5;
+}
+.stream-main { stroke-width: 4; stroke-dasharray: 12 88; stroke-dashoffset: 12; }
+@media (prefers-reduced-motion: no-preference) {
+  .stream { animation: stream 7s linear infinite; }
+  .stream-main { animation-duration: 3.5s; }
+}
+@keyframes stream { to { stroke-dashoffset: -95; } }
+
+/* A page with its own closing call to action does not need the footer's. */
+body:has(.closing-cta) .footer-strip { display: none; }
 
 /* Ribbon drift for decorative gradient shapes */
 @keyframes ribbon-drift {
@@ -578,33 +501,6 @@
   50% { transform: translate3d(1.5%, -2%, 0) rotate(1.2deg); }
 }
 .ribbon-drift { animation: ribbon-drift 14s var(--ease-in-out) infinite; transform-origin: center; }
-
-/* Hero clips are stacked; the one on show is opaque. Changing slide cross-fades the
-   two clips over the dark stage, which reads as a brief soft dip between them. */
-.hero-video {
-  opacity: 0;
-  transition: opacity 0.8s ease-in-out;
-}
-.hero-video.is-active { opacity: 1; }
-
-/* Hero tiles: the active one widens and fills, with the reference's easing */
-.hero-tile {
-  transition:
-    flex-grow 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.45s ease,
-    border-color 0.45s ease;
-}
-/* Hero copy sits straight on the footage, so give it a soft shadow instead of a tint */
-.hero-copy {
-  text-shadow: 0 1px 22px rgba(11, 11, 46, 0.45);
-}
-
-/* Banner content sits where the reference's does: further in from the window's edges
-   than the header (148px on a 1366 laptop), and never wider than 70rem. */
-.hero-frame {
-  width: min(70rem, 100% - 2 * clamp(1.25rem, 13.5vw - 2.25rem, 12.5rem));
-  margin-inline: auto;
-}
 
 /* The header is a frosted bar that stays in the page flow. A page's first banner
    pulls itself up underneath it, so the bar blurs the banner instead of sitting
@@ -631,25 +527,11 @@
     inset: 0;
     z-index: 2;
     border-radius: inherit;
-    box-shadow: inset 0 0 0 1px rgba(17, 17, 68, 0.1);
+    box-shadow: inset 0 0 0 1px rgba(6,40,54, 0.1);
     pointer-events: none;
   }
   .frame-light::after {
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24);
-  }
-  .edge-dark {
-    box-shadow:
-      inset 0 0 0 1px rgba(255, 255, 255, 0.12),
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
-  }
-  .key-light {
-    box-shadow:
-      0 0 0 1px rgba(17, 17, 68, 0.1),
-      0 1px 2px rgba(11, 11, 46, 0.18),
-      inset 0 -1px 0 rgba(17, 17, 68, 0.06);
-  }
-  .glass-edge {
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
   }
 }
 
@@ -677,88 +559,28 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-auto .logo-
   opacity: 0;
 }
 
-/* ─── Navy cards ─────────────────────────────────────────────
-   Pages stay white and cream; cards take the lighter navy of the figures panel.
-   Inside a card "navy" is the ink, so text and hairlines set in it turn light,
-   while solid navy fills use the fixed "midnight". */
-.card-navy {
-  --surface: #0a3a46;
-  --background: #0a3a46;
-  --foreground: #f2fbfc;
-  --card: #0a3a46;
-  --card-foreground: #f2fbfc;
-  --muted: rgba(255, 255, 255, 0.06);
-  --muted-foreground: #b9e0e3;
-  --accent: rgba(255, 255, 255, 0.1);
-  --accent-foreground: #ffffff;
-  --border: rgba(255, 255, 255, 0.2);
-  --input: rgba(255, 255, 255, 0.26);
-
-  --navy: #f2fbfc;
-  --luster: #0e5a66;
-  --luster-100: rgba(255, 255, 255, 0.2);
-  --luster-50: #083240;
-  --aster-50: rgba(255, 255, 255, 0.06);
-  --aster-100: rgba(255, 255, 255, 0.12);
-  --aster-200: rgba(255, 255, 255, 0.22);
-  --aster-600: #9ed8dc;
-  --aster-700: #c2ecee;
-  --habanero-50: rgba(28, 222, 225, 0.12);
-  --habanero-100: rgba(28, 222, 225, 0.28);
-  --habanero-600: #1cdee1;
-
-  /* The petrol-to-cyan combo: deep petrol rising toward teal-cyan at the upper right,
-     a cyan glow in the top corner, and an edge that runs from cyan and fades out. */
-  --card-fill:
-    radial-gradient(
-      circle at 100% 100%,
-      transparent 0 58px,
-      rgba(255, 255, 255, 0.08) 58px 59.5px,
-      transparent 59.5px 92px,
-      rgba(255, 255, 255, 0.06) 92px 93.5px,
-      transparent 93.5px 126px,
-      rgba(255, 255, 255, 0.04) 126px 127.5px,
-      transparent 127.5px
-    ),
-    radial-gradient(90% 55% at 100% 0%, rgba(28, 222, 225, 0.22) 0%, transparent 60%),
-    radial-gradient(70% 45% at 0% 100%, rgba(4, 29, 39, 0.5) 0%, transparent 65%),
-    linear-gradient(60deg, #062836 0%, #0a4f5a 60%, #0f7f88 100%);
-  --card-edge: linear-gradient(140deg, #1cdee1 0%, rgba(28, 222, 225, 0.5) 38%, rgba(28, 222, 225, 0.16) 100%);
-  background: var(--card-fill) padding-box, var(--card-edge) border-box;
-  color: var(--foreground);
-  border: 1.5px solid transparent;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 30px 50px -26px rgba(4, 29, 39, 0.6);
+/* Roles on a dark ground, and back to light for a light panel that stands on one. */
+.on-dark {
+  --ink: #ffffff;
+  --ink-soft: #b9d0d5;
+  --accent-ink: #1cdee1;
+  --line: rgba(255, 255, 255, 0.14);
+  --line-strong: rgba(255, 255, 255, 0.3);
+  --wash: rgba(255, 255, 255, 0.06);
+  --paper: rgba(255, 255, 255, 0.04);
+  --ring: #1cdee1;
 }
-/* Free-standing cards also show a pale cyan sheet behind the lower right corner.
-   (A card inside a clipping frame, like the testimonial slider, would have it cut off.) */
-.card-navy.card-lift {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    10px 12px 0 -1px rgba(28, 222, 225, 0.3),
-    0 30px 50px -26px rgba(4, 29, 39, 0.6);
+.on-light {
+  --ink: #062836;
+  --ink-soft: #49626d;
+  --accent-ink: #0a7078;
+  --line: #dde6e7;
+  --line-strong: #b4c7ca;
+  --wash: #eef4f4;
+  --paper: #f5f1ec;
 }
-
-/* Cards sit level, and lift a little when pointed at. */
-.card-lift {
-  transition-property: translate, box-shadow;
-  transition-duration: 0.4s;
-  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-}
-.card-navy.card-lift:hover,
-.card-navy.card-lift:focus-within {
-  translate: 0 -6px;
-  --card-edge: linear-gradient(140deg, #1cdee1 0%, #8ff3f4 50%, #1cdee1 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    14px 16px 0 -1px rgba(28, 222, 225, 0.45),
-    0 36px 60px -28px rgba(4, 29, 39, 0.65);
-}
-@media (prefers-reduced-motion: reduce) {
-  .card-lift {
-    transition: none;
-  }
+.on-dark :focus-visible {
+  outline-color: #1cdee1;
 }
 
 /* Footer ground: deep petrol settling darker toward the foot, with a cyan glow rising
@@ -769,99 +591,6 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-auto .logo-
     radial-gradient(40% 40% at 100% 0%, rgba(28, 222, 225, 0.07) 0%, transparent 70%),
     linear-gradient(172deg, #062836 0%, #052430 45%, #041d27 100%);
 }
-
-/* ─── Card details ─────────────────────────────────────────── */
-/* Label on a card's picture */
-.card-chip {
-  display: inline-flex;
-  align-items: center;
-  border-radius: 999px;
-  background: rgba(17, 17, 68, 0.62);
-  padding: 0.3rem 0.7rem;
-  font-size: 0.72rem;
-  font-weight: 600;
-  line-height: 1;
-  color: #fff;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(8px);
-}
-/* Small cyan tag in a card's text */
-.card-tag {
-  display: inline-flex;
-  align-items: center;
-  border-radius: 999px;
-  background: rgba(28, 222, 225, 0.14);
-  padding: 0.3rem 0.7rem;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  line-height: 1;
-  text-transform: uppercase;
-  color: #1cdee1;
-  box-shadow: inset 0 0 0 1px rgba(28, 222, 225, 0.4);
-}
-/* Headline figure on a case study's picture */
-.card-stat {
-  display: inline-flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  border-radius: 0.875rem;
-  background: #0a5e67 var(--accent-fill);
-  padding: 0.6rem 0.9rem 0.65rem;
-  font-size: 0.7rem;
-  font-weight: 600;
-  line-height: 1;
-  color: rgba(255, 255, 255, 0.85);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    0 12px 24px -12px rgba(11, 11, 46, 0.7);
-}
-.card-stat strong {
-  font-size: 1.35rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: #fff;
-}
-/* ─── Decorated ground behind a set of cards ───────────────────
-   A fine dot grid with a cyan glow in the top right and a periwinkle one in
-   the bottom left, fading out toward the top and bottom of the section. */
-.deco-field {
-  position: relative;
-  isolation: isolate;
-}
-.deco-field::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(40rem 28rem at 94% 8%, rgba(28, 222, 225, 0.18), transparent 70%),
-    radial-gradient(36rem 26rem at 2% 90%, rgba(10, 94, 103, 0.14), transparent 70%),
-    radial-gradient(circle, rgba(17, 17, 68, 0.14) 1px, transparent 1.6px) 0 0 / 22px 22px;
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
-}
-
-/* ─── Carousel ─────────────────────────────────────────────── */
-.carousel-track {
-  /* Lines the first card up with the page's content column. */
-  --gutter: max(1.25rem, calc((100% - 72.5rem) / 2 + 1.5rem));
-  display: flex;
-  gap: 1.5rem;
-  overflow-x: auto;
-  padding: 2.25rem var(--gutter) 2.75rem;
-  scrollbar-width: none;
-  overscroll-behavior-x: contain;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 2.5%, #000 95%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 2.5%, #000 95%, transparent);
-}
-.carousel-track::-webkit-scrollbar {
-  display: none;
-}
-.carousel-slide {
-  flex: 0 0 min(19.5rem, 78vw);
-}
 .carousel-btn {
   display: grid;
   place-items: center;
@@ -869,9 +598,9 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-auto .logo-
   height: 2.75rem;
   cursor: pointer;
   border-radius: 999px;
-  border: 1.5px solid rgba(17, 17, 68, 0.18);
+  border: 1.5px solid rgba(6,40,54, 0.18);
   background: #fff;
-  color: #111144;
+  color: #062836;
   transition:
     background-color 0.2s ease,
     border-color 0.2s ease,
@@ -879,8 +608,8 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-auto .logo-
     scale 0.2s ease;
 }
 .carousel-btn:hover:not(:disabled) {
-  border-color: #111144;
-  background: #111144;
+  border-color: #062836;
+  background: #062836;
   color: #fff;
 }
 .carousel-btn:active:not(:disabled) {
@@ -889,15 +618,6 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-auto .logo-
 .carousel-btn:disabled {
   cursor: default;
   opacity: 0.35;
-}
-.carousel-btn-main {
-  border-color: #0a5e67;
-  background: #0a5e67 linear-gradient(60deg, #062836 0%, #0a5e67 55%, #1cdee1 100%);
-  color: #fff;
-}
-.carousel-btn-main:hover:not(:disabled) {
-  border-color: #13c4c9;
-  filter: brightness(1.12);
 }
 
 /* Row of pills that scrolls sideways on narrow screens without showing a bar. */

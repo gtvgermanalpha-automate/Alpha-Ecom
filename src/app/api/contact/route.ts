@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
-import { contactSchema, MAX_FILE_BYTES, ACCEPTED_FILE_TYPES } from "@/lib/validations";
+import { contactSchema, fileAccepted, MAX_FILE_BYTES, MAX_FILE_MB } from "@/lib/validations";
+import { TRAP_FIELD, tooMany } from "@/lib/spam";
 import { siteConfig } from "@/lib/site";
 import { esc, resendConfigured, sendEmail } from "@/lib/resend";
 
@@ -12,10 +13,10 @@ async function sendEnquiryEmail(data: Enquiry, file: File | null) {
   const rows: [string, string][] = [
     ["Name", data.name],
     ["Email", data.email],
-    ["Phone", data.phone],
+    ["Phone", data.phone || "—"],
     ["Company", data.company || "—"],
     ["Interested in", data.interest],
-    ["Budget", data.budget],
+    ["Budget", data.budget || "—"],
     ["Heard via", data.source || "—"],
     ["NDA requested", data.nda ? "Yes" : "No"],
   ];
@@ -59,13 +60,22 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "Invalid form data." }, { status: 400 });
   }
 
+  // Only an automated sender fills the hidden field. It gets a normal answer and nothing is sent.
+  if (form.get(TRAP_FIELD)) return NextResponse.json({ ok: true });
+  if (tooMany(request, "contact")) {
+    return NextResponse.json(
+      { ok: false, error: "That is a lot of messages in a short time. Please wait a few minutes and try again." },
+      { status: 429 }
+    );
+  }
+
   const payload = {
     name: form.get("name"),
     email: form.get("email"),
-    phone: form.get("phone"),
+    phone: form.get("phone") ?? "",
     company: form.get("company") ?? "",
     interest: form.get("interest"),
-    budget: form.get("budget"),
+    budget: form.get("budget") ?? "",
     source: form.get("source") ?? "",
     message: form.get("message"),
     nda: form.get("nda") === "true",
@@ -84,10 +94,10 @@ export async function POST(request: Request) {
   const file = fileEntry instanceof File && fileEntry.size > 0 ? fileEntry : null;
   if (file) {
     if (file.size > MAX_FILE_BYTES) {
-      return NextResponse.json({ ok: false, error: "File too large." }, { status: 422 });
+      return NextResponse.json({ ok: false, error: `The file must be under ${MAX_FILE_MB} MB.` }, { status: 422 });
     }
-    if (!ACCEPTED_FILE_TYPES.includes(file.type)) {
-      return NextResponse.json({ ok: false, error: "Unsupported file type." }, { status: 422 });
+    if (!fileAccepted(file)) {
+      return NextResponse.json({ ok: false, error: "Please attach a PDF, DOC or DOCX file." }, { status: 422 });
     }
   }
 
@@ -97,10 +107,14 @@ export async function POST(request: Request) {
     } catch (err) {
       console.error("[contact] email delivery failed", err);
       return NextResponse.json(
-        { ok: false, error: "We couldn't send your message right now. Please email us directly." },
+        { ok: false, error: "We couldn't send your message right now." },
         { status: 502 }
       );
     }
+  } else if (process.env.NODE_ENV === "production") {
+    // Never tell a visitor their message was sent when it was not.
+    console.error("[contact] RESEND_API_KEY is not set: an enquiry could not be delivered.");
+    return NextResponse.json({ ok: false, error: "We couldn't send your message right now." }, { status: 503 });
   } else {
     console.warn("[contact] RESEND_API_KEY not set — enquiry validated but NOT emailed:", {
       name: parsed.data.name,

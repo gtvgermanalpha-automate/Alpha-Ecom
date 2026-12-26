@@ -1,0 +1,231 @@
+/* ─── Home hero ────────────────────────────────────────────────
+   --eco is the side of the square the scene is drawn in; everything laid over the drawing is
+   placed in parts of it. Below 1024px the scene follows the copy, a little wider than the
+   screen; from there on it stands beside the copy, larger than its half. */
+.hero {
+  --eco: min(104vw, 44rem);
+  --eco-text: 0.875rem;
+}
+.hero-ground {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(38rem 34rem at 50% 78%, rgba(11, 75, 86, 0.6), transparent 72%),
+    linear-gradient(180deg, #052430 0%, #041d27 60%);
+}
+.hero-text {
+  position: relative;
+  z-index: 1;
+  padding-top: 1.75rem;
+}
+.hero-scene {
+  position: relative;
+  height: calc(var(--eco) * 0.76 + 3.5rem);
+  pointer-events: none;
+}
+
+.eco-stage {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--eco) * -0.14);
+  width: var(--eco);
+  height: var(--eco);
+  margin-left: calc(var(--eco) / -2);
+}
+.eco-still,
+.eco-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* The canvas takes over with the very picture the still shows. */
+.eco-canvas { visibility: hidden; }
+.eco-stage[data-live] .eco-canvas { visibility: visible; }
+.eco-stage[data-live] .eco-still { visibility: hidden; }
+
+.eco-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: clamp(3.75rem, var(--eco) * 0.13, 7.5rem);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 18%, #0f6570 0%, #083240 48%, #041d27 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(28, 222, 225, 0.42),
+    inset 0 1px 1px rgba(200, 255, 255, 0.35),
+    0 0 0 0.5rem rgba(28, 222, 225, 0.05);
+}
+.eco-core img {
+  width: 60%;
+  height: auto;
+}
+
+/* A hub's list item is a point on the drawing; its link reaches over the hub itself, so the
+   whole of it can be pressed. */
+.eco-hub {
+  --reach: calc(var(--eco) * 0.045);
+  --gap: calc(var(--eco) * 0.056);
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.eco-hub[data-name="below"] {
+  --reach: calc(var(--eco) * 0.07);
+  --gap: calc(var(--eco) * 0.102);
+}
+.eco-hub > div {
+  position: absolute;
+  left: 0;
+  display: flex;
+  align-items: center;
+  width: 22rem;
+  margin-left: -11rem;
+}
+.eco-hub[data-name="above"] > div {
+  bottom: calc(var(--reach) * -1);
+  flex-direction: column-reverse;
+}
+.eco-hub[data-name="below"] > div {
+  top: calc(var(--reach) * -1);
+  flex-direction: column;
+}
+.eco-hub a {
+  position: relative;
+  min-width: 6rem;
+  max-width: 8.25rem;
+  text-align: center;
+  text-wrap: balance;
+  font-size: var(--eco-text);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: #fff;
+  pointer-events: auto;
+  transition: color var(--dur-base) var(--ease-out);
+}
+.eco-hub[data-name="above"] a { padding-bottom: calc(var(--reach) + var(--gap)); }
+.eco-hub[data-name="below"] a { padding-top: calc(var(--reach) + var(--gap)); }
+
+/* The ring that closes around a hub when it is pointed at. */
+.eco-hub a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-left: -1.375rem;
+  border: 1.5px solid #1cdee1;
+  border-radius: 50%;
+  opacity: 0;
+  scale: 1.5;
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    scale var(--dur-slow) var(--ease-out);
+}
+.eco-hub[data-name="above"] a::after { bottom: calc(var(--reach) - 1.375rem); }
+.eco-hub[data-name="below"] a::after { top: calc(var(--reach) - 1.375rem); }
+.eco-hub a:focus-visible { color: #1cdee1; }
+.eco-hub a:focus-visible::after { opacity: 1; scale: 1; }
+
+/* What the area consists of. Read out with the link; shown while it is pointed at or focused. */
+.eco-hub p {
+  max-width: 17rem;
+  padding-block: 0.5rem;
+  text-align: center;
+  text-wrap: balance;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.82);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out), visibility var(--dur-base);
+}
+.eco-hub[data-name="below"] p { max-width: 22rem; }
+
+@media (hover: hover) {
+  .eco-hub a:hover { color: #1cdee1; }
+  .eco-hub a:hover::after { opacity: 1; scale: 1; }
+}
+
+.eco-toggle {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  cursor: pointer;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #fff;
+  pointer-events: auto;
+  transition: background-color var(--dur-base) var(--ease-out);
+}
+.eco-toggle:hover { background: rgba(255, 255, 255, 0.12); }
+
+@media (min-width: 640px) {
+  .hero { --eco-text: 1rem; }
+  .eco-hub a { max-width: 9.5rem; }
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    /* As wide as the window allows, but never so tall that a name leaves the banner. */
+    --eco: clamp(34rem, min(60vw, 164svh - 31rem), 64rem);
+    display: flex;
+    align-items: center;
+    min-height: clamp(36rem, 100svh - 2.5rem, 60rem);
+  }
+  .hero-ground {
+    background:
+      radial-gradient(46rem 40rem at min(77%, 50% + 32rem) 52%, rgba(11, 75, 86, 0.62), transparent 74%),
+      linear-gradient(90deg, #041d27 30%, #052632 100%);
+  }
+  .hero-text {
+    padding-block: 2rem 3rem;
+    /* The copy's row spans the banner; the links of the scene beneath it stay in reach. */
+    pointer-events: none;
+  }
+  .hero-column {
+    max-width: 31rem;
+    pointer-events: auto;
+  }
+  .hero-scene {
+    position: absolute;
+    inset: 0;
+    height: auto;
+  }
+  .eco-stage {
+    left: min(75%, 50% + 32rem);
+    top: calc(50% + var(--header-h) / 2 - var(--eco) * 0.54);
+  }
+  .eco-hub:is(:hover, :has(a:focus-visible)) p {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto; /* so the pointer can move onto the text without closing it */
+  }
+  .eco-toggle { right: 2rem; bottom: 2rem; }
+}
+@media (min-width: 1280px) {
+  .hero { --eco-text: 1.125rem; }
+  .hero-column { max-width: 40rem; }
+  .eco-hub a { max-width: 10.5rem; }
+  .eco-stage { left: min(77%, 50% + 32rem); }
+}
+/* On a very wide window the current ends inside the banner, so it thins out instead. */
+@media (min-width: 2000px) {
+  .eco-still,
+  .eco-canvas {
+    -webkit-mask-image: linear-gradient(to right, #000 82%, transparent);
+    mask-image: linear-gradient(to right, #000 82%, transparent);
+  }
+}

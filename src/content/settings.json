@@ -21,8 +21,8 @@
   "timezone": "UK time (GMT/BST)",
   "topBar": {
     "text": "Not sure where to start? Book a free 60-minute strategy session.",
-    "linkLabel": "Book a session",
-    "linkHref": "/contact"
+    "linkLabel": "Book your session",
+    "linkHref": "/contact#enquiry"
   },
   "ogImage": "/og.png",
   "social": []

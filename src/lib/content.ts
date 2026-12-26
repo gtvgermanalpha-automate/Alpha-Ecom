@@ -141,7 +141,7 @@ export type Category = {
   key: CategoryKey;
   /** Name and one-line summary, edited under "Section headings" in the CMS. */
   name: string;
-  /** The area's own hero headline on the home page; empty falls back to titleLead + name. */
+  /** The area's own hero headline on the home page; empty falls back to its name. */
   heroTitle: string;
   /** The line under the headline on the home page slide; empty falls back to the summary. */
   heroText: string;
@@ -265,11 +265,10 @@ export const navLabels = sectionsData.nav;
 /* ------------------------------------------------------------------ */
 
 export const hero = {
-  titleLead: homeData.titleLead,
-  titleTail: homeData.titleTail,
+  headline: homeData.headline,
+  intro: homeData.intro,
   primaryCta: homeData.primaryCta,
-  /** Text of the second button; it always opens the service area on show. */
-  exploreLabel: homeData.exploreLabel,
+  secondaryCta: homeData.secondaryCta,
 };
 
 /** Home page pieces edited under "Home page" in the CMS. */
@@ -493,6 +492,9 @@ export const sectionCopy = sectionsData;
 
 /** Wording of the buttons and small labels used across the site, also under "Section headings". */
 export const buttonLabels = sectionsData.buttons;
+
+/** The site's main action: the enquiry form, with the service filled in when one is named. */
+export const contactHref = (service?: string) => `/contact${service ? `?service=${service}` : ""}#enquiry`;
 
 /* ------------------------------------------------------------------ */
 /* SEO titles + meta descriptions (CMS-editable)                       */

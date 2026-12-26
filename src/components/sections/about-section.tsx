@@ -1,89 +1,76 @@
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight, Check, TrendingUp } from "lucide-react";
+import { Check } from "lucide-react";
 
 import { aboutContent } from "@/lib/content";
+import { siteConfig } from "@/lib/site";
 import { Section } from "@/components/shared/section";
 import { Reveal } from "@/components/shared/reveal";
-import { Button } from "@/components/ui/button";
 import { RichInline } from "@/components/shared/rich-text";
 
+/** Our Story: who we are and since when, told in the dashboard's own paragraphs. */
 export function AboutSection() {
-  return (
-    <Section tone="luster-strong">
-      <div className="grid items-center gap-x-16 gap-y-14 lg:grid-cols-2">
-        {/* Left: copy */}
-        <Reveal direction="right">
-          <span className="eyebrow">{aboutContent.eyebrow}</span>
-          <h2 className="display-2 is-compact mt-5 text-navy">{aboutContent.title}</h2>
+  const [opening, ...paragraphs] = aboutContent.paragraphs.filter((p) => p.trim());
+  const facts = [
+    { value: String(siteConfig.foundedYear || ""), label: "Founded" },
+    { value: aboutContent.statValue, label: aboutContent.statLabel },
+  ].filter((f) => f.value?.trim() && f.label?.trim());
 
-          {aboutContent.paragraphs.map((paragraph, i) => (
-            <p
-              key={paragraph}
-              className={`${i === 0 ? "mt-5" : "mt-4"} text-base leading-relaxed text-muted-foreground`}
-            >
+  return (
+    <Section tone="white">
+      {aboutContent.eyebrow ? <p className="eyebrow">{aboutContent.eyebrow}</p> : null}
+      <h2 className="display-1 mt-4 max-w-[56rem] text-ink">{aboutContent.title}</h2>
+
+      <div className="mt-12 grid gap-x-16 gap-y-12 lg:mt-20 lg:grid-cols-12">
+        <Reveal className="lg:col-span-5">
+          <div className="lg:sticky lg:top-24">
+            {aboutContent.image ? (
+              <div className="frame relative aspect-[3/2] overflow-hidden rounded-2xl bg-wash lg:aspect-[4/5]">
+                <Image
+                  src={aboutContent.image}
+                  alt={aboutContent.imageAlt ?? ""}
+                  fill
+                  sizes="(min-width: 1024px) 440px, 100vw"
+                  className="object-cover"
+                />
+              </div>
+            ) : null}
+          </div>
+        </Reveal>
+
+        <div className="lg:col-span-7">
+          {opening ? (
+            <p className="max-w-[38rem] text-2xl font-medium leading-snug tracking-tight text-ink sm:text-3xl sm:leading-snug">
+              <RichInline text={opening} />
+            </p>
+          ) : null}
+          {paragraphs.map((paragraph, i) => (
+            <p key={i} className="mt-6 max-w-[38rem] text-base leading-relaxed text-ink-soft sm:text-lg sm:leading-relaxed">
               <RichInline text={paragraph} />
             </p>
           ))}
 
-          <ul className="mt-7 space-y-3">
-            {aboutContent.checklist.map((item) => (
-              <li key={item} className="flex items-center gap-3">
-                <span className="grid size-6 shrink-0 place-items-center rounded-full bg-aster-100">
-                  <Check className="size-4 text-aster-700" strokeWidth={3} />
-                </span>
-                <span className="font-medium text-navy">{item}</span>
-              </li>
-            ))}
-          </ul>
-
-          <div className="mt-8">
-            <Button asChild>
-              <Link href={aboutContent.cta.href}>
-                {aboutContent.cta.label} <ArrowRight className="size-4" />
-              </Link>
-            </Button>
-          </div>
-        </Reveal>
-
-        {/* Right: framed visual + floating stat */}
-        <Reveal direction="left" delay={1}>
-          <div className="relative">
-            {/* Blurred glow behind the frame */}
-            <div
-              className="pointer-events-none absolute -bottom-5 -left-5 h-2/3 w-2/3 rounded-xl bg-habanero"
-              aria-hidden
-            />
-
-            {/* Framed visual */}
-            <div className="image-reveal relative aspect-[4/3] overflow-hidden rounded-xl border border-aster-200">
-              <Image
-                src={aboutContent.image}
-                alt={aboutContent.imageAlt}
-                fill
-                sizes="(min-width: 1024px) 40rem, 100vw"
-                className="object-cover"
-              />
-            </div>
-
-            {/* Floating stat card */}
-            <div className="absolute right-3 -top-5 rounded-xl border border-aster-200 bg-surface p-4 shadow-card sm:-right-5">
-              <div className="flex items-center gap-3">
-                <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-aster-100">
-                  <TrendingUp className="size-5 text-aster-700" />
-                </span>
-                <div>
-                  <p className="font-display text-xl font-extrabold leading-none text-navy">
-                    {aboutContent.statValue}
-                  </p>
-                  <p className="mt-1 text-xs font-medium text-muted-foreground">
-                    {aboutContent.statLabel}
-                  </p>
+          {facts.length ? (
+            <dl className="mt-12 flex flex-wrap gap-x-16 gap-y-8 border-t border-line pt-8">
+              {facts.map((f) => (
+                <div key={f.label} className="flex flex-col-reverse justify-end">
+                  <dt className="mt-2 text-ink-soft first-letter:uppercase">{f.label}</dt>
+                  <dd className="figure text-ink">{f.value}</dd>
                 </div>
-              </div>
-            </div>
-          </div>
-        </Reveal>
+              ))}
+            </dl>
+          ) : null}
+
+          {aboutContent.checklist.length ? (
+            <ul className="mt-10 space-y-3.5">
+              {aboutContent.checklist.map((item, i) => (
+                <li key={i} className="flex items-start gap-3.5 text-lg leading-snug text-ink">
+                  <Check className="mt-1 size-4 shrink-0 text-accent-ink" strokeWidth={3} aria-hidden />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
       </div>
     </Section>
   );

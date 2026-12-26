@@ -1,63 +1,42 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 
-import { buttonLabels, whyUs, sectionCopy } from "@/lib/content";
+import { buttonLabels, contactHref, sectionCopy, whyUs } from "@/lib/content";
 import { Icon } from "@/lib/icons";
 import { Section } from "@/components/shared/section";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { RevealGroup, RevealItem } from "@/components/shared/reveal";
 import { Button } from "@/components/ui/button";
-import { EcosystemVisual } from "@/components/visuals/ecosystem-visual";
 import { RichInline } from "@/components/shared/rich-text";
 
-/**
- * Why choose Alpha: an editorial split. The heading stays pinned on the left
- * while the reasons run down the right as icon-led rows separated by hairlines.
- */
+/** Why choose Alpha: the heading stays on the left while the reasons run down the right. */
 export function WhyUs() {
   return (
     <Section tone="luster" id="why-us">
-      <div className="grid gap-x-14 gap-y-10 lg:grid-cols-12">
+      <div className="grid gap-x-16 gap-y-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">
-            <SectionHeading
-              align="left"
-            titleClassName="is-compact"
-              eyebrow={sectionCopy.whyUs.eyebrow}
-              title={sectionCopy.whyUs.title}
-              description={sectionCopy.whyUs.description}
-            />
-            <Button asChild size="lg" className="mt-9">
-              <Link href="/contact">
-                {buttonLabels.talkToUs}
-                <span className="arrow-badge bg-white/20">
-                  <ArrowRight className="size-3.5" />
-                </span>
-              </Link>
+            <SectionHeading title={sectionCopy.whyUs.title} description={sectionCopy.whyUs.description} />
+            <Button asChild size="xl" className="mt-9">
+              <Link href={contactHref()}>{buttonLabels.talkToUs}</Link>
             </Button>
-            <div className="edge-dark mt-10 hidden overflow-hidden rounded-2xl bg-petrol-800 lg:block">
-              <EcosystemVisual className="w-full" />
-            </div>
           </div>
         </div>
 
-        <RevealGroup as="ul" className="border-t border-navy/12 lg:col-span-7" stagger={0.05}>
-          {whyUs.map((feature) => (
-            <RevealItem as="li" key={feature.title} className="border-b border-navy/12">
-              <div className="group grid grid-cols-[auto_1fr] gap-x-5 py-7 sm:gap-x-7">
-                <span className="grid size-12 place-items-center rounded-lg bg-surface text-habanero-600 ring-1 ring-luster-100 transition-colors duration-200 group-hover:bg-(image:--accent-fill) group-hover:text-white">
-                  <Icon name={feature.icon} className="size-5.5" aria-hidden />
-                </span>
-                <div>
-                  <h3 className="text-xl font-bold leading-snug text-navy">{feature.title}</h3>
-                  <p className="mt-2 max-w-xl leading-relaxed text-muted-foreground">
-                    <RichInline text={feature.description} />
-                  </p>
-                </div>
+        <ul className="border-t border-line-strong lg:col-span-7">
+          {whyUs.map((reason, i) => (
+            <li
+              key={reason.slug ?? i}
+              className="grid grid-cols-[1.75rem_minmax(0,1fr)] gap-x-5 border-b border-line-strong py-8 sm:gap-x-7 lg:py-9"
+            >
+              <Icon name={reason.icon} className="mt-1 size-6 text-accent-ink" strokeWidth={1.6} aria-hidden />
+              <div>
+                <h3 className="display-3 text-ink">{reason.title}</h3>
+                <p className="mt-3 max-w-[34rem] text-lg leading-relaxed text-ink-soft">
+                  <RichInline text={reason.description ?? ""} />
+                </p>
               </div>
-            </RevealItem>
+            </li>
           ))}
-        </RevealGroup>
+        </ul>
       </div>
     </Section>
   );

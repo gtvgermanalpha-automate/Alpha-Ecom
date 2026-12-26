@@ -1,0 +1,139 @@
+/* ─── Home page ─────────────────────────────────────────────── */
+
+/* The service areas hang on one line; the open one lights its part of it. */
+.areas::before {
+  content: "";
+  position: absolute;
+  left: 0.4375rem;
+  top: 2.25rem;
+  bottom: 2.25rem;
+  width: 2px;
+  background: linear-gradient(var(--line-strong), var(--line-strong));
+}
+.areas-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2rem;
+  z-index: 1;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  border: 2px solid var(--line-strong);
+  background: var(--background);
+  transition: background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+.areas-item.is-on::before {
+  border-color: var(--accent-ink);
+  background: var(--habanero);
+  box-shadow: 0 0 0 6px rgba(28, 222, 225, 0.2);
+}
+.areas-panel {
+  grid-template-rows: 0fr 0fr;
+}
+.areas-item.is-on .areas-panel { grid-template-rows: auto auto; }
+@media (width >= 64rem) {
+  .areas-panel { grid-template-rows: 0fr; transition: grid-template-rows 0.45s var(--ease-out); }
+  .areas-item.is-on .areas-panel { grid-template-rows: 1fr; }
+  /* Measured against the whole list, not the area it belongs to. */
+  .areas-item { position: static; }
+  .areas-item > h3 { position: relative; }
+  .areas-item::before { content: none; }
+  .areas-item > h3::before {
+    content: "";
+    position: absolute;
+    left: -2.75rem;
+    top: 50%;
+    z-index: 1;
+    width: 1rem;
+    height: 1rem;
+    margin-top: -0.5rem;
+    border-radius: 50%;
+    border: 2px solid var(--line-strong);
+    background: var(--background);
+    transition: background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
+  }
+  .areas-item.is-on > h3::before {
+    border-color: var(--accent-ink);
+    background: var(--habanero);
+    box-shadow: 0 0 0 6px rgba(28, 222, 225, 0.2);
+  }
+  .areas-scene {
+    inset: 0 0 0 auto;
+    width: 56%;
+    max-height: 41rem;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+  .areas-item.is-on .areas-scene {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+/* The pictures standing on the clips. They play once, when their area is opened. */
+.scene-card {
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 30px 60px -30px rgba(4, 29, 39, 0.7);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .is-on .scene-climb { animation: scene-climb 1.1s var(--ease-in-out) 0.6s backwards; }
+  .is-on .scene-drop { animation: scene-drop 1.1s var(--ease-in-out) 0.6s backwards; }
+  .is-on .scene-part { animation: scene-part 0.6s var(--ease-out) calc(var(--d, 0ms) + 0.25s) backwards; }
+}
+@keyframes scene-climb { from { transform: translateY(7.75rem); } }
+@keyframes scene-drop { from { transform: translateY(-3.875rem); } }
+@keyframes scene-part { from { transform: translateY(14px) scale(0.97); } }
+
+/* Results: a line that draws itself upward as the figures scroll in. */
+.growth-line { stroke-dasharray: 100; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .growth-line {
+      animation: growth-line linear both;
+      animation-timeline: view();
+      animation-range: entry 30% cover 55%;
+    }
+  }
+}
+@keyframes growth-line { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+
+/* Four stages on one line; the line fills as the section passes the middle of the window. */
+.stages { position: relative; view-timeline: --stages block; }
+.stages::before,
+.stages::after {
+  content: "";
+  position: absolute;
+  left: 1.375rem;
+  top: 1.5rem;
+  bottom: 5rem;
+  width: 2px;
+  background: var(--line-strong);
+}
+.stages::after { background: linear-gradient(var(--accent-ink), var(--habanero)); transform-origin: 0 0; }
+@media (width >= 64rem) {
+  .stages::before,
+  .stages::after { left: 1.5rem; right: 0; top: 1.4375rem; bottom: auto; width: auto; height: 2px; }
+  .stages::after { background: linear-gradient(90deg, var(--accent-ink), var(--habanero)); }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .stages::after {
+      animation: stages-y linear both;
+      animation-timeline: --stages;
+      animation-range: cover 25% cover 65%;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) and (width >= 64rem) {
+    .stages::after { animation-name: stages-x; animation-range: cover 20% cover 55%; }
+  }
+}
+@keyframes stages-y { from { transform: scaleY(0); } }
+@keyframes stages-x { from { transform: scaleX(0); } }
+
+/* Reviews: the chosen one settles in. */
+@media (prefers-reduced-motion: no-preference) {
+  .quote-in { animation: scene-part 0.45s var(--ease-out); }
+}

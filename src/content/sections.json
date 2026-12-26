@@ -72,7 +72,6 @@
   "cta": {
     "title": "Your Next Big Sales Month Starts with One Call",
     "description": "Book a free 60-minute call with our team. We will look at your current setup, spot what is holding you back, and give you a clear plan to grow.",
-    "buttonLabel": "Book My Free Call",
     "emailLabel": "Email Us"
   },
   "process": {
@@ -86,14 +85,12 @@
     "description": "Real numbers from brands we have ranked, launched, and scaled across search and global marketplaces."
   },
   "buttons": {
-    "allServices": "All services",
+    "consultation": "Book a free consultation",
     "exploreArea": "Explore",
-    "learnMore": "Learn more",
     "viewAllServices": "View all services",
     "viewAllCaseStudies": "View all case studies",
     "viewAllArticles": "View all articles",
     "readMore": "Read more",
-    "featured": "Featured",
     "talkToUs": "Talk to us"
   }
 }

@@ -3,11 +3,10 @@
 import * as React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, X, Phone, Mail } from "lucide-react";
+import { ArrowRight, X, Mail } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { mainNav, navLabels } from "@/lib/content";
-import { siteConfig } from "@/lib/site";
+import type { NavItem } from "@/lib/content";
 import { Icon } from "@/lib/icons";
 import { Button } from "@/components/ui/button";
 import {
@@ -18,50 +17,56 @@ import {
 } from "@/components/ui/accordion";
 import { Logo } from "@/components/layout/logo";
 
+/**
+ * The menu on phones and tablets, in the browser's own modal dialog: focus moves into it and
+ * stays there, Escape closes it, and focus returns to the button that opened it.
+ */
 export function MobileNav({
   open,
   onClose,
   pathname,
+  nav,
+  contact,
+  consultation,
+  email,
 }: {
   open: boolean;
   onClose: () => void;
   pathname: string;
+  nav: NavItem[];
+  contact: { label: string; href: string };
+  consultation: string;
+  email: string;
 }) {
+  const dialog = React.useRef<HTMLDialogElement>(null);
+
   React.useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
+    const el = dialog.current;
+    if (!el) return;
+    if (open && !el.open) el.showModal();
+    if (!open && el.open) el.close();
+    document.body.style.overflow = open ? "hidden" : "";
     return () => {
-      document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
     };
-  }, [open, onClose]);
+  }, [open]);
 
   React.useEffect(() => {
     onClose();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pathname]);
+  }, [pathname, onClose]);
 
   return (
-    <div className={cn("xl:hidden", open ? "" : "pointer-events-none")} aria-hidden={!open}>
-      <div
-        onClick={onClose}
-        className={cn(
-          "fixed inset-0 z-50 bg-midnight/50 backdrop-blur-sm transition-opacity duration-300",
-          open ? "opacity-100" : "opacity-0"
-        )}
-      />
-
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label="Site menu"
-        className={cn(
-          "fixed inset-y-0 right-0 z-50 flex w-[min(22rem,90vw)] flex-col bg-background shadow-2xl transition-transform duration-300 ease-out",
-          open ? "translate-x-0" : "translate-x-full"
-        )}
-      >
+    <dialog
+      ref={dialog}
+      aria-label="Site menu"
+      onClose={onClose}
+      onClick={(e) => {
+        // A click on the dialog element itself is a click beside the panel.
+        if (e.target === e.currentTarget) onClose();
+      }}
+      className="mobile-menu fixed inset-y-0 left-auto right-0 m-0 h-dvh max-h-none w-[min(24rem,92vw)] max-w-none bg-background p-0 text-foreground shadow-2xl xl:hidden"
+    >
+      <div className="flex h-full flex-col">
         <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <Logo />
           <button
@@ -76,7 +81,7 @@ export function MobileNav({
 
         <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-3 py-4">
           <Accordion type="multiple" className="w-full">
-            {mainNav.map((item) =>
+            {nav.map((item) =>
               item.columns ? (
                 <AccordionItem key={item.href} value={item.href} className="border-border">
                   <AccordionTrigger className="px-2 text-base">{item.label}</AccordionTrigger>
@@ -140,32 +145,27 @@ export function MobileNav({
               onClick={onClose}
               className={cn(
                 "flex items-center border-b border-border px-2 py-5 text-base font-semibold transition-colors",
-                pathname === "/contact" ? "text-aster-700" : "text-navy hover:text-aster-700"
+                pathname === "/contact" ? "text-accent-ink" : "text-ink hover:text-accent-ink"
               )}
             >
-              {navLabels.contact}
+              {contact.label}
             </Link>
           </Accordion>
         </nav>
 
         <div className="space-y-3 border-t border-border p-5">
           <Button asChild size="lg" className="w-full">
-            <Link href="/contact" onClick={onClose}>
-              Get a Free Quote
+            <Link href={contact.href} onClick={onClose}>
+              {consultation}
             </Link>
           </Button>
           <div className="flex flex-col gap-2 text-sm text-muted-foreground">
-            {siteConfig.phone.trim() ? (
-              <a href={`tel:${siteConfig.phoneHref}`} className="flex items-center gap-2 hover:text-aster-700">
-                <Phone className="size-4 text-aster-700" /> {siteConfig.phone}
-              </a>
-            ) : null}
-            <a href={`mailto:${siteConfig.email}`} className="flex items-center gap-2 hover:text-aster-700">
-              <Mail className="size-4 text-aster-700" /> {siteConfig.email}
+            <a href={`mailto:${email}`} className="flex items-center gap-2 hover:text-aster-700">
+              <Mail className="size-4 text-aster-700" /> {email}
             </a>
           </div>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }

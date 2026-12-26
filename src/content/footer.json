@@ -2,8 +2,8 @@
   "stripTitle": "Your digital growth partner",
   "stripText": "",
   "stripButton": {
-    "label": "Contact Us",
-    "href": "/contact"
+    "label": "Book a free consultation",
+    "href": "/contact#enquiry"
   },
   "newsletterHeading": "Get growth insights monthly",
   "columns": [
@@ -79,6 +79,10 @@
         {
           "label": "Custom Software & Integrations",
           "href": "/services/custom-software"
+        },
+        {
+          "label": "Ecommerce Website Development",
+          "href": "/services/ecommerce-website-development"
         }
       ]
     },

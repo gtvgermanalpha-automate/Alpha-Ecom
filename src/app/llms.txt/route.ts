@@ -1,4 +1,4 @@
-import { categories, insights, projects, serviceOf } from "@/lib/content";
+import { categories, categoryOf, insights, marketplaces, projects, serviceOf } from "@/lib/content";
 import { siteConfig } from "@/lib/site";
 import { plainInline } from "@/lib/inline-text";
 
@@ -25,7 +25,8 @@ export function GET() {
 
   for (const area of categories) {
     lines.push(`### ${area.name}`, "");
-    for (const m of area.services) {
+    // Pages left out of the menus (the SEO pages per industry) belong on this map too.
+    for (const m of marketplaces.filter((m) => categoryOf(m) === area.key)) {
       lines.push(`- [${m.name}](${url(`/services/${m.slug}`)}): ${plainInline(m.blurb)}`);
     }
     lines.push("");

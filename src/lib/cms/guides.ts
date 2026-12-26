@@ -23,10 +23,9 @@ export const COLLECTION_GUIDES: Record<string, Guide> = {
     diagram: "homeHero",
     title: "Home page: the first screen visitors see",
     steps: [
-      "Headline: the first line, then the name of the service area on show, then the optional words after it.",
-      "The sentence under the headline is that service area's summary. Area names and summaries are edited under Section headings > Service areas.",
-      "The two buttons. The second one always opens the service area on show; only its text is edited here.",
-      "The three tiles are the service areas. Their names also come from Section headings.",
+      "The headline and the sentences under it.",
+      "The two buttons.",
+      "The moving picture connects the three service areas. Their names, headlines, clips and summaries are edited under Section headings > Service areas.",
       "Further down this form: the four figures, the How we work button and the contact-form choices. The heading above each home page section is under Section headings.",
     ],
   },
@@ -34,11 +33,10 @@ export const COLLECTION_GUIDES: Record<string, Guide> = {
     diagram: "about",
     title: "About Alpha: the block on the Our Story page",
     steps: [
-      "Image, with the badge (number and caption) on top of it.",
+      "Image. The number and caption stand under the paragraphs, beside the founding year.",
       "Small label and title.",
       "Paragraphs. Add one item per paragraph.",
       "Tick-list: the short ticked points.",
-      "Button text and link.",
       "The home page no longer shows this block; its figures panel has an About button that opens the Our Story page.",
     ],
   },
@@ -46,7 +44,7 @@ export const COLLECTION_GUIDES: Record<string, Guide> = {
     diagram: "heading",
     title: "Section headings: the text above each block of the site",
     steps: [
-      "Small label: the short line above the title.",
+      "Small label: the short line above the title. Only some blocks show it, so a page does not repeat labels over every heading.",
       "Title: the large heading.",
       "Intro line: the sentence under the heading.",
       "Each group below is one block. Its name says which pages show it.",
@@ -58,7 +56,7 @@ export const COLLECTION_GUIDES: Record<string, Guide> = {
     diagram: "seo",
     title: "SEO: how each page looks in Google",
     steps: [
-      "SEO title: the blue link. \" | Alpha Digital Solutions\" is added automatically, except on the home page.",
+      "SEO title: the blue link. \" | Alpha Digital Solutions\" is added automatically when there is room (Google cuts titles at about 60 characters), and never on the home page.",
       "Meta description: the grey text under it. This is also the text shown when the page is shared.",
     ],
   },
@@ -86,7 +84,7 @@ export const COLLECTION_GUIDES: Record<string, Guide> = {
     title: "Legal pages: Privacy Policy and Terms & Conditions",
     steps: [
       "Last updated date, shown in the box on the left.",
-      "Section title. The numbered list on the left is built from these.",
+      "Section title. The contents list on the left is built from these.",
       "Paragraphs. Start a line with \"- \" to make it a bullet point.",
     ],
   },
@@ -102,8 +100,8 @@ export const COLLECTION_GUIDES: Record<string, Guide> = {
     diagram: "caseStudy",
     title: "Case studies: the project cards",
     steps: [
-      "The top of the card: the title and the first result (for example +212% Revenue) as a badge, on the site gradient or, when you upload one, on the Card picture. The Photo is the banner of the project's page.",
-      "Service: the dark label on the card and the filter button on the Case Studies page. The marketplace or platform and its logo are optional and show on the project's page: for a website or SEO project choose Website or Google, or None.",
+      "The picture on the card is the Card picture when you upload one, otherwise the Photo; with neither, the site gradient. The Photo is also used on the project's page. The first results show as large figures beside it.",
+      "Service: the label on the card and the filter button on the Case Studies page. The marketplace or platform and its logo are optional and show on the project's page: for a website or SEO project choose Website or Google, or None.",
       "Title.",
       "Short text on the card. The longer text opens the project's page.",
       "Every card opens the project's own page. Full case study: paste the whole write-up from Google Docs, as with an article; it shows on that page.",
@@ -123,7 +121,7 @@ export const COLLECTION_GUIDES: Record<string, Guide> = {
   },
   insights: {
     diagram: "blogCard",
-    title: "Articles: the Knowledge page, the home page row and the menu",
+    title: "Articles: the Knowledge page, the home page and the menu",
     steps: [
       "Image: used on the card and behind the article's banner. Add an image description for search engines and screen readers.",
       "Reading time. The topic and date show on the article page, not on the card.",

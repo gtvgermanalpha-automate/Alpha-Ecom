@@ -2,21 +2,21 @@
   {
     "slug": "01",
     "number": "01",
-    "title": "Free Strategy Call",
+    "title": "Discover & Strategise",
     "description": "We review your goals and map out the fastest opportunities for revenue growth.",
     "icon": "search"
   },
   {
     "slug": "02",
     "number": "02",
-    "title": "Audit & Strategy",
+    "title": "Audit & Plan",
     "description": "We dig into your website, channels and systems, then build your plan.",
     "icon": "pencil-ruler"
   },
   {
     "slug": "03",
     "number": "03",
-    "title": "Setup & Launch",
+    "title": "Build & Launch",
     "description": "We build your campaigns, website or stores and put them to work.",
     "icon": "rocket"
   },

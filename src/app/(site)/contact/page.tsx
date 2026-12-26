@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { Mail, Phone, Clock, Check, MapPin } from "lucide-react";
 
-import { navLabels, seo, pageCopy } from "@/lib/content";
+import { budgetOptions, interestOptions, marketplaces, navLabels, pageCopy, seo, sourceOptions } from "@/lib/content";
 import { siteConfig, fullAddress } from "@/lib/site";
-import { shareMeta } from "@/lib/og";
+import { pageTitle, shareMeta } from "@/lib/og";
 import { Container } from "@/components/shared/container";
-import { Reveal } from "@/components/shared/reveal";
 import { PageHero } from "@/components/sections/page-hero";
 import { Awards } from "@/components/sections/awards";
 import { FAQ } from "@/components/sections/faq";
@@ -17,7 +16,7 @@ const title = seo.contact.title;
 const description = seo.contact.description;
 
 export const metadata: Metadata = {
-  title,
+  title: pageTitle(title),
   description,
   alternates: { canonical: "/contact" },
   ...shareMeta("/contact", title, description),
@@ -70,91 +69,61 @@ export default function ContactPage() {
         image={pageCopy.contact.image}
         video={pageCopy.contact.video || undefined}
         poster={pageCopy.contact.poster || undefined}
+        layout="plain"
+        cta={null}
       />
 
-      {/* Consultation + form */}
-      <section className="bg-background py-20 lg:py-28">
-        <Container>
-          <div className="grid gap-10 lg:grid-cols-5">
-            {/* LEFT — consultation card + contact methods */}
-            <div className="lg:col-span-2">
-              <Reveal direction="left">
-                <div className="relative overflow-hidden rounded-3xl bg-petrol-800 bg-[linear-gradient(60deg,#062836_0%,#0a4f5a_60%,#0f7f88_100%)] p-8 text-white shadow-card ring-1 ring-inset ring-white/10">
-                  <div
-                    className="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-habanero/30 blur-3xl"
-                    aria-hidden
-                  />
-                  <div className="relative">
-                    <span className="eyebrow text-aster-700">
-                      <span className="h-px w-6 bg-aster" aria-hidden />
-                      {copy.eyebrow}
-                    </span>
-                    <h2 className="mt-4 text-2xl font-extrabold leading-tight text-white sm:text-3xl">
-                      {copy.title}
-                    </h2>
-                    <p className="mt-3 leading-relaxed text-white/70">
-                      <RichInline text={copy.text} light />
-                    </p>
+      {/* The form comes first in the page, so on a phone it is the first thing under the banner. */}
+      <section id="enquiry" className="scroll-mt-20 bg-background py-[clamp(2.5rem,2rem+4vw,6rem)]">
+        <Container className="grid gap-x-16 gap-y-12 lg:grid-cols-12">
+          <div className="relative lg:order-2 lg:col-span-7">
+            <ContactForm
+              email={siteConfig.email}
+              interestOptions={interestOptions}
+              budgetOptions={budgetOptions}
+              sourceOptions={sourceOptions}
+              services={marketplaces.map(({ slug, name }) => ({ slug, name }))}
+            />
+          </div>
 
-                    <ul className="mt-7 space-y-4">
-                      {copy.points.map((point) => (
-                        <li key={point} className="flex items-start gap-3">
-                          <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-aster-100 text-aster">
-                            <Check className="size-3.5" strokeWidth={3} />
-                          </span>
-                          <span className="text-sm leading-relaxed text-white/80">{point}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </Reveal>
+          <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
+            <h2 className="display-3">{copy.title}</h2>
+            <p className="mt-4 leading-relaxed text-ink-soft">
+              <RichInline text={copy.text} />
+            </p>
+            <ul className="mt-7 space-y-4">
+              {copy.points.map((point, i) => (
+                <li key={i} className="flex items-start gap-3.5 leading-relaxed text-ink">
+                  <Check className="mt-1 size-4 shrink-0 text-accent-ink" strokeWidth={3} aria-hidden />
+                  {point}
+                </li>
+              ))}
+            </ul>
 
-              {/* Contact-method cards */}
-              <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-                {contactMethods.map((method, i) => {
-                  const MethodIcon = method.icon;
-                  const inner = (
-                    <div className="flex items-start gap-4 card-navy card-lift rounded-2xl border border-border bg-surface p-5 transition-all duration-300 hover:-translate-y-1 hover:border-aster hover:shadow-card">
-                      <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-aster-100 text-aster-700 ring-1 ring-aster-200">
-                        <MethodIcon className="size-5" />
-                      </span>
-                      <div className="min-w-0">
-                        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                          {method.label}
-                        </p>
-                        <p className="mt-1 break-words font-semibold text-navy">{method.value}</p>
-                        <p className="mt-1 text-xs text-muted-foreground">{method.hint}</p>
-                      </div>
-                    </div>
-                  );
-                  return (
-                    <Reveal key={method.label} direction="up" delay={i + 1}>
+            <dl className="mt-10 border-t border-line">
+              {contactMethods.map((method) => (
+                <div key={method.label} className="grid grid-cols-[1.25rem_minmax(0,1fr)] gap-x-4 border-b border-line py-5">
+                  <method.icon className="mt-0.5 size-5 text-accent-ink" aria-hidden />
+                  <div>
+                    <dt className="text-sm text-ink-soft">{method.label}</dt>
+                    <dd className="mt-0.5 break-words text-lg font-semibold tracking-tight text-ink">
                       {method.href ? (
                         <a
                           href={method.href}
-                          className="block"
-                          {...("external" in method && method.external
-                            ? { target: "_blank", rel: "noopener noreferrer" }
-                            : {})}
+                          className="underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent-ink hover:decoration-accent-ink"
+                          {...("external" in method && method.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                         >
-                          {inner}
+                          {method.value}
                         </a>
                       ) : (
-                        inner
+                        method.value
                       )}
-                    </Reveal>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* RIGHT — form */}
-            <div className="lg:col-span-3">
-              <Reveal direction="right">
-                <ContactForm />
-              </Reveal>
-            </div>
+                    </dd>
+                    <dd className="mt-1 text-sm text-ink-soft">{method.hint}</dd>
+                  </div>
+                </div>
+              ))}
+            </dl>
           </div>
         </Container>
       </section>

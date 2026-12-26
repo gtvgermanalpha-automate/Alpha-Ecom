@@ -79,7 +79,12 @@ const nextConfig: NextConfig = {
     ];
   },
   async headers() {
+    const cache = (value: string) => [{ key: "Cache-Control", value }];
     return [
+      // Uploads from the dashboard get a new name each time, so a browser may keep them for good.
+      { source: "/uploads/:path*", headers: cache("public, max-age=31536000, immutable") },
+      { source: "/videos/:path*", headers: cache("public, max-age=2592000, stale-while-revalidate=86400") },
+      { source: "/images/:path*", headers: cache("public, max-age=604800, stale-while-revalidate=86400") },
       {
         source: "/(.*)",
         headers: [

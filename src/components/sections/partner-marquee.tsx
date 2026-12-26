@@ -15,11 +15,11 @@ function BarItem({ item }: { item: LogoBarItem }) {
         // Vector logos are served as they are; a bitmap is requested large enough for dense screens.
         <Image src={logo} alt="" width={96} height={96} className="size-9 object-contain" />
       ) : (
-        <span className="grid size-9 place-items-center rounded-lg bg-luster-50 text-[#0a5e67] ring-1 ring-luster-100">
+        <span className="grid size-9 place-items-center rounded-lg bg-wash text-accent-ink">
           <Icon name={icon} className="size-5" aria-hidden />
         </span>
       )}
-      <span className="whitespace-nowrap text-[1.05rem] font-semibold tracking-tight text-navy">{item.name}</span>
+      <span className="whitespace-nowrap text-[1.05rem] font-semibold tracking-tight text-ink">{item.name}</span>
     </span>
   );
 }
@@ -35,7 +35,7 @@ export function PartnerMarquee() {
   const run = Array.from({ length: passes }, () => logoBar).flat();
 
   return (
-    <section className="border-b border-luster-100 bg-white py-9" aria-label={sectionCopy.marqueeLine}>
+    <section className="border-b border-line bg-white py-6" aria-label={sectionCopy.marqueeLine}>
       <Container>
         <Marquee duration={Math.max(36, run.length * 3.4)} itemClassName="gap-14 pr-14">
           {run.map((item, i) => (

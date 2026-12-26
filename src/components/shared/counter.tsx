@@ -1,14 +1,17 @@
 "use client";
 
 import * as React from "react";
-import { animate, useInView } from "framer-motion";
 
-/** Counts up from 0 to `value` the first time it scrolls into view. */
+/**
+ * A figure that counts up the first time it scrolls into view. The real value is what the
+ * server sends and what stays when scripts or motion are off; counting only happens when the
+ * figure starts out below the window. Small figures ("10", "$1M+") do not count.
+ */
 export function Counter({
   value,
   prefix = "",
   suffix = "",
-  duration = 1.8,
+  duration = 1.2,
   className,
 }: {
   value: number;
@@ -17,24 +20,48 @@ export function Counter({
   duration?: number;
   className?: string;
 }) {
-  const ref = React.useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
-  const [display, setDisplay] = React.useState(0);
+  const box = React.useRef<HTMLSpanElement>(null);
+  const digits = React.useRef<HTMLSpanElement>(null);
+  const text = value.toLocaleString("en-GB");
 
   React.useEffect(() => {
-    if (!inView) return;
-    const controls = animate(0, value, {
-      duration,
-      ease: [0.22, 1, 0.36, 1],
-      onUpdate: (latest) => setDisplay(Math.round(latest)),
-    });
-    return () => controls.stop();
-  }, [inView, value, duration]);
+    const el = box.current;
+    const out = digits.current;
+    if (!el || !out || value < 20) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+    let raf = 0;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        // Holds the width of the final number, so nothing beside it moves.
+        out.style.minWidth = `${out.offsetWidth}px`;
+        const start = performance.now();
+        const step = (now: number) => {
+          const t = Math.min(1, (now - start) / (duration * 1000));
+          out.textContent = Math.round(value * (1 - Math.pow(1 - t, 4))).toLocaleString("en-GB");
+          if (t < 1) raf = requestAnimationFrame(step);
+        };
+        raf = requestAnimationFrame(step);
+      },
+      { rootMargin: "0px 0px -8% 0px" }
+    );
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(raf);
+      out.textContent = value.toLocaleString("en-GB");
+      out.style.minWidth = "";
+    };
+  }, [value, duration]);
 
   return (
-    <span ref={ref} className={className}>
+    <span ref={box} className={className}>
       {prefix}
-      {display.toLocaleString()}
+      <span ref={digits} className="inline-block text-right">
+        {text}
+      </span>
       {suffix}
     </span>
   );

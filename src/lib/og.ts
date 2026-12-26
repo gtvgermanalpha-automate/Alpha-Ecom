@@ -22,14 +22,16 @@ export function shareMeta(
   title: string = seo.social.title,
   description: string = seo.social.description,
   /** Page-specific preview image (e.g. an article's cover); falls back to the brand card. */
-  image?: string
+  image?: string,
+  /** Articles and case studies: shared as an article, with its date when it has one. */
+  article?: { publishedTime?: string }
 ): Pick<Metadata, "openGraph" | "twitter"> {
   const img = image?.trim()
     ? { url: image, width: 1200, height: 630, alt: title }
     : socialImage;
   return {
     openGraph: {
-      type: "website",
+      ...(article ? { type: "article" as const, ...article } : { type: "website" as const }),
       locale: "en_US",
       url: path,
       siteName: siteConfig.name,
@@ -45,3 +47,7 @@ export function shareMeta(
     },
   };
 }
+
+/** Search results cut titles at about 60 characters, so a long one goes without the company name. */
+export const pageTitle = (title: string): Metadata["title"] =>
+  `${title} | ${siteConfig.name}`.length > 60 ? { absolute: title } : title;

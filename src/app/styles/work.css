@@ -1,0 +1,77 @@
+/* work: Case Studies, Knowledge, Our Story and the legal pages */
+
+/* Filtering a list: the items that stay move to their new place, the others fade. */
+.filter-list[data-filtering] .filter-item {
+  view-transition-name: var(--item);
+  view-transition-class: filter-item;
+}
+::view-transition-group(.filter-item) {
+  animation-duration: 0.4s;
+  animation-timing-function: var(--ease-out);
+}
+::view-transition-old(.filter-item),
+::view-transition-new(.filter-item) {
+  animation-duration: 0.25s;
+}
+
+/* Long text: a comfortable line length, while tables and pictures may use the whole column. */
+.reading > :is(p, ul, h2, h3) {
+  max-width: 41rem;
+}
+.reading > :first-child {
+  margin-top: 0;
+}
+/* A heading right under another one, or right under the top, needs no second gap. */
+.reading > h2 + h3 {
+  margin-top: 1.5rem;
+}
+
+/* Contents list: marks the section being read, in browsers that can tell without a script. */
+@supports selector(:target-current) {
+  .contents-list {
+    scroll-target-group: auto;
+  }
+  .contents-list a:target-current {
+    border-color: var(--accent-ink);
+    color: var(--ink);
+  }
+}
+.contents-toggle > summary {
+  list-style: none;
+}
+.contents-toggle > summary::-webkit-details-marker {
+  display: none;
+}
+.contents-toggle[open] > summary svg {
+  rotate: 180deg;
+}
+
+/* Reading progress: a line under the header that fills while the article passes. */
+.read-line {
+  display: none;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .read {
+      view-timeline: --read block;
+    }
+    .read-line {
+      display: block;
+      position: sticky;
+      top: var(--header-h);
+      z-index: 20;
+      height: 3px;
+      margin-bottom: -3px;
+      background: var(--habanero-600);
+      transform-origin: left;
+      animation: read-line linear both;
+      animation-timeline: --read;
+      animation-range: contain 0% contain 100%;
+    }
+  }
+}
+@keyframes read-line {
+  from {
+    transform: scaleX(0);
+  }
+}

@@ -7,8 +7,8 @@ import { cn } from "@/lib/utils";
 
 /**
  * A muted, looping background clip with one play / pause control.
- * It starts only when scrolled into view (and stops when it leaves), shows its
- * poster for visitors who prefer reduced motion, and never plays sound.
+ * It is fetched and started only once it is on screen (and stops when it leaves), shows
+ * its poster to visitors who prefer reduced motion or save data, and never plays sound.
  */
 export function Clip({
   src,
@@ -34,7 +34,8 @@ export function Clip({
   React.useEffect(() => {
     const video = ref.current;
     if (!video) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || connection?.saveData) {
       wanted.current = false;
       return;
     }
@@ -71,7 +72,7 @@ export function Clip({
         muted
         loop
         playsInline
-        preload="metadata"
+        preload="none"
         aria-label={label}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
@@ -82,7 +83,7 @@ export function Clip({
         onClick={toggle}
         aria-label={playing ? "Pause video" : "Play video"}
         className={cn(
-          "absolute grid cursor-pointer place-items-center rounded-full bg-white text-midnight shadow-card transition-transform duration-200 ease-out hover:scale-105 active:scale-95",
+          "absolute grid cursor-pointer place-items-center rounded-full bg-white text-petrol-900 shadow-raise transition-transform duration-200 ease-out hover:scale-105 active:scale-95",
           controlClassName ?? "left-1/2 top-1/2 size-16 -translate-x-1/2 -translate-y-1/2"
         )}
       >
