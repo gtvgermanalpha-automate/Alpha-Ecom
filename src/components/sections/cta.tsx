@@ -1,16 +1,16 @@
 import Link from "next/link";
-import { ArrowRight, Mail } from "lucide-react";
 
 import { siteConfig } from "@/lib/site";
 import { buttonLabels, contactHref, sectionCopy } from "@/lib/content";
+import { FILMS } from "@/lib/films";
+import { Film } from "@/components/film/film";
 import { Button } from "@/components/ui/button";
-import { Container } from "@/components/shared/container";
 import { RichInline } from "@/components/shared/rich-text";
-import { ConfluenceArt } from "@/components/visuals/confluence-art";
+import { Voices } from "@/components/type/voices";
 
 /**
- * Closing call to action: a full-width dark band that runs on into the footer. The footer's
- * own strip steps aside on pages that have it (see `.closing-cta` in globals.css).
+ * The end of every page: a film seen through the logo itself, larger than the window, running on
+ * into the footer. The footer's own strip steps aside on pages that have it (see globals.css).
  */
 export function CTA({
   title = sectionCopy.cta.title,
@@ -23,29 +23,30 @@ export function CTA({
   service?: string;
 }) {
   return (
-    <section className="closing-cta on-dark relative isolate overflow-clip bg-petrol-800 text-white">
-      <ConfluenceArt className="absolute inset-0 -z-10 size-full opacity-50 md:opacity-100 lg:[mask-image:linear-gradient(90deg,rgba(0,0,0,0.25)_38%,#000_60%)]" />
-      <Container className="py-[clamp(5rem,4rem+6vw,10rem)]">
-        <div className="max-w-[44rem]">
-          <h2 className="display-1 text-white">{title}</h2>
-          <p className="lead mt-6 max-w-[34rem] text-ink-soft">
+    <section className="closing-cta closing on-dark">
+      <div className="closing-mark" aria-hidden>
+        <Film src={FILMS.photographer.src} poster={FILMS.photographer.poster} fill />
+      </div>
+      <div className="closing-copy">
+        <h2 className="display-1 max-w-[15ch]" data-m="lines">
+          <Voices text={title} />
+        </h2>
+        <div className="closing-foot">
+          <p className="lead max-w-[32rem] text-white/85">
             <RichInline text={description} light />
           </p>
-          <div className="mt-10 flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <Button asChild variant="cyan" size="xl">
-              <Link href={contactHref(service)}>
+              <Link href={contactHref(service)} data-magnet>
                 {buttonLabels.consultation}
-                <ArrowRight aria-hidden />
               </Link>
             </Button>
             <Button asChild variant="outline-white" size="xl">
-              <a href={`mailto:${siteConfig.email}`}>
-                <Mail aria-hidden /> {sectionCopy.cta.emailLabel}
-              </a>
+              <a href={`mailto:${siteConfig.email}`}>{sectionCopy.cta.emailLabel}</a>
             </Button>
           </div>
         </div>
-      </Container>
+      </div>
     </section>
   );
 }

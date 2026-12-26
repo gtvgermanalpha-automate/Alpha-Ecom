@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { useForm, Controller, type FieldPath } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { AlertCircle, ArrowRight, Check, Loader2, Paperclip, Plus, X } from "lucide-react";
+import { AlertCircle, Loader2 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import {
@@ -21,6 +21,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Voices } from "@/components/type/voices";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -135,16 +136,13 @@ export function ContactForm({
 
   if (status === "success") {
     return (
-      <div className="flex min-h-[28rem] flex-col items-start justify-center rounded-3xl border border-line bg-surface p-8 sm:p-12">
-        <span className="grid size-14 place-items-center rounded-full bg-accent-fill text-white">
-          <Check className="size-6" strokeWidth={2.5} aria-hidden />
-        </span>
-        <h2 ref={done} tabIndex={-1} className="display-3 mt-7 text-ink outline-none">
-          Thank you. Your request is with our team.
+      <div className="flex min-h-[28rem] flex-col items-start justify-center border-y border-line-strong py-16">
+        <h2 ref={done} tabIndex={-1} className="display-1 outline-none">
+          <Voices text="Thank you. Your request is with our team." />
         </h2>
-        <p className="mt-3 max-w-md leading-relaxed text-ink-soft">
+        <p className="lead mt-7 max-w-[34rem] text-ink-soft">
           We reply within one business day. If you think of anything to add, email us at{" "}
-          <a href={`mailto:${email}`} className="font-semibold text-accent-ink underline underline-offset-4">
+          <a href={`mailto:${email}`} className="text-ink underline decoration-accent-ink underline-offset-4">
             {email}
           </a>
           .
@@ -159,30 +157,25 @@ export function ContactForm({
   const options = fromService && !interestOptions.includes(fromService) ? [fromService, ...interestOptions] : interestOptions;
 
   return (
-    <form
-      onSubmit={handleSubmit(onSubmit)}
-      noValidate
-      aria-label="Free consultation request"
-      className="rounded-3xl border border-line bg-surface p-6 shadow-raise sm:p-9"
-    >
-      <fieldset className="grid gap-x-5 gap-y-6 sm:grid-cols-2">
-        <legend className="mb-5 text-lg font-semibold tracking-tight text-ink">About you</legend>
+    <form onSubmit={handleSubmit(onSubmit)} noValidate aria-label="Free consultation request">
+      <fieldset className="ask-group min-w-0">
+        <legend>About you</legend>
         <Field label="Full name" name="name" required error={errors.name?.message}>
-          <Input autoComplete="name" aria-required="true" {...register("name")} {...aria("name")} />
+          <Input className="ask-input" autoComplete="name" aria-required="true" {...register("name")} {...aria("name")} />
         </Field>
         <Field label="Email address" name="email" required error={errors.email?.message}>
-          <Input type="email" autoComplete="email" inputMode="email" aria-required="true" {...register("email")} {...aria("email")} />
+          <Input className="ask-input" type="email" autoComplete="email" inputMode="email" aria-required="true" {...register("email")} {...aria("email")} />
         </Field>
         <Field label="Company or website" name="company" error={errors.company?.message}>
-          <Input autoComplete="organization" {...register("company")} {...aria("company")} />
+          <Input className="ask-input" autoComplete="organization" {...register("company")} {...aria("company")} />
         </Field>
         <Field label="Phone" name="phone" error={errors.phone?.message}>
-          <Input type="tel" autoComplete="tel" inputMode="tel" {...register("phone")} {...aria("phone")} />
+          <Input className="ask-input" type="tel" autoComplete="tel" inputMode="tel" {...register("phone")} {...aria("phone")} />
         </Field>
       </fieldset>
 
-      <fieldset className="mt-9 grid gap-x-5 gap-y-6 border-t border-line pt-8 sm:grid-cols-2">
-        <legend className="float-left mb-0 w-full text-lg font-semibold tracking-tight text-ink sm:col-span-2">Your project</legend>
+      <fieldset className="ask-group min-w-0">
+        <legend>Your project</legend>
         <Field label="What do you need help with?" name="interest" required error={errors.interest?.message}>
           <Controller
             control={control}
@@ -191,12 +184,12 @@ export function ContactForm({
               // Radix reports "" when a value is set before its option is in the list; that would
               // drop the service filled in from the link.
               <Select value={field.value} onValueChange={(value) => value && field.onChange(value)}>
-                <SelectTrigger ref={field.ref} onBlur={field.onBlur} aria-required="true" {...aria("interest")}>
+                <SelectTrigger className="ask-input" ref={field.ref} onBlur={field.onBlur} aria-required="true" {...aria("interest")}>
                   <SelectValue placeholder="Choose a service" />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="rounded-none">
                   {options.map((o) => (
-                    <SelectItem key={o} value={o}>
+                    <SelectItem key={o} value={o} className="rounded-none py-3 text-base">
                       {o}
                     </SelectItem>
                   ))}
@@ -211,12 +204,12 @@ export function ContactForm({
             name="budget"
             render={({ field }) => (
               <Select value={field.value} onValueChange={field.onChange}>
-                <SelectTrigger ref={field.ref} onBlur={field.onBlur} {...aria("budget")}>
+                <SelectTrigger className="ask-input" ref={field.ref} onBlur={field.onBlur} {...aria("budget")}>
                   <SelectValue placeholder="Choose a range" />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="rounded-none">
                   {budgetOptions.map((o) => (
-                    <SelectItem key={o} value={o}>
+                    <SelectItem key={o} value={o} className="rounded-none py-3 text-base">
                       {o}
                     </SelectItem>
                   ))}
@@ -230,9 +223,9 @@ export function ContactForm({
           name="message"
           required
           error={errors.message?.message}
-          className="sm:col-span-2"
         >
           <Textarea
+            className="ask-input"
             rows={5}
             placeholder="A few lines about your business, your goal and any deadline"
             aria-required="true"
@@ -242,12 +235,12 @@ export function ContactForm({
         </Field>
       </fieldset>
 
-      <details className="group/more mt-6 rounded-2xl border border-line px-5 open:pb-5">
-        <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2.5 text-sm font-semibold text-ink [&::-webkit-details-marker]:hidden">
-          <Plus className="size-4 text-accent-ink transition-transform duration-200 group-open/more:rotate-45" aria-hidden />
+      <details className="ask-more">
+        <summary>
           Attach a brief or ask for an NDA
+          <span className="acc-mark" aria-hidden />
         </summary>
-        <div className="grid gap-5 pt-2">
+        <div className="ask-more-body grid gap-6 pt-6">
           <div>
             <label
               htmlFor="file"
@@ -262,17 +255,16 @@ export function ContactForm({
                 handleFile(e.dataTransfer.files?.[0] ?? null);
               }}
               className={cn(
-                "flex min-h-16 cursor-pointer items-center gap-3.5 rounded-xl border border-dashed border-line-strong px-4 py-3 text-sm transition-colors focus-within:border-accent-ink hover:border-accent-ink",
-                dragging && "border-accent-ink bg-wash",
+                "flex min-h-24 cursor-pointer items-center border border-transparent bg-wash px-6 py-5 leading-relaxed transition-colors focus-within:border-ink hover:border-ink",
+                dragging && "border-accent-ink bg-line",
                 fileError && "border-destructive"
               )}
             >
-              <Paperclip className="size-4 shrink-0 text-accent-ink" aria-hidden />
               {file ? (
                 <span className="min-w-0 flex-1 truncate font-medium text-ink">{file.name}</span>
               ) : (
                 <span className="text-ink-soft">
-                  Drop a file here or <span className="font-semibold text-accent-ink underline underline-offset-4">browse</span>. PDF,
+                  Drop a file here or <span className="text-ink underline decoration-accent-ink underline-offset-4">browse</span>. PDF,
                   DOC or DOCX, up to {MAX_FILE_MB} MB.
                 </span>
               )}
@@ -290,9 +282,9 @@ export function ContactForm({
               <button
                 type="button"
                 onClick={() => handleFile(null)}
-                className="mt-2 inline-flex min-h-8 cursor-pointer items-center gap-1.5 text-sm font-medium text-ink-soft hover:text-ink"
+                className="mt-1 inline-flex min-h-11 cursor-pointer items-center text-ink-soft underline underline-offset-4 hover:text-ink"
               >
-                <X className="size-3.5" aria-hidden /> Remove file
+                Remove file
               </button>
             ) : null}
             {fileError ? <ErrorLine id="file-error">{fileError}</ErrorLine> : null}
@@ -307,11 +299,11 @@ export function ContactForm({
                   id="nda"
                   checked={field.value}
                   onCheckedChange={(v) => field.onChange(v === true)}
-                  className="mt-0.5"
+                  className="mt-0.5 size-6 rounded-none shadow-none"
                 />
               )}
             />
-            <Label htmlFor="nda" className="font-medium leading-relaxed text-ink-soft">
+            <Label htmlFor="nda" className="text-base font-normal leading-relaxed text-ink">
               I&apos;d like an NDA before sharing confidential details
             </Label>
           </div>
@@ -322,12 +314,12 @@ export function ContactForm({
               name="source"
               render={({ field }) => (
                 <Select value={field.value} onValueChange={field.onChange}>
-                  <SelectTrigger id="source">
+                  <SelectTrigger className="ask-input" id="source">
                     <SelectValue placeholder="Choose one" />
                   </SelectTrigger>
-                  <SelectContent>
+                  <SelectContent className="rounded-none">
                     {sourceOptions.map((o) => (
-                      <SelectItem key={o} value={o}>
+                      <SelectItem key={o} value={o} className="rounded-none py-3 text-base">
                         {o}
                       </SelectItem>
                     ))}
@@ -348,8 +340,8 @@ export function ContactForm({
       </div>
 
       {status === "error" ? (
-        <p className="mt-6 flex items-start gap-2.5 rounded-xl bg-destructive/10 px-4 py-3.5 text-sm leading-relaxed text-[#a32c14]" role="alert">
-          <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden />
+        <p className="mt-8 flex items-start gap-3 bg-destructive/10 px-5 py-4 leading-relaxed text-[#a32c14]" role="alert">
+          <AlertCircle className="mt-1 size-4 shrink-0" aria-hidden />
           <span>
             {problem} Nothing you typed is lost. You can try again, or email{" "}
             <a href={`mailto:${email}`} className="font-semibold underline underline-offset-4">
@@ -360,22 +352,19 @@ export function ContactForm({
         </p>
       ) : null}
 
-      <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center">
-        <Button type="submit" size="xl" className="w-full sm:w-auto" disabled={status === "submitting"}>
+      <div className="mt-10 flex flex-col gap-6 sm:flex-row sm:items-center">
+        <Button type="submit" size="xl" className="w-full max-sm:px-5 sm:w-auto" disabled={status === "submitting"}>
           {status === "submitting" ? (
             <>
               <Loader2 className="size-4 animate-spin" aria-hidden /> Sending…
             </>
           ) : (
-            <>
-              Request my free consultation
-              <ArrowRight className="size-4" aria-hidden />
-            </>
+            "Request my free consultation"
           )}
         </Button>
-        <p className="text-sm leading-relaxed text-ink-soft">
+        <p className="max-w-[24rem] text-[0.9375rem] leading-relaxed text-ink-soft">
           We use your details only to reply to your enquiry.{" "}
-          <Link href="/privacy-policy" className="font-medium text-accent-ink underline underline-offset-4">
+          <Link href="/privacy-policy" className="text-ink underline decoration-accent-ink underline-offset-4">
             Privacy policy
           </Link>
         </p>
@@ -392,35 +381,41 @@ function ErrorLine({ id, children }: { id: string; children: React.ReactNode }) 
   );
 }
 
+/** One line of the sheet: the question on the left, the answer large beside it. */
 function Field({
   label,
   name,
   required,
   error,
-  className,
   children,
 }: {
   label: string;
   name: string;
   required?: boolean;
   error?: string;
-  className?: string;
   children: React.ReactNode;
 }) {
   return (
-    <div className={cn("flex flex-col gap-2", className)}>
-      <Label htmlFor={name} className="text-ink">
-        {label}
-        {required ? (
-          <span className="text-accent-ink" aria-hidden>
-            *
-          </span>
-        ) : (
+    <div className="ask-row">
+      <Label htmlFor={name} className="flex-wrap content-start items-start">
+        <span>
+          {label}
+          {required ? (
+            <span className="text-accent-ink" aria-hidden>
+              {"\u00a0*"}
+            </span>
+          ) : null}
+        </span>
+        {required ? null : (
           <span className="font-normal text-ink-soft">(optional)</span>
         )}
       </Label>
       {children}
-      {error ? <ErrorLine id={`${name}-error`}>{error}</ErrorLine> : null}
+      {error ? (
+        <div className="ask-error">
+          <ErrorLine id={`${name}-error`}>{error}</ErrorLine>
+        </div>
+      ) : null}
     </div>
   );
 }

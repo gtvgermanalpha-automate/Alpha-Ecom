@@ -3,9 +3,9 @@ import { RichInline } from "@/components/shared/rich-text";
 
 /**
  * Comparison table used on service pages and in blog articles.
- * It is one real <table> (so search engines read it as a table); below the `md`
- * breakpoint each row turns into a stacked card, with the column name shown
- * above each value through `data-label`.
+ * It is one real <table> (so search engines read it as a table), set as type between hairlines.
+ * Below the `md` breakpoint each row is stacked, with the column name shown above each value
+ * through `data-label`.
  */
 export function ComparisonTable({
   caption,
@@ -24,48 +24,32 @@ export function ComparisonTable({
   if (!valueColumns.length || !rows.length) return null;
 
   return (
-    <div className={cn("overflow-hidden rounded-2xl border border-line-strong bg-surface", className)}>
-      <table className="w-full border-collapse text-left">
-        {caption ? <caption className="sr-only">{caption}</caption> : null}
-        <thead className="max-md:sr-only">
-          <tr className="border-b-2 border-ink">
-            {columns.map((col, i) => (
-              <th
-                key={`${col}-${i}`}
-                scope="col"
-                className={cn("px-6 py-5 text-base font-semibold text-ink", i === 0 && "w-[18%]")}
-              >
-                <RichInline text={col} />
-              </th>
+    <table className={cn("cmp", className)}>
+      {caption ? <caption className="sr-only">{caption}</caption> : null}
+      <thead className="max-md:sr-only">
+        <tr>
+          {columns.map((col, i) => (
+            <th key={`${col}-${i}`} scope="col">
+              <RichInline text={col} />
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row, r) => (
+          <tr key={`${row.label}-${r}`}>
+            <th scope="row">
+              <RichInline text={row.label} />
+            </th>
+            {valueColumns.map((col, i) => (
+              <td key={`${col}-${i}`} data-label={col.replace(/\*/g, "")}>
+                <RichInline text={row.cells?.[i] ?? ""} />
+              </td>
             ))}
           </tr>
-        </thead>
-        <tbody>
-          {rows.map((row, r) => (
-            <tr
-              key={`${row.label}-${r}`}
-              className="border-t border-line first:border-t-0 max-md:block max-md:px-5 max-md:py-5 max-md:first:border-t-0"
-            >
-              <th
-                scope="row"
-                className="px-6 py-4 align-top text-base font-semibold text-ink max-md:block max-md:px-0 max-md:pb-3 max-md:pt-0 max-md:text-lg"
-              >
-                <RichInline text={row.label} />
-              </th>
-              {valueColumns.map((col, i) => (
-                <td
-                  key={`${col}-${i}`}
-                  data-label={col.replace(/\*/g, "")}
-                  className="px-6 py-4 align-top text-base leading-relaxed text-ink-soft max-md:block max-md:px-0 max-md:py-2 max-md:before:mb-0.5 max-md:before:block max-md:before:text-sm max-md:before:font-semibold max-md:before:text-accent-ink max-md:before:content-[attr(data-label)]"
-                >
-                  <RichInline text={row.cells?.[i] ?? ""} />
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+        ))}
+      </tbody>
+    </table>
   );
 }
 

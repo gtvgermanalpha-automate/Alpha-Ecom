@@ -38,19 +38,19 @@ const areaFields: FieldSpec[] = [
   {
     key: "heroTitle",
     label:
-      "Headline shown on this area's clip on the home page. One line per row. Empty: the area's name",
+      "Headline of this area (kept, but not shown at present: the home page uses the name)",
     type: "text",
     plain: true,
     max: 90,
   },
   {
     key: "heroText",
-    label: "Text shown when this area is opened on the home page. Empty: the summary below is used",
+    label: "Text beside this area on the home page. Empty: the summary below is used",
     type: "text",
     max: 220,
   },
   { key: "description", label: "Summary (Services page, and the home page when the text above is empty)", type: "text", required: true, max: 220 },
-  { key: "heroVideo", label: "Clip shown when this area is opened on the home page", type: "string" },
+  { key: "heroVideo", label: "Clip shown for this area on the Our Story page", type: "string" },
   { key: "heroPoster", label: "The clip's still frame (shown until it plays)", type: "string" },
 ];
 
@@ -466,7 +466,7 @@ const defs: Omit<Collection, "validate">[] = [
       {
         key: "categories",
         label:
-          "Service areas: name and summary. Used for the home page hero slides and area cards, the Services menu columns and the Services page groups",
+          "Service areas: name and summary. Used for the three chapters on the home page, the Services menu columns, the Services page groups and the Our Story page",
         type: "object",
         required: true,
         fields: [
@@ -478,7 +478,7 @@ const defs: Omit<Collection, "validate">[] = [
       {
         key: "services",
         label:
-          "Services. Title: the large opening statement on the home page. Intro line: the sentence above the three area cards. All three: the heading of the list on the Services page",
+          "Services. Title: the large opening statement on the home page. Intro line: the sentence under it. All three: the heading of the list on the Services page",
         type: "object",
         required: true,
         fields: headingFields,
@@ -986,7 +986,7 @@ const defs: Omit<Collection, "validate">[] = [
       },
       {
         key: "cardImage",
-        label: "Photo on this service's card in the menu and on the Services page (optional: empty shows the site gradient, like the other cards)",
+        label: "Photo beside this service on the Services page (optional: website and software services show it; empty uses the page's own film or photo)",
         type: "string",
       },
       {
@@ -1003,7 +1003,7 @@ const defs: Omit<Collection, "validate">[] = [
       {
         key: "category",
         label:
-          "Service area: decides the Services menu column, the group on the Services page and the home page slide. Default = Digital Marketing. The area names are edited under Section headings",
+          "Service area: decides the Services menu column, the group on the Services page and the chapter on the home page. Default = Digital Marketing. The area names are edited under Section headings",
         type: "string",
         enum: SERVICE_AREAS,
       },
@@ -1163,7 +1163,7 @@ const defs: Omit<Collection, "validate">[] = [
               },
               {
                 key: "icon",
-                label: "Icon (Default picks one from the point title)",
+                label: "Icon (kept, but not shown at present)",
                 type: "string",
                 enum: SERVICE_ICONS,
               },
@@ -1273,13 +1273,13 @@ const defs: Omit<Collection, "validate">[] = [
     id: "case-studies",
     label: "Case studies",
     description:
-      "The project cards on the Case Studies page, in the order of this list. The first three also show in the Case Studies menu and the first four on the home page. Every card opens the project's own page.",
+      "The projects on the Case Studies page, in the order of this list. The first three also show in the Case Studies menu and the first five on the home page. Every card opens the project's own page.",
     file: "src/content/case-studies.json",
     mode: "list",
     pagePath: "/portfolio/",
     pageRedirects: true,
     orderNote:
-      "The site shows the cards in exactly this order: number 1 comes first. The first three also show in the Case Studies menu and the first four on the home page. Set a card's position with the number box or the arrows.",
+      "The site shows the projects in exactly this order: number 1 comes first. The first three also show in the Case Studies menu and the first five on the home page. Set a card's position with the number box or the arrows.",
     titleField: "title",
     fields: [
       { key: "slug", type: "string", format: "slug", required: true },
@@ -1305,7 +1305,7 @@ const defs: Omit<Collection, "validate">[] = [
         label: "Marketplace or platform logo (optional: shown on the project's page; empty shows no logo)",
         type: "string",
       },
-      { key: "tags", label: "Tags (the card shows the first three)", type: "string[]", required: true },
+      { key: "tags", label: "Tags (shown as the scope on the project's page)", type: "string[]", required: true },
       { key: "excerpt", label: "Short text on the card and in the menu", type: "text", required: true },
       { key: "description", label: "Longer text: the opening paragraph of the project's page", type: "text", required: true },
       {
@@ -1319,7 +1319,7 @@ const defs: Omit<Collection, "validate">[] = [
       {
         key: "cardImage",
         label:
-          "Card picture (optional): shown on the project's card and its menu card. Best shape: 2:1, for example 1200 x 600 px; it always fills the card. Empty shows the site gradient",
+          "Card picture (kept, but not shown at present: the Photo below is used everywhere)",
         type: "string",
       },
       {
@@ -1391,7 +1391,7 @@ const defs: Omit<Collection, "validate">[] = [
     id: "insights",
     label: "Articles (Knowledge)",
     description:
-      "Blog articles. They show in list order: the moving row on the home page, the Knowledge page (the first is the large featured card) and the Knowledge menu (the first three).",
+      "Blog articles. They show in list order: the list on the home page, the Knowledge page (the first is the large lead story) and the Knowledge menu (the first three).",
     file: "src/content/insights.json",
     mode: "list",
     pagePath: "/blog/",
@@ -1455,7 +1455,7 @@ const defs: Omit<Collection, "validate">[] = [
     titleField: "title",
     fields: [
       { key: "slug", type: "string", format: "slug", required: true },
-      { key: "icon", type: "string", required: true },
+      { key: "icon", label: "Icon (kept, but not shown at present)", type: "string", required: true },
       { key: "title", type: "string", required: true },
       { key: "description", type: "text", required: true },
     ],
@@ -1538,7 +1538,7 @@ const defs: Omit<Collection, "validate">[] = [
       { key: "slug", type: "string", format: "slug", required: true },
       { key: "title", type: "string", required: true },
       { key: "subtitle", type: "string", required: true },
-      { key: "icon", type: "string", required: true },
+      { key: "icon", label: "Icon (kept, but not shown at present)", type: "string", required: true },
       { key: "logo", type: "string" },
     ],
   },

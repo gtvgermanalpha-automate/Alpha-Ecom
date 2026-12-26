@@ -1,0 +1,238 @@
+/* pages: Knowledge, an article, Our Story, Contact, the legal pages and the 404 page */
+
+/* ── Shared small parts ── */
+/* The logo's edge as a mark before a point in a list. */
+.lean-mark { display: block; flex: none; width: 0.62rem; height: 0.8rem; background: var(--accent-ink); clip-path: polygon(74.5% 0, 100% 0, 25.5% 100%, 0 100%); }
+
+/* ── Knowledge: the front of a magazine ── */
+.mag-open .page-open-copy { padding-top: clamp(2.25rem, 4.5vw, 4.5rem); }
+.mag-film { --ar: 2.1; position: relative; width: calc(100% + var(--gut)); margin-right: calc(var(--gut) * -1); flex: none; }
+.mag { --gut: clamp(1.25rem, 2.6vw, 3rem); padding-bottom: clamp(5rem, 10vw, 10rem); }
+.mag-title { transition: color 0.25s; }
+.mag article:hover .mag-title { color: var(--accent-ink); }
+/* The whole story is the target, its cover too; the link itself stays on the title. */
+.mag-title a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+
+.lead-story { position: relative; display: grid; gap: 1.5rem; margin-top: clamp(1.5rem, 3vw, 3rem); }
+.lead-cover { order: -1; overflow: hidden; }
+.lead-story > :not(.lead-cover) { margin-inline: var(--gut); }
+.lead-title { font-size: calc(clamp(2.5rem, 1rem + 6vw, 8.5rem) * var(--heading-scale, 1)); font-stretch: 110%; font-weight: 400; line-height: 0.94; letter-spacing: -0.055em; overflow-wrap: break-word; }
+.lead-title.is-long { font-size: calc(clamp(2.125rem, 1.1rem + 3.9vw, 5.5rem) * var(--heading-scale, 1)); line-height: 1; }
+
+.stories { display: grid; gap: clamp(3.5rem, 7vw, 7.5rem) 0; padding-inline: var(--gut); }
+.story { position: relative; display: grid; gap: 1.35rem; }
+.story-cover { position: relative; order: -1; aspect-ratio: 16 / 9; background: var(--wash); overflow: hidden; }
+.story-title { font-size: calc(clamp(1.625rem, 1.2rem + 1.7vw, 3rem) * var(--heading-scale, 1)); font-stretch: 108%; font-weight: 400; line-height: 1.06; letter-spacing: -0.045em; overflow-wrap: break-word; }
+.story-spread .story-title { font-size: calc(clamp(2rem, 1.2rem + 3vw, 5rem) * var(--heading-scale, 1)); line-height: 1; }
+
+@media (max-width: 63.99rem) {
+  /* On a phone the covers step from edge to edge. */
+  .story-spread .story-cover { margin-inline: calc(var(--gut) * -1); }
+  .story-big .story-cover { margin-right: calc(var(--gut) * -1); }
+  .story-small .story-cover { margin-left: calc(var(--gut) * -1); margin-right: 18%; }
+  .story-line { border-top: 1px solid var(--line-strong); padding-top: 1.35rem; }
+  .story-line .story-cover { order: 2; width: 62%; margin-left: auto; margin-right: calc(var(--gut) * -1); }
+}
+@media (width >= 64rem) {
+  .mag-open .page-open-foot { flex-wrap: nowrap; }
+  .mag-film { --ar: 2.6; width: 44vw; }
+
+  .lead-story { grid-template-columns: minmax(0, 1fr) 70vw; gap: 2.25rem clamp(1.5rem, 2.5vw, 3rem); }
+  .lead-cover { grid-area: 1 / 2; }
+  .lead-story > .lead-text { grid-area: 1 / 1; align-self: end; margin-right: 0; }
+  .lead-story > .lead-title { grid-area: 2 / 1 / 3 / 3; margin-left: calc(var(--gut) - 0.045em); }
+
+  .stories { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1.5rem, 2.5vw, 3rem); }
+  .stories > li { grid-column: 1 / -1; }
+  /* A wide cover that leaves the page on one side, with its title beside it */
+  .story-spread { grid-template-columns: minmax(0, 1fr) 57vw; column-gap: clamp(2rem, 4vw, 5rem); align-items: end; }
+  .story-spread .story-cover { order: 2; margin-right: calc(var(--gut) * -1); }
+  .story-spread.story-flipped { grid-template-columns: 57vw minmax(0, 1fr); align-items: start; }
+  .story-spread.story-flipped .story-cover { order: -1; margin: 0 0 0 calc(var(--gut) * -1); }
+  /* Two stories of unlike size, the smaller one hung lower */
+  .stories > li:has(> .story-big) { grid-column: span 7; }
+  .stories > li:has(> .story-small) { grid-column: 9 / -1; align-self: end; }
+  .stories > li:has(> .story-small.story-flipped) { grid-column: 1 / span 4; align-self: start; }
+  .stories > li:has(> .story-big.story-flipped) { grid-column: 6 / -1; margin-top: clamp(3rem, 8vw, 9rem); }
+  /* A line of type with its cover as a small print */
+  .story-line { grid-template-columns: minmax(0, 1fr) clamp(15rem, 23vw, 27rem); column-gap: clamp(2rem, 6vw, 8rem); align-items: start; border-top: 1px solid var(--line-strong); padding-top: 1.75rem; }
+  .story-line .story-cover { order: 2; }
+  .story-line.story-flipped { grid-template-columns: clamp(15rem, 23vw, 27rem) minmax(0, 1fr); }
+  .story-line.story-flipped .story-cover { order: -1; }
+  .story-line .story-title { font-size: calc(clamp(1.875rem, 1rem + 2.7vw, 4.25rem) * var(--heading-scale, 1)); line-height: 1; }
+}
+/* The covers open along the logo's edge as they come in. Tied to their own place on the page and
+   not to the motion engine, because filtering moves them. 32.5% is the lean of a 16:9 frame. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .story-cover { animation: cover-cut linear both; animation-timeline: view(); animation-range: entry 5% entry 95%; }
+  }
+}
+@keyframes cover-cut {
+  from { clip-path: polygon(-32.5% 0, 0 0, -32.5% 100%, -65% 100%); }
+  to { clip-path: polygon(-32.5% 0, 132.5% 0, 100% 100%, -65% 100%); }
+}
+
+/* ── An article ── */
+.article-open .page-open-copy { padding-top: clamp(2rem, 3.6vw, 4rem); }
+.article-open .page-open-copy h1 { max-width: 19ch; overflow-wrap: break-word; }
+.article-open .page-open-copy h1.is-long { max-width: 24ch; }
+.article-cover { position: relative; aspect-ratio: 16 / 9; background: var(--wash); overflow: hidden; }
+@media (width >= 64rem) { .article-cover { width: min(80vw, 96rem); margin-left: auto; } }
+
+/* Long text beside its contents. The text column runs to the edge of the page, so what stands
+   between the paragraphs can use the room while the lines keep their length. */
+.longread { --gut: clamp(1.25rem, 2.6vw, 3rem); --ink-soft: #43455f; display: grid; gap: 2.5rem; padding: clamp(3rem, 7vw, 7.5rem) var(--gut); }
+.longread .reading > :is(figure, div) { max-width: 60rem; }
+@media (width >= 64rem) {
+  .longread { grid-template-columns: minmax(0, 23vw) minmax(0, 1fr); column-gap: 8vw; padding-right: 0; }
+  .longread .reading > :is(figure, div) { margin-right: var(--gut); }
+}
+.body-heading { margin-top: 4.5rem; font-size: calc(clamp(1.875rem, 1.35rem + 1.7vw, 3rem) * var(--heading-scale, 1)); font-stretch: 110%; font-weight: 400; line-height: 1.04; letter-spacing: -0.045em; }
+/* The single questions under "Frequently asked questions" */
+.body-question { margin-top: 2.75rem; font-size: calc(1.375rem * var(--heading-scale, 1)); font-weight: 500; line-height: 1.25; letter-spacing: -0.03em; }
+.reading > .body-heading + .body-question { margin-top: 1.75rem; }
+/* The legal pages are quieter: their many headings stay close to the text. */
+.legal-text .body-heading { margin-top: 3.25rem; font-size: calc(1.625rem * var(--heading-scale, 1)); line-height: 1.15; letter-spacing: -0.035em; }
+.contents-toggle[open] > summary .acc-mark::after { rotate: 0deg; }
+.contents-toggle[open] > summary .acc-mark::before { rotate: 180deg; }
+.contents-list a { display: block; padding-block: 0.5rem; font-size: 0.9375rem; line-height: 1.35; color: var(--ink-soft); transition: color 0.2s, translate 0.35s var(--ease-out); }
+.contents-toggle .contents-list a { padding-block: 0.75rem; }
+.contents-list a:hover { color: var(--ink); translate: 0.4rem 0; }
+@supports selector(:target-current) {
+  .contents-list a:target-current { color: var(--ink); font-weight: 550; }
+}
+
+.handover { margin-block: 5rem; padding: clamp(2.25rem, 4.5vw, 5rem) clamp(1.5rem, 4vw, 5rem); background: #0b0b22; color: #fff; }
+@media (max-width: 63.99rem) { .handover { margin-inline: calc(var(--gut) * -1); padding-inline: var(--gut); } }
+
+.next-reads a { display: grid; gap: 0.75rem 3rem; padding-block: clamp(1.5rem, 2.6vw, 2.75rem); border-top: 1px solid var(--line-strong); transition: opacity 0.3s; }
+.next-reads li:last-child a { border-bottom: 1px solid var(--line-strong); }
+.next-reads h3 { font-size: calc(clamp(1.75rem, 1rem + 3.2vw, 5rem) * var(--heading-scale, 1)); font-stretch: 110%; font-weight: 400; line-height: 0.98; letter-spacing: -0.05em; transition: translate 0.5s var(--ease-out); overflow-wrap: break-word; }
+@media (width >= 64rem) { .next-reads a { grid-template-columns: minmax(0, 1fr) 11rem; align-items: end; } }
+@media (hover: hover) {
+  .next-reads:hover a:not(:hover) { opacity: 0.45; }
+  .next-reads a:hover h3 { translate: 0.2em 0; }
+}
+
+/* ── Our Story ── */
+.tale { --gut: clamp(1.25rem, 2.6vw, 3rem); padding-block: clamp(5rem, 11vw, 12rem) clamp(4rem, 8vw, 9rem); overflow-x: clip; }
+.tale-say { margin-top: clamp(4rem, 9vw, 10rem); font-family: var(--font-serif); font-size: clamp(3.25rem, 1.2rem + 8.4vw, 11.5rem); line-height: 0.88; letter-spacing: -0.04em; color: var(--ink); text-wrap: pretty; overflow-wrap: break-word; }
+.tale-say.is-long { font-size: clamp(2.25rem, 1.2rem + 3.8vw, 5.5rem); line-height: 0.98; }
+.tale-split { display: grid; gap: 3rem; margin-top: clamp(4.5rem, 10vw, 11rem); }
+.tale-photo { position: relative; margin-inline: calc(var(--gut) * -1); aspect-ratio: 5 / 4; overflow: hidden; background: var(--wash); }
+.tale-figures { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 3rem; margin-top: clamp(5rem, 11vw, 12rem); }
+.tale-figures > div { display: flex; flex-direction: column-reverse; }
+.tale-figures dd { font-family: var(--font-serif); font-size: clamp(8.5rem, 21vw, 28rem); line-height: 0.76; letter-spacing: -0.05em; font-variant-numeric: lining-nums; color: var(--ink); margin-left: -0.03em; }
+.tale-figures dt { margin-top: 2rem; font-size: clamp(1.125rem, 1.5vw, 1.625rem); letter-spacing: -0.025em; color: var(--ink-soft); }
+.tale-film { position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: #0b0b22; }
+@media (width >= 48rem) { .tale-film { aspect-ratio: 21 / 9; } }
+@media (width >= 64rem) {
+  .tale-split { grid-template-columns: calc(47vw - var(--gut)) minmax(0, 1fr); column-gap: 8vw; }
+  .tale-photo { position: sticky; top: 0; margin-right: 0; aspect-ratio: auto; height: min(100svh, 62vw); }
+  .tale-words { padding-block: 4vw; }
+}
+
+/* The three areas as one band at the logo's angle, cut across twice. Each picture stands to the
+   left of the one above by exactly the lean of a row, so their edges make two straight lines. */
+.areas { --gut: clamp(1.25rem, 2.6vw, 3rem); padding-block: clamp(5rem, 10vw, 10rem); background: #0b0b22; color: #fff; }
+.area-row { position: relative; }
+.area-row + .area-row { margin-top: 4rem; }
+.area-pic { overflow: hidden; }
+.area-row .slab { --ar: 1.962; position: relative; width: 100%; background: #14143a; }
+.area-words { padding: 1.5rem var(--gut) 0; }
+.area-name { font-size: calc(clamp(2.25rem, 0.8rem + 3.1vw, 5.25rem) * var(--heading-scale, 1)); font-stretch: 110%; font-weight: 400; line-height: 0.98; letter-spacing: -0.05em; transition: color 0.25s; }
+.area-row:hover .area-name { color: var(--habanero); }
+@media (width >= 64rem) {
+  .areas { --h: 26vw; --gap: 0.5vw; }
+  .area-row { height: var(--h); display: flex; align-items: flex-end; }
+  .area-row + .area-row { margin-top: var(--gap); }
+  .area-pic { position: absolute; top: 0; width: 51.01vw; left: calc(100% - 51.01vw - var(--i) * (var(--h) + var(--gap)) * 0.5774); }
+  .area-words { width: 43vw; padding: 0 0 0.5rem var(--gut); }
+  .area-row:nth-child(2) { align-items: flex-start; }
+  .area-row:nth-child(2) .area-words { width: 38vw; padding-top: 0.5rem; }
+  .area-row:nth-child(n + 3) .area-words { width: 35vw; margin-left: auto; padding: 0 var(--gut) 0.5rem 0; }
+}
+
+/* ── Why Alpha ── */
+.reason { display: grid; gap: 1rem 4rem; padding-block: clamp(1.75rem, 3.4vw, 4rem); border-top: 1px solid var(--line-strong); }
+.reason-name { font-family: var(--font-serif); font-size: calc(clamp(2.75rem, 1.4rem + 5.4vw, 8rem) * var(--heading-scale, 1)); font-weight: 400; line-height: 0.88; letter-spacing: -0.035em; }
+@media (width >= 64rem) { .reason { grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); align-items: end; } }
+
+/* ── Recognition: one running line of names, each behind the logo's edge ── */
+.roll { display: flex; flex-wrap: wrap; gap: clamp(2rem, 4vw, 4rem) clamp(1.5rem, 4vw, 5rem); font-size: clamp(2.125rem, 1rem + 4.7vw, 7rem); }
+.roll > li { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.22em; }
+.roll > li::before { content: ""; width: calc(0.95em * 0.5774 + 2px); height: 0.95em; background: var(--accent-ink); clip-path: polygon(calc(100% - 2px) 0, 100% 0, 2px 100%, 0 100%); }
+.roll-name { font-stretch: 110%; line-height: 0.95; letter-spacing: -0.055em; color: var(--ink); }
+.roll > li:nth-child(even) .roll-name { font-family: var(--font-serif); font-size: 1.12em; line-height: 0.85; letter-spacing: -0.035em; font-variant-numeric: lining-nums; }
+.roll-note { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.9rem; margin-top: 0.9rem; font-size: 1.0625rem; letter-spacing: -0.015em; color: var(--ink-soft); }
+
+.roll-logo { box-sizing: content-box; padding-inline: 0.6rem; background: #f4f4f4; clip-path: polygon(1.3rem 0, 100% 0, calc(100% - 1.3rem) 100%, 0 100%); }
+
+/* ── Contact ── */
+.contact-open { position: relative; }
+.contact-film { display: none; }
+@media (width >= 64rem) {
+  .contact-open .page-open-copy h1 { max-width: 62vw; }
+  .contact-film { --ar: 1.35; display: block; position: absolute; right: 0; top: 1.5rem; width: 33vw; }
+}
+/* The form is a sheet of lines: what we ask on the left, the answer large on the line. */
+.ask-group > legend { margin-bottom: 0.75rem; font-family: var(--font-serif); font-size: clamp(2.75rem, 2rem + 2.4vw, 4.75rem); line-height: 0.9; letter-spacing: -0.035em; color: var(--ink); }
+.ask-group + .ask-group { margin-top: clamp(3.5rem, 6vw, 6rem); }
+.ask-row { position: relative; display: grid; border-bottom: 1px solid var(--input); }
+.ask-row::after { content: ""; position: absolute; inset: auto 0 -2px; height: 3px; background: var(--ink); scale: 0 1; transform-origin: 0 0; transition: scale 0.5s var(--ease-out); pointer-events: none; }
+.ask-row:focus-within::after { scale: 1 1; }
+.ask-row:has([aria-invalid="true"]) { border-color: var(--destructive); }
+.ask-row > label { padding-top: 1.1rem; font-size: 1.0625rem; font-weight: 450; line-height: 1.35; letter-spacing: -0.015em; color: var(--ink); }
+.ask-input {
+  height: auto;
+  min-height: 3.75rem;
+  padding: 0.6rem 0 0.9rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none !important;
+  outline: none;
+  font-size: clamp(1.375rem, 1.1rem + 1vw, 2.125rem);
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+  text-align: left;
+  color: var(--ink);
+}
+.ask-input[data-placeholder] { color: var(--ink-soft); }
+textarea.ask-input { min-height: 9rem; }
+.ask-input:-webkit-autofill { -webkit-text-fill-color: var(--ink); box-shadow: 0 0 0 10rem var(--background) inset !important; }
+.ask-error { padding-bottom: 0.9rem; }
+.ask-more > summary { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 4.5rem; cursor: pointer; list-style: none; border-bottom: 1px solid var(--input); font-size: 1.0625rem; color: var(--ink); }
+.ask-more > summary::-webkit-details-marker { display: none; }
+.ask-more > summary .acc-mark { margin-top: 0; }
+.ask-more[open] > summary .acc-mark::after { rotate: 0deg; }
+.ask-more[open] > summary .acc-mark::before { rotate: 180deg; }
+@media (width >= 48rem) {
+  .ask-row { grid-template-columns: 14rem minmax(0, 1fr); column-gap: 1.5rem; }
+  .ask-row > label { padding-block: 1.6rem 1rem; }
+  .ask-row > :not(label) { grid-column: 2; }
+  .ask-input { min-height: 5rem; padding-block: 1.1rem; }
+  .ask-more-body { padding-left: 15.5rem; }
+  .ask-more-body .ask-row { margin-left: -15.5rem; }
+}
+
+/* ── 404: the question on midnight, someone looking for it beyond the logo's edge ── */
+.lost { --gut: clamp(1.25rem, 2.6vw, 3rem); position: relative; isolation: isolate; overflow: clip; display: flex; flex-direction: column; background: #0b0b22; color: #fff; }
+.lost-film { position: relative; height: 68vw; margin-top: calc(var(--header-h) * -1); }
+.lost-film::after { content: ""; position: absolute; inset: 0 0 auto; height: 9rem; background: linear-gradient(rgba(11, 11, 34, 0.7), rgba(11, 11, 34, 0)); }
+.lost-copy { padding: 2.5rem var(--gut) 3rem; }
+.lost-copy h1 { font-size: clamp(3rem, 1rem + 7.4vw, 9rem); line-height: 0.92; }
+.lost-links a { display: flex; align-items: center; min-height: 3rem; padding-block: 0.5rem; border-top: 1px solid var(--line); font-size: 1.1875rem; line-height: 1.25; letter-spacing: -0.025em; color: #fff; transition: color 0.2s, padding-left 0.45s var(--ease-out); }
+.lost-links a:hover { color: var(--habanero); padding-left: 0.6rem; }
+@media (width >= 64rem) {
+  .lost { min-height: max(100svh, 44rem); }
+  .lost-film { position: absolute; z-index: -1; inset: 0 0 0 auto; margin-top: 0; width: 57%; height: auto; clip-path: polygon(57.74svh 0, 100% 0, 100% 100%, 0 100%); }
+  .lost-copy { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 3rem; padding-block: 3.5rem 2.5rem; }
+  .lost-copy h1 { max-width: 60vw; }
+  .lost-say { max-width: min(30rem, 42vw); }
+  .lost-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.5rem; max-width: 38vw; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lost-film { animation: slab-in 1.2s var(--ease-out) backwards; }
+}

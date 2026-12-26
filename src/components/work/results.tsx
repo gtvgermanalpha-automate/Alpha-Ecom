@@ -1,21 +1,10 @@
 import { cn } from "@/lib/utils";
-import { Counter } from "@/components/shared/counter";
 
 export type Result = { label: string; value: string };
 
 /** Results with both a value and a label; the dashboard can hold half-filled ones. */
 export const filledResults = (results?: Result[]) =>
   (results ?? []).filter((r) => r.value?.trim() && r.label?.trim());
-
-/** Counts up when the value is one whole number ("+212%"); anything else ("4.6x", "Achieved") stands as written. */
-function Value({ value }: { value: string }) {
-  const m = /^([^\d]*)(\d[\d,]*)([^\d]*)$/.exec(value);
-  const number = m ? Number(m[2].replace(/,/g, "")) : NaN;
-  if (m && number.toLocaleString("en-GB") === m[2] && value.length <= 6)
-    return <Counter value={number} prefix={m[1]} suffix={m[3]} />;
-  // Words are set smaller than figures, on the same baseline.
-  return value.length > 6 ? <span className="text-[0.62em] tracking-[-0.035em]">{value}</span> : <>{value}</>;
-}
 
 /** A project's result figures, exactly as entered in the dashboard. */
 export function Results({
@@ -24,29 +13,27 @@ export function Results({
   className,
 }: {
   results: Result[];
-  /** "band" is the full-width strip on the project's own page. */
-  size?: "row" | "band";
+  /** "wall" is the run of very large figures on the project's own page. */
+  size?: "row" | "wall";
   className?: string;
 }) {
   if (!results.length) return null;
+  const wall = size === "wall";
   return (
-    <dl
-      className={cn(
-        size === "band"
-          ? "grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-[repeat(auto-fit,minmax(13rem,1fr))] sm:gap-x-10"
-          : "flex flex-wrap gap-x-10 gap-y-6",
-        className
-      )}
-    >
-      {results.map((r, i) => (
-        // Label first for screen readers, figure first on screen.
-        <div key={i} className={cn("flex flex-col-reverse justify-end", size === "row" && "max-w-[12rem]")}>
-          <dt className={cn("mt-2 leading-snug text-ink-soft", size === "row" && "text-[0.9375rem]")}>{r.label}</dt>
-          <dd className={cn("whitespace-nowrap text-ink", size === "band" ? "figure" : "display-1")}>
-            <Value value={r.value.trim()} />
-          </dd>
-        </div>
-      ))}
+    <dl className={cn(wall ? "result-wall" : "flex flex-wrap gap-x-10 gap-y-6", className)}>
+      {results.map((r, i) => {
+        // A word such as "Achieved" is wider than a figure, so it is set smaller on the same line.
+        const word = r.value.trim().length > 6;
+        return (
+          // Label first for screen readers, figure first on screen.
+          <div key={i} className={cn("flex flex-col-reverse justify-end", !wall && "max-w-[12rem]")}>
+            <dt className={cn("leading-snug text-ink-soft", wall ? "mt-4 max-w-[17rem] text-lg" : "mt-2 text-[0.9375rem]")}>{r.label}</dt>
+            <dd className={cn("whitespace-nowrap font-serif leading-[0.86] tracking-[-0.04em] text-ink", wall ? "result-figure" : "text-[clamp(2.75rem,4.2vw,4.5rem)]", word && "is-word")}>
+              {r.value.trim()}
+            </dd>
+          </div>
+        );
+      })}
     </dl>
   );
 }

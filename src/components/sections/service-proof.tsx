@@ -1,10 +1,13 @@
+import * as React from "react";
 import Link from "next/link";
 
 import { projectHref, projects, testimonials, type Marketplace, type Project } from "@/lib/content";
+import { projectFilm } from "@/lib/films";
 import { cn } from "@/lib/utils";
-import { Section } from "@/components/shared/section";
+import { Film } from "@/components/film/film";
 import { RichInline } from "@/components/shared/rich-text";
-import { flushClass, paragraphs, type Tone } from "@/components/services/parts";
+import { Voices } from "@/components/type/voices";
+import { paragraphs } from "@/components/services/parts";
 
 /**
  * Which case study backs up a service whose name isn't a portfolio
@@ -38,66 +41,70 @@ export function proofFor(m: Marketplace): Project | null {
 }
 
 /**
- * One real case study with its measured results set large and, when that client left a
- * testimonial, their quote beside the story.
+ * One real case study on midnight: its picture or film cut at the logo's edge, the measured
+ * results as large as the page allows and, when that client left a testimonial, their quote.
  */
-export function ServiceProof({ project, tone, flush }: { project: Project; tone: Tone; flush?: boolean }) {
+export function ServiceProof({ project }: { project: Project }) {
   const results = (project.results ?? []).filter((r) => r.value?.trim() && r.label?.trim());
   const quote = testimonials.find((t) => t.company === project.title);
+  const film = projectFilm(project);
+  const still = film?.poster ?? project.image;
+  const href = projectHref(project);
 
   return (
-    <Section tone={tone} className={flushClass(flush)}>
-      <div className="border-t-2 border-ink pt-8 sm:pt-10">
-        <h2 className="display-3">Results our clients measured</h2>
-
-        {results.length ? (
-          <dl
-            className={cn(
-              "mt-9 grid gap-x-10 gap-y-8 min-[26rem]:grid-cols-2",
-              results.length === 3 && "lg:grid-cols-3",
-              results.length > 3 && "lg:grid-cols-4"
-            )}
-          >
-            {results.map((r, i) => (
-              // The label comes first in the page, as a term should, and shows under its figure.
-              <div key={i} className="flex flex-col-reverse justify-end gap-2.5">
-                <dt className="max-w-[16rem] leading-snug text-ink-soft">{r.label}</dt>
-                {/* A word such as "Achieved" is longer than a figure, so it is set a size smaller. */}
-                <dd className={cn("text-ink", r.value.trim().length > 6 ? "display-1" : "figure")}>{r.value}</dd>
+    <section className="pf on-dark" data-shared-scope>
+      <div className={cn("pf-top", !still && "is-bare")}>
+        {still ? (
+          // The text link below opens the same page, so this one is left out of the tab order.
+          <Link href={href} tabIndex={-1} aria-hidden data-tag="Open the case study" className="block">
+            <div data-m="cut">
+              <div className="slab-r pf-film" data-shared>
+                <Film src={film?.src} poster={still} fill sizes="(min-width: 64rem) 50vw, 100vw" />
               </div>
-            ))}
-          </dl>
+            </div>
+          </Link>
         ) : null}
-
-        <div className={cn("mt-10 grid gap-x-16 gap-y-9 border-t border-line pt-8", quote && "lg:grid-cols-2")}>
-          <div>
-            <h3 className="text-xl">{project.title}</h3>
-            <p className="mt-2 max-w-2xl text-lg leading-relaxed text-ink-soft">
-              <RichInline text={project.excerpt} />
-            </p>
-            <Link
-              href={projectHref(project)}
-              className="mt-5 inline-flex min-h-11 items-center font-semibold text-accent-ink underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-accent-ink"
-            >
-              Read the {project.title} case study
-            </Link>
-          </div>
-          {quote ? (
-            <figure>
-              <blockquote className="space-y-3 text-lg leading-relaxed text-ink">
-                {paragraphs(`\u201c${quote.quote.trim()}\u201d`).map((p, i) => (
-                  <p key={i}>
-                    <RichInline text={p} />
-                  </p>
-                ))}
-              </blockquote>
-              <figcaption className="mt-4 text-ink-soft">
-                <span className="font-semibold text-ink">{quote.name}</span>, {quote.role}, {quote.company}
-              </figcaption>
-            </figure>
-          ) : null}
+        <div className="pf-words">
+          <h2 className="text-lg font-normal tracking-[-0.015em] text-ink-soft">Results our clients measured</h2>
+          <h3 className="display-2 is-compact mt-4">
+            <Voices text={project.title} />
+          </h3>
+          <p className="mt-5 max-w-[32rem] text-lg leading-relaxed text-ink-soft">
+            <RichInline text={project.excerpt} light />
+          </p>
+          <Link href={href} className="text-link mt-8">
+            Read the {project.title} case study
+          </Link>
         </div>
       </div>
-    </Section>
+
+      {results.length ? (
+        <dl className={cn("pf-figures", results.length > 2 && "is-many")}>
+          {results.map((r, i) => (
+            // The label comes first in the page, as a term should, and shows under its figure.
+            <div key={i}>
+              <dt>{r.label}</dt>
+              {/* A word such as "Achieved" is longer than a figure, so it is set smaller. */}
+              <dd className={r.value.trim().length > 6 ? "is-word" : undefined}>{r.value}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : null}
+
+      {quote ? (
+        <figure className="pf-quote">
+          <blockquote>
+            {paragraphs(`\u201c${quote.quote.trim()}\u201d`).map((p, i) => (
+              <p key={i}>
+                <RichInline text={p} light />
+              </p>
+            ))}
+          </blockquote>
+          <figcaption>
+            <span className="text-ink">{quote.name}</span>, {quote.role}, {quote.company}
+          </figcaption>
+        </figure>
+      ) : null}
+    </section>
   );
 }

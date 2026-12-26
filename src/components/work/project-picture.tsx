@@ -1,39 +1,33 @@
 import Image from "next/image";
 
+import { FILMS, type FilmSource } from "@/lib/films";
 import { cn } from "@/lib/utils";
-import { CardArt } from "@/components/visuals/card-art";
+import { Film } from "@/components/film/film";
 
-/** A project's picture filling its frame, or the site artwork when it has none. */
+/** A project's film or picture filling its frame. Its parent (or className) gives the size. */
 export function ProjectPicture({
   src,
+  film,
   alt = "",
-  variant = 0,
   sizes,
   priority,
   className,
 }: {
   src?: string;
+  film?: FilmSource;
   alt?: string;
-  /** Which artwork stands in, so neighbours differ. */
-  variant?: number;
   sizes: string;
   priority?: boolean;
-  /** Shape and radius of the frame. */
+  /** Shape of the frame. */
   className?: string;
 }) {
   return (
-    <div className={cn("frame relative isolate overflow-hidden bg-petrol-800", className)}>
-      {src ? (
-        <Image
-          src={src}
-          alt={alt}
-          fill
-          priority={priority}
-          sizes={sizes}
-          className="object-cover transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.03]"
-        />
+    <div className={cn("relative isolate overflow-hidden bg-petrol-900", className)}>
+      {film ? (
+        <Film src={film.src} poster={film.poster} label={alt || undefined} sizes={sizes} priority={priority} fill />
       ) : (
-        <CardArt variant={variant} />
+        // A project without a picture gets a still from the site's own films.
+        <Image src={src || FILMS.dusk.poster} alt={src ? alt : ""} fill priority={priority} sizes={sizes} className="object-cover" />
       )}
     </div>
   );

@@ -3,6 +3,9 @@ import { Header } from "@/components/layout/header";
 import { TopBar } from "@/components/layout/topbar";
 import { Footer } from "@/components/layout/footer";
 import { WhatsAppButton } from "@/components/layout/whatsapp-button";
+import { FilmSwitch } from "@/components/film/film-switch";
+import { MOTION_FLAG } from "@/motion/flag";
+import { SiteMotion } from "@/motion/site-motion";
 import { Analytics } from "@/components/layout/analytics";
 import { plainInline } from "@/lib/inline-text";
 import { buttonLabels, contactHref, mainNav, navLabels } from "@/lib/content";
@@ -46,14 +49,14 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
     <>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-primary focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-primary-foreground focus:shadow-glow"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-primary focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-primary-foreground focus:shadow-glow"
       >
         Skip to content
       </a>
       {/* Runs before the bar is drawn, so a bar closed earlier in the visit never flashes. */}
       <script
         dangerouslySetInnerHTML={{
-          __html: `try{if(sessionStorage.getItem("alpha-topbar-closed")==="1")document.documentElement.dataset.topbar="closed"}catch(e){}`,
+          __html: `try{if(sessionStorage.getItem("alpha-topbar-closed")==="1")document.documentElement.dataset.topbar="closed"}catch(e){}${MOTION_FLAG}`,
         }}
       />
       <TopBar />
@@ -69,6 +72,8 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
         {children}
       </main>
       <Footer />
+      <FilmSwitch />
+      <SiteMotion />
       <WhatsAppButton />
       <Analytics gaId={(siteConfig as { gaMeasurementId?: string }).gaMeasurementId ?? ""} />
       <script

@@ -13,16 +13,16 @@ import {
 import { pageTitle, shareMeta } from "@/lib/og";
 import { plainInline } from "@/lib/inline-text";
 import { serviceData } from "@/lib/structured-data";
-import { Section } from "@/components/shared/section";
 import { Sized } from "@/components/shared/sized";
 import { ArticleBody, bodyBlocks } from "@/components/shared/article-body";
 import { PageHero } from "@/components/sections/page-hero";
 import { CTA } from "@/components/sections/cta";
 import { FAQ } from "@/components/sections/faq";
 import { proofFor, ServiceProof } from "@/components/sections/service-proof";
-import { sectionEyebrows, sectionTones, ServiceContentSection } from "@/components/sections/service-sections";
+import { planSections, ServiceContentSection } from "@/components/sections/service-sections";
 import { serviceMedia } from "@/components/services/media";
-import { bannerAside, ServiceOverview } from "@/components/services/overview";
+import { ServiceOverview } from "@/components/services/overview";
+import { Band, type Tone } from "@/components/services/parts";
 import { NicheSeoPages, nicheSeoPages, parentOf, RelatedServices } from "@/components/services/related";
 
 export function generateStaticParams() {
@@ -80,14 +80,16 @@ export default async function ServiceDetailPage({
       : [];
   const sections = written.length ? written : features;
 
-  // The overview, the results and the page text are white. After them each section has its own
-  // ground; two in a row on the same one share a single gap.
-  const tones = sectionTones(sections, areaKey);
-  const eyebrows = sectionEyebrows(sections);
-  const lastTone = tones.at(-1) ?? "white";
+  // Grounds alternate down the page; two light neighbours on the same one share a single gap.
+  const before: Tone = proof && !body.length ? "navy" : "white";
+  const plan = planSections(sections, areaKey, before);
+  const lastTone = plan.at(-1)?.tone ?? before;
   const faqTone = lastTone === "white" ? "mist" : "white";
-  const nicheTone = nicheSeoPages.length && m.slug === "seo-services" ? "luster" : null;
-  const beforeRelated = nicheTone ?? (faqs.length ? faqTone : lastTone);
+  const afterFaq: Tone = faqs.length ? faqTone : lastTone;
+  const nicheTone: Tone | null =
+    nicheSeoPages.length && m.slug === "seo-services" ? (afterFaq === "mist" ? "white" : "mist") : null;
+  const beforeRelated = nicheTone ?? afterFaq;
+  const relatedTone: Tone = beforeRelated === "mist" ? "white" : "mist";
 
   return (
     <Sized heading={m.headingSize} text={m.textSize}>
@@ -96,7 +98,7 @@ export default async function ServiceDetailPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceData(m, media.image)).replace(/</g, "\\u003c") }}
       />
       <PageHero
-        layout={areaKey === "software" ? "backdrop" : "split"}
+        layout={areaKey === "ecommerce" || m.unlisted ? "split" : "backdrop"}
         eyebrow={area?.name}
         title={copy.heroTitle}
         description={m.blurb}
@@ -109,41 +111,31 @@ export default async function ServiceDetailPage({
         video={media.video}
         poster={media.poster}
         mediaCaption={copy.mediaCaption}
-        aside={bannerAside(m, areaKey)}
         cta={{ label: buttonLabels.consultation, href: contactHref(m.slug) }}
       />
 
-      <ServiceOverview m={m} area={areaKey} showFeatures={!features.length} />
+      <ServiceOverview m={m} area={areaKey} media={media} showFeatures={!features.length} />
 
-      {proof ? <ServiceProof project={proof} tone="white" flush /> : null}
+      {proof ? <ServiceProof project={proof} /> : null}
 
       {body.length ? (
-        <Section tone="white" className="pt-0" containerClassName="max-w-3xl">
+        <Band flush={!proof}>
           {/* The first block needs no gap above it: the section above already leaves one. */}
-          <div className="[&>*:first-child]:mt-0">
+          <div className="max-w-[46rem] lg:ml-[25%] [&>*:first-child]:mt-0">
             <ArticleBody blocks={body} />
           </div>
-        </Section>
+        </Band>
       ) : null}
 
-      {sections.map((section, i) => (
-        <ServiceContentSection
-          key={i}
-          area={areaKey}
-          section={section}
-          tone={tones[i]}
-          flush={tones[i] === (tones[i - 1] ?? "white")}
-          eyebrow={eyebrows[i]}
-          slug={m.slug}
-          accent={m.accent}
-        />
+      {plan.map((section, i) => (
+        <ServiceContentSection key={i} area={areaKey} plan={section} slug={m.slug} accent={m.accent} media={media} />
       ))}
 
       {/* An empty description keeps the site's general FAQ line off the service's own questions. */}
       <FAQ title={copy.faqTitle} description="" items={faqs} tone={faqTone} structuredData />
 
       {nicheTone ? <NicheSeoPages tone={nicheTone} /> : null}
-      <RelatedServices m={m} tone="white" flush={beforeRelated === "white"} />
+      <RelatedServices m={m} tone={relatedTone} />
 
       <CTA title={copy.ctaTitle} description={copy.ctaDescription} service={m.slug} />
     </Sized>

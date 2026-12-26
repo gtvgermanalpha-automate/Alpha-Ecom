@@ -2,26 +2,23 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
 
-import { buttonLabels, contactHref, navLabels, pageCopy, projects, serviceOf, testimonials } from "@/lib/content";
+import { buttonLabels, navLabels, pageCopy, projects, serviceOf, testimonials } from "@/lib/content";
+import { FILMS, projectFilm } from "@/lib/films";
 import { siteConfig } from "@/lib/site";
 import { pageTitle, shareMeta } from "@/lib/og";
 import { ORG_ID, absolute } from "@/lib/structured-data";
 import { plainInline } from "@/lib/inline-text";
 import { cn } from "@/lib/utils";
 import { Container } from "@/components/shared/container";
-import { Section } from "@/components/shared/section";
-import { SectionHeading } from "@/components/shared/section-heading";
 import { PageHero } from "@/components/sections/page-hero";
 import { CTA } from "@/components/sections/cta";
 import { Sized } from "@/components/shared/sized";
 import { ArticleBody, bodyBlocks, bodyContents } from "@/components/shared/article-body";
 import { RichInline } from "@/components/shared/rich-text";
 import { Contents } from "@/components/knowledge/contents";
-import { ProjectCard } from "@/components/work/project-card";
-import { ProjectPicture } from "@/components/work/project-picture";
 import { Results, filledResults } from "@/components/work/results";
+import { NextProject } from "@/components/work/next-project";
 import { serviceForProject } from "@/components/work/service-match";
 
 /** Every case study has a page: its summary, results and, when one is written, the full write-up. */
@@ -69,10 +66,9 @@ export default async function CaseStudyPage({
   // The client's own words, when the studio holds a testimonial from them.
   const quote = testimonials.find((t) => t.company === project.title);
 
-  // Projects of the same service first, then the ones that follow in the list.
-  const others = [...projects.slice(index + 1), ...projects.slice(0, index)];
-  const same = others.filter((p) => serviceOf(p) === serviceName);
-  const related = [...same, ...others.filter((p) => !same.includes(p))].slice(0, 2);
+  // The next project in the dashboard's order; the last one leads back to the first.
+  const next = projects.length > 1 ? projects[(index + 1) % projects.length] : undefined;
+  const film = projectFilm(project);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -92,25 +88,15 @@ export default async function CaseStudyPage({
         title={project.title}
         description={project.excerpt}
         breadcrumbs={[{ label: navLabels.caseStudies, href: "/portfolio" }, { label: project.title }]}
-        cta={{ label: buttonLabels.consultation, href: contactHref(service?.slug) }}
-        layout="split"
-        aside={
-          <ProjectPicture
-            src={image}
-            alt={project.imageAlt?.trim()}
-            variant={index}
-            priority
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="frame-light aspect-[3/2] rounded-2xl"
-          />
-        }
+        cta={null}
+        image={film?.poster ?? (image || FILMS.dusk.poster)}
+        video={film?.src}
+        shared
       />
 
       {results.length ? (
-        <section aria-label="Results" className="border-b border-line bg-wash">
-          <Container className="py-[clamp(2.5rem,2rem+2.5vw,4.5rem)]">
-            <Results results={results} size="band" />
-          </Container>
+        <section aria-label="Results" className="px-[clamp(1.25rem,2.6vw,3rem)] pt-[clamp(4rem,8vw,8rem)]">
+          <Results results={results} size="wall" />
         </section>
       ) : null}
 
@@ -119,8 +105,8 @@ export default async function CaseStudyPage({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
-        <Container className="grid gap-x-16 gap-y-12 py-[clamp(3rem,2.5rem+4vw,7rem)] lg:grid-cols-12">
-          <div className="lg:col-span-4">
+        <Container size="wide" className="grid gap-x-16 gap-y-12 py-[clamp(3.5rem,8vw,8rem)] lg:grid-cols-12">
+          <div className="lg:col-span-4 xl:col-span-3">
             <div className="lg:sticky lg:top-24 lg:-mx-1 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto lg:px-1">
               <dl className="border-t border-line">
                 <Fact label="Service">
@@ -151,22 +137,23 @@ export default async function CaseStudyPage({
               <div className="mt-8">
                 <Contents label="In this case study" entries={bodyContents(body)} />
               </div>
-              <Link
-                href="/portfolio"
-                className="mt-6 hidden min-h-11 items-center gap-2 font-semibold text-ink transition-colors hover:text-accent-ink lg:inline-flex"
-              >
-                <ArrowLeft className="size-4" aria-hidden /> {buttonLabels.viewAllCaseStudies}
-              </Link>
+              <p className="mt-8 max-lg:hidden">
+                <Link href="/portfolio" className="text-link">
+                  {buttonLabels.viewAllCaseStudies}
+                </Link>
+              </p>
             </div>
           </div>
 
-          <div className="min-w-0 lg:col-span-8">
+          <div className="min-w-0 lg:col-span-8 xl:col-start-5">
             {opening ? (
               <p
                 className={cn(
-                  "max-w-[41rem] font-medium leading-snug tracking-tight text-ink",
-                  // Without a write-up this paragraph is the story, so it is set larger.
-                  body.length ? "text-xl sm:text-2xl" : "text-2xl sm:text-3xl"
+                  "text-pretty text-ink",
+                  // Without a write-up this paragraph is the story, so it is set as a statement.
+                  body.length
+                    ? "max-w-[44rem] text-[clamp(1.5rem,1.2rem+1vw,2.125rem)] leading-[1.25] tracking-[-0.035em]"
+                    : "max-w-[24em] text-[clamp(1.75rem,1.1rem+2.6vw,3.75rem)] leading-[1.08] tracking-[-0.045em]"
                 )}
               >
                 <RichInline text={opening} />
@@ -183,35 +170,24 @@ export default async function CaseStudyPage({
                 <ArticleBody blocks={body} />
               </div>
             ) : null}
-
-            {quote ? (
-              <figure className="mt-14 border-t border-line pt-10">
-                <blockquote className="display-3 max-w-[44rem] leading-snug text-ink">
-                  &ldquo;
-                  <RichInline text={quote.quote} />
-                  &rdquo;
-                </blockquote>
-                <figcaption className="mt-5 text-ink-soft">
-                  {[quote.name, quote.role, quote.company].filter(Boolean).join(", ")}
-                </figcaption>
-              </figure>
-            ) : null}
           </div>
         </Container>
       </article>
 
-      {related.length ? (
-        <Section tone="luster">
-          <SectionHeading title={related.every((p) => same.includes(p)) ? `More in ${serviceName}` : "More case studies"} />
-          <ul className="mt-10 grid gap-x-10 gap-y-14 md:grid-cols-2">
-            {related.map((p) => (
-              <li key={p.slug}>
-                <ProjectCard project={p} variant={projects.indexOf(p)} />
-              </li>
-            ))}
-          </ul>
-        </Section>
+      {quote ? (
+        <figure className="bg-wash px-[clamp(1.25rem,2.6vw,3rem)] py-[clamp(5rem,10vw,10rem)]">
+          <blockquote className="quote-text">
+            &ldquo;
+            <RichInline text={quote.quote} />
+            &rdquo;
+          </blockquote>
+          <figcaption className="mt-8 text-lg text-ink-soft">
+            {[quote.name, quote.role, quote.company].filter(Boolean).join(", ")}
+          </figcaption>
+        </figure>
       ) : null}
+
+      {next ? <NextProject project={next} /> : null}
 
       <CTA
         title={pageCopy.caseStudies.ctaTitle || undefined}
@@ -226,7 +202,7 @@ function Fact({ label, children }: { label: string; children: React.ReactNode })
   return (
     <div className="grid grid-cols-[6rem_minmax(0,1fr)] gap-x-4 border-b border-line py-4">
       <dt className="text-ink-soft">{label}</dt>
-      <dd className="font-semibold text-ink">{children}</dd>
+      <dd className="text-ink">{children}</dd>
     </div>
   );
 }

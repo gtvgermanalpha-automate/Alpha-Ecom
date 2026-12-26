@@ -3,8 +3,8 @@ import type { Metadata } from "next";
 import { seo } from "@/lib/content";
 import { websiteData } from "@/lib/structured-data";
 import { Hero } from "@/components/sections/hero";
-import { PartnerMarquee } from "@/components/sections/partner-marquee";
-import { ServiceAreas } from "@/components/home/service-areas";
+import { Manifesto } from "@/components/home/manifesto";
+import { Chapters } from "@/components/home/chapters";
 import { Performance } from "@/components/sections/performance";
 import { Work } from "@/components/home/work";
 import { Process } from "@/components/sections/process";
@@ -23,14 +23,14 @@ export default function HomePage() {
     <Sized page="home">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteData()) }} />
       <Hero />
-      <PartnerMarquee />
-      <ServiceAreas />
+      <Manifesto />
+      <Chapters />
       <Performance />
       <Work />
       <Process />
       <Testimonials />
       <Insights />
-      <FAQ structuredData tone="mist" />
+      <FAQ structuredData />
       <CTA />
     </Sized>
   );

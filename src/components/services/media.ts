@@ -1,6 +1,7 @@
 import { categoryOf, type CategoryKey, type Marketplace } from "@/lib/content";
+import { FILMS, type FilmSource } from "@/lib/films";
 
-// Per-service header photo (also the still frame behind the service's clip).
+// The service's own photo: used for sharing and search data, and as a picture on store pages.
 const IMAGES: Record<string, string> = {
   amazon: "/images/case-home.jpg",
   ebay: "/images/case-vintage.jpg",
@@ -14,66 +15,124 @@ const IMAGES: Record<string, string> = {
   "mobile-app-development": "/images/service-mobile-app-development.jpg",
   "custom-software": "/images/service-custom-software.jpg",
 };
-// Services without a photo of their own (new ones added in the CMS) use their area's.
 const AREA_IMAGES: Record<CategoryKey, string> = {
   ecommerce: "/images/case-tech.jpg",
   marketing: "/images/hero-marketing.jpg",
   software: "/images/hero-software.jpg",
 };
 
-const CLIPS: Record<string, string> = {
-  amazon: "/videos/service-amazon.mp4",
-  ebay: "/videos/service-ebay.mp4",
-  etsy: "/videos/service-etsy.mp4",
-  onbuy: "/videos/service-onbuy.mp4",
-  "tiktok-shop": "/videos/service-tiktok-shop.mp4",
-  shopify: "/videos/service-shopify.mp4",
-  "automation-workflows": "/videos/service-automation-workflows.mp4",
-  "web-development": "/videos/service-web-development.mp4",
-  "ai-agents": "/videos/service-ai-agents.mp4",
-  "mobile-app-development": "/videos/service-mobile-app-development.mp4",
-  "custom-software": "/videos/service-custom-software.mp4",
+const clip = (slug: string, poster = `/videos/posters/service-${slug}.jpg`): FilmSource => ({
+  src: `/videos/service-${slug}.mp4`,
+  poster,
+});
+
+/** The film that opens each service's page. */
+const OPENING: Record<string, FilmSource> = {
+  amazon: clip("amazon"),
+  ebay: clip("ebay"),
+  etsy: clip("etsy"),
+  onbuy: clip("onbuy"),
+  "tiktok-shop": clip("tiktok-shop"),
+  shopify: clip("shopify"),
+  "automation-workflows": clip("automation-workflows", IMAGES["automation-workflows"]),
+  "web-development": clip("web-development", IMAGES["web-development"]),
+  "ai-agents": clip("ai-agents", IMAGES["ai-agents"]),
+  "mobile-app-development": clip("mobile-app-development", IMAGES["mobile-app-development"]),
+  "custom-software": clip("custom-software", IMAGES["custom-software"]),
+  "ecommerce-website-development": FILMS.code,
+  "seo-services": FILMS.glasses,
+  "aeo-and-geo-services": FILMS.keys,
+  "social-media-marketing": FILMS.productShoot,
+  "ppc-and-paid-social": FILMS.campaign,
+  "seo-services-for-ecommerce": FILMS.wheel,
+  "seo-services-for-shopify": FILMS.rail,
+  "seo-services-for-service-businesses": FILMS.designDesk,
+  "seo-for-accountants": FILMS.dusk,
+  "seo-for-lawyers": FILMS.interior,
+  "seo-for-hvac-companies": FILMS.dusk,
+  "seo-for-med-spas": FILMS.serum,
 };
-const AREA_CLIPS: Record<CategoryKey, string> = {
-  ecommerce: "/videos/hero-ecommerce-hd.mp4",
-  marketing: "/videos/hero-marketing.mp4",
-  software: "/videos/hero-software.mp4",
+const AREA_OPENING: Record<CategoryKey, FilmSource> = {
+  ecommerce: FILMS.stitch,
+  marketing: FILMS.campaign,
+  software: FILMS.code,
 };
 
-// First frame of the marketplace clips, shown until the clip plays (the software
-// services' photos above already are their clips' first frames).
-const POSTERS: Record<string, string> = {
-  amazon: "/videos/posters/service-amazon.jpg",
-  ebay: "/videos/posters/service-ebay.jpg",
-  etsy: "/videos/posters/service-etsy.jpg",
-  onbuy: "/videos/posters/service-onbuy.jpg",
-  "tiktok-shop": "/videos/posters/service-tiktok-shop.jpg",
-  shopify: "/videos/posters/service-shopify.jpg",
+/** The film further down the page, never the one at the top or beside its case study. */
+const SECOND: Record<string, FilmSource> = {
+  "seo-services": FILMS.keys,
+  "aeo-and-geo-services": FILMS.glasses,
+  "social-media-marketing": FILMS.campaign,
+  "ppc-and-paid-social": FILMS.productShoot,
+  "seo-services-for-ecommerce": FILMS.productShoot,
+  "seo-services-for-shopify": FILMS.stitch,
+  "seo-services-for-service-businesses": FILMS.glasses,
+  "seo-for-accountants": FILMS.glasses,
+  "seo-for-lawyers": FILMS.keys,
+  "seo-for-hvac-companies": FILMS.designDesk,
+  "seo-for-med-spas": FILMS.glasses,
+  "automation-workflows": FILMS.keys,
+  "web-development": FILMS.designDesk,
+  "ai-agents": FILMS.code,
+  "mobile-app-development": FILMS.designDesk,
+  "custom-software": FILMS.code,
+  "ecommerce-website-development": FILMS.designDesk,
+  amazon: FILMS.productShoot,
+  ebay: FILMS.stitch,
+  etsy: FILMS.wheel,
+  onbuy: FILMS.dusk,
+  "tiktok-shop": FILMS.campaign,
+  shopify: FILMS.productShoot,
 };
-// The area clips' first frames are the area photos, except the e-commerce one.
-const AREA_POSTERS: Partial<Record<CategoryKey, string>> = {
-  ecommerce: "/videos/posters/hero-ecommerce-hd.jpg",
+const AREA_SECOND: Record<CategoryKey, FilmSource> = {
+  ecommerce: FILMS.productShoot,
+  marketing: FILMS.glasses,
+  software: FILMS.designDesk,
 };
 
-/** The photo, clip and first frame of a service: its CMS fields, or the built-in ones. */
+// Every service was once saved with its area's shared clip. That is a leftover, not a choice.
+const OLD_DEFAULTS = new Set([
+  "/videos/hero-marketing.mp4",
+  "/videos/hero-software.mp4",
+  "/videos/hero-ecommerce-hd.mp4",
+  "/videos/posters/hero-ecommerce-hd.jpg",
+  ...Object.values(AREA_IMAGES),
+]);
+const chosen = (value?: string) => {
+  const v = value?.trim() ?? "";
+  return OLD_DEFAULTS.has(v) ? "" : v;
+};
+
+/** The pictures of a service page: what was chosen in the CMS first, then the built-in ones. */
 export function serviceMedia(m: Marketplace) {
   const area = categoryOf(m);
   const image = m.heroImage?.trim() || IMAGES[m.slug] || AREA_IMAGES[area];
-  const video = m.heroVideo?.trim() || CLIPS[m.slug] || AREA_CLIPS[area];
-  // A clip uploaded in the CMS without a first frame falls back to the photo.
-  const builtIn = !m.heroVideo?.trim() || m.heroVideo.trim() === CLIPS[m.slug];
-  const poster =
-    m.heroPoster?.trim() ||
-    (builtIn ? POSTERS[m.slug] || (CLIPS[m.slug] ? undefined : AREA_POSTERS[area]) : undefined) ||
-    image;
+  const film = OPENING[m.slug] ?? AREA_OPENING[area];
+  const second = SECOND[m.slug] ?? AREA_SECOND[area];
+
+  const video = chosen(m.heroVideo);
+  const still = chosen(m.heroPoster);
+  const photo = chosen(m.heroImage);
+  const ownPhoto = photo && photo !== IMAGES[m.slug] ? photo : "";
+
+  let opening: FilmSource;
+  if (video && video !== film.src) opening = { src: video, poster: still || image };
+  // A photo uploaded without a film of its own is shown as a photo, not covered by ours.
+  else if (!video && (still || ownPhoto)) opening = { src: "", poster: still || ownPhoto };
+  else opening = { src: film.src, poster: still || film.poster };
+
   return {
+    /** For search data and sharing. */
     image,
-    video,
-    poster,
-    /** False when the clip is the one every service of the area shares. */
-    ownClip: video !== AREA_CLIPS[area],
+    video: opening.src,
+    poster: opening.poster,
+    second,
+    /** A still to lay a screenshot on. */
+    photo: area === "ecommerce" ? image : second.poster,
   };
 }
+
+export type ServiceMedia = ReturnType<typeof serviceMedia>;
 
 /** A store's logo, or null while the service still has the dashboard's stand-in picture. */
 export function storeLogo(m: Marketplace): string | null {

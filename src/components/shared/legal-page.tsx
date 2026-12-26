@@ -2,7 +2,6 @@ import Link from "next/link";
 
 import { siteConfig, fullAddress } from "@/lib/site";
 import { PageHero } from "@/components/sections/page-hero";
-import { Container } from "@/components/shared/container";
 import { Sized } from "@/components/shared/sized";
 import { ArticleBody, bodyBlocks, bodyHeadings } from "@/components/shared/article-body";
 import { Contents } from "@/components/knowledge/contents";
@@ -24,7 +23,7 @@ export type LegalBanner = {
 };
 
 const link =
-  "font-semibold text-ink underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent-ink hover:decoration-accent-ink";
+  "text-ink underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent-ink hover:decoration-accent-ink";
 
 /** Shared layout for the Privacy Policy and Terms & Conditions pages (content comes from the CMS). */
 export function LegalPage({ banner, doc }: { banner: LegalBanner; doc: LegalDoc }) {
@@ -42,23 +41,23 @@ export function LegalPage({ banner, doc }: { banner: LegalBanner; doc: LegalDoc 
         layout="plain"
         cta={null}
       >
-        {doc.updated ? <p className="mt-7 text-white/75">Last updated {doc.updated}</p> : null}
+        {doc.updated ? <p className="text-ink-soft">Last updated {doc.updated}</p> : null}
       </PageHero>
 
       <section className="bg-background">
-        <Container className="grid gap-x-16 gap-y-10 py-[clamp(2.5rem,2rem+3vw,5.5rem)] lg:grid-cols-12">
-          <div className="lg:col-span-4">
+        <div className="longread">
+          <div>
             <div className="lg:sticky lg:top-24 lg:-mx-1 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto lg:px-1">
               <Contents label="On this page" entries={bodyHeadings(blocks)} />
             </div>
           </div>
 
-          <div className="min-w-0 lg:col-span-8">
+          <div className="legal-text min-w-0">
             <div className="reading">
               <ArticleBody blocks={blocks} />
             </div>
 
-            <div className="mt-14 max-w-[41rem] space-y-3 border-t border-line pt-8 leading-relaxed text-ink-soft">
+            <div className="mt-20 max-w-[41rem] space-y-3 border-t border-line-strong pt-8 leading-relaxed text-ink-soft">
               <p>
                 Questions? Email{" "}
                 <a href={`mailto:${siteConfig.email}`} className={link}>
@@ -88,7 +87,7 @@ export function LegalPage({ banner, doc }: { banner: LegalBanner; doc: LegalDoc 
               </p>
             </div>
           </div>
-        </Container>
+        </div>
       </section>
     </Sized>
   );

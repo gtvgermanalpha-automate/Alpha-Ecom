@@ -1,51 +1,52 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 
 import { homeContent, processSteps, sectionCopy } from "@/lib/content";
 import { Button } from "@/components/ui/button";
 import { RichInline } from "@/components/shared/rich-text";
-import { Section } from "@/components/shared/section";
-import { SectionHeading } from "@/components/shared/section-heading";
-import { Icon } from "@/lib/icons";
+import { Voices } from "@/components/type/voices";
 
-/** How the work runs, as stages on one line that fills while it scrolls by. */
+/**
+ * How the work runs, as a road walked from left to right: scrolling moves along it. On a phone,
+ * or without motion, the stages stand under each other.
+ */
 export function Process() {
   if (!processSteps.length) return null;
   return (
-    <Section tone="mist" id="process">
-      <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-        <SectionHeading
-          title={sectionCopy.process.title}
-          description={sectionCopy.process.description}
-          className="max-w-[40rem]"
-        />
-        <Button asChild size="lg" className="self-start lg:self-auto">
-          <Link href={homeContent.processCta.href}>
-            {homeContent.processCta.label} <ArrowRight aria-hidden />
-          </Link>
-        </Button>
+    <section id="process" className="road" data-scene="track" style={{ "--n": processSteps.length } as React.CSSProperties}>
+      <div className="road-stage">
+        <div className="road-track" data-track>
+          <div className="road-head">
+            <h2 className="display-1">
+              <Voices text={sectionCopy.process.title} />
+            </h2>
+            <p className="lead mt-7 max-w-[27rem] text-ink-soft">
+              <RichInline text={sectionCopy.process.description} />
+            </p>
+          </div>
+          <ol className="road-steps">
+            {processSteps.map((step, i) => (
+              <li key={step.slug ?? i} className="road-step">
+                <span className="road-number" aria-hidden>
+                  {i + 1}
+                </span>
+                <div className="road-text">
+                  <h3 className="display-3">{step.title}</h3>
+                  <p className="mt-3 max-w-[23rem] text-[1.0625rem] leading-relaxed text-ink-soft">
+                    <RichInline text={step.description} />
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <div className="road-end">
+            <Button asChild size="xl">
+              <Link href={homeContent.processCta.href} data-magnet>
+                {homeContent.processCta.label}
+              </Link>
+            </Button>
+          </div>
+        </div>
       </div>
-
-      <ol
-        className="stages mt-[clamp(2.5rem,2rem+3vw,5rem)] grid gap-y-10 lg:grid-cols-[repeat(var(--steps),minmax(0,1fr))] lg:gap-x-10"
-        style={{ "--steps": processSteps.length } as React.CSSProperties}
-      >
-        {processSteps.map((step, i) => (
-          <li key={step.slug ?? i} className="relative z-10 grid grid-cols-[3rem_minmax(0,1fr)] gap-x-5 lg:block">
-            <span className="grid size-12 place-items-center rounded-full bg-petrol-800 text-habanero ring-8 ring-wash">
-              <Icon name={step.icon} className="size-5" aria-hidden />
-            </span>
-            <div className="pt-1.5 lg:pt-8">
-              <h3 className="text-xl font-semibold leading-tight tracking-tight text-ink sm:text-2xl">
-                <span className="text-accent-ink">{i + 1}.</span> {step.title}
-              </h3>
-              <p className="mt-3 max-w-[22rem] leading-relaxed text-ink-soft">
-                <RichInline text={step.description} />
-              </p>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </Section>
+    </section>
   );
 }

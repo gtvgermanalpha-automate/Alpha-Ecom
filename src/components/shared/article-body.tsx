@@ -27,13 +27,15 @@ export function bodyHeadings(blocks: string[]): BodyHeading[] {
   return out;
 }
 
+const isFaq = (h: BodyHeading) => /frequently asked|faqs?\b/i.test(h.text);
+
 /**
  * The entries of a contents list: every heading up to and including "Frequently asked questions"
  * (the single questions after it stay out). Empty for short pieces.
  */
 export function bodyContents(blocks: string[]): BodyHeading[] {
   const headings = bodyHeadings(blocks);
-  const faqAt = headings.findIndex((h) => /frequently asked|faqs?\b/i.test(h.text));
+  const faqAt = headings.findIndex(isFaq);
   const entries = faqAt >= 0 ? headings.slice(0, faqAt + 1) : headings;
   return entries.length >= 3 ? entries : [];
 }
@@ -59,7 +61,10 @@ export function ArticleBody({
   /** Something to place before a block, e.g. an enquiry prompt between two sections. */
   insert?: { before: number; node: React.ReactNode };
 }) {
-  const ids = new Map(bodyHeadings(blocks).map((h) => [h.at, h.id]));
+  const headings = bodyHeadings(blocks);
+  const ids = new Map(headings.map((h) => [h.at, h.id]));
+  // The single questions under "Frequently asked questions" are set smaller than the sections.
+  const faqAt = headings.find(isFaq)?.at ?? Infinity;
   const out: React.ReactNode[] = [];
   for (let i = 0; i < blocks.length; ) {
     if (insert?.before === i) out.push(<React.Fragment key="insert">{insert.node}</React.Fragment>);
@@ -68,30 +73,34 @@ export function ArticleBody({
       const lines: string[] = [];
       while (i < blocks.length && isTableLine(blocks[i])) lines.push(blocks[i++]);
       const { columns, rows } = parseTableLines(lines);
-      out.push(<ComparisonTable key={i} columns={columns} rows={rows} className="mt-8" />);
+      out.push(<ComparisonTable key={i} columns={columns} rows={rows} className="my-12" />);
       continue;
     }
     const image = parseImageLine(block);
     const step = stepLine(block);
     if (image) {
       out.push(
-        <figure key={i} className="mt-10">
+        <figure key={i} className="my-12">
           {/* Uploaded through the CMS: size is unknown at build time, so a plain <img> is used. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={image.src} alt={image.alt} loading="lazy" className="w-full rounded-2xl border border-line" />
+          <img src={image.src} alt={image.alt} loading="lazy" className="w-full" />
         </figure>
       );
       i++;
     } else if (block.startsWith("## ")) {
       out.push(
-        <h2 key={i} id={ids.get(i)} className="display-3 mt-14 break-words text-ink">
+        <h2
+          key={i}
+          id={ids.get(i)}
+          className={`${i > faqAt && block.trim().endsWith("?") ? "body-question" : "body-heading"} break-words text-ink`}
+        >
           <RichInline text={block.slice(3)} />
         </h2>
       );
       i++;
     } else if (step) {
       out.push(
-        <h3 key={i} className="mt-9 text-xl font-semibold leading-snug text-ink">
+        <h3 key={i} className="mt-10 text-xl font-medium leading-snug text-ink">
           {step}
         </h3>
       );
@@ -102,8 +111,8 @@ export function ArticleBody({
       out.push(
         <ul key={i} className="mt-5 space-y-3">
           {items.map((it, j) => (
-            <li key={j} className="relative pl-6 text-base leading-relaxed text-ink-soft sm:text-lg sm:leading-relaxed">
-              <span className="absolute left-0 top-[0.75em] h-0.5 w-3 bg-habanero-600" aria-hidden />
+            <li key={j} className="relative pl-7 text-base leading-relaxed text-ink-soft sm:text-lg sm:leading-relaxed">
+              <span className="lean-mark absolute left-0 top-[0.42em]" aria-hidden />
               <RichInline text={it} />
             </li>
           ))}

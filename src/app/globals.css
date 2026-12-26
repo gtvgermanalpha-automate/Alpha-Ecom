@@ -1,129 +1,124 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "./styles/hero.css";
+@import "./styles/cut.css";
+@import "./styles/chrome.css";
 @import "./styles/home.css";
 @import "./styles/services.css";
 @import "./styles/work.css";
+@import "./styles/pages.css";
 
 @custom-variant dark (&:is(.dark *));
 
 /*
   Alpha Digital Solutions: design tokens
   ─────────────────────────────────────────────
-  Petrol   #062836  ink, dark grounds
-  Cyan     #1cdee1  the current: marks, active states, accents on dark
-  Teal     #0a7c84  accent text and icons on a light ground
-  Luster   #dad1c8  the one warm neutral (its light tints carry editorial sections)
-  Mist     #eef4f4  the one cool neutral (panels, wells, quiet fills)
+  The palette is the logo's own: its indigo navy for ink and dark grounds, its teal as a
+  small accent. Everything else is a cool paper white, so the colour on a page comes from
+  the films and photographs.
+
+  Navy      #121243  ink, buttons
+  Midnight  #0b0b22  the ground under films
+  Paper     #f4f5f8  the page
+  Stone     #e6e8ee  the second light ground
+  Teal      #1ccad0  accent on dark; #0a7278 where it is text on light
 
   Use the role names in new work: ink, ink-soft, accent-ink, line, line-strong, wash, paper.
-  They change by themselves inside .on-dark, .card-navy and .on-light.
+  They change by themselves inside .on-dark and .on-light. No gradients as decoration, no
+  glows, no rounded cards.
+
+  --cut is the logo's one angle: every edge in the mark leans 30 degrees off vertical. A shape
+  as tall as h is cut by h * 0.577.
 */
 
 :root {
-  --radius: 0.625rem;
+  --radius: 2px;
+  --cut: 0.5774;
 
   /* Motion: one easing family and three durations for the whole site */
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-fast: 150ms;
-  --dur-base: 240ms;
-  --dur-slow: 480ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --dur-fast: 180ms;
+  --dur-base: 320ms;
+  --dur-slow: 900ms;
 
   /* Roles */
-  --ink: #062836;
-  --ink-soft: #49626d; /* 6.4:1 on white, 5.7:1 on paper */
-  --accent-ink: #0a7078;
-  --line: #dde6e7;
-  --line-strong: #b4c7ca;
-  --wash: #eef4f4;
-  --paper: #f5f1ec;
+  --ink: #121243;
+  --ink-soft: #54566f; /* 6.6:1 on paper */
+  --accent-ink: #0a7278;
+  --line: #d6d9e2;
+  --line-strong: #a9adbd;
+  --wash: #e6e8ee;
+  --paper: #f4f5f8;
 
-  /* Ink scale (the names are older than the colour) */
-  --navy: #062836;
-  --navy-900: #041d27;
-  --navy-800: #0b2f3d;
-  --navy-700: #0a3a46;
-  --navy-600: #0b4b56;
+  /* The scales below keep their first names; the colours are the logo's. */
+  --navy: #121243;
+  --navy-900: #0b0b22;
+  --navy-800: #121243;
+  --navy-700: #1d1d5c;
+  --navy-600: #2c2c74;
 
-  /* Habanero scale */
-  /* The accent: cyan, with a deep petrol it rises from (as on the reference site).
-     The token keeps its first name. Fills use the petrol-to-cyan gradient with white
-     text; accent TEXT on a light ground uses the deeper -600 step. */
-  --habanero: #1cdee1;
-  --habanero-300: #1cdee1; /* accent on a dark ground */
-  --habanero-600: #0a7c84; /* accent text on white or cream */
-  --habanero-700: #13c4c9; /* a solid cyan border or hover */
-  --habanero-100: #c4f5f6;
-  --habanero-50: #e8fbfc;
-  --petrol: #062836;
-  /* Petrol scale for dark cards, banners and photo shading (replaces the navy-blue there) */
-  --petrol-900: #041d27;
-  --petrol-800: #062836;
-  --petrol-700: #0a3a46;
-  --petrol-600: #0b4b56;
-  /* The cyan gradient: deep petrol to cyan, for washes and decorative marks */
-  --accent-gradient: linear-gradient(60deg, #062836 0%, #1cdee1 100%);
-  /* The fill version ends at teal, so white text is readable along its whole length. */
-  --accent-fill: linear-gradient(60deg, #062836 0%, #0a5e67 60%, #0a7c84 100%);
-  /* Gradient for accent WORDS. On a light ground it stays in the deep range (each
-     end at least 3.4:1 on white or cream, for headline sizes); on a dark ground it
-     runs from a mid cyan to the bright one. */
-  --accent-text: linear-gradient(60deg, #062836 0%, #0a7c84 55%, #0a8f97 100%);
-  --accent-text-dark: linear-gradient(60deg, #14a5ab 0%, #1cdee1 70%);
+  --habanero: #1ccad0;
+  --habanero-300: #1ccad0; /* accent on a dark ground */
+  --habanero-600: #0a7278; /* accent text on a light ground */
+  --habanero-700: #12a9af;
+  --habanero-100: #cdf1f2;
+  --habanero-50: #eaf9f9;
+  --petrol: #121243;
+  --petrol-900: #0b0b22;
+  --petrol-800: #121243;
+  --petrol-700: #1d1d5c;
+  --petrol-600: #2c2c74;
 
-  /* Neutrals in the petrol family: tints for surfaces, shades for quiet text */
-  --aster: #8fb3ba;
-  --aster-700: #2f5a66;
-  --aster-600: #47707c;
-  --aster-300: #a9c8cd;
-  --aster-200: #cfdfe2;
-  --aster-100: #e6eff0;
-  --aster-50: #f3f7f7;
+  --aster: #8f92ab;
+  --aster-700: #35376a;
+  --aster-600: #54566f;
+  --aster-300: #b7bacb;
+  --aster-200: #d6d9e2;
+  --aster-100: #e6e8ee;
+  --aster-50: #f4f5f8;
 
-  /* Luster scale */
-  --luster: #dad1c8;
-  --luster-100: #e8e1d9;
-  --luster-50: #f5f1ec;
+  --luster: #d0d4de;
+  --luster-100: #dde0e8;
+  --luster-50: #e6e8ee;
 
-  /* Card fill, and the brand navy as a fixed colour (text-navy follows the theme; this does not) */
   --surface: #ffffff;
-  --midnight: #062836;
+  --midnight: #121243;
 
-  /* shadcn semantic tokens mapped to the strict palette */
-  --background: #ffffff;
-  --foreground: #0b2f3d;
+  /* shadcn semantic tokens */
+  --background: #f4f5f8;
+  --foreground: #2a2b4d;
 
   --card: #ffffff;
-  --card-foreground: #0b2f3d;
+  --card-foreground: #2a2b4d;
 
   --popover: #ffffff;
-  --popover-foreground: #0b2f3d;
+  --popover-foreground: #2a2b4d;
 
-  --primary: #1cdee1;
-  --primary-foreground: #062836;
+  --primary: #121243;
+  --primary-foreground: #ffffff;
 
-  --secondary: #8fb3ba;
-  --secondary-foreground: #062836;
+  --secondary: #e6e8ee;
+  --secondary-foreground: #121243;
 
-  --muted: #eef4f4;
-  --muted-foreground: #49626d;
+  --muted: #e6e8ee;
+  --muted-foreground: #54566f;
 
-  --accent: #e6eff0;
-  --accent-foreground: #062836;
+  --accent: #e6e8ee;
+  --accent-foreground: #121243;
 
-  --destructive: #d8472b;
+  --destructive: #c23a22;
   --destructive-foreground: #ffffff;
 
-  --border: #dde6e7;
-  --input: #7f989f;
-  --ring: #0a7c84;
+  --border: #d6d9e2;
+  --input: #83879b;
+  --ring: #0a7278;
 }
 
 @theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  /* Headings use the same grotesk as body text, set tight and semibold */
-  --font-display: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-mona), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-mona), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* The second voice: a tall condensed Caslon beside the wide sans */
+  --font-serif: var(--font-caslon), "Iowan Old Style", Georgia, serif;
 
   /* shadcn semantic colours */
   --color-background: var(--background);
@@ -154,7 +149,7 @@
   --color-line-strong: var(--line-strong);
   --color-wash: var(--wash);
   --color-paper: var(--paper);
-  --shadow-raise: 0 1px 2px rgba(6, 40, 54, 0.05), 0 24px 48px -32px rgba(6, 40, 54, 0.3);
+  --shadow-raise: 0 1px 2px rgba(11, 11, 34, 0.05), 0 24px 48px -32px rgba(11, 11, 34, 0.3);
   --color-surface: var(--surface);
   --color-midnight: var(--midnight);
   --color-navy: var(--navy);
@@ -183,13 +178,13 @@
   --color-luster-100: var(--luster-100);
   --color-luster-50: var(--luster-50);
 
-  /* Radii */
-  --radius-sm: calc(var(--radius) - 5px);
-  --radius-md: calc(var(--radius) - 3px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 10px);
-  --radius-3xl: calc(var(--radius) + 18px);
+  /* Corners are square, as in the logo. Only round things (portraits, dots) are round. */
+  --radius-sm: 1px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 2px;
+  --radius-2xl: 2px;
+  --radius-3xl: 2px;
 
   /* Animation tokens */
   --animate-marquee: marquee 32s linear infinite;
@@ -224,9 +219,9 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-display font-semibold;
+    @apply font-display font-medium;
     color: var(--ink);
-    letter-spacing: -0.025em;
+    letter-spacing: -0.03em;
     text-wrap: balance;
   }
   p {
@@ -235,13 +230,13 @@
 
   ::selection {
     background-color: var(--habanero);
-    color: #062836;
+    color: #0b0b22;
   }
 
 :focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 3px;
-    border-radius: 4px;
+    border-radius: 1px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -258,144 +253,100 @@
 @layer components {
   /* A quiet label over a heading. Used only where it adds something the heading does not say. */
   .eyebrow {
-    @apply inline-flex items-center gap-2.5 text-[0.9375rem] font-semibold;
-    color: var(--accent-ink);
+    @apply inline-flex items-center gap-2.5 text-[0.9375rem] font-medium;
+    color: var(--ink-soft);
   }
   .eyebrow-light {
-    color: var(--habanero-300);
+    color: rgba(255, 255, 255, 0.72);
   }
 
-  /* Fluid display type. --heading-scale comes from the CMS "Text sizes" setting. */
-  .display-1 {
-    font-size: calc(clamp(2.25rem, 1.3rem + 3.2vw, 4rem) * var(--heading-scale, 1));
-    line-height: 1.06;
-    letter-spacing: -0.042em;
-    font-weight: 600;
+  /*
+    Two voices. Display type is a wide, quiet sans; where a headline has a second half it is
+    answered by a tall condensed Caslon (see components/type/voices.tsx).
+    --heading-scale comes from the CMS "Text sizes" setting.
+  */
+  .hero-title,
+  .display-1,
+  .display-2,
+  .hero-title-lg {
+    font-stretch: 110%;
+    font-weight: 400;
+    text-wrap: balance;
   }
-  /* Home headline: the largest type on the site. */
   .hero-title {
-    font-size: calc(clamp(2.375rem, 1.35rem + 3.7vw, 4.75rem) * var(--heading-scale, 1));
-    line-height: 1.01;
-    letter-spacing: -0.045em;
-    font-weight: 600;
+    font-size: calc(clamp(2.875rem, 0.9rem + 7.6vw, 9.25rem) * var(--heading-scale, 1));
+    line-height: 0.93;
+    letter-spacing: -0.055em;
+  }
+  .display-1 {
+    font-size: calc(clamp(2.625rem, 1.1rem + 5.6vw, 7rem) * var(--heading-scale, 1));
+    line-height: 0.96;
+    letter-spacing: -0.052em;
   }
   /* Sub-page banners */
   .hero-title-lg {
-    font-size: calc(clamp(2.125rem, 1.4rem + 2.7vw, 3.625rem) * var(--heading-scale, 1));
-    line-height: 1.04;
-    letter-spacing: -0.04em;
+    font-size: calc(clamp(2.625rem, 1.2rem + 5vw, 6.5rem) * var(--heading-scale, 1));
+    line-height: 0.96;
+    letter-spacing: -0.052em;
   }
-  /* A figure set as a headline */
-  .figure {
-    font-size: calc(clamp(2.75rem, 1.9rem + 3.2vw, 4.75rem) * var(--heading-scale, 1));
+  .hero-title-lg.is-long {
+    font-size: calc(clamp(2.25rem, 1.2rem + 3.7vw, 5rem) * var(--heading-scale, 1));
     line-height: 1;
-    letter-spacing: -0.05em;
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
   }
   .display-2 {
-    font-size: calc(clamp(1.875rem, 1.35rem + 1.8vw, 2.875rem) * var(--heading-scale, 1));
-    line-height: 1.09;
-    letter-spacing: -0.042em;
-    font-weight: 600;
+    font-size: calc(clamp(2.125rem, 1.35rem + 2.9vw, 4.25rem) * var(--heading-scale, 1));
+    line-height: 1;
+    letter-spacing: -0.045em;
   }
   /* A display-2 heading sitting in a narrow (5/12) column */
   .display-2.is-compact {
-    font-size: calc(clamp(1.625rem, 1.35rem + 1.1vw, 2.25rem) * var(--heading-scale, 1));
-    line-height: 1.12;
+    font-size: calc(clamp(1.875rem, 1.45rem + 1.7vw, 3rem) * var(--heading-scale, 1));
+    line-height: 1.04;
   }
   .display-3 {
-    font-size: calc(clamp(1.5rem, 1.3rem + 0.75vw, 1.875rem) * var(--heading-scale, 1));
+    font-size: calc(clamp(1.5rem, 1.25rem + 0.95vw, 2.125rem) * var(--heading-scale, 1));
     line-height: 1.1;
-    letter-spacing: -0.033em;
-    font-weight: 600;
+    letter-spacing: -0.035em;
+    font-stretch: 106%;
+    font-weight: 450;
+  }
+  /* A figure set as a headline: the Caslon's tall lining numerals */
+  .figure {
+    font-family: var(--font-serif);
+    font-size: calc(clamp(4rem, 2.5rem + 6vw, 9rem) * var(--heading-scale, 1));
+    line-height: 0.86;
+    letter-spacing: -0.035em;
+    font-weight: 400;
+    font-variant-numeric: lining-nums;
+  }
+  /* The answering voice. A touch larger, as a condensed face reads smaller. */
+  .voice-serif {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-stretch: normal;
+    letter-spacing: -0.03em;
+    font-size: 1.1em;
+    line-height: 0.9;
   }
   .lead {
-    font-size: 1.125rem;
-    line-height: 1.45;
-    letter-spacing: -0.012em;
-  }
-  /* Second tone of a two-tone headline */
-  /* Accent words are painted with the cyan gradient. The solid colour stays as the
-     fallback (and as currentColor), and a little bottom padding keeps descenders inside
-     the painted box. */
-  .tone-accent-dark {
-    padding-bottom: 0.1em;
-    margin-bottom: -0.1em;
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
-  }
-  /* On a dark ground the accent is its brighter range, so it carries over a photo */
-  .tone-accent-dark {
-    color: var(--habanero-300);
-  }
-  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
-    .tone-accent-dark {
-      background-image: var(--accent-text-dark);
-    }
-    .tone-accent-dark {
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
+    font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
+    line-height: 1.42;
+    letter-spacing: -0.015em;
   }
 
   /* Hairline surfaces: flat cards separated by borders, not heavy shadows */
   .surface {
-    @apply rounded-2xl border border-luster-100 bg-surface;
+    @apply border border-line bg-surface;
   }
 
   .shadow-soft {
-    box-shadow: 0 1px 2px rgba(6,40,54, 0.04), 0 10px 28px -16px rgba(6,40,54, 0.16);
+    box-shadow: 0 1px 2px rgba(11,11,34, 0.04), 0 10px 28px -16px rgba(11,11,34, 0.16);
   }
   .shadow-card {
-    box-shadow: 0 1px 3px rgba(6,40,54, 0.05), 0 18px 44px -24px rgba(6,40,54, 0.24);
+    box-shadow: 0 1px 3px rgba(11,11,34, 0.05), 0 18px 44px -24px rgba(11,11,34, 0.24);
   }
   .shadow-glow {
-    box-shadow: 0 10px 26px -12px rgba(28, 222, 225, 0.7);
-  }
-
-  /* Header links: an accent bar grows from the left under the active/hovered link */
-  /* Header text: navy on a light page; white while the bar sits clear over a banner. */
-  .site-header {
-    --header-fg: var(--navy);
-  }
-  body:has(main .under-header) .site-header:not([data-scrolled]) {
-    --header-fg: #fff;
-  }
-  /* A soft shade behind the clear bar keeps the menu readable over a bright clip.
-     It fades out below the bar, so there is no edge between the bar and the banner. */
-  .site-header-bar::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 -2rem 0;
-    z-index: -1;
-    pointer-events: none;
-    opacity: 0;
-    background: linear-gradient(to bottom, rgba(4,29,39, 0.5), rgba(4,29,39, 0.22) 55%, rgba(4,29,39, 0));
-    transition: opacity 0.3s ease;
-  }
-  body:has(main .under-header) .site-header:not([data-scrolled]) .site-header-bar::before {
-    opacity: 1;
-  }
-
-  .nav-link::after {
-    content: "";
-    position: absolute;
-    left: 0.875rem;
-    right: 0.875rem;
-    bottom: -0.1rem;
-    height: 2px;
-    border-radius: 2px;
-    background: var(--accent-gradient);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform var(--dur-base) var(--ease-out);
-  }
-  .nav-link:hover::after,
-  .nav-link:focus-visible::after,
-  .nav-link.is-active::after {
-    transform: scaleX(1);
+    box-shadow: 0 10px 26px -14px rgba(11, 11, 34, 0.5);
   }
 
   .mask-fade-x {
@@ -404,15 +355,14 @@
   }
 }
 
-/* Petrol-to-cyan fill (white text sits on it). It brightens a little when pointed at. */
+/* The solid action colour: the logo's navy, white text on it. */
 @utility bg-accent-fill {
-  background-color: #0a5e67;
-  background-image: var(--accent-fill);
-  transition-property: filter, box-shadow, color, border-color, translate, scale;
+  background-color: #121243;
+  transition-property: background-color, color, border-color;
   transition-duration: 0.3s;
   &:hover,
   :where(.group):hover & {
-    filter: brightness(1.12);
+    background-color: #1d1d5c;
   }
 }
 
@@ -444,68 +394,16 @@
 .sized[data-heading-size="Small"] :is(h1, h2, h3, h4) { --heading-scale: 0.86; }
 .sized[data-heading-size="Large"] :is(h1, h2, h3, h4) { --heading-scale: 1.14; }
 
-/* Sections settle into place as they scroll in. Position only, never opacity, so nothing is
-   hidden before the page's scripts have run or in a browser without scroll timelines. */
-@keyframes settle {
-  from { translate: var(--from-x, 0) var(--from-y, 0); scale: var(--from-scale, 1); }
-}
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal {
-      animation: settle cubic-bezier(0.22, 1, 0.36, 1) backwards;
-      animation-timeline: view();
-      animation-range: entry 0% entry 90%;
-    }
-  }
-}
-.reveal { --from-y: 32px; }
-.reveal[data-from="left"] { --from-y: 0; --from-x: 32px; }
-.reveal[data-from="right"] { --from-y: 0; --from-x: -32px; }
-.reveal[data-from="zoom"] { --from-y: 0; --from-scale: 0.96; }
-.reveal[data-from="fade"] { --from-y: 0; }
-
-/* A page settles in when it is opened. */
-@keyframes page-in { from { translate: 0 8px; } }
-.page-in { animation: page-in 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
-
 /* The announcement bar was closed earlier in this visit (set before the page is drawn). */
 [data-topbar="closed"] #site-topbar { display: none; }
-
-/* Mobile menu: the browser's own dialog, so focus stays in it and returns to the button. */
-.mobile-menu { translate: 100% 0; transition: translate 0.3s var(--ease-out), overlay 0.3s allow-discrete, display 0.3s allow-discrete; }
-.mobile-menu[open] { translate: 0 0; }
-@starting-style { .mobile-menu[open] { translate: 100% 0; } }
-.mobile-menu::backdrop { background: rgba(4, 29, 39, 0.6); }
-
-/* A pulse travelling along a drawn line (path with pathLength 100). Still without motion. */
-.stream {
-  stroke: #1cdee1;
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-dasharray: 5 95;
-  stroke-dashoffset: 5;
-}
-.stream-main { stroke-width: 4; stroke-dasharray: 12 88; stroke-dashoffset: 12; }
-@media (prefers-reduced-motion: no-preference) {
-  .stream { animation: stream 7s linear infinite; }
-  .stream-main { animation-duration: 3.5s; }
-}
-@keyframes stream { to { stroke-dashoffset: -95; } }
 
 /* A page with its own closing call to action does not need the footer's. */
 body:has(.closing-cta) .footer-strip { display: none; }
 
-/* Ribbon drift for decorative gradient shapes */
-@keyframes ribbon-drift {
-  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
-  50% { transform: translate3d(1.5%, -2%, 0) rotate(1.2deg); }
-}
-.ribbon-drift { animation: ribbon-drift 14s var(--ease-in-out) infinite; transform-origin: center; }
-
 /* The header is a frosted bar that stays in the page flow. A page's first banner
    pulls itself up underneath it, so the bar blurs the banner instead of sitting
    above it. --header-h is the bar's height. */
-:root { --header-h: 4rem; }
+:root { --header-h: 4.5rem; }
 .under-header {
   margin-top: calc(var(--header-h) * -1);
   padding-top: var(--header-h);
@@ -527,7 +425,7 @@ body:has(.closing-cta) .footer-strip { display: none; }
     inset: 0;
     z-index: 2;
     border-radius: inherit;
-    box-shadow: inset 0 0 0 1px rgba(6,40,54, 0.1);
+    box-shadow: inset 0 0 0 1px rgba(11,11,34, 0.1);
     pointer-events: none;
   }
   .frame-light::after {
@@ -535,62 +433,30 @@ body:has(.closing-cta) .footer-strip { display: none; }
   }
 }
 
-/* The cards of a menu area fade up as the area is pointed at. */
-@keyframes menu-cards {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-}
-
-/* Header logo: the white-and-cyan artwork while the bar is clear over a banner,
-   the navy-and-cyan artwork once the bar frosts or on a page without a banner. */
-.logo-auto .logo-on-dark,
-.logo-auto .logo-on-light {
-  transition: opacity 0.3s ease;
-}
-.logo-auto .logo-on-dark {
-  opacity: 0;
-}
-body:has(main .under-header) .site-header:not([data-scrolled]) .logo-auto .logo-on-dark {
-  opacity: 1;
-}
-body:has(main .under-header) .site-header:not([data-scrolled]) .logo-auto .logo-on-light {
-  opacity: 0;
-}
-
 /* Roles on a dark ground, and back to light for a light panel that stands on one. */
 .on-dark {
   --ink: #ffffff;
-  --ink-soft: #b9d0d5;
-  --accent-ink: #1cdee1;
-  --line: rgba(255, 255, 255, 0.14);
-  --line-strong: rgba(255, 255, 255, 0.3);
-  --wash: rgba(255, 255, 255, 0.06);
+  --ink-soft: #b9bbd0;
+  --accent-ink: #1ccad0;
+  --line: rgba(255, 255, 255, 0.16);
+  --line-strong: rgba(255, 255, 255, 0.36);
+  --wash: rgba(255, 255, 255, 0.07);
   --paper: rgba(255, 255, 255, 0.04);
-  --ring: #1cdee1;
+  --ring: #1ccad0;
 }
 .on-light {
-  --ink: #062836;
-  --ink-soft: #49626d;
-  --accent-ink: #0a7078;
-  --line: #dde6e7;
-  --line-strong: #b4c7ca;
-  --wash: #eef4f4;
-  --paper: #f5f1ec;
+  --ink: #121243;
+  --ink-soft: #54566f;
+  --accent-ink: #0a7278;
+  --line: #d6d9e2;
+  --line-strong: #a9adbd;
+  --wash: #e6e8ee;
+  --paper: #f4f5f8;
 }
 .on-dark :focus-visible {
-  outline-color: #1cdee1;
+  outline-color: #1ccad0;
 }
 
-/* Footer ground: deep petrol settling darker toward the foot, with a cyan glow rising
-   from the bottom edge (after the reference site's footer). */
-.footer-ground {
-  background:
-    radial-gradient(70% 55% at 50% 118%, rgba(28, 222, 225, 0.2) 0%, transparent 70%),
-    radial-gradient(40% 40% at 100% 0%, rgba(28, 222, 225, 0.07) 0%, transparent 70%),
-    linear-gradient(172deg, #062836 0%, #052430 45%, #041d27 100%);
-}
 .carousel-btn {
   display: grid;
   place-items: center;
@@ -598,9 +464,9 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-auto .logo-
   height: 2.75rem;
   cursor: pointer;
   border-radius: 999px;
-  border: 1.5px solid rgba(6,40,54, 0.18);
-  background: #fff;
-  color: #062836;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink);
   transition:
     background-color 0.2s ease,
     border-color 0.2s ease,
@@ -608,8 +474,8 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-auto .logo-
     scale 0.2s ease;
 }
 .carousel-btn:hover:not(:disabled) {
-  border-color: #062836;
-  background: #062836;
+  border-color: #121243;
+  background: #121243;
   color: #fff;
 }
 .carousel-btn:active:not(:disabled) {

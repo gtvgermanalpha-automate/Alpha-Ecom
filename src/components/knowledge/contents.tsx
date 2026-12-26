@@ -1,18 +1,11 @@
-import { ChevronDown } from "lucide-react";
-
 type Entry = { id: string; text: string };
 
 function List({ entries }: { entries: Entry[] }) {
   return (
-    <ul className="contents-list border-l border-line">
+    <ul className="contents-list">
       {entries.map((e) => (
         <li key={e.id}>
-          <a
-            href={`#${e.id}`}
-            className="-ml-px block border-l-2 border-transparent py-1.5 pl-4 text-[0.9375rem] leading-snug text-ink-soft transition-colors hover:border-line-strong hover:text-ink"
-          >
-            {e.text}
-          </a>
+          <a href={`#${e.id}`}>{e.text}</a>
         </li>
       ))}
     </ul>
@@ -24,18 +17,18 @@ export function Contents({ label, entries }: { label: string; entries: Entry[] }
   if (!entries.length) return null;
   return (
     <>
-      <details className="contents-toggle border-y border-line lg:hidden">
-        <summary className="flex min-h-14 cursor-pointer items-center justify-between gap-4 font-semibold text-ink">
+      <details className="contents-toggle border-y border-line-strong lg:hidden">
+        <summary className="flex min-h-16 cursor-pointer items-center justify-between gap-4 text-[1.1875rem] tracking-[-0.025em] text-ink">
           {label}
-          <ChevronDown className="size-5 shrink-0 text-ink-soft transition-[rotate] duration-200" aria-hidden />
+          <span className="acc-mark !mt-0" aria-hidden />
         </summary>
         <nav aria-label={label} className="pb-6">
           <List entries={entries} />
         </nav>
       </details>
       <nav aria-label={label} className="hidden lg:block">
-        <p className="font-semibold text-ink">{label}</p>
-        <div className="mt-4">
+        <p className="font-serif text-[2.25rem] leading-none tracking-[-0.03em] text-ink">{label}</p>
+        <div className="mt-5">
           <List entries={entries} />
         </div>
       </nav>

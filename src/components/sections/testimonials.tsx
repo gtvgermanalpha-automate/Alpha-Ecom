@@ -3,37 +3,37 @@ import { Star } from "lucide-react";
 
 import { sectionCopy, testimonials } from "@/lib/content";
 import { ReviewSlider } from "@/components/home/review-slider";
-import { Section } from "@/components/shared/section";
-import { SectionHeading } from "@/components/shared/section-heading";
+import { Container } from "@/components/shared/container";
+import { RichInline } from "@/components/shared/rich-text";
 
 /** Client reviews, exactly as entered in the CMS. Left off the page while there are none. */
 export function Testimonials() {
   if (!testimonials.length) return null;
+  const { title, description, ratingLine } = sectionCopy.testimonials;
   return (
-    <Section tone="luster" id="testimonials">
-      <div className="grid gap-x-16 gap-y-12 lg:grid-cols-12">
-        <div className="lg:col-span-4">
-          <SectionHeading
-            title={sectionCopy.testimonials.title}
-            description={sectionCopy.testimonials.description}
-            titleClassName="is-compact"
-          />
-          {sectionCopy.testimonials.ratingLine ? (
-            <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2">
-              <Image src="/google.png" alt="Google" width={92} height={30} className="h-7 w-auto object-contain" />
-              <span className="flex gap-0.5 text-[#c98a00]" aria-hidden>
+    <section id="testimonials" className="bg-wash py-[clamp(5rem,10vw,10rem)]">
+      <Container size="wide">
+        <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6 border-b border-line-strong pb-7">
+          <div>
+            <h2 className="display-3">{title}</h2>
+            <p className="mt-2 max-w-[34rem] text-ink-soft">
+              <RichInline text={description} />
+            </p>
+          </div>
+          {ratingLine ? (
+            <div className="flex items-center gap-x-4">
+              <Image src="/google.png" alt="Google" width={92} height={30} className="h-7 w-auto object-contain mix-blend-multiply brightness-105" />
+              <span className="flex gap-0.5 text-[#b27a00]" aria-hidden>
                 {[0, 1, 2, 3, 4].map((i) => (
-                  <Star key={i} className="size-4.5 fill-current" />
+                  <Star key={i} className="size-4 fill-current" />
                 ))}
               </span>
-              <span className="font-semibold text-ink">{sectionCopy.testimonials.ratingLine}</span>
+              <span className="font-medium text-ink">{ratingLine}</span>
             </div>
           ) : null}
         </div>
-        <div className="lg:col-span-8 lg:border-l lg:border-line-strong/60 lg:pl-16">
-          <ReviewSlider reviews={testimonials} />
-        </div>
-      </div>
-    </Section>
+        <ReviewSlider reviews={testimonials} />
+      </Container>
+    </section>
   );
 }

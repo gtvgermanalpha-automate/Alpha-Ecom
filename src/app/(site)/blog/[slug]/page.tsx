@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
 
 import { buttonLabels, insights, navLabels, pageCopy } from "@/lib/content";
 import { siteConfig } from "@/lib/site";
@@ -10,9 +9,6 @@ import { pageTitle, shareMeta } from "@/lib/og";
 import { ORG_ID, absolute } from "@/lib/structured-data";
 import { plainInline } from "@/lib/inline-text";
 import { Container } from "@/components/shared/container";
-import { Section } from "@/components/shared/section";
-import { SectionHeading } from "@/components/shared/section-heading";
-import { BlogCard, articleCard } from "@/components/shared/blog-card";
 import { PageHero } from "@/components/sections/page-hero";
 import { CTA } from "@/components/sections/cta";
 import { Sized } from "@/components/shared/sized";
@@ -20,7 +16,7 @@ import { ArticleBody, bodyBlocks, bodyContents } from "@/components/shared/artic
 import { RichInline } from "@/components/shared/rich-text";
 import { Contents } from "@/components/knowledge/contents";
 import { EnquiryPrompt } from "@/components/knowledge/enquiry-prompt";
-import { isoDate } from "@/components/knowledge/meta";
+import { isoDate, titleVoices } from "@/components/knowledge/meta";
 import { serviceForTopic } from "@/components/work/service-match";
 
 export function generateStaticParams() {
@@ -83,33 +79,28 @@ export default async function BlogPostPage({
 
   return (
     <Sized page="blog">
-      <PageHero
-        eyebrow={post.category}
-        title={post.title}
-        description={post.excerpt}
-        breadcrumbs={[{ label: navLabels.blog, href: "/blog" }, { label: post.title }]}
-        layout="split"
-        cta={null}
-        aside={
-          post.image ? (
-            <div className="frame frame-light relative aspect-video overflow-hidden rounded-2xl">
-              <Image
-                src={post.image}
-                alt={post.imageAlt?.trim() || ""}
-                fill
-                priority
-                sizes="(min-width: 1024px) 50vw, 100vw"
-                className="object-cover"
-              />
-            </div>
-          ) : undefined
-        }
-      >
-        <p className="mt-7 flex flex-wrap gap-x-6 gap-y-1 text-white/75">
-          {post.readingTime ? <span>{post.readingTime}</span> : null}
-          {post.date?.trim() ? <span>{post.date}</span> : null}
-        </p>
-      </PageHero>
+      <div className="article-open">
+        <PageHero
+          eyebrow={post.category}
+          title={titleVoices(post.title)}
+          description={post.excerpt}
+          breadcrumbs={[{ label: navLabels.blog, href: "/blog" }, { label: post.title }]}
+          layout="plain"
+          cta={null}
+        >
+          {post.readingTime || post.date?.trim() ? (
+            <p className="text-lg text-ink-soft lg:text-right">
+              {post.readingTime ? <span className="block">{post.readingTime}</span> : null}
+              {post.date?.trim() ? <span className="block">{post.date}</span> : null}
+            </p>
+          ) : null}
+        </PageHero>
+        {post.image ? (
+          <div className="article-cover" data-shared-to="">
+            <Image src={post.image} alt={post.imageAlt?.trim() || ""} fill priority sizes="(min-width: 64rem) 80vw, 100vw" className="object-cover" />
+          </div>
+        ) : null}
+      </div>
 
       <article className="read relative bg-background">
         <div className="read-line" aria-hidden />
@@ -117,20 +108,19 @@ export default async function BlogPostPage({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
-        <Container className="grid gap-x-16 gap-y-10 py-[clamp(2.5rem,2rem+3vw,5.5rem)] lg:grid-cols-12">
-          <div className="lg:col-span-4">
+        <div className="longread">
+          <div>
             <div className="lg:sticky lg:top-24 lg:-mx-1 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto lg:px-1">
               <Contents label="In this guide" entries={contents} />
-              <Link
-                href="/blog"
-                className="mt-6 hidden min-h-11 items-center gap-2 font-semibold text-ink transition-colors hover:text-accent-ink lg:inline-flex"
-              >
-                <ArrowLeft className="size-4" aria-hidden /> {buttonLabels.viewAllArticles}
-              </Link>
+              <div className="mt-8 max-lg:hidden">
+                <Link href="/blog" className="text-link">
+                  {buttonLabels.viewAllArticles}
+                </Link>
+              </div>
             </div>
           </div>
 
-          <div className="reading min-w-0 lg:col-span-8">
+          <div className="reading min-w-0">
             {body.length ? (
               <ArticleBody
                 blocks={body}
@@ -143,20 +133,28 @@ export default async function BlogPostPage({
             )}
             {middle < 0 ? <EnquiryPrompt service={service} /> : null}
           </div>
-        </Container>
+        </div>
       </article>
 
       {related.length ? (
-        <Section tone="luster">
-          <SectionHeading title="Keep reading" />
-          <ul className="mt-10 grid gap-x-7 gap-y-12 md:grid-cols-3">
-            {related.map((p) => (
-              <li key={p.slug}>
-                <BlogCard post={articleCard(p)} />
-              </li>
-            ))}
-          </ul>
-        </Section>
+        <section className="bg-wash py-[clamp(4.5rem,9vw,9rem)]">
+          <Container size="wide">
+            <h2 className="font-serif text-[clamp(2.5rem,1.6rem+2.4vw,4.5rem)] leading-none tracking-[-0.035em]">Keep reading</h2>
+            <ul className="next-reads mt-[clamp(2rem,4vw,4rem)]">
+              {related.map((p) => (
+                <li key={p.slug}>
+                  <Link href={`/blog/${p.slug}`}>
+                    <h3>{p.title}</h3>
+                    <span className="text-[1.0625rem] text-ink-soft">
+                      {p.category ? <span className="block text-accent-ink">{p.category}</span> : null}
+                      {p.readingTime ? <span className="block">{p.readingTime}</span> : null}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </section>
       ) : null}
 
       <CTA

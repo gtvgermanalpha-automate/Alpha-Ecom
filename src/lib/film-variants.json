@@ -1,0 +1,109 @@
+{
+ "/videos/film/campaign.mp4": {
+  "sm": true,
+  "webm": true
+ },
+ "/videos/film/clay.mp4": {
+  "sm": true
+ },
+ "/videos/film/code.mp4": {
+  "sm": true,
+  "webm": true
+ },
+ "/videos/film/design-desk.mp4": {
+  "sm": true,
+  "webm": true
+ },
+ "/videos/film/dusk.mp4": {
+  "sm": true
+ },
+ "/videos/film/glasses.mp4": {
+  "sm": true,
+  "webm": true
+ },
+ "/videos/film/interior.mp4": {
+  "sm": true
+ },
+ "/videos/film/keys.mp4": {
+  "sm": true
+ },
+ "/videos/film/opening.mp4": {
+  "sm": true,
+  "webm": true
+ },
+ "/videos/film/photographer.mp4": {
+  "sm": true
+ },
+ "/videos/film/product-shoot.mp4": {
+  "sm": true
+ },
+ "/videos/film/rail.mp4": {
+  "sm": true
+ },
+ "/videos/film/serum.mp4": {
+  "sm": true
+ },
+ "/videos/film/stitch.mp4": {
+  "sm": true
+ },
+ "/videos/film/wheel.mp4": {
+  "sm": true
+ },
+ "/videos/hero-ecommerce-hd.mp4": {
+  "sm": true
+ },
+ "/videos/hero-marketing.mp4": {
+  "sm": true
+ },
+ "/videos/hero-software.mp4": {
+  "sm": true
+ },
+ "/videos/home-showcase-hd.mp4": {
+  "sm": true
+ },
+ "/videos/page-about.mp4": {
+  "sm": true
+ },
+ "/videos/page-blog.mp4": {
+  "sm": true
+ },
+ "/videos/page-case-studies.mp4": {
+  "sm": true
+ },
+ "/videos/page-contact.mp4": {
+  "sm": true
+ },
+ "/videos/service-ai-agents.mp4": {
+  "sm": true
+ },
+ "/videos/service-amazon.mp4": {
+  "sm": true
+ },
+ "/videos/service-automation-workflows.mp4": {
+  "sm": true
+ },
+ "/videos/service-custom-software.mp4": {
+  "sm": true
+ },
+ "/videos/service-ebay.mp4": {
+  "sm": true
+ },
+ "/videos/service-etsy.mp4": {
+  "sm": true
+ },
+ "/videos/service-mobile-app-development.mp4": {
+  "sm": true
+ },
+ "/videos/service-onbuy.mp4": {
+  "sm": true
+ },
+ "/videos/service-shopify.mp4": {
+  "sm": true
+ },
+ "/videos/service-tiktok-shop.mp4": {
+  "sm": true
+ },
+ "/videos/service-web-development.mp4": {
+  "sm": true
+ }
+}

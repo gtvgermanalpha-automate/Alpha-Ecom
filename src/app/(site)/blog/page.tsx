@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 
 import { buttonLabels, insights, navLabels, pageCopy, seo } from "@/lib/content";
 import { pageTitle, shareMeta } from "@/lib/og";
-import { Section } from "@/components/shared/section";
 import { articleCard } from "@/components/shared/blog-card";
 import { BlogGrid } from "@/components/sections/blog-grid";
+import { Film } from "@/components/film/film";
 import { PageHero } from "@/components/sections/page-hero";
 import { CTA } from "@/components/sections/cta";
 import { Sized } from "@/components/shared/sized";
@@ -20,26 +20,31 @@ export const metadata: Metadata = {
 };
 
 export default function BlogIndexPage() {
+  const film = pageCopy.blog.video || undefined;
+  const still = pageCopy.blog.poster || pageCopy.blog.image || undefined;
   const posts = insights.filter((p) => p.slug).map(articleCard);
   const topics = ["All", ...new Set(posts.map((p) => p.category).filter(Boolean))];
 
   return (
     <Sized page="blog">
-      <PageHero
-        eyebrow={pageCopy.blog.eyebrow}
-        title={pageCopy.blog.title}
-        description={pageCopy.blog.description}
-        breadcrumbs={[{ label: navLabels.blog }]}
-        image={pageCopy.blog.image}
-        video={pageCopy.blog.video || undefined}
-        poster={pageCopy.blog.poster || undefined}
-        layout="split"
-        cta={null}
-      />
+      <div className="mag-open">
+        <PageHero
+          eyebrow={pageCopy.blog.eyebrow}
+          title={pageCopy.blog.title}
+          description={pageCopy.blog.description}
+          breadcrumbs={[{ label: navLabels.blog }]}
+          layout="plain"
+          cta={null}
+        >
+          {still || film ? (
+            <div className="mag-film slab-l">
+              <Film src={film} poster={still} fill priority sizes="(min-width: 64rem) 44vw, 100vw" />
+            </div>
+          ) : null}
+        </PageHero>
+      </div>
 
-      <Section tone="white" className="pt-[clamp(2.5rem,2rem+2vw,4rem)]">
-        <BlogGrid posts={posts} topics={topics} readMore={buttonLabels.readMore} />
-      </Section>
+      <BlogGrid posts={posts} topics={topics} readMore={buttonLabels.readMore} />
 
       <CTA
         title={pageCopy.blog.ctaTitle || undefined}

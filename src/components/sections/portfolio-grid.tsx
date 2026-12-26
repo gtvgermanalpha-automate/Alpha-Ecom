@@ -4,14 +4,14 @@ import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
-import { cn } from "@/lib/utils";
+import type { FilmSource } from "@/lib/films";
 import { RichInline } from "@/components/shared/rich-text";
 import { FilterBar } from "@/components/work/filter-bar";
 import { ProjectPicture } from "@/components/work/project-picture";
 import { Results, type Result } from "@/components/work/results";
 import { ALL, useQueryFilter } from "@/components/work/use-query-filter";
 
-/** Only what a row shows: the full write-ups stay on the server. */
+/** Only what an entry shows: the full write-ups stay on the server. */
 export type ProjectRow = {
   slug: string;
   href: string;
@@ -20,12 +20,16 @@ export type ProjectRow = {
   excerpt: string;
   image: string;
   imageAlt: string;
+  film?: FilmSource;
   results: Result[];
 };
 
+/** How each entry is hung, in turn: over the full wall, left, right, and as a wide strip. */
+const HANGS = ["hang-full", "hang-left", "hang-right", "hang-strip"] as const;
+
 /**
- * Every case study as a wide row, in the dashboard's order. The rows take turns: picture left,
- * picture right, then one picture across the full width.
+ * Every case study as an exhibition, in the dashboard's order. No two in a row are hung the same
+ * way, and each leads straight to the project's own page.
  */
 export function PortfolioGrid({ items, filters }: { items: ProjectRow[]; filters: string[] }) {
   const router = useRouter();
@@ -41,19 +45,21 @@ export function PortfolioGrid({ items, filters }: { items: ProjectRow[]; filters
   return (
     <>
       {watcher}
-      <FilterBar
-        label="Filter case studies by service"
-        values={filters}
-        active={active}
-        onChoose={choose}
-        count={shown.length}
-        noun={["project", "projects"]}
-      />
-      <div ref={list} className="filter-list mt-10 lg:mt-14">
-        <ul className="grid gap-y-16 lg:gap-y-28">
+      <div className="px-[clamp(1.25rem,2.6vw,3rem)]">
+        <FilterBar
+          label="Filter case studies by service"
+          values={filters}
+          active={active}
+          onChoose={choose}
+          count={shown.length}
+          noun={["project", "projects"]}
+        />
+      </div>
+      <div ref={list} className="filter-list">
+        <ul className="hang">
           {shown.map((p, i) => (
             <li key={p.slug} className="filter-item" style={{ "--item": `work-${p.slug}` } as React.CSSProperties}>
-              <Row project={p} index={i} />
+              <Entry project={p} hang={HANGS[i % HANGS.length]} first={i === 0} />
             </li>
           ))}
         </ul>
@@ -62,40 +68,29 @@ export function PortfolioGrid({ items, filters }: { items: ProjectRow[]; filters
   );
 }
 
-function Row({ project: p, index }: { project: ProjectRow; index: number }) {
-  const wide = index % 3 === 2;
+function Entry({ project: p, hang, first }: { project: ProjectRow; hang: (typeof HANGS)[number]; first: boolean }) {
   return (
-    <article className="group relative grid gap-x-14 gap-y-7 lg:grid-cols-12 lg:items-center lg:gap-y-10">
-      <ProjectPicture
-        src={p.image}
-        alt={p.imageAlt}
-        variant={index}
-        sizes={wide ? "(min-width: 1200px) 1112px, 100vw" : "(min-width: 1024px) 640px, 100vw"}
-        className={cn(
-          "rounded-2xl lg:rounded-3xl",
-          wide ? "aspect-[3/2] sm:aspect-[2/1] lg:col-span-12" : "aspect-[3/2] lg:col-span-7 lg:aspect-[5/4]",
-          index % 3 === 1 && "lg:order-2"
-        )}
-      />
-      <div className={cn(wide ? "grid gap-x-14 lg:col-span-12 lg:grid-cols-12" : "lg:col-span-5")}>
-        <div className={cn(wide && "lg:col-span-5")}>
-          <p className="font-medium text-accent-ink">{p.service}</p>
-          <h2 className="display-2 mt-2 break-words text-ink">
-            <Link
-              href={p.href}
-              className="decoration-line-strong decoration-2 underline-offset-[6px] after:absolute after:inset-0 after:rounded-2xl group-hover:underline"
-            >
-              {p.title}
-            </Link>
-          </h2>
+    <article data-shared-scope>
+      <Link href={p.href} className={`entry ${hang}`} data-tag="Open the case study">
+        <div className="entry-picture" data-shared>
+          <ProjectPicture
+            src={p.image}
+            film={p.film}
+            alt={p.imageAlt}
+            priority={first}
+            sizes={hang === "hang-left" || hang === "hang-right" ? "(min-width: 64rem) 62vw, 100vw" : "100vw"}
+            className="size-full"
+          />
         </div>
-        <div className={cn(wide && "lg:col-span-7")}>
-          <p className={cn("lead mt-4 max-w-[34rem] text-ink-soft", wide && "lg:mt-0")}>
-            <RichInline text={p.excerpt} links={false} />
+        <div className={hang === "hang-full" ? "entry-words on-dark" : "entry-words"}>
+          <p className="text-[1.0625rem] text-ink-soft">{p.service}</p>
+          <h2 className={p.title.length > 24 ? "entry-title is-long" : "entry-title"}>{p.title}</h2>
+          <p className="lead mt-4 max-w-[30rem] text-ink-soft">
+            <RichInline text={p.excerpt} links={false} light={hang === "hang-full"} />
           </p>
-          <Results results={p.results.slice(0, wide ? 4 : 2)} className="mt-7 border-t border-line pt-6" />
+          <Results results={p.results.slice(0, 2)} className="mt-7" />
         </div>
-      </div>
+      </Link>
     </article>
   );
 }

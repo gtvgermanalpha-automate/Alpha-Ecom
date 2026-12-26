@@ -1,8 +1,8 @@
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
-import { Reveal } from "@/components/shared/reveal";
 import { RichInline } from "@/components/shared/rich-text";
+import { Voices } from "@/components/type/voices";
 
 /** Eyebrow + title + optional description used at the top of sections. */
 export function SectionHeading({
@@ -25,7 +25,7 @@ export function SectionHeading({
   as?: "h1" | "h2" | "h3";
 }) {
   return (
-    <Reveal
+    <div
       className={cn(
         "flex flex-col gap-4",
         align === "center" ? "mx-auto max-w-3xl items-center text-center" : "items-start text-left",
@@ -41,8 +41,9 @@ export function SectionHeading({
           inverted ? "text-white" : "text-ink",
           titleClassName
         )}
+        data-m="lines"
       >
-        {title}
+        {typeof title === "string" ? <Voices text={title} /> : title}
       </TitleTag>
       {description ? (
         <p
@@ -54,6 +55,6 @@ export function SectionHeading({
           {typeof description === "string" ? <RichInline text={description} light={inverted} /> : description}
         </p>
       ) : null}
-    </Reveal>
+    </div>
   );
 }

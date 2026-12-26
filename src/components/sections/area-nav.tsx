@@ -2,17 +2,15 @@
 
 import * as React from "react";
 
-import { cn } from "@/lib/utils";
-import { Container } from "@/components/shared/container";
-
 type Area = { name: string; anchor: string };
 
 /**
- * Slim bar under the Services page banner that sticks below the header while
- * the three service-area groups scroll by, with the group on screen lit up.
+ * The bar of the three areas. It stays under the header (and moves up when the header leaves);
+ * the area on screen fills with the logo's slab.
  */
 export function AreaNav({ areas }: { areas: Area[] }) {
   const [active, setActive] = React.useState("");
+  const bar = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
     let raf = 0;
@@ -39,26 +37,22 @@ export function AreaNav({ areas }: { areas: Area[] }) {
     };
   }, [areas]);
 
+  // On a phone the row is wider than the screen: keep the current name in view.
+  React.useEffect(() => {
+    const row = bar.current;
+    const tab = row?.querySelector<HTMLElement>("[aria-current]");
+    if (row && tab) row.scrollTo({ left: tab.offsetLeft - 16 });
+  }, [active]);
+
   return (
-    <nav
-      aria-label="Service areas"
-      className="sticky top-[var(--header-h)] z-30 border-b border-line bg-background/95 backdrop-blur-md"
-    >
-      <Container className="no-scrollbar flex gap-x-7 overflow-x-auto">
+    <nav aria-label="Service areas" className="area-bar">
+      <div ref={bar} className="area-tabs no-scrollbar">
         {areas.map((a) => (
-          <a
-            key={a.anchor}
-            href={`#${a.anchor}`}
-            aria-current={active === a.anchor ? "true" : undefined}
-            className={cn(
-              "inline-flex min-h-12 shrink-0 items-center whitespace-nowrap border-b-2 text-[0.95rem] font-semibold outline-offset-[-3px] transition-colors duration-200",
-              active === a.anchor ? "border-accent-ink text-ink" : "border-transparent text-ink-soft hover:text-ink"
-            )}
-          >
+          <a key={a.anchor} href={`#${a.anchor}`} aria-current={active === a.anchor ? "true" : undefined} className="area-tab">
             {a.name}
           </a>
         ))}
-      </Container>
+      </div>
     </nav>
   );
 }

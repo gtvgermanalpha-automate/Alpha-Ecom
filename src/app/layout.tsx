@@ -6,13 +6,23 @@ import { seo } from "@/lib/content";
 import { siteConfig } from "@/lib/site";
 import { shareMeta } from "@/lib/og";
 
-// Self-hosted (latin) variable fonts — no build-time network dependency.
-const inter = localFont({
-  src: "./fonts/inter-latin.woff2",
-  variable: "--font-inter",
+// Self-hosted (latin) variable fonts, both under the SIL Open Font License.
+// The site speaks in two voices: a wide, quiet sans and a tall condensed Caslon that answers it.
+const mona = localFont({
+  src: "./fonts/mona-sans-latin.woff2",
+  variable: "--font-mona",
+  display: "swap",
+  weight: "300 700",
+  declarations: [{ prop: "font-stretch", value: "75% 125%" }],
+  fallback: ["system-ui", "arial", "sans-serif"],
+});
+const caslon = localFont({
+  src: "./fonts/libre-caslon-condensed-latin.woff2",
+  variable: "--font-caslon",
   display: "swap",
   weight: "400 700",
-  fallback: ["system-ui", "arial", "sans-serif"],
+  adjustFontFallback: "Times New Roman",
+  fallback: ["Georgia", "serif"],
 });
 
 export const metadata: Metadata = {
@@ -36,8 +46,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  // The announcement bar's petrol, so the browser chrome blends with the top of the page.
-  themeColor: "#041d27",
+  // The announcement bar's midnight, so the browser chrome blends with the top of the page.
+  themeColor: "#0b0b22",
   width: "device-width",
   initialScale: 1,
 };
@@ -49,7 +59,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={inter.variable}
+      className={`${mona.variable} ${caslon.variable}`}
       suppressHydrationWarning
     >
       <body className="min-h-dvh bg-background antialiased">{children}</body>

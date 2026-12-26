@@ -9,9 +9,9 @@
     "label": "See our work",
     "href": "/portfolio"
   },
-  "showcaseLabel": "A presenter walking through performance charts on a large screen",
-  "showcaseVideo": "/videos/home-showcase-hd.mp4",
-  "showcasePoster": "/videos/posters/home-showcase-hd.jpg",
+  "showcaseLabel": "A city skyline at dusk",
+  "showcaseVideo": "/videos/film/dusk.mp4",
+  "showcasePoster": "/videos/film/dusk.jpg",
   "stats": [
     {
       "prefix": "",

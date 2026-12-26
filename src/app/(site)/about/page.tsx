@@ -8,8 +8,7 @@ import { Awards } from "@/components/sections/awards";
 import { WhyUs } from "@/components/sections/why-us";
 import { Testimonials } from "@/components/sections/testimonials";
 import { CTA } from "@/components/sections/cta";
-import { Clip } from "@/components/shared/clip";
-import { Container } from "@/components/shared/container";
+import { Film } from "@/components/film/film";
 import { Sized } from "@/components/shared/sized";
 import { StoryAreas } from "@/components/knowledge/story-areas";
 
@@ -38,22 +37,21 @@ export default function AboutPage() {
       <AboutSection />
 
       {homeContent.showcaseVideo ? (
-        <Container size="wide">
-          <Clip
-            src={homeContent.showcaseVideo}
-            poster={homeContent.showcasePoster || undefined}
-            label={homeContent.showcaseLabel}
-            className="frame aspect-[4/3] w-full rounded-2xl sm:aspect-video lg:aspect-[2/1] lg:rounded-3xl"
-            controlClassName="bottom-4 right-4 z-10 size-12 sm:bottom-6 sm:right-6"
-          />
-        </Container>
+        <div className="tale-film" data-m="cut">
+          <div className="absolute inset-0">
+            <Film
+              src={homeContent.showcaseVideo}
+              poster={homeContent.showcasePoster || undefined}
+              label={homeContent.showcaseLabel || undefined}
+              fill
+            />
+          </div>
+        </div>
       ) : null}
 
       <StoryAreas />
       <WhyUs />
-      <div className="bg-background py-[clamp(3rem,2.5rem+3vw,5.5rem)]">
-        <Awards />
-      </div>
+      <Awards />
       <Testimonials />
       <CTA
         title={pageCopy.about.ctaTitle || undefined}

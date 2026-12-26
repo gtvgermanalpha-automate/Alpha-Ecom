@@ -3,27 +3,30 @@ import Link from "next/link";
 import { buttonLabels, contactHref, pageCopy, type Marketplace } from "@/lib/content";
 import { Button } from "@/components/ui/button";
 import { RichInline } from "@/components/shared/rich-text";
+import { Voices } from "@/components/type/voices";
 
-/** Between two sections of an article: the service that does what the article explains. */
+/**
+ * Between two sections of an article: the service that does what the article explains. The one
+ * dark place in the text; it runs on to the edge of the page.
+ */
 export function EnquiryPrompt({ service }: { service?: Marketplace }) {
   const text = service?.blurb?.trim() || pageCopy.blog.ctaDescription;
   return (
-    <aside aria-label="Work with us" className="mt-14 rounded-2xl bg-wash p-6 sm:p-9">
-      <p className="display-3 text-ink">Would you rather hand this over?</p>
+    <aside aria-label="Work with us" className="handover on-dark">
+      <p className="display-2 text-ink">
+        <Voices text="Would you rather hand this over?" />
+      </p>
       {text ? (
-        <p className="mt-3 max-w-[36rem] leading-relaxed text-ink-soft">
-          <RichInline text={text} />
+        <p className="lead mt-5 max-w-[34rem] text-ink-soft">
+          <RichInline text={text} light />
         </p>
       ) : null}
-      <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-        <Button asChild size="lg">
+      <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-5">
+        <Button asChild variant="cyan" size="xl">
           <Link href={contactHref(service?.slug)}>{buttonLabels.consultation}</Link>
         </Button>
         {service ? (
-          <Link
-            href={`/services/${service.slug}`}
-            className="inline-flex min-h-11 items-center font-semibold text-ink underline decoration-line-strong underline-offset-[6px] transition-colors hover:decoration-accent-ink"
-          >
+          <Link href={`/services/${service.slug}`} className="text-link">
             See {service.name}
           </Link>
         ) : null}

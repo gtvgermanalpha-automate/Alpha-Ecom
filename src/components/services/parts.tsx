@@ -3,14 +3,15 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { contactHref, type ServiceItem, type ServiceSection } from "@/lib/content";
-import { Icon } from "@/lib/icons";
-import { serviceIconFor } from "@/lib/service-icons";
 import { cn } from "@/lib/utils";
-import { Reveal } from "@/components/shared/reveal";
+import { Film } from "@/components/film/film";
+import { Container } from "@/components/shared/container";
 import { RichInline } from "@/components/shared/rich-text";
+import { Voices } from "@/components/type/voices";
 import { Button } from "@/components/ui/button";
+import type { ServiceMedia } from "@/components/services/media";
 
-export type Tone = "white" | "luster" | "mist" | "navy";
+export type Tone = "white" | "mist" | "navy";
 
 /** What every section layout receives. */
 export type LayoutProps = {
@@ -23,11 +24,41 @@ export type LayoutProps = {
   eyebrow?: string;
   /** The service's slug, for enquiry links. */
   slug: string;
-  /** The service's own colour, used only as a thin rule. */
+  /** The store's own colour, used only as a rule. */
   accent?: string;
+  media: ServiceMedia;
+  /** This section carries the page's film break. */
+  film?: boolean;
+  /** The page already has a section of this kind, so this one is set differently. */
+  again?: boolean;
 };
 
-export const flushClass = (flush?: boolean) => (flush ? "pt-0" : undefined);
+const GROUND: Record<Tone, string> = {
+  white: "bg-background",
+  mist: "bg-wash",
+  navy: "on-dark bg-petrol-900 text-white",
+};
+
+/** A section's ground and gaps. */
+export function Band({
+  tone = "white",
+  flush,
+  id,
+  className,
+  children,
+}: {
+  tone?: Tone;
+  flush?: boolean;
+  id?: string;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section id={id} className={cn("relative py-[clamp(4.5rem,9vw,9rem)]", flush && "pt-0", GROUND[tone], className)}>
+      <Container size="wide">{children}</Container>
+    </section>
+  );
+}
 
 /** Paragraphs from a text field: each non-empty line is one paragraph. */
 export const paragraphs = (text?: string): string[] =>
@@ -52,15 +83,15 @@ export function Head({
 }) {
   return (
     <div className={className}>
-      <Reveal>
-        {eyebrow ? <p className="eyebrow mb-3">{eyebrow}</p> : null}
-        <h2 className={cn("display-2 max-w-[46rem]", compact && "is-compact")}>{section.title.trim()}</h2>
-        {paragraphs(section.intro).map((p, i) => (
-          <p key={i} className="mt-4 max-w-2xl text-lg leading-relaxed text-ink-soft">
-            <RichInline text={p} light={tone === "navy"} />
-          </p>
-        ))}
-      </Reveal>
+      {eyebrow ? <p className="eyebrow mb-4">{eyebrow}</p> : null}
+      <h2 className={cn("display-2 max-w-[20ch]", compact && "is-compact")} data-m="lines">
+        <Voices text={section.title} />
+      </h2>
+      {paragraphs(section.intro).map((p, i) => (
+        <p key={i} className="mt-6 max-w-[38rem] text-lg leading-relaxed text-ink-soft [&+p]:mt-4">
+          <RichInline text={p} light={tone === "navy"} />
+        </p>
+      ))}
       {children}
     </div>
   );
@@ -73,30 +104,18 @@ export function Outro({ section, tone, slug, className }: Pick<LayoutProps, "sec
   if (!lines.length && !label) return null;
   const href = section.ctaHref?.trim();
   return (
-    <div className={cn("mt-10 max-w-2xl space-y-4", className)}>
+    <div className={cn("mt-14 max-w-[38rem] space-y-4", className)}>
       {lines.map((p, i) => (
         <p key={i} className="text-lg leading-relaxed text-ink-soft">
           <RichInline text={p} light={tone === "navy"} />
         </p>
       ))}
       {label ? (
-        <Button asChild size="lg" variant={tone === "navy" ? "cyan" : "default"} className="h-auto min-h-12 max-w-full whitespace-normal py-2.5">
+        <Button asChild size="xl" variant={tone === "navy" ? "cyan" : "default"} className="mt-3 h-auto min-h-[3.75rem] max-w-full whitespace-normal py-3">
           <Link href={!href || href === "/contact" ? contactHref(slug) : href}>{label}</Link>
         </Button>
       ) : null}
     </div>
-  );
-}
-
-/** Icon for a point: chosen in the CMS, or guessed from its title. */
-export function ItemIcon({ item, className }: { item: ServiceItem; className?: string }) {
-  return (
-    <Icon
-      name={serviceIconFor(item.title ?? "", item.icon)}
-      className={cn("size-6 shrink-0 text-accent-ink", className)}
-      strokeWidth={1.75}
-      aria-hidden
-    />
   );
 }
 
@@ -107,7 +126,7 @@ export function ItemTitle({ item }: { item: ServiceItem }) {
   return (
     <Link
       href={href}
-      className="underline decoration-line-strong decoration-1 underline-offset-4 transition-colors after:absolute after:inset-0 after:content-[''] hover:text-accent-ink hover:decoration-accent-ink"
+      className="underline decoration-line-strong decoration-1 underline-offset-[0.18em] transition-colors after:absolute after:inset-0 after:content-[''] hover:text-accent-ink hover:decoration-accent-ink"
     >
       {item.title}
     </Link>
@@ -119,7 +138,7 @@ export function ItemText({ item, tone, className }: { item: ServiceItem; tone: T
   const lines = paragraphs(item.text);
   if (!lines.length) return null;
   return (
-    <div className={cn("space-y-3 leading-relaxed text-ink-soft [&_a]:relative [&_a]:z-10", className)}>
+    <div className={cn("max-w-[34rem] space-y-3 text-[1.0625rem] leading-relaxed text-ink-soft [&_a]:relative [&_a]:z-10", className)}>
       {lines.map((p, i) => (
         <p key={i}>
           <RichInline text={p} light={tone === "navy"} />
@@ -129,58 +148,125 @@ export function ItemText({ item, tone, className }: { item: ServiceItem; tone: T
   );
 }
 
-/** Our own stock photos stand in a plain frame; screenshots and uploads get a browser bar. */
-const isPhoto = (src: string) => src.startsWith("/images/") && !src.startsWith("/images/screenshots/");
+/** Our stock photos and film stills may be shown large; screenshots and uploads are small and keep their size. */
+export const isPhoto = (src?: string) =>
+  Boolean(
+    src?.startsWith("/videos/film/") || (src?.startsWith("/images/") && !src.startsWith("/images/screenshots/"))
+  );
 
-/** A screenshot in a browser-style window, or a photo in a plain frame. The picture fills it. */
-export function ScreenshotFrame({
-  src,
-  alt,
-  className,
-  sizes = "(min-width: 1024px) 36rem, 100vw",
-  priority = false,
-}: {
-  src: string;
-  alt: string;
-  className?: string;
-  sizes?: string;
-  priority?: boolean;
-}) {
-  const photo = isPhoto(src);
+/** A screenshot at its own ratio, never wider than it can bear. */
+export function Print({ src, alt, className, priority }: { src: string; alt: string; className?: string; priority?: boolean }) {
   return (
-    <div className={cn("on-light overflow-hidden rounded-2xl border border-line bg-white", className)}>
-      {photo ? null : (
-        <div className="flex h-8 items-center gap-1.5 border-b border-line px-4" aria-hidden>
-          <span className="size-2 rounded-full bg-line-strong" />
-          <span className="size-2 rounded-full bg-line-strong" />
-          <span className="size-2 rounded-full bg-line-strong" />
+    <div className={cn("sv-print", className)}>
+      <Image src={src} alt={alt} fill sizes="(min-width: 48rem) 40rem, 90vw" priority={priority} />
+    </div>
+  );
+}
+
+/** A photo standing by itself, or a screenshot lying over the corner of one. */
+export function Picture({ src, alt, back, className }: { src: string; alt: string; back?: string; className?: string }) {
+  if (isPhoto(src)) {
+    return (
+      <div className={cn("overflow-hidden", className)} data-m="cut">
+        <div className="slab-l relative" style={{ "--ar": 1.5 } as React.CSSProperties}>
+          <Image src={src} alt={alt} fill sizes="(min-width: 64rem) 50vw, 100vw" className="object-cover" />
         </div>
-      )}
-      <div className={cn("relative", photo ? "aspect-[3/2]" : "aspect-[798/460]")}>
-        <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className={cn("object-cover", !photo && "object-top")} />
+      </div>
+    );
+  }
+  if (!back) return <Print src={src} alt={alt} className={className} />;
+  return (
+    <div className={cn("sv-lay", className)}>
+      <div className="sv-lay-back">
+        <Image src={back} alt="" fill sizes="(min-width: 64rem) 38vw, 80vw" className="object-cover" />
+      </div>
+      <Print src={src} alt={alt} />
+    </div>
+  );
+}
+
+/** Heading on the left; when the section has a picture it stands on the right. */
+export function HeadWithPicture({ media, ...props }: Pick<LayoutProps, "section" | "eyebrow" | "tone"> & { media?: ServiceMedia }) {
+  const src = props.section.image?.trim();
+  if (!src) return <Head {...props} />;
+  return (
+    <div className="grid items-end gap-x-[5vw] gap-y-12 lg:grid-cols-2">
+      <Head {...props} />
+      <Picture src={src} alt={props.section.imageAlt?.trim() ?? ""} back={media?.photo} />
+    </div>
+  );
+}
+
+/** The film of a section's break: a photo chosen for the section itself comes first. */
+export function BreakFilm({ section, media, focus }: Pick<LayoutProps, "section" | "media"> & { focus?: string }) {
+  const own = section.image?.trim();
+  return own ? (
+    <Film poster={own} label={section.imageAlt?.trim() || undefined} fill focus={focus} />
+  ) : (
+    <Film src={media.second.src} poster={media.second.poster} fill focus={focus} />
+  );
+}
+
+/** A film across the whole window with the section's title at its foot. */
+export function FilmOpening({ section, media, eyebrow }: Pick<LayoutProps, "section" | "media" | "eyebrow">) {
+  return (
+    <div className="sv-break">
+      <div className="sv-break-film">
+        <BreakFilm section={section} media={media} />
+      </div>
+      <div className="sv-break-words">
+        {eyebrow ? <p className="eyebrow eyebrow-light mb-4">{eyebrow}</p> : null}
+        <h2 className={cn(section.title.trim().length > 52 ? "display-2" : "display-1", "max-w-[17ch]")} data-m="lines">
+          <Voices text={section.title} />
+        </h2>
       </div>
     </div>
   );
 }
 
-/** The picture chosen for a section, if any. */
-export function SectionShot({ section, sizes, className }: { section: ServiceSection; sizes?: string; className?: string }) {
+/** The heading stays in view on the left while ruled points pass on the right. */
+export function SideList({ section, items, tone, flush, eyebrow, slug, media }: LayoutProps) {
   const src = section.image?.trim();
-  if (!src) return null;
-  return <ScreenshotFrame src={src} alt={section.imageAlt?.trim() ?? ""} sizes={sizes} className={className} />;
-}
-
-/** Heading on the left; when the section has a picture it stands on the right. */
-export function HeadWithShot(props: Pick<LayoutProps, "section" | "eyebrow" | "tone">) {
-  if (!props.section.image?.trim()) return <Head {...props} />;
   return (
-    <div className="grid items-center gap-x-14 gap-y-10 lg:grid-cols-12">
-      <Head {...props} className="lg:col-span-6" />
-      <SectionShot section={props.section} className="lg:col-span-6" />
-    </div>
+    <Band tone={tone} flush={flush}>
+      <div className="grid gap-x-[6vw] gap-y-12 lg:grid-cols-12">
+        <Head section={section} eyebrow={eyebrow} tone={tone} compact className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
+          {src ? <Picture src={src} alt={section.imageAlt?.trim() ?? ""} back={media.photo} className="mt-10" /> : null}
+        </Head>
+        <div className="lg:col-span-7">
+          <ul className="sv-side">
+            {items.map((item, i) => (
+              <li key={i} className="relative">
+                <h3 className="display-3">
+                  <ItemTitle item={item} />
+                </h3>
+                <ItemText item={item} tone={tone} className="mt-3" />
+              </li>
+            ))}
+          </ul>
+          <Outro section={section} tone={tone} slug={slug} className="mt-10" />
+        </div>
+      </div>
+    </Band>
   );
 }
 
-/** Columns for a short row of points, so three, two or one also fill the width. */
-export const columnsFor = (n: number) =>
-  n >= 4 ? "sm:grid-cols-2 lg:grid-cols-4" : n === 3 ? "sm:grid-cols-2 lg:grid-cols-3" : n === 2 ? "sm:grid-cols-2" : "";
+/** Each point as a line of its own across the page, every second one set in from the left. */
+export function Statements({ section, items, tone, flush, eyebrow, slug, media }: LayoutProps) {
+  return (
+    <Band tone={tone} flush={flush}>
+      <HeadWithPicture section={section} eyebrow={eyebrow} tone={tone} media={media} />
+      <ul className="sv-says">
+        {items.map((item, i) => (
+          <li key={i} className="relative">
+            <h3 className="sv-say">
+              <ItemTitle item={item} />
+            </h3>
+            <ItemText item={item} tone={tone} className="mt-4" />
+          </li>
+        ))}
+      </ul>
+      <Outro section={section} tone={tone} slug={slug} />
+    </Band>
+  );
+}

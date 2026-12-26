@@ -49,10 +49,13 @@ export function useQueryFilter(param: string, values: string[]) {
     // Items carry a transition name only while the filter runs (see work.css), so page changes stay plain.
     const id = ++run.current;
     el.dataset.filtering = "";
+    document.documentElement.dataset.vt = "list"; // the page itself stays put (see cut.css)
     const transition = document.startViewTransition(apply);
     transition.ready.catch(() => {}); // skipped when another filter is picked straight away
     transition.finished.finally(() => {
-      if (run.current === id) delete el.dataset.filtering;
+      if (run.current !== id) return;
+      delete el.dataset.filtering;
+      delete document.documentElement.dataset.vt;
     });
   };
 

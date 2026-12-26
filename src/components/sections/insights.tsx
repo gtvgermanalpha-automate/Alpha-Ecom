@@ -2,97 +2,70 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { buttonLabels, insights, sectionCopy } from "@/lib/content";
-import { Button } from "@/components/ui/button";
+import { Container } from "@/components/shared/container";
 import { RichInline } from "@/components/shared/rich-text";
-import { Section } from "@/components/shared/section";
-import { SectionHeading } from "@/components/shared/section-heading";
+import { Voices } from "@/components/type/voices";
 
-/** Home page: the newest article large, the next ones as a reading list, and the topics. */
+/** Home page: the newest article with its cover running off the page, the next ones as an index. */
 export function Insights() {
   const posts = insights.filter((p) => p.slug);
   const [lead, ...rest] = posts;
   if (!lead) return null;
-  const list = rest.slice(0, 4);
-  const topics = [...new Set(posts.map((p) => p.category).filter(Boolean))];
+  const list = rest.slice(0, 5);
+  const { title, description } = sectionCopy.insights;
 
   return (
-    <Section tone="white" id="insights">
-      <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-        <SectionHeading
-          title={sectionCopy.insights.title}
-          description={sectionCopy.insights.description}
-          className="max-w-[38rem]"
-        />
-        <Button asChild variant="outline" size="lg" className="shrink-0 self-start sm:self-auto">
-          <Link href="/blog">{buttonLabels.viewAllArticles}</Link>
-        </Button>
-      </div>
+    <section id="insights" className="overflow-clip py-[clamp(5rem,10vw,10rem)]">
+      <Container size="wide">
+        <h2 className="display-1 max-w-[14ch]" data-m="lines">
+          <Voices text={title} />
+        </h2>
+        <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
+          <p className="lead max-w-[34rem] text-ink-soft">
+            <RichInline text={description} />
+          </p>
+          <Link href="/blog" className="text-link">
+            {buttonLabels.viewAllArticles}
+          </Link>
+        </div>
+      </Container>
 
-      {topics.length > 1 ? (
-        <nav aria-label="Article topics" className="mt-8">
-          <ul className="flex flex-wrap gap-2">
-            {topics.map((topic) => (
-              <li key={topic}>
-                <Link
-                  href={`/blog?category=${encodeURIComponent(topic)}`}
-                  className="inline-flex min-h-10 items-center rounded-lg bg-wash px-3.5 text-sm font-medium text-ink transition-colors hover:bg-petrol-800 hover:text-white"
-                >
-                  {topic}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      ) : null}
-
-      <div className="mt-10 grid gap-x-14 gap-y-10 lg:grid-cols-12">
-        <article className="lg:col-span-7">
-          <Link href={`/blog/${lead.slug}`} className="group block rounded-2xl">
-            <div className="frame relative block aspect-video overflow-hidden rounded-2xl bg-wash">
-              <Image
-                src={lead.image}
-                alt=""
-                fill
-                sizes="(min-width: 1024px) 660px, 100vw"
-                className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
-              />
+      <div className="mt-[clamp(3rem,6vw,6rem)] grid gap-x-[clamp(2rem,5vw,6rem)] gap-y-14 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+        <article data-shared-scope>
+          <Link href={`/blog/${lead.slug}`} className="group block" data-tag="Read the article">
+            <div data-m="cut" className="overflow-hidden">
+              <div className="slab-r relative w-full bg-wash" style={{ "--ar": 1.778 } as React.CSSProperties} data-shared>
+                <Image src={lead.image} alt="" fill sizes="(min-width: 1024px) 57vw, 100vw" className="object-cover" />
+              </div>
             </div>
-            <div className="mt-6 flex flex-wrap gap-x-4 text-sm text-ink-soft">
-              <div className="font-medium text-accent-ink">{lead.category}</div>
-              <div>{lead.readingTime}</div>
-            </div>
-            <h3 className="display-3 mt-2.5 text-ink decoration-line-strong decoration-2 underline-offset-[6px] group-hover:underline">
-              {lead.title}
-            </h3>
-            <div className="mt-3 line-clamp-3 max-w-[38rem] leading-relaxed text-ink-soft">
-              <RichInline text={lead.excerpt} links={false} />
+            <div className="max-w-[46rem] pl-[clamp(1.25rem,2.6vw,3rem)] pr-5">
+              <p className="mt-7 flex gap-5 text-[0.9375rem] text-ink-soft">
+                <span className="text-accent-ink">{lead.category}</span>
+                <span>{lead.readingTime}</span>
+              </p>
+              <h3 className="display-2 is-compact mt-3">{lead.title}</h3>
+              <p className="mt-4 line-clamp-3 max-w-[38rem] leading-relaxed text-ink-soft">
+                <RichInline text={lead.excerpt} links={false} />
+              </p>
             </div>
           </Link>
         </article>
-
         {list.length ? (
-          <ul className="border-t border-line lg:col-span-5">
+          <ul className="index-list px-[clamp(1.25rem,2.6vw,3rem)] lg:pl-0">
             {list.map((post) => (
-              <li key={post.slug} className="border-b border-line">
-                <Link href={`/blog/${post.slug}`} className="group grid grid-cols-[minmax(0,1fr)_7rem] items-center gap-6 py-5 sm:grid-cols-[minmax(0,1fr)_9rem]">
-                  <div>
-                    <div className="flex flex-wrap gap-x-4 text-sm text-ink-soft">
-                      <div className="font-medium text-accent-ink">{post.category}</div>
-                      <div>{post.readingTime}</div>
-                    </div>
-                    <h3 className="mt-1.5 line-clamp-3 text-lg font-semibold leading-snug tracking-tight text-ink decoration-line-strong underline-offset-4 group-hover:underline">
-                      {post.title}
-                    </h3>
-                  </div>
-                  <div className="frame relative block aspect-video overflow-hidden rounded-lg bg-wash">
-                    <Image src={post.image} alt="" fill sizes="144px" className="object-cover" />
-                  </div>
+              <li key={post.slug}>
+                <Link href={`/blog/${post.slug}`} className="index-row">
+                  <h3 className="text-[1.3125rem] font-normal leading-[1.25] tracking-[-0.03em]">{post.title}</h3>
+                  <span className="mt-2 flex gap-5 text-[0.9375rem] text-ink-soft">
+                    <span className="text-accent-ink">{post.category}</span>
+                    <span>{post.readingTime}</span>
+                  </span>
                 </Link>
               </li>
             ))}
           </ul>
         ) : null}
       </div>
-    </Section>
+    </section>
   );
 }

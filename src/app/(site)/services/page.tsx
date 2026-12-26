@@ -7,6 +7,7 @@ import { AreaNav } from "@/components/sections/area-nav";
 import { ServicesGrid } from "@/components/sections/services";
 import { FAQ } from "@/components/sections/faq";
 import { CTA } from "@/components/sections/cta";
+import { FILMS } from "@/lib/films";
 import { Sized } from "@/components/shared/sized";
 
 const title = seo.services.title;
@@ -19,6 +20,11 @@ export const metadata: Metadata = {
   ...shareMeta("/services", title, description),
 };
 
+// The page was once saved with the marketing area's shared clip; that is a leftover, not a choice.
+const { video, poster, image } = pageCopy.services;
+const film =
+  !video || video === "/videos/hero-marketing.mp4" ? FILMS.productShoot : { src: video, poster: poster || image };
+
 export default function ServicesPage() {
   return (
     <Sized page="services">
@@ -27,9 +33,9 @@ export default function ServicesPage() {
         title={pageCopy.services.title}
         description={pageCopy.services.description}
         breadcrumbs={[{ label: "Services" }]}
-        image={pageCopy.services.image}
-        video={pageCopy.services.video || undefined}
-        poster={pageCopy.services.poster || undefined}
+        image={image}
+        video={film.src}
+        poster={film.poster}
       />
       <AreaNav areas={categories.filter((c) => c.services.length > 0).map(({ name, anchor }) => ({ name, anchor }))} />
       <ServicesGrid />

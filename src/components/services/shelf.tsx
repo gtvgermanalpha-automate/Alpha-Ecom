@@ -1,144 +1,141 @@
-import { cn } from "@/lib/utils";
-import { Section } from "@/components/shared/section";
+import * as React from "react";
+import Image from "next/image";
+
 import {
-  columnsFor,
-  flushClass,
+  Band,
+  BreakFilm,
   Head,
-  HeadWithShot,
-  ItemIcon,
+  HeadWithPicture,
   ItemText,
   ItemTitle,
   Outro,
-  SectionShot,
+  Picture,
+  SideList,
+  Statements,
   type LayoutProps,
 } from "@/components/services/parts";
 
 /*
-  E-commerce pages read like a shop: points stand on shelves, and the process looks like the
-  tracking page of a parcel.
+  E-commerce pages are set like a shop: a window that stays in view while the range passes,
+  names on their shelf edge, and a picture cut open along the logo's lean.
 */
 
-/** The full scope: rows of points, each row standing on its own shelf. */
-export function ShelfScope({ section, items, tone, flush, eyebrow, slug }: LayoutProps) {
+/** The full scope beside the store's window, which stays in view. */
+export function ShelfScope({ section, items, tone, flush, eyebrow, slug, media }: LayoutProps) {
+  const src = section.image?.trim();
   return (
-    <Section tone={tone} className={flushClass(flush)}>
-      <HeadWithShot section={section} eyebrow={eyebrow} tone={tone} />
-      <ul className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3">
-        {items.map((item, i) => (
-          <li key={i} className="shelf-item relative grid grid-cols-[3rem_minmax(0,1fr)] content-start gap-x-4 py-7 sm:block sm:pb-9 sm:pr-10 sm:pt-10">
-            <span className="grid size-12 place-items-center rounded-lg bg-surface">
-              <ItemIcon item={item} />
-            </span>
-            <div className="sm:mt-5">
-              <h3 className="text-xl leading-snug">
-                <ItemTitle item={item} />
-              </h3>
-              <ItemText item={item} tone={tone} className="mt-2" />
+    <Band tone={tone} flush={flush}>
+      <Head section={section} eyebrow={eyebrow} tone={tone} />
+      <div className="sh-scope">
+        <div className="sh-window">
+          {src ? (
+            <Picture src={src} alt={section.imageAlt?.trim() ?? ""} back={media.photo} />
+          ) : (
+            <div className="slab-r relative" style={{ "--ar": 1.1 } as React.CSSProperties}>
+              <Image src={media.photo} alt="" fill sizes="(min-width: 64rem) 40vw, 100vw" className="object-cover" />
             </div>
-          </li>
-        ))}
-      </ul>
-      <Outro section={section} tone={tone} slug={slug} />
-    </Section>
-  );
-}
-
-function ListRows({ items, tone, className }: Pick<LayoutProps, "items" | "tone"> & { className?: string }) {
-  return (
-    <ul className={cn("border-t border-line", className)}>
-      {items.map((item, i) => (
-        <li key={i} className="relative grid grid-cols-[1.5rem_minmax(0,1fr)] gap-x-5 border-b border-line py-6">
-          <ItemIcon item={item} className="mt-0.5" />
-          <div>
-            <h3 className="text-xl leading-snug">
-              <ItemTitle item={item} />
-            </h3>
-            <ItemText item={item} tone={tone} className="mt-1.5" />
-          </div>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-/** With a picture it leads on the left and stays in view; without one the heading does. */
-export function ShelfList({ section, items, tone, flush, eyebrow, slug }: LayoutProps) {
-  const picture = Boolean(section.image?.trim());
-  return (
-    <Section tone={tone} className={flushClass(flush)}>
-      {picture ? (
-        <div className="grid gap-x-16 gap-y-10 lg:grid-cols-2">
-          <Head section={section} eyebrow={eyebrow} tone={tone} compact className="lg:col-start-2 lg:row-start-1" />
-          <div className="lg:col-start-1 lg:row-span-2 lg:row-start-1">
-            <SectionShot section={section} className="lg:sticky lg:top-28" />
-          </div>
-          <div className="lg:col-start-2 lg:row-start-2">
-            <ListRows items={items} tone={tone} />
-            <Outro section={section} tone={tone} slug={slug} className="mt-8" />
-          </div>
+          )}
         </div>
-      ) : (
-        <div className="grid gap-x-16 gap-y-10 lg:grid-cols-12">
-          <Head section={section} eyebrow={eyebrow} tone={tone} compact className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
-            <Outro section={section} tone={tone} slug={slug} className="mt-8" />
-          </Head>
-          <ListRows items={items} tone={tone} className="lg:col-span-7" />
-        </div>
-      )}
-    </Section>
-  );
-}
-
-/** A few reasons side by side, ruled in the store's own colour. */
-export function ShelfReasons({ section, items, tone, flush, eyebrow, slug, accent }: LayoutProps) {
-  return (
-    <Section tone={tone} className={flushClass(flush)}>
-      <HeadWithShot section={section} eyebrow={eyebrow} tone={tone} />
-      <ul className={cn("mt-12 grid gap-x-8 gap-y-9", columnsFor(items.length))}>
-        {items.map((item, i) => (
-          <li key={i} className="relative pt-6">
-            <span
-              aria-hidden
-              className="absolute left-0 top-0 h-1 w-12 rounded-full bg-accent-ink"
-              style={accent?.trim() ? { backgroundColor: accent } : undefined}
-            />
-            <h3 className="text-lg leading-snug">
-              <ItemTitle item={item} />
-            </h3>
-            <ItemText item={item} tone={tone} className="mt-2" />
-          </li>
-        ))}
-      </ul>
-      <Outro section={section} tone={tone} slug={slug} />
-    </Section>
-  );
-}
-
-/** The process as a parcel's tracking line, read from top to bottom. */
-export function ShelfSteps({ section, items, tone, flush, eyebrow, slug }: LayoutProps) {
-  return (
-    <Section tone={tone} className={flushClass(flush)}>
-      <div className="grid gap-x-16 gap-y-10 lg:grid-cols-12">
-        <Head section={section} eyebrow={eyebrow} tone={tone} compact className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
-          <SectionShot section={section} sizes="(min-width: 1024px) 28rem, 100vw" className="mt-8" />
-          <Outro section={section} tone={tone} slug={slug} className="mt-8" />
-        </Head>
-        <ol className="track lg:col-span-7">
-          {items.map((item, i) => (
-            <li key={i} className="track-step">
-              <span className="track-stop" aria-hidden>
-                {i + 1}
-              </span>
-              <div>
-                <h3 className="pt-1.5 text-xl leading-snug">
+        <div>
+          <ul className="sv-side">
+            {items.map((item, i) => (
+              <li key={i} className="relative">
+                <h3 className="display-3">
                   <ItemTitle item={item} />
                 </h3>
-                <ItemText item={item} tone={tone} className="mt-2" />
-              </div>
+                <ItemText item={item} tone={tone} className="mt-2.5" />
+              </li>
+            ))}
+          </ul>
+          <Outro section={section} tone={tone} slug={slug} className="mt-10" />
+        </div>
+      </div>
+    </Band>
+  );
+}
+
+/** Large names, each standing on a shelf edge in the store's own colour. */
+export function ShelfList(props: LayoutProps) {
+  const { section, items, tone, flush, eyebrow, slug, media, accent, again } = props;
+  if (again) return <SideList {...props} />;
+  return (
+    <Band tone={tone} flush={flush}>
+      <HeadWithPicture section={section} eyebrow={eyebrow} tone={tone} media={media} />
+      <ul className="sh-shelf" style={accent?.trim() ? ({ "--shelf": accent } as React.CSSProperties) : undefined}>
+        {items.map((item, i) => (
+          <li key={i} className="relative">
+            <h3 className="sv-say">
+              <ItemTitle item={item} />
+            </h3>
+            <ItemText item={item} tone={tone} className="mt-4" />
+          </li>
+        ))}
+      </ul>
+      <Outro section={section} tone={tone} slug={slug} />
+    </Band>
+  );
+}
+
+/** The film is cut along the logo's edge and the reasons walk down that edge. */
+export function ShelfReasons(props: LayoutProps) {
+  const { section, items, eyebrow, slug, media, film } = props;
+  if (!film) return <Statements {...props} />;
+  return (
+    <section className="sh-why on-dark">
+      <div className="sh-why-film">
+        <BreakFilm section={section} media={media} focus="40% 50%" />
+      </div>
+      <div className="sh-why-edge" aria-hidden>
+        <i />
+      </div>
+      <div className="sh-why-words">
+        <Head section={section} eyebrow={eyebrow} tone="navy" compact className="sh-why-head" />
+        <ul>
+          {items.map((item, i) => (
+            <li key={i} className="relative" style={{ "--i": i } as React.CSSProperties}>
+              <h3 className="display-3">
+                <ItemTitle item={item} />
+              </h3>
+              <ItemText item={item} tone="navy" className="mt-2.5" />
             </li>
           ))}
-        </ol>
+        </ul>
+        <div className="sh-why-end" style={{ "--i": items.length } as React.CSSProperties}>
+          <Outro section={section} tone="navy" slug={slug} />
+        </div>
       </div>
-    </Section>
+    </section>
+  );
+}
+
+/** The process read downward beside its heading, each stage under a tall numeral. */
+export function ShelfSteps({ section, items, tone, flush, eyebrow, slug, media }: LayoutProps) {
+  const src = section.image?.trim();
+  return (
+    <Band tone={tone} flush={flush}>
+      <div className="grid gap-x-[6vw] gap-y-10 lg:grid-cols-12">
+        <Head section={section} eyebrow={eyebrow} tone={tone} compact className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
+          {src ? <Picture src={src} alt={section.imageAlt?.trim() ?? ""} back={media.photo} className="mt-10" /> : null}
+        </Head>
+        <div className="lg:col-span-7">
+          <ol className="sh-steps">
+            {items.map((item, i) => (
+              <li key={i} className="relative">
+                <span className="sh-number" aria-hidden>
+                  {i + 1}
+                </span>
+                <div>
+                  <h3 className="display-3">
+                    <ItemTitle item={item} />
+                  </h3>
+                  <ItemText item={item} tone={tone} className="mt-2.5" />
+                </div>
+              </li>
+            ))}
+          </ol>
+          <Outro section={section} tone={tone} slug={slug} className="mt-10" />
+        </div>
+      </div>
+    </Band>
   );
 }

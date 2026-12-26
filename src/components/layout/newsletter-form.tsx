@@ -39,11 +39,11 @@ export function NewsletterForm({ heading }: { heading: string }) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="mt-4" noValidate>
-      <label htmlFor="newsletter-email" className="text-sm font-semibold text-white">
+    <form onSubmit={onSubmit} className="mt-10 max-w-[26rem]" noValidate>
+      <label htmlFor="newsletter-email" className="font-medium text-white">
         {heading}
       </label>
-      <div className="mt-2 flex gap-2">
+      <div className="mt-1 flex items-center border-b border-line-strong transition-colors focus-within:border-habanero">
         <input
           ref={input}
           id="newsletter-email"
@@ -58,13 +58,13 @@ export function NewsletterForm({ heading }: { heading: string }) {
             if (status !== "loading") setStatus("idle");
           }}
           placeholder="you@company.com"
-          className="h-12 w-full min-w-0 rounded-lg border border-white/40 bg-white/5 px-4 text-base text-white placeholder:text-white/65 outline-none transition-colors focus-visible:border-habanero focus-visible:ring-[3px] focus-visible:ring-habanero/40"
+          className="h-14 w-full min-w-0 bg-transparent text-lg text-white outline-none placeholder:text-white/60"
         />
         <button
           type="submit"
           aria-label="Subscribe"
           disabled={status === "loading"}
-          className="grid size-12 shrink-0 cursor-pointer place-items-center rounded-lg bg-habanero text-petrol-900 transition-colors hover:bg-[#6cf0f2] disabled:opacity-70"
+          className="grid size-12 shrink-0 cursor-pointer place-items-center text-white transition-colors hover:text-habanero disabled:opacity-70"
         >
           {status === "loading" ? (
             <Loader2 className="size-5 animate-spin" />

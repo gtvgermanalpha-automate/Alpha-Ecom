@@ -1,51 +1,59 @@
-import Image from "next/image";
+import * as React from "react";
 import Link from "next/link";
 
-import { categories, sectionCopy } from "@/lib/content";
-import { Section } from "@/components/shared/section";
-import { SectionHeading } from "@/components/shared/section-heading";
+import { buttonLabels, categories, sectionCopy } from "@/lib/content";
+import { Film } from "@/components/film/film";
 import { RichInline } from "@/components/shared/rich-text";
+import { Voices } from "@/components/type/voices";
 
-/** Our Story: the three areas one team covers, each a row that leads to its services. */
+/**
+ * Our Story: the three areas one team covers, as one leaning band of film that crosses the page.
+ * On a phone the pictures follow each other, each over its own words.
+ */
 export function StoryAreas() {
+  const { title, description } = sectionCopy.services;
   return (
-    <Section tone="white">
-      <SectionHeading
-        title={sectionCopy.services.title}
-        description={sectionCopy.services.description}
-        className="max-w-[46rem]"
-      />
-      <ul className="mt-12 border-t border-line lg:mt-16">
-        {categories.map((c) => (
+    <section className="areas on-dark">
+      <div className="px-[var(--gut)] pb-[clamp(3rem,7vw,8rem)]">
+        <h2 className="display-2 max-w-[20ch]" data-m="lines">
+          <Voices text={title} />
+        </h2>
+        {description ? (
+          <p className="lead mt-7 max-w-[32rem] text-ink-soft">
+            <RichInline text={description} light />
+          </p>
+        ) : null}
+      </div>
+      <ul>
+        {categories.map((c, i) => (
           <li
             key={c.key}
-            className="group relative grid items-center gap-x-12 gap-y-5 border-b border-line py-8 md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)_minmax(0,1fr)] lg:py-10"
+            className="area-row"
+            style={{ "--i": i } as React.CSSProperties}
+            data-tag={`${buttonLabels.exploreArea} ${c.name}`}
           >
-            {c.heroPoster ? (
-              <div className="frame relative aspect-video overflow-hidden rounded-2xl bg-petrol-800 md:row-span-2 md:aspect-[3/2] lg:row-span-1">
-                <Image
-                  src={c.heroPoster}
-                  alt=""
-                  fill
-                  sizes="(min-width: 768px) 272px, 100vw"
-                  className="object-cover transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.03]"
-                />
+            {c.heroVideo || c.heroPoster ? (
+              <div className="area-pic" data-m="cut">
+                <div className="slab">
+                  <Film src={c.heroVideo || undefined} poster={c.heroPoster || undefined} fill sizes="(min-width: 64rem) 51vw, 100vw" />
+                </div>
               </div>
             ) : null}
-            <h3 className="display-3 text-ink">
-              <Link
-                href={c.href}
-                className="decoration-line-strong decoration-2 underline-offset-[6px] after:absolute after:inset-0 group-hover:underline"
-              >
-                {c.name}
-              </Link>
-            </h3>
-            <p className="max-w-[30rem] leading-relaxed text-ink-soft">
-              <RichInline text={c.description ?? ""} links={false} />
-            </p>
+            <div className="area-words">
+              <h3 className="area-name">
+                <Link href={c.href} className="after:absolute after:inset-0">
+                  {c.name}
+                </Link>
+              </h3>
+              {c.description ? (
+                <p className="mt-4 max-w-[30rem] text-[1.0625rem] leading-relaxed text-ink-soft">
+                  <RichInline text={c.description} light links={false} />
+                </p>
+              ) : null}
+            </div>
           </li>
         ))}
       </ul>
-    </Section>
+    </section>
   );
 }

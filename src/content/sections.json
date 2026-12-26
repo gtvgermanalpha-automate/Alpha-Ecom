@@ -11,24 +11,24 @@
       "name": "Digital Marketing",
       "heroTitle": "Get Found Everywhere with\nExpert Digital Marketing",
       "description": "SEO, AI search, social media and paid ads that bring the right people to your website or store, and keep them coming.",
-      "heroVideo": "/videos/hero-marketing.mp4",
-      "heroPoster": "/images/hero-marketing.jpg",
+      "heroVideo": "/videos/film/campaign.mp4",
+      "heroPoster": "/videos/film/campaign.jpg",
       "heroText": "We grow your traffic and sales through social media marketing, search engine optimization, conversion-focused content, and AI search visibility."
     },
     "software": {
       "name": "Website Design & Development",
       "heroTitle": "Build Smarter with Custom\nWebsite Design & Development",
       "description": "Websites, apps, automation workflows and AI agents, built around the way your business actually works.",
-      "heroVideo": "/videos/hero-software.mp4",
-      "heroPoster": "/images/hero-software.jpg",
+      "heroVideo": "/videos/film/code.mp4",
+      "heroPoster": "/videos/film/code.jpg",
       "heroText": "We build fast, modern websites and smart software that win customers and save you time."
     },
     "ecommerce": {
       "name": "E-Commerce",
       "heroTitle": "Sell More with\nExpert E-Commerce",
       "description": "We set up and run your stores on Amazon, eBay, Etsy, OnBuy, TikTok Shop and Shopify, from listings and ads to orders and account health.",
-      "heroVideo": "/videos/hero-ecommerce-hd.mp4",
-      "heroPoster": "/videos/posters/hero-ecommerce-hd.jpg",
+      "heroVideo": "/videos/film/stitch.mp4",
+      "heroPoster": "/videos/film/stitch.jpg",
       "heroText": "We manage high-converting stores on Amazon, eBay, Shopify, OnBuy, TikTok Shop."
     }
   },

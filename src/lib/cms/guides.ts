@@ -100,12 +100,12 @@ export const COLLECTION_GUIDES: Record<string, Guide> = {
     diagram: "caseStudy",
     title: "Case studies: the project cards",
     steps: [
-      "The picture on the card is the Card picture when you upload one, otherwise the Photo; with neither, the site gradient. The Photo is also used on the project's page. The first results show as large figures beside it.",
+      "The Photo fills the screen on the home page, the Case Studies page and the project's own page. Some projects show a short film until you choose a new Photo; from then on your Photo is shown. The first two results show as large figures beside it.",
       "Service: the label on the card and the filter button on the Case Studies page. The marketplace or platform and its logo are optional and show on the project's page: for a website or SEO project choose Website or Google, or None.",
       "Title.",
       "Short text on the card. The longer text opens the project's page.",
       "Every card opens the project's own page. Full case study: paste the whole write-up from Google Docs, as with an article; it shows on that page.",
-      "Order: the cards show in the order of the Case studies list. In that list, set a card's position with the number box or the arrows. The menu shows the first three and the home page the first four.",
+      "Order: the cards show in the order of the Case studies list. In that list, set a card's position with the number box or the arrows. The menu shows the first three and the home page the first five.",
     ],
   },
   testimonials: {
@@ -128,7 +128,7 @@ export const COLLECTION_GUIDES: Record<string, Guide> = {
       "Title.",
       "Summary: the short text on the card.",
       "Body: one text box for the whole article. Paste it from Google Docs; headings, bullets, tables, bold and links are kept. Use Insert image for pictures.",
-      "Order matters: the first article is the large featured card on the Knowledge page, the first three appear in the Knowledge menu, and the home page row follows the same order. A new article is added at the end; use the arrows in the list to move it up.",
+      "Order matters: the first article is the large lead story on the Knowledge page, the first three appear in the Knowledge menu, and the home page list follows the same order. A new article is added at the end; use the arrows in the list to move it up.",
     ],
   },
   faqs: {

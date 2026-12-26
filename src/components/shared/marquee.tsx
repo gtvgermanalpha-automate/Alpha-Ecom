@@ -25,7 +25,7 @@ export function Marquee({
   const [stopped, setStopped] = React.useState(false);
   return (
     <div className={cn("group/marquee flex items-center gap-4", className)}>
-      <div className="mask-fade-x min-w-0 flex-1 overflow-hidden motion-reduce:overflow-x-auto">
+      <div className="min-w-0 flex-1 overflow-hidden motion-reduce:overflow-x-auto">
         <div
           className="flex w-max animate-marquee items-center group-hover/marquee:[animation-play-state:paused]"
           style={{ animationDuration: `${duration}s`, animationPlayState: stopped ? "paused" : undefined }}

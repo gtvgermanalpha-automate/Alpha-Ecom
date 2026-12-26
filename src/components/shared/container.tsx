@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * Constrains content to the site's max width with responsive gutters.
- * `wide` is the header's and the banners' width: closer to the edges of the window.
+ * `wide` is the header's width, almost edge to edge.
  */
 export function Container({
   className,
@@ -21,7 +21,7 @@ export function Container({
     <Tag
       className={cn(
         "mx-auto w-full",
-        size === "wide" ? "max-w-[100rem] px-5 sm:px-8 lg:px-12" : "max-w-[72.5rem] px-5 sm:px-6",
+        size === "wide" ? "max-w-[120rem] px-[clamp(1.25rem,2.6vw,3rem)]" : "max-w-[92rem] px-[clamp(1.25rem,2.6vw,3rem)]",
         className
       )}
     >

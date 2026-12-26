@@ -6,7 +6,7 @@ import { PageHero } from "@/components/sections/page-hero";
 import { PortfolioGrid, type ProjectRow } from "@/components/sections/portfolio-grid";
 import { Testimonials } from "@/components/sections/testimonials";
 import { CTA } from "@/components/sections/cta";
-import { Section } from "@/components/shared/section";
+import { projectFilm } from "@/lib/films";
 import { Sized } from "@/components/shared/sized";
 import { filledResults } from "@/components/work/results";
 
@@ -29,6 +29,7 @@ export default function PortfolioPage() {
     excerpt: p.excerpt ?? "",
     image: p.image?.trim() ?? "",
     imageAlt: p.imageAlt?.trim() ?? "",
+    film: projectFilm(p),
     results: filledResults(p.results),
   }));
 
@@ -39,13 +40,13 @@ export default function PortfolioPage() {
         title={pageCopy.caseStudies.title}
         description={pageCopy.caseStudies.description}
         breadcrumbs={[{ label: navLabels.caseStudies }]}
-        image={pageCopy.caseStudies.image}
-        video={pageCopy.caseStudies.video || undefined}
-        poster={pageCopy.caseStudies.poster || undefined}
+        // The projects themselves are the pictures here, so the page opens with type alone.
+        layout="plain"
+        cta={null}
       />
-      <Section tone="white" id="case-studies" className="pt-[clamp(2.5rem,2rem+2vw,4rem)]">
+      <section id="case-studies" className="scroll-mt-16 pt-[clamp(1rem,3vw,3rem)]">
         <PortfolioGrid items={items} filters={portfolioFilters} />
-      </Section>
+      </section>
       <Testimonials />
       <CTA
         title={pageCopy.caseStudies.ctaTitle || undefined}

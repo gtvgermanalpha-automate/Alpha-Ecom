@@ -24,8 +24,8 @@
     "title": "We help businesses sell, get found and scale",
     "description": "Since 2021 we've helped businesses get found, win customers and scale online.",
     "image": "/images/about-team.jpg",
-    "video": "/videos/page-about.mp4",
-    "poster": "/videos/posters/page-about.jpg",
+    "video": "/videos/film/design-desk.mp4",
+    "poster": "/videos/film/design-desk.jpg",
     "ctaTitle": "",
     "ctaDescription": ""
   },
@@ -34,8 +34,8 @@
     "title": "Growth insights & guides",
     "description": "Practical playbooks from the team that runs campaigns, builds websites and manages stores every day.",
     "image": "/images/hero-marketing.jpg",
-    "video": "/videos/page-blog.mp4",
-    "poster": "/videos/posters/page-blog.jpg",
+    "video": "/videos/film/keys.mp4",
+    "poster": "/videos/film/keys.jpg",
     "ctaTitle": "Want this handled for you?",
     "ctaDescription": "Tell us your goals and we'll map the fastest path to growth for your business."
   },
@@ -44,8 +44,8 @@
     "title": "Let's grow your business",
     "description": "Tell us about your business and goals. We'll reply within one business day with a clear plan.",
     "image": "/images/case-beauty.jpg",
-    "video": "/videos/page-contact.mp4",
-    "poster": "/videos/posters/page-contact.jpg"
+    "video": "/videos/film/glasses.mp4",
+    "poster": "/videos/film/glasses.jpg"
   },
   "privacy": {
     "eyebrow": "Legal",

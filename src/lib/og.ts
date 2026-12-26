@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import { seo } from "@/lib/content";
 import { siteConfig } from "@/lib/site";
 
-/** Social-share preview: a custom image from the CMS, or the generated default card. */
+/** Social-share preview: a custom image from the CMS, or the default card in public/. */
 export const socialImage = {
-  url: seo.social.image || "/og-default",
+  url: seo.social.image || "/og.jpg",
   width: 1200,
   height: 630,
   alt: seo.social.title,
