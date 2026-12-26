@@ -90,7 +90,7 @@
       "Instagram"
     ],
     "excerpt": "A private aesthetic clinic in Guildford went from 6 to 42 enquiries a month in four months, using practitioner Q&A videos and local ads.\n",
-    "description": "Untitled",
+    "description": "A private aesthetic clinic in Guildford had loyal repeat clients but struggled to reach new local people online. Its social pages brought in just 6 enquiries and 3 booked consultations a month. \nOver four months we rebuilt its Instagram and Facebook profiles, fixed the booking link, filmed practitioner Q&A videos, posted three Reels a week, ran ads within seven miles of Guildford, and set up instant DM replies. \nThe clinic now gets 42 enquiries and 19 booked consultations a month, with local reach up from 1,200 to 24,500 accounts. Client name withheld under confidentiality. ",
     "body": [
       "## How a Guildford Aesthetic Clinic Went From 6 to 42 Enquiries a Month With Social Media",
       "A private aesthetic clinic in Guildford, UK was posting twice a week and hearing from about six people a month. We ran its Instagram and Facebook for four months. By the end, 42 people a month were getting in touch and 19 were booking a consultation.",
@@ -135,9 +135,22 @@
       "**Do I have to be on camera?** It helps, but it doesn't have to be you. A team member, a job in progress or a product being made can work too."
     ],
     "cardImage": "/uploads/42-enquiries-a-month-growth-wsvv4a.webp",
-    "image": "/uploads/42-enquiries-a-month-growth-wsvv4a.webp",
+    "image": "/uploads/laptop-showing-a-modern-accounting-firm-website-design-1-ovh2k4.png",
     "imageAlt": "case study graphic showing an increase in monthly enquiries from 6 to 42",
-    "results": [],
+    "results": [
+      {
+        "value": "19",
+        "label": "Booked consultations per month"
+      },
+      {
+        "value": "42",
+        "label": "Monthly enquiries"
+      },
+      {
+        "value": "24,500",
+        "label": "Monthly local reach"
+      }
+    ],
     "seoTitle": "Aesthetic Clinic Social Media Case Study: 6 to 42 Enquiries",
     "seoDescription": "A Guildford aesthetic clinic was posting stock graphics and getting 6 enquiries a month. See what we changed to reach 42 in four months.\n"
   },
