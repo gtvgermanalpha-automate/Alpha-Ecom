@@ -31,7 +31,7 @@ export function Process() {
                 </span>
                 <div className="road-text">
                   <h3 className="display-3">{step.title}</h3>
-                  <p className="mt-3 max-w-[23rem] text-[1.0625rem] leading-relaxed text-ink-soft">
+                  <p className="mt-3 max-w-[23rem] text-[1.125rem] leading-relaxed text-ink-soft">
                     <RichInline text={step.description} />
                   </p>
                 </div>

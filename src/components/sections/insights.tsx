@@ -15,7 +15,7 @@ export function Insights() {
   const { title, description } = sectionCopy.insights;
 
   return (
-    <section id="insights" className="overflow-clip py-[clamp(5rem,10vw,10rem)]">
+    <section id="insights" className="overflow-clip py-[var(--sec)]">
       <Container size="wide">
         <h2 className="display-1 max-w-[14ch]" data-m="lines">
           <Voices text={title} />
@@ -30,16 +30,16 @@ export function Insights() {
         </div>
       </Container>
 
-      <div className="mt-[clamp(3rem,6vw,6rem)] grid gap-x-[clamp(2rem,5vw,6rem)] gap-y-14 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+      <div className="mt-[var(--gap-l)] grid gap-x-[clamp(2rem,5vw,6rem)] gap-y-14 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
         <article data-shared-scope>
           <Link href={`/blog/${lead.slug}`} className="group block" data-tag="Read the article">
             <div data-m="cut" className="overflow-hidden">
-              <div className="slab-r relative w-full bg-wash" style={{ "--ar": 1.778 } as React.CSSProperties} data-shared>
+              <div className="relative aspect-video w-full bg-wash" data-shared>
                 <Image src={lead.image} alt="" fill sizes="(min-width: 1024px) 57vw, 100vw" className="object-cover" />
               </div>
             </div>
-            <div className="max-w-[46rem] pl-[clamp(1.25rem,2.6vw,3rem)] pr-5">
-              <p className="mt-7 flex gap-5 text-[0.9375rem] text-ink-soft">
+            <div className="max-w-[46rem] pl-[var(--gut)] pr-5">
+              <p className="mt-7 flex gap-5 text-[1rem] text-ink-soft">
                 <span className="text-accent-ink">{lead.category}</span>
                 <span>{lead.readingTime}</span>
               </p>
@@ -51,12 +51,12 @@ export function Insights() {
           </Link>
         </article>
         {list.length ? (
-          <ul className="index-list px-[clamp(1.25rem,2.6vw,3rem)] lg:pl-0">
+          <ul className="index-list px-[var(--gut)] lg:pl-0">
             {list.map((post) => (
               <li key={post.slug}>
                 <Link href={`/blog/${post.slug}`} className="index-row">
                   <h3 className="text-[1.3125rem] font-normal leading-[1.25] tracking-[-0.03em]">{post.title}</h3>
-                  <span className="mt-2 flex gap-5 text-[0.9375rem] text-ink-soft">
+                  <span className="mt-2 flex gap-5 text-[1rem] text-ink-soft">
                     <span className="text-accent-ink">{post.category}</span>
                     <span>{post.readingTime}</span>
                   </span>

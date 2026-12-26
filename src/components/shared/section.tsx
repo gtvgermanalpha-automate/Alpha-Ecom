@@ -35,7 +35,7 @@ export function Section({
   bare?: boolean;
 }) {
   return (
-    <section id={id} className={cn("relative scroll-mt-16 py-[clamp(4.5rem,8vw,9rem)]", tone === "navy" && "on-dark", toneClass[tone], className)}>
+    <section id={id} className={cn("relative scroll-mt-16 py-[var(--sec-s)]", tone === "navy" && "on-dark", toneClass[tone], className)}>
       {bare ? children : <Container className={containerClassName}>{children}</Container>}
     </section>
   );

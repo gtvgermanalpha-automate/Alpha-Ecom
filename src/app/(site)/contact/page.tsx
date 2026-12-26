@@ -76,7 +76,7 @@ export default function ContactPage() {
         </div>
       </div>
 
-      <section id="enquiry" className="scroll-mt-20 bg-background pb-[clamp(5rem,10vw,10rem)] pt-[clamp(1.5rem,4vw,4rem)]">
+      <section id="enquiry" className="scroll-mt-20 bg-background pb-[var(--sec)] pt-[var(--gap-m)]">
         <Container size="wide" className="grid gap-x-[clamp(3rem,6vw,8rem)] gap-y-16 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           <div className="relative min-w-0">
             <ContactForm
@@ -107,7 +107,7 @@ export default function ContactPage() {
             <dl className="mt-10">
               {contactMethods.map((method) => (
                 <div key={method.label} className="border-t border-line-strong py-5">
-                  <dt className="text-[0.9375rem] text-ink-soft">{method.label}</dt>
+                  <dt className="text-[1rem] text-ink-soft">{method.label}</dt>
                   <dd className="mt-1 break-words text-[clamp(1.25rem,1rem+0.7vw,1.75rem)] leading-tight tracking-[-0.035em] text-ink">
                     {method.href ? (
                       <a
@@ -121,7 +121,7 @@ export default function ContactPage() {
                       method.value
                     )}
                   </dd>
-                  {method.hint ? <dd className="mt-1.5 text-[0.9375rem] text-ink-soft">{method.hint}</dd> : null}
+                  {method.hint ? <dd className="mt-1.5 text-[1rem] text-ink-soft">{method.hint}</dd> : null}
                 </div>
               ))}
             </dl>

@@ -123,7 +123,7 @@ export function ServiceOverview({
   return (
     <Band>
       <Title text={title} />
-      <div className="mt-[clamp(2.5rem,5vw,5rem)] grid items-start gap-x-[6vw] gap-y-14 lg:grid-cols-12">
+      <div className="mt-[var(--gap-l)] grid items-start gap-x-[6vw] gap-y-14 lg:grid-cols-12">
         <div className={cn("lg:col-span-5", !picture && "max-lg:hidden")}>{picture}</div>
         <div className="lg:col-span-7">
           <Copy m={m} first="ov-standfirst" />

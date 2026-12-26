@@ -220,7 +220,7 @@ function MenuSheet({ menu, showImages }: { menu: NavMenu; showImages: boolean })
       <div className="sheet-col flex flex-col items-start">
         {menu.title ? <p className="voice-serif text-[2.75rem] text-white">{menu.title}</p> : null}
         {menu.description ? (
-          <p className="mt-4 line-clamp-4 max-w-xs text-[0.9375rem] leading-relaxed text-ink-soft">
+          <p className="mt-4 line-clamp-4 max-w-xs text-[1rem] leading-relaxed text-ink-soft">
             <RichInline text={menu.description} light />
           </p>
         ) : null}
@@ -232,7 +232,7 @@ function MenuSheet({ menu, showImages }: { menu: NavMenu; showImages: boolean })
         {/* A menu without words of its own gives the direct way to reach the team instead. */}
         {!menu.title && !menu.cta ? (
           <>
-            <p className="text-[0.9375rem] text-ink-soft">{siteConfig.officeHours}</p>
+            <p className="text-[1rem] text-ink-soft">{siteConfig.officeHours}</p>
             <a href={`mailto:${siteConfig.email}`} className="sheet-all mt-auto">
               {siteConfig.email}
             </a>
@@ -254,7 +254,7 @@ function MenuSheet({ menu, showImages }: { menu: NavMenu; showImages: boolean })
               </span>
               {/* Article covers only; see the note on pictures in menus in the project's guides. */}
               {child.fit && child.image ? (
-                <span className="slab relative block w-36 overflow-hidden bg-petrol-700" style={{ "--ar": 1.777 } as React.CSSProperties}>
+                <span className="relative block aspect-video w-36 overflow-hidden bg-petrol-700">
                   {showImages ? <Image src={child.image} alt="" fill sizes="144px" className="object-cover" /> : null}
                 </span>
               ) : null}

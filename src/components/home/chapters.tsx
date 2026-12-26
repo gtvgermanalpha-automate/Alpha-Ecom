@@ -111,7 +111,7 @@ function StoresChapter({ area }: { area: Category }) {
   return (
     <section className="chapter-stores" id="home-stores">
       <Container size="wide">
-        <div className="grid gap-x-12 gap-y-6 pb-[clamp(2.5rem,6vw,6rem)] lg:grid-cols-12 lg:items-end">
+        <div className="grid gap-x-12 gap-y-6 pb-[var(--gap-l)] lg:grid-cols-12 lg:items-end">
           <h2 className="display-1 lg:col-span-7" data-m="lines">
             <Voices text={area.name} />
           </h2>

@@ -23,7 +23,7 @@ export const FILMS = {
 } as const;
 
 /** Where each chapter of the opening film starts, in seconds, and where the film ends. */
-export const OPENING_CHAPTERS = [0, 5.708, 10.708, 15.833];
+export const OPENING_CHAPTERS = [0, 4, 7.917, 11.958];
 
 /**
  * Films shown with a case study on its large presentations, and the photo each one stands in for.

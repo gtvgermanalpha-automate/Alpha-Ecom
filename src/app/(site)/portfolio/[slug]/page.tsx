@@ -95,7 +95,7 @@ export default async function CaseStudyPage({
       />
 
       {results.length ? (
-        <section aria-label="Results" className="px-[clamp(1.25rem,2.6vw,3rem)] pt-[clamp(4rem,8vw,8rem)]">
+        <section aria-label="Results" className="px-[var(--gut)] pt-[var(--sec-s)]">
           <Results results={results} size="wall" />
         </section>
       ) : null}
@@ -105,7 +105,7 @@ export default async function CaseStudyPage({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
-        <Container size="wide" className="grid gap-x-16 gap-y-12 py-[clamp(3.5rem,8vw,8rem)] lg:grid-cols-12">
+        <Container size="wide" className="grid gap-x-16 gap-y-12 py-[var(--sec-s)] lg:grid-cols-12">
           <div className="lg:col-span-4 xl:col-span-3">
             <div className="lg:sticky lg:top-24 lg:-mx-1 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto lg:px-1">
               <dl className="border-t border-line">
@@ -175,7 +175,7 @@ export default async function CaseStudyPage({
       </article>
 
       {quote ? (
-        <figure className="bg-wash px-[clamp(1.25rem,2.6vw,3rem)] py-[clamp(5rem,10vw,10rem)]">
+        <figure className="bg-wash px-[var(--gut)] py-[var(--sec)]">
           <blockquote className="quote-text">
             &ldquo;
             <RichInline text={quote.quote} />

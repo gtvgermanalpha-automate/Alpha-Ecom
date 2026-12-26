@@ -10,7 +10,7 @@ export function Awards({ dark = false }: { dark?: boolean }) {
   return (
     <section
       aria-label="Partnerships and recognition"
-      className={cn("py-[clamp(4.5rem,9vw,9rem)]", dark ? "on-dark bg-petrol-900" : "bg-background")}
+      className={cn("py-[var(--sec)]", dark ? "on-dark bg-petrol-900" : "bg-background")}
     >
       <Container size="wide">
         <ul className="roll">

@@ -12,7 +12,7 @@ export function ReviewSlider({ reviews }: { reviews: Testimonial[] }) {
   return (
     <div role="group" aria-label="Client reviews">
       {/* Every review sits in the same grid cell, so the tallest sets the height and nothing jumps. */}
-      <div className="grid pt-[clamp(2.5rem,5vw,5rem)]" aria-live="polite">
+      <div className="grid pt-[var(--gap-l)]" aria-live="polite">
         {reviews.map((t, i) => (
           <figure key={t.slug ?? i} inert={i !== index} className={cn("quote [grid-area:1/1]", i !== index && "is-off")}>
             <blockquote className="quote-text">
@@ -34,7 +34,7 @@ export function ReviewSlider({ reviews }: { reviews: Testimonial[] }) {
           <li key={t.slug ?? i}>
             <button type="button" aria-pressed={i === index} onClick={() => setIndex(i)} className="reviewer">
               <span className="block text-lg tracking-[-0.02em] text-ink">{t.name}</span>
-              <span className="mt-0.5 block text-[0.9375rem] text-ink-soft">
+              <span className="mt-0.5 block text-[1rem] text-ink-soft">
                 {t.role}, {t.company}
               </span>
             </button>

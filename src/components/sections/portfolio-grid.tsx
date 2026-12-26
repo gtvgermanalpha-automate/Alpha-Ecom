@@ -45,7 +45,7 @@ export function PortfolioGrid({ items, filters }: { items: ProjectRow[]; filters
   return (
     <>
       {watcher}
-      <div className="px-[clamp(1.25rem,2.6vw,3rem)]">
+      <div className="px-[var(--gut)]">
         <FilterBar
           label="Filter case studies by service"
           values={filters}
@@ -83,7 +83,7 @@ function Entry({ project: p, hang, first }: { project: ProjectRow; hang: (typeof
           />
         </div>
         <div className={hang === "hang-full" ? "entry-words on-dark" : "entry-words"}>
-          <p className="text-[1.0625rem] text-ink-soft">{p.service}</p>
+          <p className="text-[1.125rem] text-ink-soft">{p.service}</p>
           <h2 className={p.title.length > 24 ? "entry-title is-long" : "entry-title"}>{p.title}</h2>
           <p className="lead mt-4 max-w-[30rem] text-ink-soft">
             <RichInline text={p.excerpt} links={false} light={hang === "hang-full"} />

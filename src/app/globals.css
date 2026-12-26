@@ -34,6 +34,19 @@
   --radius: 2px;
   --cut: 0.5774;
 
+  /*
+    Space. One scale for the whole site, so the same kind of gap is the same size everywhere.
+      --gut     page margin, left and right
+      --sec     above and below a section        --sec-s  a smaller section, or a break inside one
+      --gap-l   heading to its content           --gap-m  between groups      --gap-s  between parts
+  */
+  --gut: clamp(1.25rem, 4vw, 5rem);
+  --sec: clamp(4.5rem, 7.6vw, 8rem);
+  --sec-s: clamp(3.5rem, 5.6vw, 6rem);
+  --gap-l: clamp(2.5rem, 4.2vw, 4.5rem);
+  --gap-m: clamp(1.875rem, 3vw, 3.25rem);
+  --gap-s: clamp(1.375rem, 2.1vw, 2.25rem);
+
   /* Motion: one easing family and three durations for the whole site */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
@@ -274,37 +287,37 @@
     text-wrap: balance;
   }
   .hero-title {
-    font-size: calc(clamp(2.875rem, 0.9rem + 7.6vw, 9.25rem) * var(--heading-scale, 1));
+    font-size: calc(clamp(2.75rem, 1.1rem + 5.7vw, 7.5rem) * var(--heading-scale, 1));
     line-height: 0.93;
     letter-spacing: -0.055em;
   }
   .display-1 {
-    font-size: calc(clamp(2.625rem, 1.1rem + 5.6vw, 7rem) * var(--heading-scale, 1));
+    font-size: calc(clamp(2.375rem, 1.1rem + 4.2vw, 5.75rem) * var(--heading-scale, 1));
     line-height: 0.96;
     letter-spacing: -0.052em;
   }
   /* Sub-page banners */
   .hero-title-lg {
-    font-size: calc(clamp(2.625rem, 1.2rem + 5vw, 6.5rem) * var(--heading-scale, 1));
+    font-size: calc(clamp(2.375rem, 1.1rem + 4.1vw, 5.5rem) * var(--heading-scale, 1));
     line-height: 0.96;
     letter-spacing: -0.052em;
   }
   .hero-title-lg.is-long {
-    font-size: calc(clamp(2.25rem, 1.2rem + 3.7vw, 5rem) * var(--heading-scale, 1));
+    font-size: calc(clamp(2.125rem, 1.1rem + 3.1vw, 4.25rem) * var(--heading-scale, 1));
     line-height: 1;
   }
   .display-2 {
-    font-size: calc(clamp(2.125rem, 1.35rem + 2.9vw, 4.25rem) * var(--heading-scale, 1));
+    font-size: calc(clamp(2rem, 1.2rem + 2.4vw, 3.75rem) * var(--heading-scale, 1));
     line-height: 1;
     letter-spacing: -0.045em;
   }
   /* A display-2 heading sitting in a narrow (5/12) column */
   .display-2.is-compact {
-    font-size: calc(clamp(1.875rem, 1.45rem + 1.7vw, 3rem) * var(--heading-scale, 1));
+    font-size: calc(clamp(1.75rem, 1.35rem + 1.45vw, 2.75rem) * var(--heading-scale, 1));
     line-height: 1.04;
   }
   .display-3 {
-    font-size: calc(clamp(1.5rem, 1.25rem + 0.95vw, 2.125rem) * var(--heading-scale, 1));
+    font-size: calc(clamp(1.4375rem, 1.25rem + 0.6vw, 1.875rem) * var(--heading-scale, 1));
     line-height: 1.1;
     letter-spacing: -0.035em;
     font-stretch: 106%;
@@ -313,7 +326,7 @@
   /* A figure set as a headline: the Caslon's tall lining numerals */
   .figure {
     font-family: var(--font-serif);
-    font-size: calc(clamp(4rem, 2.5rem + 6vw, 9rem) * var(--heading-scale, 1));
+    font-size: calc(clamp(3.75rem, 2.3rem + 4.8vw, 7.5rem) * var(--heading-scale, 1));
     line-height: 0.86;
     letter-spacing: -0.035em;
     font-weight: 400;
@@ -329,7 +342,7 @@
     line-height: 0.9;
   }
   .lead {
-    font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
+    font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.4375rem);
     line-height: 1.42;
     letter-spacing: -0.015em;
   }
@@ -370,6 +383,8 @@
    Tailwind's text-* utilities read these variables, so re-declaring them on the
    elements scales the text while keeping each element's place in the hierarchy.
    "Medium" changes nothing. Unlayered on purpose, so it wins over @layer rules. */
+/* Reading size on the site (the dashboard keeps its own). */
+.sized { --text-sm: 0.9375rem; --text-base: 1.0625rem; --text-lg: 1.1875rem; font-size: 1.0625rem; }
 .sized :is(h1, h2, h3, h4) { --text-base: 1rem; --text-lg: 1.125rem; --text-xl: 1.25rem; }
 .sized[data-heading-size="Small"] :is(h1, h2, h3, h4) {
   --text-base: 0.9375rem; --text-lg: 1rem; --text-xl: 1.125rem; --text-2xl: 1.3125rem;
@@ -380,12 +395,12 @@
   --text-3xl: 2.1875rem; --text-4xl: 2.625rem; --text-5xl: 3.5rem; --heading-xl: 3.25rem;
 }
 .sized[data-text-size="Small"] :is(p, li, dd, blockquote, .sized-text) {
-  --text-base: 0.9375rem; --text-lg: 1rem; --text-xl: 1.125rem;
+  --text-base: 1rem; --text-lg: 1.0625rem; --text-xl: 1.125rem;
 }
 .sized[data-text-size="Large"] :is(p, li, dd, blockquote, .sized-text) {
-  --text-base: 1.125rem; --text-lg: 1.25rem; --text-xl: 1.375rem;
+  --text-base: 1.1875rem; --text-lg: 1.3125rem; --text-xl: 1.4375rem;
 }
-/* Paragraphs with no size class of their own inherit 16px, so give them the scaled base. */
+/* Paragraphs with no size class of their own inherit 17px, so give them the scaled base. */
 .sized:is([data-text-size="Small"], [data-text-size="Large"])
   :is(p, .sized-text):not(.text-xs, .text-sm, .text-lg, .text-xl, .text-2xl, .text-3xl, .text-4xl, .text-5xl, [class*="text-["], :is(.text-xs, .text-sm) *) {
   font-size: var(--text-base);

@@ -27,7 +27,7 @@ export function Results({
         return (
           // Label first for screen readers, figure first on screen.
           <div key={i} className={cn("flex flex-col-reverse justify-end", !wall && "max-w-[12rem]")}>
-            <dt className={cn("leading-snug text-ink-soft", wall ? "mt-4 max-w-[17rem] text-lg" : "mt-2 text-[0.9375rem]")}>{r.label}</dt>
+            <dt className={cn("leading-snug text-ink-soft", wall ? "mt-4 max-w-[17rem] text-lg" : "mt-2 text-[1rem]")}>{r.label}</dt>
             <dd className={cn("whitespace-nowrap font-serif leading-[0.86] tracking-[-0.04em] text-ink", wall ? "result-figure" : "text-[clamp(2.75rem,4.2vw,4.5rem)]", word && "is-word")}>
               {r.value.trim()}
             </dd>

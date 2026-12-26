@@ -362,7 +362,7 @@ export function ContactForm({
             "Request my free consultation"
           )}
         </Button>
-        <p className="max-w-[24rem] text-[0.9375rem] leading-relaxed text-ink-soft">
+        <p className="max-w-[24rem] text-[1rem] leading-relaxed text-ink-soft">
           We use your details only to reply to your enquiry.{" "}
           <Link href="/privacy-policy" className="text-ink underline decoration-accent-ink underline-offset-4">
             Privacy policy

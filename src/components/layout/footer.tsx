@@ -17,7 +17,7 @@ export function Footer() {
     <footer className="site-footer on-dark">
       {/* Final call to action, on pages without one of their own */}
       <div className="footer-strip">
-        <Container size="wide" className="flex flex-col gap-10 py-[clamp(4rem,9vw,9rem)] lg:flex-row lg:items-end lg:justify-between">
+        <Container size="wide" className="flex flex-col gap-10 py-[var(--sec)] lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-[52rem]">
             <h2 className="display-1">
               <Voices text={footerContent.stripTitle} />
@@ -32,13 +32,13 @@ export function Footer() {
         </Container>
       </div>
 
-      <Container size="wide" className="pt-[clamp(3rem,6vw,6rem)]">
-        <div className="grid gap-x-12 gap-y-14 border-t border-line pt-[clamp(2.5rem,4vw,4rem)] lg:grid-cols-12">
+      <Container size="wide" className="pt-[var(--gap-l)]">
+        <div className="grid gap-x-12 gap-y-14 border-t border-line pt-[var(--gap-m)] lg:grid-cols-12">
           <div className="lg:col-span-4">
             <p className="max-w-[26rem] leading-relaxed text-ink-soft">
               <RichInline text={siteConfig.description} light />
             </p>
-            <div className="mt-8 space-y-1.5 text-[1.0625rem]">
+            <div className="mt-8 space-y-1.5 text-[1.125rem]">
               <a href={`mailto:${siteConfig.email}`} className="text-link break-all text-white">
                 {siteConfig.email}
               </a>
@@ -93,12 +93,12 @@ export function Footer() {
         </div>
 
         {/* The name, as wide as the page */}
-        <div className="mt-[clamp(4rem,9vw,9rem)]" aria-hidden>
+        <div className="mt-[var(--sec)]" aria-hidden>
           <span className="footer-name">{first}</span>
           {rest.length ? <span className="footer-rest voice-serif">{rest.join(" ")}</span> : null}
         </div>
 
-        <div className="flex flex-col gap-x-8 gap-y-3 border-t border-line py-7 text-[0.9375rem] text-ink-soft md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-x-8 gap-y-3 border-t border-line py-7 text-[1rem] text-ink-soft md:flex-row md:items-center md:justify-between">
           <p>
             © {siteConfig.foundedYear}–{year} {siteConfig.name}. All rights reserved.
           </p>

@@ -30,7 +30,7 @@ export function AboutSection() {
       ) : null}
 
       {paragraphs.length || checklist.length || aboutContent.image ? (
-        <div className={aboutContent.image ? "tale-split" : "mt-[clamp(3rem,6vw,6rem)] lg:ml-[33%]"}>
+        <div className={aboutContent.image ? "tale-split" : "mt-[var(--gap-l)] lg:ml-[33%]"}>
           {aboutContent.image ? (
             <div className="tale-photo" data-m="cut">
               <div className="absolute inset-0">

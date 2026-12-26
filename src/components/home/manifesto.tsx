@@ -34,7 +34,7 @@ export function Manifesto() {
           ))}
           {second ? <span className="voice-serif">{second}</span> : null}
         </h2>
-        <p className="lead ml-auto mt-[clamp(2.5rem,6vw,6rem)] max-w-[30rem] text-ink-soft lg:mr-[8.333%]" data-m="rise">
+        <p className="lead ml-auto mt-[var(--gap-l)] max-w-[30rem] text-ink-soft lg:mr-[8.333%]" data-m="rise">
           <RichInline text={description} />
         </p>
       </Container>

@@ -16,7 +16,7 @@
   display: flex;
   align-items: center;
   height: var(--header-h);
-  padding-inline: clamp(1.25rem, 2.6vw, 3rem);
+  padding-inline: var(--gut);
   transition: background-color 0.35s linear, color 0.35s linear;
 }
 .site-header[data-scrolled] .site-header-bar { background: var(--background); }
@@ -39,7 +39,7 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-on-dark,
   align-items: center;
   height: 100%;
   padding-inline: 1rem 0.25rem;
-  font-size: 1rem;
+  font-size: 1.0625rem;
   font-weight: 450;
   letter-spacing: -0.015em;
   color: var(--header-fg);
@@ -84,7 +84,7 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-on-dark,
 .sheet-body {
   max-height: calc(100dvh - var(--header-h));
   overflow-y: auto;
-  padding: clamp(1.5rem, 4vh, 3.25rem) clamp(1.25rem, 2.6vw, 3rem) clamp(1.75rem, 4vh, 3rem);
+  padding: clamp(1.5rem, 4vh, 3.25rem) var(--gut) clamp(1.75rem, 4vh, 3rem);
 }
 @media (prefers-reduced-motion: no-preference) {
   .sheet[data-open] .sheet-col { animation: settle 0.7s var(--ease-out) calc(var(--i, 0) * 60ms + 60ms) backwards; }
@@ -104,7 +104,7 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-on-dark,
 .sheet-link {
   display: inline-block;
   padding-block: 0.36rem;
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
   line-height: 1.35;
   letter-spacing: -0.015em;
   color: var(--ink-soft);
@@ -132,7 +132,7 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-on-dark,
   transition: opacity 0.25s;
 }
 .sheet-name { font-size: clamp(1.375rem, 1.9vw, 2rem); letter-spacing: -0.04em; line-height: 1.12; font-stretch: 108%; transition: translate 0.4s var(--ease-out); }
-.sheet-note { font-size: 0.9375rem; line-height: 1.4; color: var(--ink-soft); }
+.sheet-note { font-size: 1rem; line-height: 1.4; color: var(--ink-soft); }
 .sheet ul:has(.sheet-row:hover) .sheet-row:not(:hover) { opacity: 0.45; }
 .sheet-row:hover .sheet-name { translate: 0.75rem 0; }
 
@@ -170,7 +170,7 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-on-dark,
   width: 100%;
   align-items: center;
   padding-block: 1rem;
-  font-size: clamp(2rem, 9.4vw, 3.25rem);
+  font-size: clamp(2rem, 9.4vw, 3rem);
   font-weight: 400;
   font-stretch: 108%;
   line-height: 1.08;
@@ -196,6 +196,7 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-on-dark,
   color: #fff;
 }
 [data-topbar="closed"] .opening { min-height: 100svh; }
+[data-topbar="closed"] { --bar: 0rem; }
 .opening-film { z-index: -3; }
 .opening-shade {
   position: absolute;
@@ -216,17 +217,17 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-on-dark,
     left: -60vh;
     right: -60vh;
     background: #0b0b22;
-    animation: gate-l 1.5s var(--ease-in-out) 0.15s both;
+    animation: gate-l 1.15s var(--ease-in-out) 0.05s both;
     clip-path: polygon(0 0, calc(50% + 28.87svh) 0, calc(50% - 28.87svh) 100%, 0 100%);
   }
   .opening-gate i + i { animation-name: gate-r; clip-path: polygon(calc(50% + 28.7svh) 0, 100% 0, 100% 100%, calc(50% - 29svh) 100%); }
-  .opening-film { animation: film-ease 2.4s var(--ease-out) 0.15s both; }
+  .opening-film { animation: film-ease 1.9s var(--ease-out) 0.05s both; }
 }
 @keyframes gate-l { from { transform: translateX(-3vw); } to { transform: translateX(calc(-50vw - 62svh)); } }
 @keyframes gate-r { from { transform: translateX(3vw); } to { transform: translateX(calc(50vw + 62svh)); } }
 @keyframes film-ease { from { scale: 1.14; } }
 
-.opening-copy { padding: 6rem clamp(1.25rem, 2.6vw, 3rem) clamp(1.75rem, 4.5vh, 3rem); }
+.opening-copy { padding: 6rem var(--gut) clamp(1.75rem, 4.5vh, 3rem); }
 .opening .hero-title { color: #fff; margin-left: -0.05em; }
 .opening-foot {
   display: flex;
@@ -236,7 +237,7 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-on-dark,
   gap: 1.75rem 3rem;
   margin-top: clamp(1.75rem, 4.5vh, 3.25rem);
 }
-.chapter { position: relative; display: inline-block; transition: opacity 0.6s linear; }
+.chapter { position: relative; display: inline-block; transition: opacity 0.35s linear; }
 .chapter.is-off { opacity: 0.45; }
 .chapter i {
   position: absolute;
@@ -252,7 +253,7 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-on-dark,
 .chapter.is-on i { opacity: 1; }
 .opening .chapter:focus-visible { outline-offset: 0.02em; }
 @media (max-width: 47.99rem) {
-  .opening .hero-title { font-size: calc(clamp(2.75rem, 13.6vw, 5.5rem) * var(--heading-scale, 1)); line-height: 0.95; }
+  .opening .hero-title { font-size: calc(clamp(2.75rem, 12.6vw, 5rem) * var(--heading-scale, 1)); line-height: 0.95; }
   .opening-shade { background: linear-gradient(0deg, rgba(11, 11, 34, 0.94) 0%, rgba(11, 11, 34, 0.72) 48%, rgba(11, 11, 34, 0.05) 82%), linear-gradient(180deg, rgba(11, 11, 34, 0.5) 0%, rgba(11, 11, 34, 0) 18%); }
 }
 
@@ -294,8 +295,8 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-on-dark,
 .footer-link:hover, .footer-link:focus-visible { color: #fff; }
 
 /* ── The opening of an inner page (page-hero.tsx) ── */
-.page-open { --gut: clamp(1.25rem, 2.6vw, 3rem); position: relative; isolation: isolate; overflow: clip; display: flex; flex-direction: column; }
-.page-open-trail { padding: 1rem var(--gut) 0; font-size: 0.9375rem; color: var(--ink-soft); }
+.page-open { position: relative; isolation: isolate; overflow: clip; display: flex; flex-direction: column; }
+.page-open-trail { padding: 1rem var(--gut) 0; font-size: 1rem; color: var(--ink-soft); }
 .page-open-trail ol { display: flex; flex-wrap: wrap; column-gap: 0.65rem; }
 .page-open-trail li { display: flex; align-items: center; min-width: 0; gap: 0.65rem; min-height: 2rem; }
 /* The steps are parted by the logo's edge. */
@@ -307,7 +308,7 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-on-dark,
 .page-open-copy h1 { margin-left: -0.045em; }
 .page-open-foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.75rem 3rem; margin-top: clamp(1.75rem, 4vh, 3rem); }
 
-.page-open.is-backdrop { min-height: min(100svh, 62rem); background: #0b0b22; color: #fff; }
+.page-open.is-backdrop { min-height: min(100svh - var(--bar, 2.5rem), 62rem); background: #0b0b22; color: #fff; }
 .is-backdrop .page-open-media { position: absolute; inset: 0; z-index: -1; }
 .is-backdrop .page-open-media::after {
   content: ""; position: absolute; inset: 0;
@@ -326,7 +327,7 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-on-dark,
 .is-split .page-open-media::after { content: ""; position: absolute; inset: 0 0 auto; height: 11rem; background: linear-gradient(180deg, rgba(11, 11, 34, 0.72), rgba(11, 11, 34, 0)); }
 .is-split .page-open-aside { order: 3; padding: 0 var(--gut) 3rem; }
 @media (width >= 64rem) {
-  .page-open.is-split { min-height: min(100svh, 58rem); }
+  .page-open.is-split { min-height: min(100svh - var(--bar, 2.5rem), 58rem); }
   .is-split .page-open-media { position: absolute; z-index: -1; top: 0; bottom: 0; right: 0; width: 58%; height: auto; clip-path: polygon(min(57.74cqh, 34rem) 0, 100% 0, 100% 100%, 0 100%); clip-path: polygon(min(57.74svh, 33.5rem) 0, 100% 0, 100% 100%, 0 100%); }
   .is-split .page-open-copy { width: 60%; padding-right: 0; }
   .is-split .page-open-foot { flex-direction: column; align-items: flex-start; }
@@ -341,7 +342,7 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-on-dark,
 @keyframes slab-in { from { translate: 30% 0; } }
 
 .page-open.is-plain { background: var(--background); padding-top: 0.5rem; }
-.is-plain .page-open-copy { padding-top: clamp(2.5rem, 4.5vw, 5rem); padding-bottom: clamp(1.5rem, 3vh, 2rem); }
-.is-plain .page-open-copy h1 { font-size: calc(clamp(3rem, 1rem + 7.6vw, 9.5rem) * var(--heading-scale, 1)); line-height: 0.94; }
-.is-plain .page-open-copy h1.is-long { font-size: calc(clamp(2.5rem, 1.2rem + 4.8vw, 6.25rem) * var(--heading-scale, 1)); }
+.is-plain .page-open-copy { padding-top: var(--gap-m); padding-bottom: clamp(1.5rem, 3vh, 2rem); }
+.is-plain .page-open-copy h1 { font-size: calc(clamp(2.82rem, 0.83rem + 6.308vw, 7.885rem) * var(--heading-scale, 1)); line-height: 0.94; }
+.is-plain .page-open-copy h1.is-long { font-size: calc(clamp(2.35rem, 0.996rem + 3.984vw, 5.188rem) * var(--heading-scale, 1)); }
 .is-plain .lead { color: var(--ink-soft); }

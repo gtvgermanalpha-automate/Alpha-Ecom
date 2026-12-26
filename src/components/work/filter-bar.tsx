@@ -29,7 +29,7 @@ export function FilterBar({
           ))}
         </div>
       ) : null}
-      <p aria-live="polite" className="shrink-0 pb-4 text-[0.9375rem] tabular-nums text-ink-soft">
+      <p aria-live="polite" className="shrink-0 pb-4 text-[1rem] tabular-nums text-ink-soft">
         {count} {count === 1 ? noun[0] : noun[1]}
       </p>
     </div>

@@ -14,7 +14,7 @@ export function StoryAreas() {
   const { title, description } = sectionCopy.services;
   return (
     <section className="areas on-dark">
-      <div className="px-[var(--gut)] pb-[clamp(3rem,7vw,8rem)]">
+      <div className="px-[var(--gut)] pb-[var(--sec-s)]">
         <h2 className="display-2 max-w-[20ch]" data-m="lines">
           <Voices text={title} />
         </h2>
@@ -46,7 +46,7 @@ export function StoryAreas() {
                 </Link>
               </h3>
               {c.description ? (
-                <p className="mt-4 max-w-[30rem] text-[1.0625rem] leading-relaxed text-ink-soft">
+                <p className="mt-4 max-w-[30rem] text-[1.125rem] leading-relaxed text-ink-soft">
                   <RichInline text={c.description} light links={false} />
                 </p>
               ) : null}

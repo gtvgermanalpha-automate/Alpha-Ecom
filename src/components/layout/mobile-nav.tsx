@@ -73,7 +73,7 @@ export function MobileNav({
                         <ul className="mt-1 grid sm:grid-cols-2 sm:gap-x-8">
                           {col.items.map((child) => (
                             <li key={child.href}>
-                              <Link href={child.href} onClick={onClose} className="flex min-h-11 items-center text-[1.0625rem] text-ink-soft">
+                              <Link href={child.href} onClick={onClose} className="flex min-h-11 items-center text-[1.125rem] text-ink-soft">
                                 {child.label}
                               </Link>
                             </li>

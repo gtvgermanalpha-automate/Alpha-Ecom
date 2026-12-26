@@ -18,7 +18,7 @@ function BarItem({ item }: { item: LogoBarItem }) {
           <Icon name={icon} className="size-5" aria-hidden />
         </span>
       )}
-      <span className="whitespace-nowrap text-[1.05rem] tracking-[-0.02em] text-ink">{item.name}</span>
+      <span className="whitespace-nowrap text-[1.125rem] tracking-[-0.02em] text-ink">{item.name}</span>
     </span>
   );
 }
@@ -31,8 +31,8 @@ export function PartnerMarquee() {
   const run = Array.from({ length: passes }, () => logoBar).flat();
 
   return (
-    <div role="group" aria-label={sectionCopy.marqueeLine} className="mt-[clamp(3.5rem,8vw,8rem)] border-y border-line py-5">
-      <Marquee duration={Math.max(48, run.length * 4.2)} itemClassName="gap-16 pr-16" className="pr-[clamp(1.25rem,2.6vw,3rem)]">
+    <div role="group" aria-label={sectionCopy.marqueeLine} className="mt-[var(--sec-s)] border-y border-line py-5">
+      <Marquee duration={Math.max(48, run.length * 4.2)} itemClassName="gap-16 pr-16" className="pr-[var(--gut)]">
         {run.map((item, i) => (
           <BarItem key={`${item.slug ?? item.name}-${i}`} item={item} />
         ))}

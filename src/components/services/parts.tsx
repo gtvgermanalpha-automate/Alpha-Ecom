@@ -54,7 +54,7 @@ export function Band({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} className={cn("relative py-[clamp(4.5rem,9vw,9rem)]", flush && "pt-0", GROUND[tone], className)}>
+    <section id={id} className={cn("relative py-[var(--sec)]", flush && "pt-0", GROUND[tone], className)}>
       <Container size="wide">{children}</Container>
     </section>
   );
@@ -138,7 +138,7 @@ export function ItemText({ item, tone, className }: { item: ServiceItem; tone: T
   const lines = paragraphs(item.text);
   if (!lines.length) return null;
   return (
-    <div className={cn("max-w-[34rem] space-y-3 text-[1.0625rem] leading-relaxed text-ink-soft [&_a]:relative [&_a]:z-10", className)}>
+    <div className={cn("max-w-[34rem] space-y-3 text-[1.125rem] leading-relaxed text-ink-soft [&_a]:relative [&_a]:z-10", className)}>
       {lines.map((p, i) => (
         <p key={i}>
           <RichInline text={p} light={tone === "navy"} />

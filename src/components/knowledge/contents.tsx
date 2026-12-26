@@ -18,7 +18,7 @@ export function Contents({ label, entries }: { label: string; entries: Entry[] }
   return (
     <>
       <details className="contents-toggle border-y border-line-strong lg:hidden">
-        <summary className="flex min-h-16 cursor-pointer items-center justify-between gap-4 text-[1.1875rem] tracking-[-0.025em] text-ink">
+        <summary className="flex min-h-16 cursor-pointer items-center justify-between gap-4 text-[1.25rem] tracking-[-0.025em] text-ink">
           {label}
           <span className="acc-mark !mt-0" aria-hidden />
         </summary>

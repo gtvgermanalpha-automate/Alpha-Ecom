@@ -137,15 +137,15 @@ export default async function BlogPostPage({
       </article>
 
       {related.length ? (
-        <section className="bg-wash py-[clamp(4.5rem,9vw,9rem)]">
+        <section className="bg-wash py-[var(--sec)]">
           <Container size="wide">
             <h2 className="font-serif text-[clamp(2.5rem,1.6rem+2.4vw,4.5rem)] leading-none tracking-[-0.035em]">Keep reading</h2>
-            <ul className="next-reads mt-[clamp(2rem,4vw,4rem)]">
+            <ul className="next-reads mt-[var(--gap-m)]">
               {related.map((p) => (
                 <li key={p.slug}>
                   <Link href={`/blog/${p.slug}`}>
                     <h3>{p.title}</h3>
-                    <span className="text-[1.0625rem] text-ink-soft">
+                    <span className="text-[1.125rem] text-ink-soft">
                       {p.category ? <span className="block text-accent-ink">{p.category}</span> : null}
                       {p.readingTime ? <span className="block">{p.readingTime}</span> : null}
                     </span>

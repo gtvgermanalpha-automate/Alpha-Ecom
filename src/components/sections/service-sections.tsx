@@ -149,7 +149,7 @@ function Prose({ section, tone, slug, className }: Pick<LayoutProps, "section" |
 function TextSection({ section, tone, flush, eyebrow, slug, media, film, again }: LayoutProps) {
   if (film) {
     return (
-      <section className="on-dark bg-petrol-900 pb-[clamp(4.5rem,8vw,8rem)] text-white">
+      <section className="on-dark bg-petrol-900 pb-[var(--sec-s)] text-white">
         <FilmOpening section={section} media={media} eyebrow={eyebrow} />
         <Container size="wide">
           <Prose section={section} tone="navy" slug={slug} className="lg:ml-[41.666%]" />
@@ -178,7 +178,7 @@ function TextSection({ section, tone, flush, eyebrow, slug, media, film, again }
       <h2 className={cn(section.title.trim().length > 52 ? "display-2" : "display-1", "max-w-[20ch]")} data-m="lines">
         <Voices text={section.title} indent />
       </h2>
-      <div className="mt-[clamp(2rem,4vw,4rem)] grid items-end gap-x-[6vw] gap-y-12 lg:grid-cols-12">
+      <div className="mt-[var(--gap-m)] grid items-end gap-x-[6vw] gap-y-12 lg:grid-cols-12">
         <div className={cn("lg:col-span-5", !picture && "max-lg:hidden")}>{picture}</div>
         <Prose section={section} tone={tone} slug={slug} className="lg:col-span-7" />
       </div>
@@ -192,7 +192,7 @@ function TableSection({ section, tone, flush, eyebrow, slug }: LayoutProps) {
   return (
     <Band tone={tone} flush={flush}>
       <Head section={section} eyebrow={eyebrow} tone={tone} />
-      <ComparisonTable caption={section.title} columns={columns} rows={rows} className="mt-[clamp(2.5rem,5vw,5rem)]" />
+      <ComparisonTable caption={section.title} columns={columns} rows={rows} className="mt-[var(--gap-l)]" />
       <Outro section={section} tone={tone} slug={slug} />
     </Band>
   );

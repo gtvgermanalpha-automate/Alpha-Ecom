@@ -82,7 +82,7 @@ export function BlogGrid({
         ) : null}
         {rest.length ? (
           <>
-            <h2 className="display-3 mb-[clamp(1.5rem,3vw,3rem)] mt-[clamp(2.5rem,5vw,5rem)] px-[var(--gut)] first:mt-[clamp(1.75rem,3vw,3rem)]">
+            <h2 className="display-3 mb-[var(--gap-s)] mt-[var(--gap-l)] px-[var(--gut)] first:mt-[var(--gap-s)]">
               {all ? "More guides" : active}
             </h2>
             <ul className="stories">

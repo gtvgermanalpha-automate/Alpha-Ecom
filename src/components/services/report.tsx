@@ -86,7 +86,7 @@ export function ReportReasons({ section, items, tone, flush, eyebrow, slug, medi
     );
   }
   return (
-    <section className="on-dark bg-petrol-900 pb-[clamp(4.5rem,8vw,8rem)] text-white">
+    <section className="on-dark bg-petrol-900 pb-[var(--sec-s)] text-white">
       <FilmOpening section={section} media={media} eyebrow={eyebrow} />
       <Container size="wide">
         {paragraphs(section.intro).map((p, i) => (

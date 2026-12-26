@@ -11,7 +11,7 @@ export function Testimonials() {
   if (!testimonials.length) return null;
   const { title, description, ratingLine } = sectionCopy.testimonials;
   return (
-    <section id="testimonials" className="bg-wash py-[clamp(5rem,10vw,10rem)]">
+    <section id="testimonials" className="bg-wash py-[var(--sec)]">
       <Container size="wide">
         <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6 border-b border-line-strong pb-7">
           <div>
