@@ -281,15 +281,17 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-on-dark,
 
 /* ── Footer ── */
 .site-footer { position: relative; background: #0b0b22; color: #fff; overflow: clip; }
-.footer-name {
-  display: block;
-  font-size: 21.5vw;
-  font-stretch: 116%;
-  font-weight: 400;
-  line-height: 0.74;
-  letter-spacing: -0.075em;
-  white-space: nowrap;
-  color: #fff;
+.footer-sign { display: inline-flex; align-items: center; gap: 1.125rem; align-self: flex-start; color: #fff; transition: opacity 0.2s; }
+.footer-sign:hover { opacity: 0.85; }
+.footer-sign img { width: auto; height: 2.75rem; }
+.footer-sign span { white-space: nowrap; font-size: clamp(1rem, 5.3vw, 1.25rem); font-weight: 500; line-height: 1.2; letter-spacing: -0.025em; }
+@media (width >= 48rem) {
+  .footer-sign { gap: 1.375rem; }
+  .footer-sign img { height: 3.5rem; }
+  .footer-sign span { font-size: 1.5rem; }
+}
+@media (width >= 64rem) {
+  .footer-sign { align-self: center; }
 }
 .footer-link { display: inline-block; padding-block: 0.3rem; line-height: 1.4; color: var(--ink-soft); transition: color 0.2s; }
 .footer-link:hover, .footer-link:focus-visible { color: #fff; }

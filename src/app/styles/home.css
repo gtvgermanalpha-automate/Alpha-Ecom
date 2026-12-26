@@ -307,4 +307,3 @@ html[data-motion="on"] .reel-frame .reel-words { transform: translateX(calc((1 -
   .closing-mark .film::after { content: ""; position: absolute; inset: 0; background: linear-gradient(205deg, rgba(11, 11, 34, 0) 48%, rgba(11, 11, 34, 0.9) 86%); }
   .closing-copy { padding-top: 30vw; }
 }
-.footer-rest { display: block; font-size: clamp(2.25rem, 7.387vw, 9.96rem); line-height: 1; text-align: right; color: #fff; margin-top: 0.06em; padding-bottom: 0.2em; }

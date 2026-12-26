@@ -1,8 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { footerColumns, footerContent } from "@/lib/content";
 import { siteConfig, fullAddress, socialLinks } from "@/lib/site";
 import { Container } from "@/components/shared/container";
+import { LOGO } from "@/components/layout/logo";
 import { NewsletterForm } from "@/components/layout/newsletter-form";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/lib/icons";
@@ -11,7 +13,6 @@ import { Voices } from "@/components/type/voices";
 
 export function Footer() {
   const year = new Date().getFullYear();
-  const [first, ...rest] = siteConfig.name.split(" ");
 
   return (
     <footer className="site-footer on-dark">
@@ -92,33 +93,34 @@ export function Footer() {
           </div>
         </div>
 
-        {/* The name, as wide as the page */}
-        <div className="mt-[var(--sec)]" aria-hidden>
-          <span className="footer-name">{first}</span>
-          {rest.length ? <span className="footer-rest voice-serif">{rest.join(" ")}</span> : null}
-        </div>
-
-        <div className="flex flex-col gap-x-8 gap-y-3 border-t border-line py-7 text-[1rem] text-ink-soft md:flex-row md:items-center md:justify-between">
-          <p>
-            © {siteConfig.foundedYear}–{year} {siteConfig.name}. All rights reserved.
-          </p>
-          <ul className="flex flex-wrap items-center gap-x-7">
-            <li>
-              <Link href="/privacy-policy" className="footer-link">
-                Privacy Policy
-              </Link>
-            </li>
-            <li>
-              <Link href="/terms-and-conditions" className="footer-link">
-                Terms &amp; Conditions
-              </Link>
-            </li>
-            <li>
-              <a href="/sitemap.xml" className="footer-link">
-                Sitemap
-              </a>
-            </li>
-          </ul>
+        {/* Sign-off: the logo with the company name, then the small print */}
+        <div className="mt-[var(--gap-l)] flex flex-col gap-8 border-t border-line py-[var(--gap-s)] lg:flex-row lg:items-center lg:justify-between">
+          <Link href="/" aria-label={`${siteConfig.name} — home`} className="footer-sign">
+            <Image src={LOGO.onDark} alt="" width={LOGO.width} height={LOGO.height} sizes="128px" />
+            <span>{siteConfig.name}</span>
+          </Link>
+          <div className="text-[1rem] text-ink-soft lg:text-right">
+            <ul className="flex flex-wrap items-center gap-x-7 lg:justify-end">
+              <li>
+                <Link href="/privacy-policy" className="footer-link">
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/terms-and-conditions" className="footer-link">
+                  Terms &amp; Conditions
+                </Link>
+              </li>
+              <li>
+                <a href="/sitemap.xml" className="footer-link">
+                  Sitemap
+                </a>
+              </li>
+            </ul>
+            <p className="mt-2">
+              © {siteConfig.foundedYear}–{year} {siteConfig.name}. All rights reserved.
+            </p>
+          </div>
         </div>
       </Container>
     </footer>
