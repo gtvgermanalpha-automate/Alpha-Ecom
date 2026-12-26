@@ -32,22 +32,6 @@
     ],
     "sections": [
       {
-        "style": "List",
-        "eyebrow": "Pick your path",
-        "title": "SEO Built Around Your Business",
-        "intro": "You paid for a website and it looks fine. But the phone doesn’t ring because of it, and most of your work still comes from people you already know.\n\nThere’s usually a simple reason. Google can’t tell what you do, your pages don’t say which areas you cover, or a competitor has answered the questions your customers ask and you haven’t.\n\nWe find out which one it is and fix it.\n",
-        "image": "/images/screenshots/pagespeed.jpg",
-        "imageAlt": "Google PageSpeed Insights on our own site: 94 performance, 100 for Best Practices and SEO",
-        "items": [],
-        "tableColumns": [
-          ""
-        ],
-        "tableRows": [],
-        "outro": "",
-        "ctaLabel": "",
-        "ctaHref": ""
-      },
-      {
         "style": "Text",
         "eyebrow": "SOUND FAMILIAR?",
         "title": "Is Your Website Just Sitting There?",
