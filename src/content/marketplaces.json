@@ -51,24 +51,24 @@
         "items": [
           {
             "title": "Home Services",
-            "text": "HVAC, plumbers, electricians, cleaners and builders. Home services SEO is about being there when the heating breaks and someone grabs their phone."
+            "text": "[HVAC](/services/seo-for-hvac-companies), plumbers, electricians, cleaners and builders. Home services SEO is about being there when the heating breaks and someone grabs their phone."
           },
           {
             "title": "Professional Firms",
-            "text": "Accountants, lawyers, consultants and agents. People check you out carefully before they trust you with their money or a legal problem."
+            "text": "[Accountants](/services/seo-for-accountants), [lawyers](/services/seo-for-lawyers), consultants and agents. People check you out carefully before they trust you with their money or a legal problem."
           },
           {
             "title": "Health and Beauty",
-            "text": "Salons, med spas, dentists and clinics. We help you get found by people who are ready to book."
+            "text": "Salons, [med spas](/services/seo-for-med-spas), dentists and clinics. We help you get found by people who are ready to book."
           },
           {
             "title": "Online and B2B",
-            "text": "Online stores, software companies and suppliers. Your customers could be anywhere, so we go after what they search for, not where they live."
+            "text": "[Online stores](/services/seo-services-for-ecommerce), software companies and suppliers. Your customers could be anywhere, so we go after what they search for, not where they live."
           }
         ],
         "tableColumns": [],
         "tableRows": [],
-        "outro": "",
+        "outro": "Run a local or professional service? See our [SEO for service businesses](/services/seo-services-for-service-businesses). Selling online? See our [SEO for Shopify stores](/services/seo-services-for-shopify).",
         "ctaLabel": "",
         "ctaHref": ""
       },
