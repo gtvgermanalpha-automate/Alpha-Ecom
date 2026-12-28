@@ -208,13 +208,16 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo.is-auto,
 [data-topbar="closed"] .opening { min-height: 100svh; }
 [data-topbar="closed"] { --bar: 0rem; }
 .opening-film { z-index: -3; }
+/* A light tint over the whole film, then deeper from the left and from below, behind the words. */
 .opening-shade {
   position: absolute;
   inset: 0;
   z-index: -2;
   background:
     linear-gradient(0deg, rgba(4, 38, 43, 0.86) 0%, rgba(4, 38, 43, 0.56) 34%, rgba(4, 38, 43, 0) 68%),
-    linear-gradient(180deg, rgba(4, 38, 43, 0.55) 0%, rgba(4, 38, 43, 0) 20%);
+    linear-gradient(90deg, rgba(4, 38, 43, 0.5) 0%, rgba(4, 38, 43, 0.2) 48%, rgba(4, 38, 43, 0) 75%),
+    linear-gradient(180deg, rgba(4, 38, 43, 0.5) 0%, rgba(4, 38, 43, 0) 20%),
+    rgba(4, 38, 43, 0.2);
 }
 /* Two leaves part along the logo's edge as the film begins. */
 .opening-gate { display: none; }
@@ -248,7 +251,7 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo.is-auto,
   margin-top: clamp(1.75rem, 4.5vh, 3.25rem);
 }
 .chapter { position: relative; display: inline-block; transition: opacity 0.35s linear; }
-.chapter.is-off { opacity: 0.45; }
+.chapter.is-off { opacity: 0.6; }
 .chapter i {
   position: absolute;
   left: 0.04em;
@@ -264,7 +267,7 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo.is-auto,
 .opening .chapter:focus-visible { outline-offset: 0.02em; }
 @media (max-width: 47.99rem) {
   .opening .hero-title { font-size: calc(clamp(2.75rem, 12.6vw, 5rem) * var(--heading-scale, 1)); line-height: 0.95; }
-  .opening-shade { background: linear-gradient(0deg, rgba(4, 38, 43, 0.94) 0%, rgba(4, 38, 43, 0.72) 48%, rgba(4, 38, 43, 0.05) 82%), linear-gradient(180deg, rgba(4, 38, 43, 0.5) 0%, rgba(4, 38, 43, 0) 18%); }
+  .opening-shade { background: linear-gradient(0deg, rgba(4, 38, 43, 0.94) 0%, rgba(4, 38, 43, 0.72) 48%, rgba(4, 38, 43, 0.05) 82%), linear-gradient(180deg, rgba(4, 38, 43, 0.5) 0%, rgba(4, 38, 43, 0) 18%), rgba(4, 38, 43, 0.22); }
 }
 
 /* ── The one switch for all films: a tab on the window's right edge, in the page's margin ── */
