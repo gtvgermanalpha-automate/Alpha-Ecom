@@ -26,15 +26,14 @@ body:has(main .under-header) .site-header:not([data-scrolled]) { --header-fg: #f
 .site-header[data-open] { --header-fg: #fff !important; }
 .site-header[data-open] .site-header-bar { background: #04262b; }
 
-/* ── Logo ── the mark and the name; --logo-h is the mark's height and sets everything else. */
-.logo { --logo-h: 2.25rem; --logo-accent: #12a9af; display: inline-flex; flex-shrink: 0; align-items: center; gap: calc(var(--logo-h) * 0.32); color: var(--navy); outline-offset: 0.35rem; transition: opacity 0.2s; }
+/* ── Logo ── --logo-h is the mark's height. */
+.logo { --logo-h: 2.25rem; --logo-accent: #12a9af; display: inline-flex; flex-shrink: 0; align-items: center; color: var(--navy); outline-offset: 0.35rem; transition: opacity 0.2s; }
 .logo:hover { opacity: 0.85; }
 .logo.is-dark { --logo-accent: var(--habanero-300); color: #fff; }
 .logo.is-auto { color: inherit; }
 .logo-mark { display: block; width: auto; height: var(--logo-h); }
 .logo-accent { fill: var(--logo-accent); transition: fill 0.35s linear; }
-.logo-name { display: grid; row-gap: calc(var(--logo-h) * 0.07); font-size: calc(var(--logo-h) * 0.55); font-weight: 400; font-stretch: 110%; letter-spacing: -0.05em; line-height: 0.88; white-space: nowrap; }
-.logo-answer { font-family: var(--font-serif); font-size: 1.04em; letter-spacing: -0.02em; margin-left: 0.04em; }
+.logo-name { font-size: 1.0625rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; white-space: nowrap; }
 @media (width >= 40rem) { .logo { --logo-h: 2.625rem; } }
 body:has(main .under-header) .site-header:not([data-scrolled]) .logo.is-auto,
 .site-header[data-open] .logo.is-auto { --logo-accent: var(--habanero-300); }
@@ -294,8 +293,7 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo.is-auto,
 
 /* ── Footer ── */
 .site-footer { position: relative; background: #04262b; color: #fff; overflow: clip; }
-.logo.footer-sign { --logo-h: 3rem; align-self: flex-start; }
-@media (width >= 48rem) { .logo.footer-sign { --logo-h: 3.75rem; } }
+.logo.footer-sign { --logo-h: 2.25rem; align-self: flex-start; gap: 1rem; }
 @media (width >= 64rem) { .logo.footer-sign { align-self: center; } }
 .footer-link { display: inline-block; padding-block: 0.3rem; line-height: 1.4; color: var(--ink-soft); transition: color 0.2s; }
 .footer-link:hover, .footer-link:focus-visible { color: #fff; }

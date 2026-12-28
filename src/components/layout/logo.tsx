@@ -15,7 +15,7 @@ export function LogoMark({ className }: { className?: string }) {
 }
 
 /**
- * The logo, linking home: the mark alone, or `named` with the company name in the site's two voices.
+ * The logo, linking home: the mark alone, or `named` with the company name set small beside it.
  * `ground` is what it sits on: "light", "dark", or "auto" for the header bar, which is clear
  * over a dark banner and light once the page scrolls (see chrome.css).
  */
@@ -28,16 +28,10 @@ export function Logo({
   named?: boolean;
   className?: string;
 }) {
-  const [first, ...rest] = siteConfig.name.trim().split(/\s+/);
   return (
     <Link href="/" aria-label={`${siteConfig.name} — home`} className={cn("logo", `is-${ground}`, className)}>
       <LogoMark />
-      {named ? (
-        <span className="logo-name">
-          <span>{first}</span>
-          {rest.length ? <span className="logo-answer">{rest.join(" ")}</span> : null}
-        </span>
-      ) : null}
+      {named ? <span className="logo-name">{siteConfig.name}</span> : null}
     </Link>
   );
 }

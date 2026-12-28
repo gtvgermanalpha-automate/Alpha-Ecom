@@ -93,10 +93,10 @@ export function Footer() {
         </div>
 
         {/* Sign-off: the logo with the company name, then the small print */}
-        <div className="mt-[var(--gap-l)] flex flex-col gap-8 border-t border-line py-[var(--gap-s)] lg:flex-row lg:items-center lg:justify-between">
+        <div className="mt-[var(--gap-l)] flex flex-col gap-8 border-t border-line py-[var(--gap-m)] lg:flex-row lg:items-center lg:justify-between">
           <Logo ground="dark" named className="footer-sign" />
-          <div className="text-[1rem] text-ink-soft lg:text-right">
-            <ul className="flex flex-wrap items-center gap-x-7 lg:justify-end">
+          <div className="text-[0.9375rem] text-ink-soft sm:text-[1rem] lg:text-right">
+            <ul className="flex flex-wrap items-center gap-x-5 sm:gap-x-7 lg:justify-end">
               <li>
                 <Link href="/privacy-policy" className="footer-link">
                   Privacy Policy
@@ -113,7 +113,7 @@ export function Footer() {
                 </a>
               </li>
             </ul>
-            <p className="mt-2">
+            <p className="mt-2 text-balance">
               © {siteConfig.foundedYear}–{year} {siteConfig.name}. All rights reserved.
             </p>
           </div>
