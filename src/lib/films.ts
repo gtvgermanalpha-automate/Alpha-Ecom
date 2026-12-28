@@ -5,20 +5,24 @@ export type FilmSource = { src: string; poster: string };
 
 export const FILMS = {
   /** The home page's opening: three chapters, cut to the three services. */
-  opening: film("opening"),
+  opening: film("opening-film"),
   campaign: film("campaign"),
   photographer: film("photographer"),
   productShoot: film("product-shoot"),
-  code: film("code"),
+  /** Two people planning a website on a wall of wireframes. */
+  wireframes: film("wireframes"),
+  developer: film("developer"),
   designDesk: film("design-desk"),
-  keys: film("keys"),
-  glasses: film("glasses"),
-  stitch: film("stitch"),
-  wheel: film("wheel"),
-  clay: film("clay"),
+  /** A line graph on an analytics screen. */
+  analytics: film("analytics"),
+  browsing: film("browsing"),
+  shopping: film("shopping"),
+  photoReview: film("photo-review"),
+  tabletDesign: film("tablet-design"),
   interior: film("interior"),
   rail: film("rail"),
-  serum: film("serum"),
+  /** A phone on a ring light, recording a skincare video. */
+  creator: film("creator"),
   dusk: film("dusk"),
 } as const;
 
@@ -31,8 +35,8 @@ export const OPENING_CHAPTERS = [0, 4, 7.917, 11.958];
  * otherwise. As soon as another photo is chosen in the dashboard, that photo is shown instead.
  */
 const PROJECT_FILMS: Record<string, [film: FilmSource, insteadOf: string]> = {
-  "maker-and-moss": [FILMS.clay, "/images/case-handmade.jpg"],
-  "glow-collective": [FILMS.serum, "/images/case-beauty.jpg"],
+  "maker-and-moss": [FILMS.tabletDesign, "/images/case-handmade.jpg"],
+  "glow-collective": [FILMS.creator, "/images/case-beauty.jpg"],
   "northwind-home": [FILMS.interior, "/images/case-home.jpg"],
   "vintage-loft": [FILMS.rail, "/images/case-vintage.jpg"],
   "manchester-accounting-firm-website-seo": [

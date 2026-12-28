@@ -68,14 +68,14 @@ function MarketingChapter({ area }: { area: Category }) {
 }
 
 /**
- * Websites and software: the code fills the screen, and scrolling cuts it open on the
- * person looking at the finished thing.
+ * Websites and software: the plan on the wall fills the screen, and scrolling cuts it
+ * open on the person building it.
  */
 function WebChapter({ area }: { area: Category }) {
   return (
     <section className="chapter-web on-dark" id="home-web" data-scene="progress">
       <div className="web-stage">
-        <Film src={FILMS.code.src} poster={FILMS.code.poster} fill className="web-code" />
+        <Film src={FILMS.wireframes.src} poster={FILMS.wireframes.poster} fill className="web-code" />
         <div className="web-front">
           <h2 className="display-1 text-white" data-m="lines">
             <Voices text={area.name} />
@@ -85,7 +85,7 @@ function WebChapter({ area }: { area: Category }) {
           </p>
         </div>
         <div className="web-cut">
-          <Film src={FILMS.glasses.src} poster={FILMS.glasses.poster} fill focus="50% 40%" />
+          <Film src={FILMS.developer.src} poster={FILMS.developer.poster} fill focus="50% 40%" />
           <div className="web-list">
             <ul>
               {area.services.map((s) => (

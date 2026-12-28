@@ -89,7 +89,7 @@ function MarketingArea({ area }: { area: Category }) {
 }
 
 /**
- * Website and software: the code stays on the screen while the services scroll over it, each one
+ * Website and software: the film stays in place while the services scroll over it, each one
  * stepping in or out like a line of it.
  */
 function SoftwareArea({ area }: { area: Category }) {
@@ -97,7 +97,7 @@ function SoftwareArea({ area }: { area: Category }) {
     <section id={area.anchor} className="wb on-dark">
       <div className="wb-back">
         <div className="wb-screen">
-          <Film src={FILMS.code.src} poster={FILMS.code.poster} fill />
+          <Film src={FILMS.developer.src} poster={FILMS.developer.poster} fill />
         </div>
       </div>
       <div className="wb-head">

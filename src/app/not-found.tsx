@@ -20,7 +20,7 @@ export default function NotFound() {
     <SiteChrome>
       <section className="lost under-header on-dark">
         <div className="lost-film">
-          <Film src={FILMS.glasses.src} poster={FILMS.glasses.poster} fill priority sizes="(min-width: 64rem) 57vw, 100vw" focus="45% 45%" />
+          <Film src={FILMS.browsing.src} poster={FILMS.browsing.poster} fill priority sizes="(min-width: 64rem) 57vw, 100vw" focus="45% 45%" />
         </div>
         <div className="lost-copy">
           <h1 className="display-1">

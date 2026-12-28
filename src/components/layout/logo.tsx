@@ -1,57 +1,39 @@
-import Image from "next/image";
 import Link from "next/link";
 
 import { cn } from "@/lib/utils";
 import { siteConfig } from "@/lib/site";
 
-/** The "AD" logo, 1920px wide, so it stays sharp at any size it is shown. */
-export const LOGO = {
-  /** White "A" with the cyan-gradient "D": for dark backgrounds. */
-  onDark: "/alpha-logo-on-dark.png",
-  /** Navy "A" with the petrol-to-cyan "D": for light backgrounds. */
-  onLight: "/alpha-logo-on-light.png",
-  width: 1920,
-  height: 1063,
-} as const;
+/** The "AD" mark. Every edge leans at the angle the whole site is cut along. */
+export function LogoMark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 183 100" aria-hidden className={cn("logo-mark", className)}>
+      <path fill="currentColor" d="M0 100L57.74 0L74.26 0L112.71 66.6L85.71 66.6L66 32.5L27 100Z" />
+      <path className="logo-accent" d="M39 100L66 53.24L93 100Z" />
+      <path className="logo-accent" d="M86.26 0H133A50 50 0 0 1 133 100H105L91.72 77H133A27 27 0 0 0 133 23H99.54Z" />
+    </svg>
+  );
+}
 
 /**
- * The logo, linking home. `ground` is what it sits on: "light", "dark", or "auto" for
- * the header bar, which is clear over a dark banner and frosted white once the page scrolls.
+ * The logo, linking home: the mark, then the company name in the site's two voices.
+ * `ground` is what it sits on: "light", "dark", or "auto" for the header bar, which is clear
+ * over a dark banner and light once the page scrolls (see chrome.css).
  */
 export function Logo({
   ground = "light",
-  priority = false,
   className,
 }: {
   ground?: "light" | "dark" | "auto";
-  priority?: boolean;
   className?: string;
 }) {
-  const img = "h-8 w-auto sm:h-10";
-  const shared = { width: LOGO.width, height: LOGO.height, priority, sizes: "96px" } as const;
+  const [first, ...rest] = siteConfig.name.trim().split(/\s+/);
   return (
-    <Link
-      href="/"
-      aria-label={`${siteConfig.name} — home`}
-      className={cn(
-        "relative inline-flex shrink-0 items-center outline-offset-4 transition-opacity duration-200 hover:opacity-85",
-        ground === "auto" && "logo-auto",
-        className
-      )}
-    >
-      {ground === "auto" ? (
-        <>
-          <Image src={LOGO.onLight} alt={siteConfig.legalName} {...shared} className={cn(img, "logo-on-light")} />
-          <Image src={LOGO.onDark} alt="" aria-hidden {...shared} className={cn(img, "logo-on-dark absolute inset-0")} />
-        </>
-      ) : (
-        <Image
-          src={ground === "dark" ? LOGO.onDark : LOGO.onLight}
-          alt={siteConfig.legalName}
-          {...shared}
-          className={img}
-        />
-      )}
+    <Link href="/" aria-label={`${siteConfig.name} — home`} className={cn("logo", `is-${ground}`, className)}>
+      <LogoMark />
+      <span className="logo-name">
+        <span>{first}</span>
+        {rest.length ? <span className="logo-answer">{rest.join(" ")}</span> : null}
+      </span>
     </Link>
   );
 }

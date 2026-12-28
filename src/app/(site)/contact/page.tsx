@@ -58,7 +58,7 @@ const contactMethods = [
 
 export default function ContactPage() {
   const { video, poster, image } = pageCopy.contact;
-  const film = video ? { src: video, poster: poster || image } : { src: FILMS.glasses.src, poster: FILMS.glasses.poster };
+  const film = video ? { src: video, poster: poster || image } : { src: FILMS.wireframes.src, poster: FILMS.wireframes.poster };
   return (
     <Sized page="contact">
       <div className="contact-open">

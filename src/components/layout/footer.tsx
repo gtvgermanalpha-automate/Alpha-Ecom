@@ -1,10 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 
 import { footerColumns, footerContent } from "@/lib/content";
 import { siteConfig, fullAddress, socialLinks } from "@/lib/site";
 import { Container } from "@/components/shared/container";
-import { LOGO } from "@/components/layout/logo";
+import { Logo } from "@/components/layout/logo";
 import { NewsletterForm } from "@/components/layout/newsletter-form";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/lib/icons";
@@ -95,10 +94,7 @@ export function Footer() {
 
         {/* Sign-off: the logo with the company name, then the small print */}
         <div className="mt-[var(--gap-l)] flex flex-col gap-8 border-t border-line py-[var(--gap-s)] lg:flex-row lg:items-center lg:justify-between">
-          <Link href="/" aria-label={`${siteConfig.name} — home`} className="footer-sign">
-            <Image src={LOGO.onDark} alt="" width={LOGO.width} height={LOGO.height} sizes="128px" />
-            <span>{siteConfig.name}</span>
-          </Link>
+          <Logo ground="dark" className="footer-sign" />
           <div className="text-[1rem] text-ink-soft lg:text-right">
             <ul className="flex flex-wrap items-center gap-x-7 lg:justify-end">
               <li>

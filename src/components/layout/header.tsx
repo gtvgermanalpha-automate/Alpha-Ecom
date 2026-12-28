@@ -94,7 +94,7 @@ export function Header({ nav, contact, consultation, viewAllServices, email }: H
       }}
     >
       <div className="site-header-bar">
-        <Logo ground="auto" priority />
+        <Logo ground="auto" />
         <nav aria-label="Primary" className="ml-auto hidden h-full items-stretch xl:flex">
           {nav.map((item, i) => {
             const sheet = Boolean(item.columns || item.menu);

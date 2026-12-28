@@ -1,12 +1,17 @@
 {
+ "/videos/film/analytics.mp4": {
+  "sm": true,
+  "webm": true
+ },
+ "/videos/film/browsing.mp4": {
+  "sm": true,
+  "webm": true
+ },
  "/videos/film/campaign.mp4": {
   "sm": true,
   "webm": true
  },
- "/videos/film/clay.mp4": {
-  "sm": true
- },
- "/videos/film/code.mp4": {
+ "/videos/film/creator.mp4": {
   "sm": true,
   "webm": true
  },
@@ -14,20 +19,21 @@
   "sm": true,
   "webm": true
  },
- "/videos/film/dusk.mp4": {
-  "sm": true
- },
- "/videos/film/glasses.mp4": {
+ "/videos/film/developer.mp4": {
   "sm": true,
   "webm": true
+ },
+ "/videos/film/dusk.mp4": {
+  "sm": true
  },
  "/videos/film/interior.mp4": {
   "sm": true
  },
- "/videos/film/keys.mp4": {
-  "sm": true
+ "/videos/film/opening-film.mp4": {
+  "sm": true,
+  "webm": true
  },
- "/videos/film/opening.mp4": {
+ "/videos/film/photo-review.mp4": {
   "sm": true,
   "webm": true
  },
@@ -40,14 +46,17 @@
  "/videos/film/rail.mp4": {
   "sm": true
  },
- "/videos/film/serum.mp4": {
-  "sm": true
+ "/videos/film/shopping.mp4": {
+  "sm": true,
+  "webm": true
  },
- "/videos/film/stitch.mp4": {
-  "sm": true
+ "/videos/film/tablet-design.mp4": {
+  "sm": true,
+  "webm": true
  },
- "/videos/film/wheel.mp4": {
-  "sm": true
+ "/videos/film/wireframes.mp4": {
+  "sm": true,
+  "webm": true
  },
  "/videos/hero-ecommerce-hd.mp4": {
   "sm": true
@@ -86,9 +95,6 @@
   "sm": true
  },
  "/videos/service-ebay.mp4": {
-  "sm": true
- },
- "/videos/service-etsy.mp4": {
   "sm": true
  },
  "/videos/service-mobile-app-development.mp4": {

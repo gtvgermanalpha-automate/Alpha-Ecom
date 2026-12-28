@@ -19,16 +19,16 @@
       "name": "Website Design & Development",
       "heroTitle": "Custom Website Design & Development",
       "description": "Websites, apps, automation workflows and AI agents, built around the way your business actually works.",
-      "heroVideo": "/videos/film/code.mp4",
-      "heroPoster": "/videos/film/code.jpg",
+      "heroVideo": "/videos/film/wireframes.mp4",
+      "heroPoster": "/videos/film/wireframes.jpg",
       "heroText": "We build fast, modern websites and smart software that win customers and save you time."
     },
     "ecommerce": {
       "name": "E-Commerce",
       "heroTitle": "Sell More with\nExpert E-Commerce",
       "description": "We set up and run your stores on Amazon, eBay, Etsy, OnBuy, TikTok Shop and Shopify.",
-      "heroVideo": "/videos/film/stitch.mp4",
-      "heroPoster": "/videos/film/stitch.jpg",
+      "heroVideo": "/videos/film/shopping.mp4",
+      "heroPoster": "/videos/film/shopping.jpg",
       "heroText": "We manage high-converting stores on Amazon, eBay, Shopify, OnBuy, TikTok Shop."
     }
   },

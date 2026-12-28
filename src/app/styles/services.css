@@ -81,7 +81,7 @@ body:has(.site-header[data-away]) .area-bar { translate: 0 calc(var(--header-h) 
   .mk-cover .sv-print:nth-of-type(3) { right: auto; left: -3vw; top: 22vh; width: 18vw; }
 }
 
-/* ── Website and software: over the code ── */
+/* ── Website and software: over the screens ── */
 .wb { position: relative; isolation: isolate; background: #04262b; color: #fff; }
 .wb-back { position: absolute; inset: 0; z-index: -1; }
 .wb-screen { position: sticky; top: 0; height: 100svh; overflow: hidden; }

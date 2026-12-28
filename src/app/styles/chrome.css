@@ -26,12 +26,18 @@ body:has(main .under-header) .site-header:not([data-scrolled]) { --header-fg: #f
 .site-header[data-open] { --header-fg: #fff !important; }
 .site-header[data-open] .site-header-bar { background: #04262b; }
 
-.logo-on-dark { opacity: 0; }
-.logo-on-light, .logo-on-dark { transition: opacity 0.35s linear; }
-body:has(main .under-header) .site-header:not([data-scrolled]) .logo-on-light,
-.site-header[data-open] .logo-on-light { opacity: 0; }
-body:has(main .under-header) .site-header:not([data-scrolled]) .logo-on-dark,
-.site-header[data-open] .logo-on-dark { opacity: 1; }
+/* ── Logo ── the mark and the name; --logo-h is the mark's height and sets everything else. */
+.logo { --logo-h: 2.125rem; --logo-accent: #12a9af; display: inline-flex; flex-shrink: 0; align-items: center; gap: calc(var(--logo-h) * 0.32); color: var(--navy); outline-offset: 0.35rem; transition: opacity 0.2s; }
+.logo:hover { opacity: 0.85; }
+.logo.is-dark { --logo-accent: var(--habanero-300); color: #fff; }
+.logo.is-auto { color: inherit; }
+.logo-mark { display: block; width: auto; height: var(--logo-h); }
+.logo-accent { fill: var(--logo-accent); transition: fill 0.35s linear; }
+.logo-name { display: grid; row-gap: calc(var(--logo-h) * 0.07); font-size: calc(var(--logo-h) * 0.55); font-weight: 400; font-stretch: 110%; letter-spacing: -0.05em; line-height: 0.88; white-space: nowrap; }
+.logo-answer { font-family: var(--font-serif); font-size: 1.04em; letter-spacing: -0.02em; margin-left: 0.04em; }
+@media (width >= 40rem) { .logo { --logo-h: 2.5rem; } }
+body:has(main .under-header) .site-header:not([data-scrolled]) .logo.is-auto,
+.site-header[data-open] .logo.is-auto { --logo-accent: var(--habanero-300); }
 
 .nav-link {
   position: relative;
@@ -285,18 +291,9 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-on-dark,
 
 /* ── Footer ── */
 .site-footer { position: relative; background: #04262b; color: #fff; overflow: clip; }
-.footer-sign { display: inline-flex; align-items: center; gap: 1.125rem; align-self: flex-start; color: #fff; transition: opacity 0.2s; }
-.footer-sign:hover { opacity: 0.85; }
-.footer-sign img { width: auto; height: 2.75rem; }
-.footer-sign span { white-space: nowrap; font-size: clamp(1rem, 5.3vw, 1.25rem); font-weight: 500; line-height: 1.2; letter-spacing: -0.025em; }
-@media (width >= 48rem) {
-  .footer-sign { gap: 1.375rem; }
-  .footer-sign img { height: 3.5rem; }
-  .footer-sign span { font-size: 1.5rem; }
-}
-@media (width >= 64rem) {
-  .footer-sign { align-self: center; }
-}
+.logo.footer-sign { --logo-h: 3rem; align-self: flex-start; }
+@media (width >= 48rem) { .logo.footer-sign { --logo-h: 3.75rem; } }
+@media (width >= 64rem) { .logo.footer-sign { align-self: center; } }
 .footer-link { display: inline-block; padding-block: 0.3rem; line-height: 1.4; color: var(--ink-soft); transition: color 0.2s; }
 .footer-link:hover, .footer-link:focus-visible { color: #fff; }
 

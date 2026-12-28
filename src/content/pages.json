@@ -34,8 +34,8 @@
     "title": "Growth insights & guides",
     "description": "Practical playbooks from the team that runs campaigns, builds websites and manages stores every day.",
     "image": "/images/hero-marketing.jpg",
-    "video": "/videos/film/keys.mp4",
-    "poster": "/videos/film/keys.jpg",
+    "video": "/videos/film/browsing.mp4",
+    "poster": "/videos/film/browsing.jpg",
     "ctaTitle": "Want this handled for you?",
     "ctaDescription": "Tell us your goals and we'll map the fastest path to growth for your business."
   },
@@ -44,8 +44,8 @@
     "title": "Let's grow your business",
     "description": "Tell us about your business and goals. We'll reply within one business day with a clear plan.",
     "image": "/images/case-beauty.jpg",
-    "video": "/videos/film/glasses.mp4",
-    "poster": "/videos/film/glasses.jpg"
+    "video": "/videos/film/wireframes.mp4",
+    "poster": "/videos/film/wireframes.jpg"
   },
   "privacy": {
     "eyebrow": "Legal",

@@ -3987,8 +3987,8 @@
     "category": "E-Commerce",
     "logo": "/Etsy-circular.png",
     "heroImage": "/images/case-handmade.jpg",
-    "heroVideo": "/videos/service-etsy.mp4",
-    "heroPoster": "/videos/posters/service-etsy.jpg",
+    "heroVideo": "/videos/film/photo-review.mp4",
+    "heroPoster": "/videos/film/photo-review.jpg",
     "blurb": "Etsy shop creation, SEO and ads for handmade & creative brands.",
     "description": "We help makers and creative brands stand out on Etsy with keyword-rich listings, branded shop design and Etsy Ads management.",
     "features": [
@@ -4102,8 +4102,8 @@
         "eyebrow": "",
         "title": "Why Choose Alpha for Etsy Shop Management?",
         "intro": "Here is what you get when you work with us:",
-        "image": "/videos/film/stitch.jpg",
-        "imageAlt": "A sewing machine stitching orange material",
+        "image": "/videos/film/product-shoot.jpg",
+        "imageAlt": "A photographer shooting a handbag for an online store",
         "items": [
           {
             "title": "Support From Setup to Management",

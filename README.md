@@ -75,7 +75,8 @@ Plus `not-found`, `sitemap.xml`, `robots.txt`, a dynamic `opengraph-image`, and 
 
 ## Brand assets
 
-- Header/footer use your `alpha` wordmark (`/public/alpha-logo-wordmark.png`; white monochrome on dark).
+- The logo is drawn in `src/components/layout/logo.tsx` (mark + name in the site fonts). Files for use elsewhere:
+  `/public/alpha-logo-on-dark` and `alpha-logo-on-light` (.svg, .png), and `/public/logo-mark.svg`.
 - The six marketplace logos are rendered on white tiles across the services grid, nav mega-menu,
   hero, partner marquee and case-study cards.
 - Case-study thumbnails and the about illustration are generated SVGs in the strict palette

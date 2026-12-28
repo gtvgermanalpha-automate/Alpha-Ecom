@@ -8,7 +8,7 @@ import { RichInline } from "@/components/shared/rich-text";
 import { Container } from "@/components/shared/container";
 import { PartnerMarquee } from "@/components/sections/partner-marquee";
 
-const STILLS = [FILMS.photographer.poster, FILMS.code.poster, FILMS.stitch.poster];
+const STILLS = [FILMS.photographer.poster, FILMS.wireframes.poster, FILMS.shopping.poster];
 
 /**
  * What the company does, as one very large sentence that darkens as it is read. A picture is
