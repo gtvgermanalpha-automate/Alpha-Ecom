@@ -93,12 +93,14 @@
   .hang-full .entry-words > .lead { grid-column: 1; }
   .hang-full .entry-words > dl { grid-area: 2 / 2 / 4 / 3; margin: 0; }
 
-  .hang-left, .hang-right { --ar: 1.32; --k: calc(57.74% / var(--ar)); display: grid; grid-template-columns: 62vw minmax(0, 1fr); align-items: end; }
+  /* The words reach into the slope of the picture only as far as a tall block (some 28rem) stays
+     clear of it: 0.4374 is the lean of the edge for a picture of this shape. */
+  .hang-left, .hang-right { --ar: 1.32; --k: calc(57.74% / var(--ar)); --pic: 62vw; --reach: max(-13vw, 18.5rem - 0.4374 * var(--pic)); display: grid; grid-template-columns: var(--pic) minmax(0, 1fr); align-items: end; }
   .hang-left .entry-picture { aspect-ratio: var(--ar); clip-path: polygon(0 0, 100% 0, calc(100% - var(--k)) 100%, 0 100%); }
-  .hang-left .entry-words { margin-left: -13vw; padding: 0 var(--gut) 0 0; }
-  .hang-right { grid-template-columns: minmax(0, 1fr) 62vw; align-items: start; }
+  .hang-left .entry-words { margin-left: var(--reach); padding: 0 var(--gut) 0 0; }
+  .hang-right { grid-template-columns: minmax(0, 1fr) var(--pic); align-items: start; }
   .hang-right .entry-picture { order: 2; aspect-ratio: var(--ar); clip-path: polygon(var(--k) 0, 100% 0, 100% 100%, 0 100%); }
-  .hang-right .entry-words { position: relative; z-index: 1; margin-right: -13vw; padding: 4vw 0 0 var(--gut); }
+  .hang-right .entry-words { position: relative; z-index: 1; margin-right: var(--reach); padding: 4vw 0 0 var(--gut); }
   .hang-left .entry-title, .hang-right .entry-title { font-size: clamp(2.585rem, 0.83rem + 3.818vw, 5.395rem); }
   .hang-left .entry-title.is-long, .hang-right .entry-title.is-long { font-size: clamp(2.125rem, 0.957rem + 2.349vw, 3.48rem); }
 
@@ -108,6 +110,9 @@
   .hang-strip .entry-words > p:first-child { grid-column: 1 / -1; }
   .hang-strip .entry-words > .lead { margin-top: 0.6rem; }
   .hang-strip .entry-words > dl { margin-top: 0.5rem; }
+}
+@media (64rem <= width < 80rem) {
+  .hang-left, .hang-right { --pic: 50vw; }
 }
 @media (max-width: 63.99rem) {
   /* On a phone the words of a full-wall entry stand under it on the page. */
