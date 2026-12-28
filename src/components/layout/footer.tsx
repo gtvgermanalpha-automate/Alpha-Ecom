@@ -94,7 +94,7 @@ export function Footer() {
 
         {/* Sign-off: the logo with the company name, then the small print */}
         <div className="mt-[var(--gap-l)] flex flex-col gap-8 border-t border-line py-[var(--gap-s)] lg:flex-row lg:items-center lg:justify-between">
-          <Logo ground="dark" className="footer-sign" />
+          <Logo ground="dark" named className="footer-sign" />
           <div className="text-[1rem] text-ink-soft lg:text-right">
             <ul className="flex flex-wrap items-center gap-x-7 lg:justify-end">
               <li>
