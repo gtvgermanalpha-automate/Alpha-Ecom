@@ -5,7 +5,7 @@ import { RichInline } from "@/components/shared/rich-text";
  * Comparison table used on service pages and in blog articles.
  * It is one real <table> (so search engines read it as a table), set as type between hairlines.
  * Below the `md` breakpoint each row is stacked, with the column name shown above each value
- * through `data-label`.
+ * through `data-label`. With a single value column the headings stand once, above the rows.
  */
 export function ComparisonTable({
   caption,
@@ -23,10 +23,12 @@ export function ComparisonTable({
   const valueColumns = columns.slice(1);
   if (!valueColumns.length || !rows.length) return null;
 
+  const pair = valueColumns.length === 1;
+
   return (
-    <table className={cn("cmp", className)}>
+    <table className={cn("cmp", pair && "is-pair", className)}>
       {caption ? <caption className="sr-only">{caption}</caption> : null}
-      <thead className="max-md:sr-only">
+      <thead className={pair ? undefined : "max-md:sr-only"}>
         <tr>
           {columns.map((col, i) => (
             <th key={`${col}-${i}`} scope="col">
@@ -42,7 +44,7 @@ export function ComparisonTable({
               <RichInline text={row.label} />
             </th>
             {valueColumns.map((col, i) => (
-              <td key={`${col}-${i}`} data-label={col.replace(/\*/g, "")}>
+              <td key={`${col}-${i}`} data-label={pair ? undefined : col.replace(/\*/g, "")}>
                 <RichInline text={row.cells?.[i] ?? ""} />
               </td>
             ))}

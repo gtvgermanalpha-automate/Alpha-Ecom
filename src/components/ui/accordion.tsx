@@ -1,72 +1,40 @@
-"use client";
-
 import * as React from "react";
-import * as AccordionPrimitive from "@radix-ui/react-accordion";
 
 import { cn } from "@/lib/utils";
 
-const Accordion = AccordionPrimitive.Root;
-
-function AccordionItem({
-  className,
-  ...props
-}: React.ComponentProps<typeof AccordionPrimitive.Item>) {
-  return (
-    <AccordionPrimitive.Item
-      data-slot="accordion-item"
-      className={cn("border-b border-line", className)}
-      {...props}
-    />
-  );
-}
-
-function AccordionTrigger({
-  className,
-  children,
+/**
+ * A question that opens. The browser's own <details>: it works before any script has loaded, the
+ * browser's "find in page" also finds text in closed answers, and items that share a `name` close
+ * each other. The movement is in cut.css (.acc).
+ */
+export function Disclosure({
+  name,
+  title,
   heading = true,
-  ...props
-}: React.ComponentProps<typeof AccordionPrimitive.Trigger> & {
+  className,
+  titleClassName,
+  bodyClassName,
+  style,
+  children,
+}: {
+  name: string;
+  title: React.ReactNode;
   /** False in a menu, where the names are not headings of the page. */
   heading?: boolean;
+  className?: string;
+  titleClassName?: string;
+  bodyClassName?: string;
+  style?: React.CSSProperties;
+  children: React.ReactNode;
 }) {
-  const trigger = (
-    <AccordionPrimitive.Trigger
-      data-slot="accordion-trigger"
-      className={cn(
-        "flex flex-1 cursor-pointer items-start justify-between gap-6 py-6 text-left text-[1.375rem] font-normal leading-snug tracking-[-0.03em] text-ink outline-none transition-colors hover:text-accent-ink focus-visible:ring-[3px] focus-visible:ring-ring/60",
-        className,
-      )}
-      {...props}
-    >
-      {children}
-      <span className="acc-mark" aria-hidden />
-    </AccordionPrimitive.Trigger>
-  );
-  return heading ? (
-    <AccordionPrimitive.Header className="flex">
-      {trigger}
-    </AccordionPrimitive.Header>
-  ) : (
-    <div className="flex">{trigger}</div>
-  );
-}
-
-function AccordionContent({
-  className,
-  children,
-  ...props
-}: React.ComponentProps<typeof AccordionPrimitive.Content>) {
+  const Title = heading ? "h3" : "span";
   return (
-    <AccordionPrimitive.Content
-      data-slot="accordion-content"
-      className="overflow-hidden text-base text-ink-soft data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
-      {...props}
-    >
-      <div className={cn("max-w-[42rem] pb-7 pr-8 leading-relaxed", className)}>
-        {children}
-      </div>
-    </AccordionPrimitive.Content>
+    <details name={name} className={cn("acc", className)} style={style}>
+      <summary className={cn("acc-title", titleClassName)}>
+        <Title className="acc-name">{title}</Title>
+        <span className="acc-mark" aria-hidden />
+      </summary>
+      <div className={bodyClassName}>{children}</div>
+    </details>
   );
 }
-
-export { Accordion, AccordionItem, AccordionTrigger, AccordionContent };

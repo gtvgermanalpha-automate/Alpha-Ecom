@@ -81,6 +81,9 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-on-dark,
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
   transition: clip-path 0.6s var(--ease-out), visibility 0s;
 }
+/* A closed sheet is not laid out, so it costs a page nothing until it is asked for. */
+.sheet > .sheet-body { content-visibility: hidden; transition: content-visibility 0.4s allow-discrete; }
+.sheet[data-open] > .sheet-body { content-visibility: visible; }
 .sheet-body {
   max-height: calc(100dvh - var(--header-h));
   overflow-y: auto;
@@ -167,6 +170,7 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-on-dark,
 .menu-row .menu-big,
 .menu-big {
   display: flex;
+  justify-content: space-between;
   width: 100%;
   align-items: center;
   padding-block: 1rem;
@@ -217,11 +221,11 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-on-dark,
     left: -60vh;
     right: -60vh;
     background: #04262b;
-    animation: gate-l 1.15s var(--ease-in-out) 0.05s both;
+    animation: gate-l 0.75s var(--ease-out) both;
     clip-path: polygon(0 0, calc(50% + 28.87svh) 0, calc(50% - 28.87svh) 100%, 0 100%);
   }
   .opening-gate i + i { animation-name: gate-r; clip-path: polygon(calc(50% + 28.7svh) 0, 100% 0, 100% 100%, calc(50% - 29svh) 100%); }
-  .opening-film { animation: film-ease 1.9s var(--ease-out) 0.05s both; }
+  .opening-film { animation: film-ease 1.6s var(--ease-out) both; }
 }
 @keyframes gate-l { from { transform: translateX(-3vw); } to { transform: translateX(calc(-50vw - 62svh)); } }
 @keyframes gate-r { from { transform: translateX(3vw); } to { transform: translateX(calc(50vw + 62svh)); } }
@@ -246,7 +250,7 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-on-dark,
   bottom: -0.055em;
   height: max(2px, 0.026em);
   background: var(--habanero);
-  transform: scaleX(var(--p, 0));
+  transform: scaleX(0);
   transform-origin: 0 50%;
   opacity: 0;
 }
@@ -323,7 +327,7 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo-on-dark,
 .is-backdrop .lead, .is-split .lead { color: rgba(255, 255, 255, 0.88); }
 .is-backdrop .page-open-trail, .is-split .page-open-trail { color: rgba(255, 255, 255, 0.82); }
 
-.page-open.is-split { background: #04262b; color: #fff; }
+.page-open.is-split { background: var(--navy); color: #fff; }
 .is-split .page-open-media { position: relative; order: 3; height: 62vw; }
 /* The menu stays readable over a bright film. */
 .is-split .page-open-media::after { content: ""; position: absolute; inset: 0 0 auto; height: 11rem; background: linear-gradient(180deg, rgba(4, 38, 43, 0.72), rgba(4, 38, 43, 0)); }

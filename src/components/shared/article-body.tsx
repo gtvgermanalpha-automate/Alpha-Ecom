@@ -8,38 +8,6 @@ import { ComparisonTable, isTableLine, parseTableLines } from "@/components/shar
 /** The blocks that hold text: empty lines saved by the editor are dropped. */
 export const bodyBlocks = (blocks?: string[]) => (blocks ?? []).filter((b) => typeof b === "string" && b.trim());
 
-/** `at` is the heading's place among the blocks. */
-export type BodyHeading = { id: string; text: string; at: number };
-
-/** The "## " headings of a body, in order. Two headings with the same words still get their own ids. */
-export function bodyHeadings(blocks: string[]): BodyHeading[] {
-  const used = new Set<string>();
-  const out: BodyHeading[] = [];
-  blocks.forEach((block, at) => {
-    if (!block.startsWith("## ")) return;
-    const text = plainInline(block.slice(3)).trim();
-    const base = slugify(text) || "section";
-    let id = base;
-    for (let n = 2; used.has(id); n++) id = `${base}-${n}`;
-    used.add(id);
-    out.push({ id, text, at });
-  });
-  return out;
-}
-
-const isFaq = (h: BodyHeading) => /frequently asked|faqs?\b/i.test(h.text);
-
-/**
- * The entries of a contents list: every heading up to and including "Frequently asked questions"
- * (the single questions after it stay out). Empty for short pieces.
- */
-export function bodyContents(blocks: string[]): BodyHeading[] {
-  const headings = bodyHeadings(blocks);
-  const faqAt = headings.findIndex(isFaq);
-  const entries = faqAt >= 0 ? headings.slice(0, faqAt + 1) : headings;
-  return entries.length >= 3 ? entries : [];
-}
-
 /** A short line that is bold from end to end works as a small heading ("**1. Built a fee calculator**"). */
 const stepLine = (block: string) => {
   const m = /^\*\*([^*]+)\*\*$/.exec(block.trim());
@@ -47,9 +15,63 @@ const stepLine = (block: string) => {
   return m && m[1].length <= 110 && !/[.:;]$|[=+]/.test(m[1].trim()) ? m[1].trim() : null;
 };
 
+/** A heading line: "## " for a section, "### " and "#### " for the parts inside it. */
+const HEADING = /^(#{2,4}) +/;
+/** "3. ...", "Step 3: ...", "Month 3: ..." */
+const NUMBERED = /^(?:(?:step|stage|phase|part|day|week|month)\s+)?\d{1,2}[.:)]\s/i;
+
+/** `at` is the heading's place among the blocks; `level` 2 is a section, 3 and 4 stand inside one. */
+export type BodyHeading = { id: string; text: string; at: number; level: 2 | 3 | 4; question: boolean };
+
+const isFaq = (text: string) => /frequently asked|faqs?\b|^questions about\b/i.test(text);
+
+/**
+ * The headings of a body, in order. Two headings with the same words still get their own ids.
+ * Numbered steps belong to the section above them, also in articles saved when every heading was
+ * a "## ", and so do the single questions under "Frequently asked questions".
+ */
+export function bodyHeadings(blocks: string[]): BodyHeading[] {
+  const used = new Set<string>();
+  const out: BodyHeading[] = [];
+  let section = false; // an unnumbered section stands above
+  let faq = false;
+  let parent = 2;
+  blocks.forEach((block, at) => {
+    const mark = HEADING.exec(block);
+    const step = mark ? null : stepLine(block);
+    if (!mark && !step) return;
+    const text = step ?? plainInline(block.slice(mark![0].length)).trim();
+    const question = faq && text.endsWith("?");
+    let level: number;
+    if (step) level = Math.min(parent + 1, 4);
+    else {
+      level = mark![1].length;
+      if (level === 2 && (question || (section && NUMBERED.test(text)))) level = 3;
+      if (level === 2) {
+        section = !NUMBERED.test(text);
+        faq = isFaq(text);
+      }
+      parent = level;
+    }
+    const base = slugify(text) || "section";
+    let id = base;
+    for (let n = 2; used.has(id); n++) id = `${base}-${n}`;
+    used.add(id);
+    out.push({ id, text, at, level: level as BodyHeading["level"], question });
+  });
+  return out;
+}
+
+/** The entries of a contents list: every heading but the single questions. Empty for short pieces. */
+export function bodyContents(blocks: string[]): BodyHeading[] {
+  const entries = bodyHeadings(blocks).filter((h) => !h.question);
+  return entries.length >= 3 ? entries : [];
+}
+
 /**
  * Long-form text written in the dashboard's big text box (articles, case
- * studies, service pages). One block per line: "## ..." = heading, consecutive
+ * studies, service pages). One block per line: "## ..." = heading ("### ..." and
+ * "#### ..." = headings inside it), consecutive
  * "- ..." = bullet list, "| a | b |" lines = table, "![alt](src)" = image,
  * anything else a paragraph.
  */
@@ -61,10 +83,7 @@ export function ArticleBody({
   /** Something to place before a block, e.g. an enquiry prompt between two sections. */
   insert?: { before: number; node: React.ReactNode };
 }) {
-  const headings = bodyHeadings(blocks);
-  const ids = new Map(headings.map((h) => [h.at, h.id]));
-  // The single questions under "Frequently asked questions" are set smaller than the sections.
-  const faqAt = headings.find(isFaq)?.at ?? Infinity;
+  const headings = new Map(bodyHeadings(blocks).map((h) => [h.at, h]));
   const out: React.ReactNode[] = [];
   for (let i = 0; i < blocks.length; ) {
     if (insert?.before === i) out.push(<React.Fragment key="insert">{insert.node}</React.Fragment>);
@@ -77,7 +96,7 @@ export function ArticleBody({
       continue;
     }
     const image = parseImageLine(block);
-    const step = stepLine(block);
+    const heading = headings.get(i);
     if (image) {
       out.push(
         <figure key={i} className="my-12">
@@ -87,22 +106,14 @@ export function ArticleBody({
         </figure>
       );
       i++;
-    } else if (block.startsWith("## ")) {
+    } else if (heading) {
+      const Tag = `h${heading.level}` as "h2" | "h3" | "h4";
+      const mark = HEADING.exec(block);
+      const look = heading.question ? "body-question" : { 2: "body-heading", 3: "body-sub", 4: "body-minor" }[heading.level];
       out.push(
-        <h2
-          key={i}
-          id={ids.get(i)}
-          className={`${i > faqAt && block.trim().endsWith("?") ? "body-question" : "body-heading"} break-words text-ink`}
-        >
-          <RichInline text={block.slice(3)} />
-        </h2>
-      );
-      i++;
-    } else if (step) {
-      out.push(
-        <h3 key={i} className="mt-10 text-xl font-medium leading-snug text-ink">
-          {step}
-        </h3>
+        <Tag key={i} id={heading.id} className={`${look} break-words text-ink`}>
+          {mark ? <RichInline text={block.slice(mark[0].length)} /> : heading.text}
+        </Tag>
       );
       i++;
     } else if (block.startsWith("- ")) {

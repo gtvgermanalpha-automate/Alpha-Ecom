@@ -158,7 +158,7 @@ export const isPhoto = (src?: string) =>
 export function Print({ src, alt, className, priority }: { src: string; alt: string; className?: string; priority?: boolean }) {
   return (
     <div className={cn("sv-print", className)}>
-      <Image src={src} alt={alt} fill sizes="(min-width: 48rem) 40rem, 90vw" priority={priority} />
+      <Image src={src} alt={alt} fill sizes="(min-width: 48rem) 40rem, 90vw" priority={priority} fetchPriority={priority ? "high" : undefined} />
     </div>
   );
 }

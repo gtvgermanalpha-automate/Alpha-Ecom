@@ -127,7 +127,7 @@ export const COLLECTION_GUIDES: Record<string, Guide> = {
       "Reading time. The topic and date show on the article page, not on the card.",
       "Title.",
       "Summary: the short text on the card.",
-      "Body: one text box for the whole article. Paste it from Google Docs; headings, bullets, tables, bold and links are kept. Use Insert image for pictures.",
+      "Body: one text box for the whole article. Paste it from Google Docs; headings, bullets, tables, bold and links are kept. Use Heading 2 for sections and Heading 3 for the parts inside them: the contents list indents Heading 3. Use Insert image for pictures.",
       "Order matters: the first article is the large lead story on the Knowledge page, the first three appear in the Knowledge menu, and the home page list follows the same order. A new article is added at the end; use the arrows in the list to move it up.",
     ],
   },

@@ -27,7 +27,7 @@ export function ProjectPicture({
         <Film src={film.src} poster={film.poster} label={alt || undefined} sizes={sizes} priority={priority} fill />
       ) : (
         // A project without a picture gets a still from the site's own films.
-        <Image src={src || FILMS.dusk.poster} alt={src ? alt : ""} fill priority={priority} sizes={sizes} className="object-cover" />
+        <Image src={src || FILMS.dusk.poster} alt={src ? alt : ""} fill priority={priority} fetchPriority={priority ? "high" : undefined} sizes={sizes} className="object-cover" />
       )}
     </div>
   );

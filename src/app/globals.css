@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "tw-animate-css";
 @import "./styles/cut.css";
 @import "./styles/chrome.css";
 @import "./styles/home.css";
@@ -16,10 +15,11 @@
   teal as a small accent. Everything else is a soft off-white, so the colour on a page comes from
   the films and photographs.
 
-  Teal ink  #07383f  ink, buttons
-  Deep teal #04262b  the ground under films
+  Teal ink  #07383f  ink, buttons, and dark grounds that carry words (service openings, the close)
+  Deep teal #04262b  the ground under films, and the footer
   Paper     #f5f8f7  the page
   Stone     #dfeae8  the second light ground
+  Tide      #b9d2cd  the one coloured light ground: what clients say (.on-tide), once per page
   Teal      #1ccad0  accent on dark; #0a7278 where it is text on light
 
   Use the role names in new work: ink, ink-soft, accent-ink, line, line-strong, wash, paper.
@@ -61,6 +61,7 @@
   --line: #cbdad8;
   --line-strong: #98b0ad;
   --wash: #dfeae8;
+  --tide: #b9d2cd;
   --paper: #f5f8f7;
 
   /* The scales below keep their first names; the colours are the logo's. */
@@ -202,6 +203,30 @@
   /* Animation tokens */
   --animate-marquee: marquee 32s linear infinite;
   --animate-marquee-rev: marquee-rev 32s linear infinite;
+}
+
+/*
+  What stands in for Mona Sans until it has arrived: Arial, scaled to the same width and height.
+  Headlines are set wider than text, so they have a stand-in of their own; with a single one the
+  lines broke differently and the page jumped when the font came in.
+*/
+@font-face {
+  font-family: "Mona Stand-in";
+  src: local("Arial"), local("Liberation Sans"), local("Helvetica");
+  font-stretch: 100%;
+  size-adjust: 104.8%;
+  ascent-override: 104%;
+  descent-override: 30.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Mona Stand-in";
+  src: local("Arial"), local("Liberation Sans"), local("Helvetica");
+  font-stretch: 104% 114%;
+  size-adjust: 108%;
+  ascent-override: 100.9%;
+  descent-override: 29.6%;
+  line-gap-override: 0%;
 }
 
 /* ─── Keyframes ─────────────────────────────────────────── */
@@ -366,6 +391,15 @@
     -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
     mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
   }
+}
+
+/* The coloured light ground, with its own readable greys. */
+.on-tide {
+  --ink-soft: #274a4d;
+  --accent-ink: #07565b;
+  --line: #9dbcb6;
+  --line-strong: #6d918b;
+  background: var(--tide);
 }
 
 /* The solid action colour: the logo's navy, white text on it. */

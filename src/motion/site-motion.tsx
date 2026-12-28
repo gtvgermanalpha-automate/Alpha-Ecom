@@ -12,7 +12,7 @@ const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
  * cut in over the last one. The address changes at once, the back button is never delayed, and
  * a browser without view transitions simply opens the page.
  *
- * The scroll engine (GSAP and Lenis) is fetched after the page has loaded and is never fetched
+ * The scroll engine (GSAP and Lenis) is fetched after the page has loaded (see below for when), and never
  * for visitors who prefer less motion.
  */
 export function SiteMotion() {
@@ -72,7 +72,14 @@ export function SiteMotion() {
     if (calm()) return;
     let off: (() => void) | undefined;
     let gone = false;
+    let idle = 0;
+    // With a mouse: in a quiet moment after the page has loaded, as buttons answer the pointer.
+    // On a touch screen: with the first scroll, since nothing in the first window needs it.
+    const touch = window.matchMedia("(pointer: coarse)").matches;
+    const wakers = ["wheel", "keydown", "scroll"] as const;
     const begin = () => {
+      wakers.forEach((name) => window.removeEventListener(name, begin));
+      if (idle) window.cancelIdleCallback?.(idle);
       import("@/motion/engine")
         .then(async ({ mount }) => {
           await document.fonts.ready;
@@ -83,11 +90,18 @@ export function SiteMotion() {
           delete document.documentElement.dataset.motion;
         });
     };
-    if (document.readyState === "complete") begin();
-    else window.addEventListener("load", begin, { once: true });
+    const rest = () => {
+      if (window.scrollY > 0 || (!touch && typeof window.requestIdleCallback !== "function")) return begin();
+      wakers.forEach((name) => window.addEventListener(name, begin, { passive: true, once: true }));
+      if (!touch) idle = window.requestIdleCallback(begin, { timeout: 2500 });
+    };
+    if (document.readyState === "complete") rest();
+    else window.addEventListener("load", rest, { once: true });
     return () => {
       gone = true;
-      window.removeEventListener("load", begin);
+      window.removeEventListener("load", rest);
+      wakers.forEach((name) => window.removeEventListener(name, begin));
+      if (idle) window.cancelIdleCallback?.(idle);
       off?.();
     };
   }, [pathname]);

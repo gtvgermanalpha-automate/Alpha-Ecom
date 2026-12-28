@@ -40,27 +40,37 @@ export function Opening({
   React.useEffect(() => {
     const el = video.current;
     if (!el || !cued) return;
-    let raf = 0;
-    const tick = () => {
+    let next = 0;
+    let bar: Animation | undefined;
+    // Runs once per chapter: the line under the word is handed to the compositor for the time
+    // the chapter has left, so nothing is computed while the film plays.
+    const sync = () => {
+      window.clearTimeout(next);
       const t = el.currentTime;
-      const i = Math.max(0, OPENING_CHAPTERS.findLastIndex((start) => t >= start - 0.02));
-      const at = Math.min(i, 2);
-      setActive(at);
+      const at = Math.min(Math.max(0, OPENING_CHAPTERS.findLastIndex((start) => t >= start - 0.02)), 2);
       const span = OPENING_CHAPTERS[at + 1] - OPENING_CHAPTERS[at];
-      bars.current[at]?.style.setProperty("--p", String(Math.min(1, (t - OPENING_CHAPTERS[at]) / span)));
-      raf = requestAnimationFrame(tick);
+      const done = Math.min(1, Math.max(0, (t - OPENING_CHAPTERS[at]) / span));
+      const left = Math.max(60, (span * (1 - done) * 1000) / (el.playbackRate || 1));
+      setActive(at);
+      bar?.cancel();
+      bar = bars.current[at]?.animate([{ transform: `scaleX(${done})` }, { transform: "scaleX(1)" }], { duration: left, fill: "forwards" });
+      if (el.paused) bar?.pause();
+      else next = window.setTimeout(sync, left + 20);
     };
-    const roll = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(tick);
+    const rest = () => {
+      window.clearTimeout(next);
+      bar?.pause();
     };
-    const rest = () => cancelAnimationFrame(raf);
-    el.addEventListener("playing", roll);
-    el.addEventListener("pause", rest);
+    // "seeked" also comes when the film starts over.
+    const starts = ["playing", "seeked"];
+    const stops = ["pause", "waiting"];
+    starts.forEach((name) => el.addEventListener(name, sync));
+    stops.forEach((name) => el.addEventListener(name, rest));
     return () => {
       rest();
-      el.removeEventListener("playing", roll);
-      el.removeEventListener("pause", rest);
+      bar?.cancel();
+      starts.forEach((name) => el.removeEventListener(name, sync));
+      stops.forEach((name) => el.removeEventListener(name, rest));
     };
   }, [cued]);
 

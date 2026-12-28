@@ -6,10 +6,10 @@ import { cn } from "@/lib/utils";
 
 /*
   One primary button per view: solid navy on light ("default"), solid teal on dark ("cyan").
-  Both are cut at the logo's angle; everything else is a plain outlined or underlined control.
+  Both are cut at the logo's angle, and so is the outlined second button beside them.
 */
 const buttonVariants = cva(
-  "group/btn relative inline-flex items-center justify-center gap-2.5 whitespace-nowrap font-medium tracking-[-0.015em] transition-[background-color,border-color,color,opacity] duration-300 ease-out cursor-pointer disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+  "group/btn relative inline-flex items-center justify-center gap-2.5 whitespace-nowrap font-medium tracking-[-0.015em] transition-[background-color,color,opacity,scale] duration-300 ease-out cursor-pointer disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
   {
     variants: {
       variant: {
@@ -17,8 +17,8 @@ const buttonVariants = cva(
         cyan: "btn-cut text-petrol-900 [--btn:#1ccad0] [--btn-hover:#ffffff]",
         navy: "btn-cut text-white [--btn:#07383f] [--btn-hover:#13616b]",
         header: "btn-cut btn-header",
-        outline: "border border-line-strong bg-transparent text-ink hover:border-ink hover:bg-ink hover:text-surface",
-        "outline-white": "border border-white/40 bg-transparent text-white hover:border-white hover:bg-white hover:text-midnight",
+        outline: "btn-line text-ink [--btn:var(--ink)] hover:text-surface",
+        "outline-white": "btn-line text-white [--btn:#ffffff] hover:text-petrol-900",
         soft: "bg-wash text-ink hover:bg-line",
         ghost: "text-ink hover:bg-wash",
         link: "text-ink underline decoration-line-strong underline-offset-[0.4em] hover:decoration-accent-ink",

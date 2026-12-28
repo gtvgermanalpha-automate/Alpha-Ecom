@@ -11,7 +11,7 @@ export function Testimonials() {
   if (!testimonials.length) return null;
   const { title, description, ratingLine } = sectionCopy.testimonials;
   return (
-    <section id="testimonials" className="bg-wash py-[var(--sec)]">
+    <section id="testimonials" className="on-tide py-[var(--sec)]">
       <Container size="wide">
         <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6 border-b border-line-strong pb-7">
           <div>
@@ -23,7 +23,7 @@ export function Testimonials() {
           {ratingLine ? (
             <div className="flex items-center gap-x-4">
               <Image src="/google.png" alt="Google" width={92} height={30} className="h-7 w-auto object-contain mix-blend-multiply brightness-105" />
-              <span className="flex gap-0.5 text-[#b27a00]" aria-hidden>
+              <span className="flex gap-0.5 text-[#8a5b00]" aria-hidden>
                 {[0, 1, 2, 3, 4].map((i) => (
                   <Star key={i} className="size-4 fill-current" />
                 ))}

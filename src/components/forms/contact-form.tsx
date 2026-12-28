@@ -2,19 +2,18 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { useForm, Controller, type FieldPath } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm, type FieldPath } from "react-hook-form";
 import { AlertCircle, Loader2 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import {
   ACCEPTED_FILE_EXT,
-  contactSchema,
+  contactProblem,
   type ContactValues,
   fileAccepted,
   MAX_FILE_BYTES,
   MAX_FILE_MB,
-} from "@/lib/validations";
+} from "@/lib/contact-rules";
 import { TRAP_FIELD } from "@/lib/spam";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -22,7 +21,7 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Voices } from "@/components/type/voices";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Select } from "@/components/ui/select";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -49,12 +48,10 @@ export function ContactForm({
   const {
     register,
     handleSubmit,
-    control,
     reset,
     setValue,
     formState: { errors },
   } = useForm<ContactValues>({
-    resolver: zodResolver(contactSchema),
     mode: "onTouched",
     defaultValues: {
       name: "",
@@ -85,8 +82,12 @@ export function ContactForm({
     const service = slug ? services.find((s) => s.slug === slug) : undefined;
     if (!service) return;
     setFromService(service.name);
-    setValue("interest", service.name);
-  }, [services, setValue]);
+  }, [services]);
+
+  // Chosen only once its option is in the list: a list cannot hold a value it does not offer.
+  React.useEffect(() => {
+    if (fromService) setValue("interest", fromService);
+  }, [fromService, setValue]);
 
   React.useEffect(() => {
     if (status === "success") done.current?.focus();
@@ -127,6 +128,9 @@ export function ContactForm({
     }
   }
 
+  const field = (name: Exclude<FieldPath<ContactValues>, "nda">) =>
+    register(name, { validate: (value) => contactProblem(name, value) ?? true });
+
   /** Links a field to its error message for screen readers. */
   const aria = (name: FieldPath<ContactValues>) => ({
     id: name,
@@ -161,62 +165,33 @@ export function ContactForm({
       <fieldset className="ask-group min-w-0">
         <legend>About you</legend>
         <Field label="Full name" name="name" required error={errors.name?.message}>
-          <Input className="ask-input" autoComplete="name" aria-required="true" {...register("name")} {...aria("name")} />
+          <Input className="ask-input" autoComplete="name" aria-required="true" {...field("name")} {...aria("name")} />
         </Field>
         <Field label="Email address" name="email" required error={errors.email?.message}>
-          <Input className="ask-input" type="email" autoComplete="email" inputMode="email" aria-required="true" {...register("email")} {...aria("email")} />
+          <Input className="ask-input" type="email" autoComplete="email" inputMode="email" aria-required="true" {...field("email")} {...aria("email")} />
         </Field>
         <Field label="Company or website" name="company" error={errors.company?.message}>
-          <Input className="ask-input" autoComplete="organization" {...register("company")} {...aria("company")} />
+          <Input className="ask-input" autoComplete="organization" {...field("company")} {...aria("company")} />
         </Field>
         <Field label="Phone" name="phone" error={errors.phone?.message}>
-          <Input className="ask-input" type="tel" autoComplete="tel" inputMode="tel" {...register("phone")} {...aria("phone")} />
+          <Input className="ask-input" type="tel" autoComplete="tel" inputMode="tel" {...field("phone")} {...aria("phone")} />
         </Field>
       </fieldset>
 
       <fieldset className="ask-group min-w-0">
         <legend>Your project</legend>
         <Field label="What do you need help with?" name="interest" required error={errors.interest?.message}>
-          <Controller
-            control={control}
-            name="interest"
-            render={({ field }) => (
-              // Radix reports "" when a value is set before its option is in the list; that would
-              // drop the service filled in from the link.
-              <Select value={field.value} onValueChange={(value) => value && field.onChange(value)}>
-                <SelectTrigger className="ask-input" ref={field.ref} onBlur={field.onBlur} aria-required="true" {...aria("interest")}>
-                  <SelectValue placeholder="Choose a service" />
-                </SelectTrigger>
-                <SelectContent className="rounded-none">
-                  {options.map((o) => (
-                    <SelectItem key={o} value={o} className="rounded-none py-3 text-base">
-                      {o}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            )}
+          <Select
+            className="ask-input"
+            placeholder="Choose a service"
+            options={options}
+            aria-required="true"
+            {...field("interest")}
+            {...aria("interest")}
           />
         </Field>
         <Field label="Budget" name="budget" error={errors.budget?.message}>
-          <Controller
-            control={control}
-            name="budget"
-            render={({ field }) => (
-              <Select value={field.value} onValueChange={field.onChange}>
-                <SelectTrigger className="ask-input" ref={field.ref} onBlur={field.onBlur} {...aria("budget")}>
-                  <SelectValue placeholder="Choose a range" />
-                </SelectTrigger>
-                <SelectContent className="rounded-none">
-                  {budgetOptions.map((o) => (
-                    <SelectItem key={o} value={o} className="rounded-none py-3 text-base">
-                      {o}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            )}
-          />
+          <Select className="ask-input" placeholder="Choose a range" options={budgetOptions} {...field("budget")} {...aria("budget")} />
         </Field>
         <Field
           label="What would you like to achieve?"
@@ -229,7 +204,7 @@ export function ContactForm({
             rows={5}
             placeholder="A few lines about your business, your goal and any deadline"
             aria-required="true"
-            {...register("message")}
+            {...field("message")}
             {...aria("message")}
           />
         </Field>
@@ -291,42 +266,14 @@ export function ContactForm({
           </div>
 
           <div className="flex items-start gap-3">
-            <Controller
-              control={control}
-              name="nda"
-              render={({ field }) => (
-                <Checkbox
-                  id="nda"
-                  checked={field.value}
-                  onCheckedChange={(v) => field.onChange(v === true)}
-                  className="mt-0.5 size-6 rounded-none shadow-none"
-                />
-              )}
-            />
+            <Checkbox id="nda" className="mt-0.5" {...register("nda")} />
             <Label htmlFor="nda" className="text-base font-normal leading-relaxed text-ink">
               I&apos;d like an NDA before sharing confidential details
             </Label>
           </div>
 
           <Field label="How did you find us?" name="source">
-            <Controller
-              control={control}
-              name="source"
-              render={({ field }) => (
-                <Select value={field.value} onValueChange={field.onChange}>
-                  <SelectTrigger className="ask-input" id="source">
-                    <SelectValue placeholder="Choose one" />
-                  </SelectTrigger>
-                  <SelectContent className="rounded-none">
-                    {sourceOptions.map((o) => (
-                      <SelectItem key={o} value={o} className="rounded-none py-3 text-base">
-                        {o}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              )}
-            />
+            <Select className="ask-input" id="source" placeholder="Choose one" options={sourceOptions} {...field("source")} />
           </Field>
         </div>
       </details>

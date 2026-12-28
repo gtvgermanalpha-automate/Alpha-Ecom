@@ -36,7 +36,7 @@ export function toggleMark(value: string, start: number, end: number, mark: Mark
     const next = picked
       .split("\n")
       .map((line) => {
-        const prefix = /^\s*(?:- |## )?/.exec(line)?.[0] ?? "";
+        const prefix = /^\s*(?:- |#{2,4} )?/.exec(line)?.[0] ?? "";
         const words = line.slice(prefix.length);
         return words.trim() ? prefix + toggleMark(words, 0, words.length, mark).value : line;
       })

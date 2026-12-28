@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
-import { contactSchema, fileAccepted, MAX_FILE_BYTES, MAX_FILE_MB } from "@/lib/validations";
+import { contactSchema } from "@/lib/validations";
+import { fileAccepted, MAX_FILE_BYTES, MAX_FILE_MB } from "@/lib/contact-rules";
 import { TRAP_FIELD, tooMany } from "@/lib/spam";
 import { siteConfig } from "@/lib/site";
 import { esc, resendConfigured, sendEmail } from "@/lib/resend";

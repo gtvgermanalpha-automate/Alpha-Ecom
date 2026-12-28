@@ -1,5 +1,5 @@
 import { faqs as siteFaqs, sectionCopy } from "@/lib/content";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Disclosure } from "@/components/ui/accordion";
 import { Section } from "@/components/shared/section";
 import { Voices } from "@/components/type/voices";
 import { RichInline } from "@/components/shared/rich-text";
@@ -51,16 +51,13 @@ export function FAQ({
             </p>
           ) : null}
         </div>
-        <Accordion type="single" collapsible className="border-t border-line-strong lg:col-span-7">
+        <div className="border-t border-line-strong lg:col-span-7">
           {items.map((faq, i) => (
-            <AccordionItem key={i} value={`q${i}`}>
-              <AccordionTrigger>{faq.question}</AccordionTrigger>
-              <AccordionContent>
-                <RichInline text={faq.answer} />
-              </AccordionContent>
-            </AccordionItem>
+            <Disclosure key={i} name="faq" title={faq.question} bodyClassName="max-w-[42rem] pb-7 pr-8 leading-relaxed text-ink-soft">
+              <RichInline text={faq.answer} />
+            </Disclosure>
           ))}
-        </Accordion>
+        </div>
       </div>
     </Section>
   );

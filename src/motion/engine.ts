@@ -10,7 +10,7 @@ import { scenes } from "@/motion/scenes";
   server components:
 
     data-m="lines"   a headline's lines rise out of their masks
-    data-m="ink"     a statement's words darken as they are read
+    data-m="ink"     a statement's words darken as they are read (never paler than 3:1)
     data-m="cut"     a picture opens along the logo's edge while it eases back
     data-m="drift"   a picture moves against the scroll inside its frame (data-by="8", percent)
     data-m="slide"   moves sideways with the scroll (data-by="-12", percent of its width)
@@ -39,11 +39,11 @@ function smooth() {
 }
 
 const all = (selector: string) => gsap.utils.toArray<HTMLElement>(selector);
-/** Below the window: safe to prepare without a flash. */
-const ahead = (el: Element) => el.getBoundingClientRect().top > window.innerHeight * 0.92;
 
-function text() {
-  all('[data-m="lines"]').filter(ahead).forEach((el) => {
+/** One effect per element. `ahead`: it is still below the window, so it can be hidden without a flash. */
+const effects: Record<string, (el: HTMLElement, ahead: boolean) => void> = {
+  lines(el, ahead) {
+    if (!ahead) return;
     SplitText.create(el, {
       type: "lines",
       mask: "lines",
@@ -58,24 +58,23 @@ function text() {
           scrollTrigger: { trigger: el, start: "top 88%", once: true },
         }),
     });
-  });
+  },
 
-  all('[data-m="ink"]').forEach((el) => {
+  ink(el) {
     SplitText.create(el, {
       type: "words",
       autoSplit: true,
       onSplit: (self) =>
         gsap.fromTo(
           self.words,
-          { opacity: 0.14 },
+          { opacity: 0.55 },
           { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: { trigger: el, start: "top 82%", end: "bottom 52%", scrub: 0.4 } }
         ),
     });
-  });
-}
+  },
 
-function pictures() {
-  all('[data-m="cut"]').filter(ahead).forEach((el) => {
+  cut(el, ahead) {
+    if (!ahead) return;
     const w = el.offsetWidth;
     const k = el.offsetHeight * LEAN;
     const inner = el.querySelector(":scope > *");
@@ -92,9 +91,9 @@ function pictures() {
         }
       )
       .from(inner, { scale: 1.22, duration: 1.9, ease: "expo.out", clearProps: "transform" }, 0.25);
-  });
+  },
 
-  all('[data-m="drift"]').forEach((el) => {
+  drift(el) {
     const by = Number(el.dataset.by ?? 7);
     // Taller than its frame by the distance it travels, so no edge ever shows.
     gsap.set(el, { scale: 1 + Math.abs(by) / 50 });
@@ -103,17 +102,18 @@ function pictures() {
       { yPercent: -by },
       { yPercent: by, ease: "none", scrollTrigger: { trigger: el.parentElement ?? el, start: "top bottom", end: "bottom top", scrub: true } }
     );
-  });
+  },
 
-  all('[data-m="slide"]').forEach((el) => {
+  slide(el) {
     gsap.fromTo(
       el,
       { xPercent: 0 },
       { xPercent: Number(el.dataset.by ?? -10), ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.5 } }
     );
-  });
+  },
 
-  all('[data-m="rise"]').filter(ahead).forEach((el) => {
+  rise(el, ahead) {
+    if (!ahead) return;
     gsap.from(el, {
       y: 48,
       autoAlpha: 0,
@@ -123,8 +123,8 @@ function pictures() {
       clearProps: "transform,opacity,visibility",
       scrollTrigger: { trigger: el, start: "top 90%", once: true },
     });
-  });
-}
+  },
+};
 
 /** Pointer play: only with a real mouse. Returns its own clean-up. */
 function pointer(): () => void {
@@ -190,12 +190,27 @@ export function mount(): () => void {
   let offScenes = () => {};
   const ctx = gsap.context(() => {
     offScenes = scenes();
-    text();
-    pictures();
   });
+
+  // Each piece is prepared when it is one window away, not when the page opens: loading stays
+  // light however long the page is, and a tap or a scroll never waits for the preparation.
+  const near = new IntersectionObserver(
+    (entries) => {
+      for (const { isIntersecting, target, boundingClientRect } of entries) {
+        if (!isIntersecting) continue;
+        near.unobserve(target);
+        const el = target as HTMLElement;
+        const ahead = boundingClientRect.top > window.innerHeight * 0.92;
+        ctx.add(() => effects[el.dataset.m ?? ""]?.(el, ahead));
+      }
+    },
+    { rootMargin: "50% 0px 100%" }
+  );
+  all("[data-m]").forEach((el) => near.observe(el));
   const offPointer = pointer();
-  ScrollTrigger.refresh();
+
   return () => {
+    near.disconnect();
     offPointer();
     offScenes();
     ctx.revert();

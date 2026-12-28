@@ -55,7 +55,14 @@ export default async function BlogPostPage({
   const contents = bodyContents(body);
   const service = serviceForTopic(post.category);
   // The prompt stands before the section nearest the middle; a short piece has it at the end.
-  const middle = contents.length >= 5 ? contents[Math.ceil(contents.length / 2)].at : -1;
+  const half = body.length / 2;
+  const middle =
+    contents.length >= 5
+      ? contents
+          .filter((h) => h.level === 2)
+          .slice(1)
+          .reduce((best, h) => (best < 0 || Math.abs(h.at - half) < Math.abs(best - half) ? h.at : best), -1)
+      : -1;
 
   // Related guides: same topic first, then the rest in order.
   const others = insights.filter((p) => p.slug && p.slug !== slug);
@@ -97,7 +104,7 @@ export default async function BlogPostPage({
         </PageHero>
         {post.image ? (
           <div className="article-cover" data-shared-to="">
-            <Image src={post.image} alt={post.imageAlt?.trim() || ""} fill priority sizes="(min-width: 64rem) 80vw, 100vw" className="object-cover" />
+            <Image src={post.image} alt={post.imageAlt?.trim() || ""} fill priority fetchPriority="high" sizes="(min-width: 64rem) 80vw, 100vw" className="object-cover" />
           </div>
         ) : null}
       </div>

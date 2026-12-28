@@ -416,4 +416,11 @@ body:has(.site-header[data-away]) .area-bar { translate: 0 calc(var(--header-h) 
   .cmp tbody th { padding: 0 0 0.5rem; font-size: 1.375rem; }
   .cmp td { padding: 0.6rem 0 0; }
   .cmp td::before { content: attr(data-label); display: block; font-weight: 500; color: var(--ink); }
+  /* Two columns: the headings are one row above the others. */
+  .cmp.is-pair :is(thead, thead th) { display: block; width: auto; }
+  .cmp.is-pair thead { padding-bottom: 1.25rem; }
+  .cmp.is-pair thead th { padding: 0; border: 0; line-height: 1.1; }
+  .cmp.is-pair thead th + th { margin-top: 0.4rem; font-family: inherit; font-size: 1.0625rem; line-height: 1.5; letter-spacing: normal; color: var(--ink-soft); }
+  .cmp.is-pair td { padding-top: 0; }
+  .cmp.is-pair td::before { content: none; }
 }

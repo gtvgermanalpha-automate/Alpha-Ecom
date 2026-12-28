@@ -25,17 +25,6 @@
 .reading > h2 + h3 {
   margin-top: 1.5rem;
 }
-
-/* Contents list: marks the section being read, in browsers that can tell without a script. */
-@supports selector(:target-current) {
-  .contents-list {
-    scroll-target-group: auto;
-  }
-  .contents-list a:target-current {
-    border-color: var(--accent-ink);
-    color: var(--ink);
-  }
-}
 .contents-toggle > summary {
   list-style: none;
 }

@@ -118,7 +118,7 @@ export function Film({
       style={focus ? ({ "--focus": focus } as React.CSSProperties) : undefined}
       {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}
     >
-      {poster ? <Image src={poster} alt="" fill sizes={sizes} priority={priority} /> : null}
+      {poster ? <Image src={poster} alt="" fill sizes={sizes} priority={priority} fetchPriority={priority ? "high" : undefined} /> : null}
       {src ? (
         <video
           ref={video}

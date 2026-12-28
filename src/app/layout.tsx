@@ -6,21 +6,24 @@ import { seo } from "@/lib/content";
 import { siteConfig } from "@/lib/site";
 import { shareMeta } from "@/lib/og";
 
-// Self-hosted (latin) variable fonts, both under the SIL Open Font License.
+// Self-hosted (latin) fonts, both under the SIL Open Font License, trimmed to what the site uses:
+// Mona Sans in weights 400 to 700 and widths 100 to 114%, Libre Caslon Condensed in regular.
 // The site speaks in two voices: a wide, quiet sans and a tall condensed Caslon that answers it.
 const mona = localFont({
   src: "./fonts/mona-sans-latin.woff2",
   variable: "--font-mona",
   display: "swap",
-  weight: "300 700",
-  declarations: [{ prop: "font-stretch", value: "75% 125%" }],
-  fallback: ["system-ui", "arial", "sans-serif"],
+  weight: "400 700",
+  declarations: [{ prop: "font-stretch", value: "100% 114%" }],
+  // Its own stand-ins, one per width: see "Mona Stand-in" in globals.css.
+  adjustFontFallback: false,
+  fallback: ["Mona Stand-in", "system-ui", "arial", "sans-serif"],
 });
 const caslon = localFont({
   src: "./fonts/libre-caslon-condensed-latin.woff2",
   variable: "--font-caslon",
   display: "swap",
-  weight: "400 700",
+  weight: "400",
   adjustFontFallback: "Times New Roman",
   fallback: ["Georgia", "serif"],
 });

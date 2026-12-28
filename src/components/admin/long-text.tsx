@@ -9,7 +9,8 @@ import { plainInline } from "@/lib/inline-text";
 
 /**
  * One big text box for a list of text blocks (an article, a case study or a service page).
- * Every line is one block: a paragraph, a "## " heading, a "- " bullet point
+ * Every line is one block: a paragraph, a "## " heading ("### " inside a section, "#### " below
+ * that), a "- " bullet point
  * or an image line "![description](/uploads/x.jpg)". Inside a line:
  * **bold**, *italic*, __underline__ and [link text](https://...).
  * Pasting from Google Docs or Word keeps headings, bullets, bold, italics, underlines and links.
@@ -17,13 +18,16 @@ import { plainInline } from "@/lib/inline-text";
 
 const BULLET = /^\s*[-*•●○▪■–—]\s+/;
 
+/** Heading 1 and 2 are sections; 3 stands inside a section, 4 and smaller below that. */
+const headingMark = (level: number) => `${"#".repeat(Math.min(Math.max(level, 2), 4))} `;
+
 /** Text box content -> blocks: one per non-empty line, bullets normalised to "- ". */
 export function textToBlocks(text: string): string[] {
   return text
     .split(/\r?\n/)
     .map((line) => line.replace(/ /g, " ").trim())
     .filter(Boolean)
-    .map((line) => (/^#{1,6}\s+/.test(line) ? line.replace(/^#{1,6}\s+/, "## ") : line))
+    .map((line) => line.replace(/^(#{1,6})\s+/, (_, marks: string) => headingMark(marks.length)))
     .map((line) => (BULLET.test(line) && !line.startsWith("**") ? line.replace(BULLET, "- ") : line));
 }
 
@@ -116,7 +120,7 @@ function htmlToLines(html: string): string[] {
     if (el.tagName === "P" && el.closest("li")) return;
     if (/^H[1-6]$/.test(el.tagName)) {
       const text = tidy(el.textContent ?? "");
-      if (text) lines.push(`## ${text}`);
+      if (text) lines.push(headingMark(Number(el.tagName[1])) + text);
       return;
     }
     const text = tidy(inline(el));
@@ -234,7 +238,7 @@ export function LongTextField({
         className="min-h-96 w-full resize-y rounded-lg border border-border bg-white px-3 py-2 text-sm leading-relaxed text-navy outline-none transition-colors focus:border-aster focus:ring-2 focus:ring-aster/30"
         value={text}
         placeholder={
-          `Paste or type the whole ${noun} here.\n\n## A heading\n\nA paragraph with **bold text** and a [link](https://example.com).\n\n- A bullet point`
+          `Paste or type the whole ${noun} here.\n\n## A heading\n\nA paragraph with **bold text** and a [link](https://example.com).\n\n### A smaller heading inside that section\n\n- A bullet point`
         }
         onChange={(e) => update(e.target.value)}
         onPaste={onPaste}
@@ -243,7 +247,7 @@ export function LongTextField({
       <p className="mt-1.5 text-xs text-muted-foreground">
         Paste the whole {noun} from Google Docs: headings, bullet points, tables, bold, italics, underlines and links are kept.
         Images are not pasted; put the cursor where the image should go and use <b>Insert image</b>. Each
-        line is one paragraph. By hand: <b>##</b> heading, <b>-</b> bullet, <b>**bold**</b>, <b>*italic*</b>,{" "}
+        line is one paragraph. By hand: <b>##</b> heading, <b>###</b> smaller heading inside it, <b>-</b> bullet, <b>**bold**</b>, <b>*italic*</b>,{" "}
         <b>__underline__</b>, <b>[text](link)</b>. A table is lines like <b>| Feature | SEO | AEO |</b>: the first line is the heading row. {words} words, {blocks.length} blocks.
       </p>
       {tooLong ? (
