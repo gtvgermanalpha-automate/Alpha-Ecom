@@ -1,12 +1,12 @@
 {
-  "headline": "Marketing, websites and stores that grow as one",
-  "intro": "One team brings the traffic, builds the website or software, and runs the stores that sell.",
+  "headline": "Digital marketing, websites and stores for businesses that should be busier",
+  "intro": "If people can't find you, we fix the marketing. If they find you and leave, we fix the website. If you sell online, we run the store too.",
   "primaryCta": {
-    "label": "Book a free consultation",
+    "label": "Book a free call",
     "href": "/contact"
   },
   "secondaryCta": {
-    "label": "See our work",
+    "label": "See client results",
     "href": "/portfolio"
   },
   "showcaseLabel": "A city skyline at dusk",
@@ -40,7 +40,7 @@
   ],
   "performanceCtas": {
     "primary": {
-      "label": "Book a free consultation",
+      "label": "Book a free 60-minute call",
       "href": "/contact"
     },
     "secondary": {
