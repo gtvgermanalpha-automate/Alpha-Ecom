@@ -20,8 +20,8 @@
   "officeHours": "9am–6pm, Monday to Friday",
   "timezone": "UK time (GMT/BST)",
   "topBar": {
-    "text": "Not sure where to start? Book a free 60-minute strategy session.",
-    "linkLabel": "Book your session",
+    "text": "Something's not working and you can't tell what? Book a free 60-minute call. ",
+    "linkLabel": "Book a free 60-minute call",
     "linkHref": "/contact#enquiry"
   },
   "ogImage": "/og.png",
