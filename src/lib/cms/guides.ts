@@ -5,7 +5,7 @@ type Guide = NonNullable<FieldSpec["guide"]>;
 /**
  * "Where does this show up?" panel shown at the top of each dashboard section:
  * a diagram key (see components/admin/guide.tsx) plus numbered directions.
- * Marketplaces and Text sizes carry their guides on individual fields instead.
+ * Services and Text sizes carry their guides on individual fields instead.
  */
 export const COLLECTION_GUIDES: Record<string, Guide> = {
   settings: {
@@ -25,8 +25,8 @@ export const COLLECTION_GUIDES: Record<string, Guide> = {
     steps: [
       "The headline and the sentences under it.",
       "The two buttons.",
-      "The moving picture connects the three service areas. Their names, headlines, clips and summaries are edited under Section headings > Service areas.",
-      "Further down this form: the four figures, the How we work button and the contact-form choices. The heading above each home page section is under Section headings.",
+      "The moving picture. The marketing clip is built in. Upload a websites clip in this form and it plays after the marketing clip; the matching word in the headline lights up with each clip. The names and summaries of the two service areas are edited under Section headings > Service areas.",
+      "Further down this form: the large figures, the How we work button and the contact-form choices. The heading above each home page section is under Section headings.",
     ],
   },
   about: {
@@ -48,7 +48,7 @@ export const COLLECTION_GUIDES: Record<string, Guide> = {
       "Title: the large heading.",
       "Intro line: the sentence under the heading.",
       "Each group below is one block. Its name says which pages show it.",
-      "The first two groups are different: the menu titles in the top navigation, and the name and summary of the three service areas.",
+      "The first two groups are different: the menu titles in the top navigation, and the name and summary of the two service areas.",
       "Buttons and small labels, near the end, holds the wording of the buttons that repeat across the site.",
     ],
   },
@@ -101,7 +101,7 @@ export const COLLECTION_GUIDES: Record<string, Guide> = {
     title: "Case studies: the project cards",
     steps: [
       "The Photo fills the screen on the home page, the Case Studies page and the project's own page. Some projects show a short film until you choose a new Photo; from then on your Photo is shown. The first two results show as large figures beside it.",
-      "Service: the label on the card and the filter button on the Case Studies page. The marketplace or platform and its logo are optional and show on the project's page: for a website or SEO project choose Website or Google, or None.",
+      "Service: the label on the card and the filter button on the Case Studies page. The platform and its logo are optional and show on the project's page: for a website or SEO project choose Website or Google, or None.",
       "Title.",
       "Short text on the card. The longer text opens the project's page.",
       "Every card opens the project's own page. Full case study: paste the whole write-up from Google Docs, as with an article; it shows on that page.",
@@ -113,7 +113,7 @@ export const COLLECTION_GUIDES: Record<string, Guide> = {
     title: "Testimonials: the client review cards",
     steps: [
       "Quote: the client's own words. Add only reviews that real clients gave.",
-      "Service: pick what the review is about (SEO, PPC & Paid Social and so on). Reviews for digital services show first.",
+      "Service: pick what the review is about (SEO, PPC & Paid Social and so on). Reviews with a service show first.",
       "Rating: the number of stars (1 to 5).",
       "Name, role and company. Initials show in the round badge.",
       "The heading and the line beside the Google stars are edited under Section headings > Testimonials.",

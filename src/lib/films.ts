@@ -4,8 +4,8 @@ const film = (name: string) => ({ src: `/videos/film/${name}.mp4`, poster: `/vid
 export type FilmSource = { src: string; poster: string };
 
 export const FILMS = {
-  /** The home page's opening: three chapters, cut to the three services. */
-  opening: film("opening-film"),
+  /** The home page's opening: the marketing clip. A websites clip can follow it from the dashboard. */
+  opening: film("opening-marketing"),
   campaign: film("campaign"),
   photographer: film("photographer"),
   productShoot: film("product-shoot"),
@@ -16,8 +16,6 @@ export const FILMS = {
   /** A line graph on an analytics screen. */
   analytics: film("analytics"),
   browsing: film("browsing"),
-  shopping: film("shopping"),
-  photoReview: film("photo-review"),
   tabletDesign: film("tablet-design"),
   interior: film("interior"),
   rail: film("rail"),
@@ -26,21 +24,19 @@ export const FILMS = {
   dusk: film("dusk"),
 } as const;
 
-/** Where each chapter of the opening film starts, in seconds, and where the film ends. */
-export const OPENING_CHAPTERS = [0, 4, 7.917, 11.958];
-
 /**
  * Films shown with a case study on its large presentations, and the photo each one stands in for.
  * They picture the trade, not the client's own premises, so they carry no caption that says
  * otherwise. As soon as another photo is chosen in the dashboard, that photo is shown instead.
  */
 const PROJECT_FILMS: Record<string, [film: FilmSource, insteadOf: string]> = {
-  "maker-and-moss": [FILMS.tabletDesign, "/images/case-handmade.jpg"],
-  "glow-collective": [FILMS.creator, "/images/case-beauty.jpg"],
-  "northwind-home": [FILMS.interior, "/images/case-home.jpg"],
-  "vintage-loft": [FILMS.rail, "/images/case-vintage.jpg"],
   "manchester-accounting-firm-website-seo": [
     FILMS.designDesk,
+    "/uploads/laptop-showing-a-modern-accounting-firm-website-design-1-ovh2k4.png",
+  ],
+  // Saved with the accounting firm's picture for now, so its own film stands in for it.
+  "aesthetic-clinic-social-media": [
+    FILMS.creator,
     "/uploads/laptop-showing-a-modern-accounting-firm-website-design-1-ovh2k4.png",
   ],
 };

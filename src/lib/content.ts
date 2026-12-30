@@ -1,7 +1,7 @@
 /**
  * Single source of truth for site content.
- * Alpha Digital Solutions works in three service areas: digital marketing, website
- * design & development, and e-commerce (marketplace stores). Every service belongs to one.
+ * Alpha Digital Solutions works in two service areas: digital marketing, and website
+ * design & development. Every service belongs to one.
  * Icons are string keys resolved through `@/lib/icons`.
  *
  * Data now lives in JSON files under `@/content` (a git-backed JSON CMS).
@@ -59,10 +59,8 @@ export type Marketplace = {
   seoTitle?: string;
   seoDescription?: string;
   /* Optional long-form content for the /services/[slug] page (all editable in the CMS). */
-  /** Service area: "E-Commerce", "Digital Marketing" or "Website Design & Development" (empty = Digital Marketing). */
+  /** Service area: "Digital Marketing" or "Website Design & Development" (empty = Digital Marketing). */
   category?: string;
-  /** Older entries stored a menu column instead of a service area ("Left" = a selling platform). */
-  menuColumn?: string;
   heroTitle?: string;
   /** "Small" | "Medium" | "Large" — text sizes for the service page body (empty = Medium). */
   headingSize?: string;
@@ -109,14 +107,13 @@ export const marketplaces = marketplacesData as Marketplace[];
 /* Service areas                                                       */
 /* ------------------------------------------------------------------ */
 
-export type CategoryKey = "ecommerce" | "marketing" | "software";
+export type CategoryKey = "marketing" | "software";
 
 // The order the areas appear in everywhere (hero tabs, menus, Services page, footer order is set in footer.json).
-const CATEGORY_KEYS: CategoryKey[] = ["marketing", "software", "ecommerce"];
+const CATEGORY_KEYS: CategoryKey[] = ["marketing", "software"];
 
 /** The value saved on a service in the CMS, mapped to its service area. */
 const CATEGORY_BY_LABEL: Record<string, CategoryKey> = {
-  "E-Commerce": "ecommerce",
   "Digital Marketing": "marketing",
   "Website Design & Development": "software",
   // Older saved value for the same area
@@ -125,16 +122,12 @@ const CATEGORY_BY_LABEL: Record<string, CategoryKey> = {
 
 /** Anchor of each area's group on the Services page. */
 const CATEGORY_ANCHORS: Record<CategoryKey, string> = {
-  ecommerce: "ecommerce",
   marketing: "digital-marketing",
   software: "software-development",
 };
 
 export function categoryOf(m: Marketplace): CategoryKey {
-  const key = CATEGORY_BY_LABEL[m.category ?? ""];
-  if (key) return key;
-  // Saved before service areas existed: the old "Left" menu column held the selling platforms.
-  return m.menuColumn === "Left" ? "ecommerce" : "marketing";
+  return CATEGORY_BY_LABEL[m.category ?? ""] ?? "marketing";
 }
 
 export type Category = {
@@ -178,26 +171,16 @@ export const logoBar = logoBarData as LogoBarItem[];
 
 /** Wording for a service page wherever its CMS field is left empty. */
 export function serviceCopy(m: Marketplace) {
-  const store = categoryOf(m) === "ecommerce";
   return {
-    heroTitle: m.heroTitle?.trim() || (store ? `${m.name} Store Creation & Management` : m.name),
-    overviewTitle:
-      m.overviewTitle?.trim() || (store ? `Your ${m.name} channel, run end to end` : `${m.name}, handled end to end`),
-    ctaLabel: m.ctaLabel?.trim() || (store ? `Get started on ${m.name}` : `Get started with ${m.name}`),
-    mediaCaption: store ? `How we run ${m.name} for sellers` : `How we deliver ${m.name}`,
-    featuresTitle: store ? `Everything your ${m.name} store needs` : `What our ${m.name} service covers`,
-    featuresDescription: store
-      ? `The full scope of what we manage for you on ${m.name}.`
-      : "The full scope of what we handle for you.",
-    faqTitle:
-      m.faqTitle?.trim() ||
-      (store ? `${m.name} store management: frequently asked questions` : `${m.name}: frequently asked questions`),
-    ctaTitle: m.ctaTitle?.trim() || (store ? `Ready to grow on ${m.name}?` : `Ready to get started with ${m.name}?`),
-    ctaDescription:
-      m.ctaDescription?.trim() ||
-      (store
-        ? `Tell us about your products and we'll map the fastest path to profitable growth on ${m.name}.`
-        : "Tell us about your goals and we'll come back with a clear plan."),
+    heroTitle: m.heroTitle?.trim() || m.name,
+    overviewTitle: m.overviewTitle?.trim() || `${m.name}, handled end to end`,
+    ctaLabel: m.ctaLabel?.trim() || `Get started with ${m.name}`,
+    mediaCaption: `How we deliver ${m.name}`,
+    featuresTitle: `What our ${m.name} service covers`,
+    featuresDescription: "The full scope of what we handle for you.",
+    faqTitle: m.faqTitle?.trim() || `${m.name}: frequently asked questions`,
+    ctaTitle: m.ctaTitle?.trim() || `Ready to get started with ${m.name}?`,
+    ctaDescription: m.ctaDescription?.trim() || "Tell us about your goals and we'll come back with a clear plan.",
   };
 }
 
@@ -232,21 +215,9 @@ export type NavItem = { label: string; href: string; columns?: NavColumn[]; menu
 
 /** Icon on each service area's card in the Services menu. */
 const CATEGORY_ICONS: Record<CategoryKey, IconKey> = {
-  ecommerce: "shopping-cart",
   marketing: "megaphone",
   software: "code-2",
 };
-
-/** Photo per capability, in the order the capabilities are listed in the CMS. */
-export const CAPABILITY_IMAGES = [
-  "/images/hero-marketing.jpg",
-  "/images/service-ai-agents.jpg",
-  "/images/insight-tiktok.jpg",
-  "/images/service-web-development.jpg",
-  "/images/service-automation-workflows.jpg",
-  "/images/case-warehouse.jpg",
-  "/images/insight-amazon.jpg",
-];
 
 const menuItem = (m: Marketplace): NavChild => ({
   label: m.name,
@@ -269,6 +240,8 @@ export const hero = {
   intro: homeData.intro,
   primaryCta: homeData.primaryCta,
   secondaryCta: homeData.secondaryCta,
+  /** Plays after the marketing clip. Empty: the marketing clip plays alone. */
+  websitesVideo: homeData.websitesVideo.trim(),
 };
 
 /** Home page pieces edited under "Home page" in the CMS. */
@@ -328,7 +301,7 @@ export const processSteps = processData as ProcessStep[];
 /* Case studies / success stories (carousel)                          */
 /* ------------------------------------------------------------------ */
 
-export const portfolioCategories = ["All", "Website", "Google", "Amazon", "eBay", "Etsy", "Shopify", "TikTok Shop"] as const;
+export const portfolioCategories = ["All", "Website", "Google", "Shopify", "WordPress"] as const;
 export type PortfolioCategory = (typeof portfolioCategories)[number];
 
 /** The services a case study can show, in the order they appear everywhere: digital services first. */
@@ -338,17 +311,15 @@ export const portfolioServices = [
   "Social Media Marketing",
   "PPC & Paid Social",
   "Website Design & Development",
-  "AI & Automation",
-  "E-Commerce",
 ] as const;
 export type PortfolioService = (typeof portfolioServices)[number];
 
 export type Project = {
   slug: string;
   title: string;
-  /** The service the project shows: the label on its card and its filter button. Empty counts as E-Commerce. */
+  /** The service the project shows: the label on its card and its filter button. Empty counts as website work. */
   service?: string;
-  /** The marketplace or platform the work was done on, shown beside its logo. Optional. */
+  /** The platform the work was done on, shown beside its logo. Optional. */
   category?: Exclude<PortfolioCategory, "All"> | "";
   /** Optional: no logo is shown when empty. */
   marketplaceLogo?: string;
@@ -358,7 +329,7 @@ export type Project = {
   /** Optional picture on the project's card (and its menu card). Empty = the site gradient. */
   cardImage?: string;
   image: string;
-  /** Optional description of the photo (alt text). Empty = built from the title and marketplace. */
+  /** Optional description of the photo (alt text). Empty = built from the title and platform. */
   imageAlt?: string;
   results: { label: string; value: string }[];
   /** Optional full write-up, in the same blocks as an article body, shown on the project's page. */
@@ -373,7 +344,7 @@ export const projectHref = (p: Project) => `/portfolio/${p.slug}`;
 
 /** The service a case study is filed under. */
 export const serviceOf = (p: Project): PortfolioService =>
-  (portfolioServices as readonly string[]).includes(p.service ?? "") ? (p.service as PortfolioService) : "E-Commerce";
+  (portfolioServices as readonly string[]).includes(p.service ?? "") ? (p.service as PortfolioService) : "Website Design & Development";
 
 /** Case studies in the order of the CMS list: the dashboard decides which card comes first. */
 export const projects = caseStudiesData as Project[];
@@ -403,7 +374,7 @@ export type Testimonial = {
   initials: string;
 };
 
-/** A review's place by its service: digital services first, then E-Commerce, then reviews with no service. */
+/** A review's place by its service: those with a service first, then reviews with no service. */
 const reviewRank = (t: Testimonial) => {
   const i = (portfolioServices as readonly string[]).indexOf(t.service ?? "");
   return i < 0 ? portfolioServices.length : i;
@@ -547,7 +518,7 @@ export const mainNav: NavItem[] = [
         href: projectHref(p),
         image: p.cardImage?.trim() || undefined,
         description: p.excerpt,
-        // The label names the service only: no marketplace logo beside it.
+        // The label names the service only: no platform logo beside it.
         tag: serviceOf(p),
       })),
     },

@@ -1,19 +1,19 @@
 {
   "home": {
-    "title": "Digital Marketing, Web Design & Ecommerce | Alpha Digital",
-    "description": "Not enough enquiries coming in? Alpha Digital Solutions runs your SEO, ads and social media, builds your website and manages your online stores."
+    "title": "Digital Marketing & Web Design Agency | Alpha Digital",
+    "description": "Not enough enquiries coming in? Alpha Digital Solutions runs your SEO, ads and social media, and builds your website."
   },
   "services": {
-    "title": "Services: Digital Marketing, Website Design & Development, E-Commerce",
-    "description": "SEO, AI search visibility, social media and paid ads, plus web development, automation workflows and AI agents, and marketplace store management on Amazon, eBay, Etsy, OnBuy, TikTok Shop and Shopify."
+    "title": "Services: Digital Marketing & Website Development",
+    "description": "SEO, AI search visibility, social media and paid ads, plus business websites, Shopify stores and WordPress sites, all from one team."
   },
   "caseStudies": {
     "title": "Case Studies: Client success stories",
-    "description": "Real client results in SEO, social media, paid ads, web design and e-commerce. Browse Alpha Digital Solutions case studies by service and open any project to see the strategy and outcomes."
+    "description": "Real client results in SEO, social media, paid ads and web design. Browse Alpha Digital Solutions case studies by service and open any project to see the strategy and outcomes."
   },
   "about": {
-    "title": "Our Story: Marketing, Web Design & E-Commerce Experts",
-    "description": "Since 2021, Alpha Digital Solutions has helped businesses grow with SEO, AI search, social media, paid ads, websites and marketplace stores. Meet the team behind the growth."
+    "title": "Our Story: Marketing & Web Design Experts",
+    "description": "Since 2021, Alpha Digital Solutions has helped businesses grow with SEO, AI search, social media, paid ads and websites. Meet the team behind the growth."
   },
   "contact": {
     "title": "Contact Us — Start your project",
@@ -21,7 +21,7 @@
   },
   "blog": {
     "title": "Knowledge: Growth insights & guides",
-    "description": "Practical guides on SEO, AI search, social media and paid ads from the Alpha Digital Solutions team, plus marketplace playbooks for Amazon, eBay, Etsy, TikTok Shop and Shopify."
+    "description": "Practical guides on SEO, AI search, social media, paid ads and websites from the Alpha Digital Solutions team."
   },
   "privacy": {
     "title": "Privacy Policy",
@@ -29,7 +29,7 @@
   },
   "terms": {
     "title": "Terms & Conditions",
-    "description": "The terms that govern your use of the Alpha Digital Solutions website and our digital marketing, web development and e-commerce services."
+    "description": "The terms that govern your use of the Alpha Digital Solutions website and our digital marketing and web development services."
   },
   "keywords": [
     "SEO services",
@@ -40,21 +40,12 @@
     "PPC management",
     "paid social advertising",
     "web design and development",
-    "automation workflows",
-    "AI agents",
-    "mobile app development",
-    "custom software development",
-    "marketplace management agency",
-    "Amazon store management",
-    "eBay store management",
-    "Etsy shop setup",
-    "OnBuy seller",
-    "TikTok Shop setup",
-    "Shopify store creation"
+    "Shopify store development",
+    "WordPress website design"
   ],
   "social": {
-    "title": "Alpha Digital Solutions | Digital Marketing, Website Design & Development, E-Commerce",
-    "description": "Alpha Digital Solutions helps businesses grow online with digital marketing, website design & development and e-commerce: SEO, AI search, social media, paid ads, websites and marketplace stores.",
+    "title": "Alpha Digital Solutions | Digital Marketing, Website Design & Development",
+    "description": "Alpha Digital Solutions helps businesses grow online with SEO, AI search, social media, paid ads, business websites, Shopify stores and WordPress sites.",
     "image": ""
   }
 }

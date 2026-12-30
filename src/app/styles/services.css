@@ -1,9 +1,9 @@
 /* services: the Services page and the service pages.
-   hub-, area-, mk-, wb-, ec-, strip-   the Services page
+   hub-, area-, mk-, wb-   the Services page
    ov-, pf-, sv-, rel-, nx-, cmp        parts every service page shares
-   rp- (marketing), bp- (software), sh- (e-commerce)   the three families */
+   rp- (marketing), bp- (software)   the two families */
 
-/* ── The bar of the three areas ── */
+/* ── The bar of the service areas ── */
 .area-bar { position: sticky; top: var(--header-h); z-index: 30; background: var(--background); border-bottom: 1px solid var(--line-strong); transition: translate 0.5s var(--ease-out); }
 /* The header leaves while reading down; the bar takes its place. */
 body:has(.site-header[data-away]) .area-bar { translate: 0 calc(var(--header-h) * -1); }
@@ -109,77 +109,6 @@ body:has(.site-header[data-away]) .area-bar { translate: 0 calc(var(--header-h) 
 
 @media (width < 48rem) { .wb-screen::after { background: rgba(4, 38, 43, 0.7); } }
 
-/* ── E-commerce: the run of strips ── */
-.ec { padding-block: var(--sec); background: var(--background); overflow-x: clip; }
-.ec-head { display: grid; gap: 1.5rem 4vw; margin-bottom: var(--gap-l); }
-@media (width >= 64rem) { .ec-head { grid-template-columns: minmax(0, 1fr) auto; align-items: end; } }
-
-/* Stacked: every store's film runs off the page, by turns to the right and to the left. */
-.strips { display: grid; gap: 3.5rem; }
-.strips + .strips { margin-top: 3.5rem; }
-.strip-link { display: block; }
-.strip-film {
-  --h: clamp(11rem, 50vw, 22rem);
-  --k: calc(var(--h) * 0.5774);
-  position: relative;
-  height: var(--h);
-  width: 90%;
-  margin-left: auto;
-  overflow: hidden;
-  background: #04262b;
-  clip-path: polygon(var(--k) 0, 100% 0, 100% 100%, 0 100%);
-}
-.strip:nth-child(even) .strip-film { margin-left: 0; clip-path: polygon(0 0, 100% 0, calc(100% - var(--k)) 100%, 0 100%); }
-.strip-name {
-  padding-inline: var(--gut);
-  margin-top: 1rem;
-  font-size: calc(clamp(2.75rem, 13vw, 6rem) * var(--heading-scale, 1));
-  font-stretch: 112%;
-  font-weight: 400;
-  line-height: 0.95;
-  letter-spacing: -0.06em;
-}
-.strip-name.is-long { font-size: calc(clamp(2.125rem, 8.6vw, 4rem) * var(--heading-scale, 1)); }
-.strip-blurb { max-width: 36rem; padding-inline: var(--gut); margin-top: 0.75rem; font-size: 1.125rem; line-height: 1.5; color: var(--ink-soft); }
-
-/* Side by side. Each box is as wide as what it shows plus its lean, and laps the one before it.
-   Boxes only pan their film while they change width, as the film is fitted to their height. */
-@media (width >= 72rem) and (hover: hover) {
-  .strips { --h: clamp(28rem, 70vh, 40rem); --lean: calc(var(--h) * 0.5774); display: flex; height: var(--h); gap: 0; }
-  .strips + .strips { margin-top: 1.5rem; }
-  .strip { position: relative; flex: 1 1 0; min-width: 0; margin-left: calc(var(--lean) * -1 + 0.4rem); padding-left: var(--lean); transition: flex-grow 0.75s var(--ease-out); }
-  .strip:first-child { margin-left: 0; }
-  .strip[data-on] { flex-grow: 4; }
-  .strip-link { position: absolute; inset: 0; clip-path: polygon(var(--lean) 0, 100% 0, calc(100% - var(--lean)) 100%, 0 100%); color: #fff; }
-  .strip-film, .strip:nth-child(even) .strip-film { isolation: isolate; position: absolute; inset: 0; width: auto; height: auto; margin: 0; clip-path: none; }
-  .strip-film::after { content: ""; position: absolute; inset: 0; background: rgba(4, 38, 43, 0.62); transition: opacity 0.5s; }
-  .strip-film::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, rgba(4, 38, 43, 0.9), rgba(4, 38, 43, 0.55) 30%, rgba(4, 38, 43, 0) 62%); opacity: 0; transition: opacity 0.5s; }
-  .strip[data-on] .strip-film::after { opacity: 0; }
-  .strip[data-on] .strip-film::before { opacity: 1; }
-  /* Closed, the name runs up the middle of the slope; open, it comes down level. */
-  .strip-name, .strip-name.is-long {
-    position: absolute;
-    left: calc((100% - var(--lean)) / 2 + 0.5774em);
-    bottom: 0;
-    margin: 0;
-    padding: 0 0 0 2.5rem;
-    line-height: 1;
-    white-space: nowrap;
-    color: #fff;
-    rotate: -60deg;
-    transform-origin: 0 100%;
-    transition: rotate 0.75s var(--ease-out), left 0.75s var(--ease-out), bottom 0.75s var(--ease-out), padding 0.75s var(--ease-out);
-  }
-  .strip-name { font-size: calc(clamp(2.585rem, 3.393vw, 4.35rem) * var(--heading-scale, 1)); }
-  .strip-name.is-long { font-size: calc(clamp(1.75rem, 2.4vw, 2.75rem) * var(--heading-scale, 1)); }
-  .strip[data-on] :is(.strip-name, .strip-name.is-long) { left: 6.6rem; bottom: 6.25rem; padding-left: 0; rotate: 0deg; }
-  .strip-blurb { position: absolute; left: 3.9rem; bottom: 1.75rem; width: min(24rem, 22vw); margin: 0; padding: 0; line-height: 1.4; color: rgba(255, 255, 255, 0.9); opacity: 0; transition: opacity 0.2s; }
-  .strip[data-on] .strip-blurb { opacity: 1; transition: opacity 0.45s 0.3s; }
-  /* The outline would be cut off with the strip, so the focused name is underlined. */
-  .strip-link:focus-visible { outline: none; }
-  .strip-link:focus-visible .strip-name { text-decoration: underline; text-decoration-color: var(--habanero); text-decoration-thickness: 3px; text-underline-offset: 0.14em; }
-}
-
 /* ── Parts of every service page ── */
 .sv-print { position: relative; aspect-ratio: 798 / 460; width: 100%; max-width: 40rem; overflow: hidden; background: #fff; }
 .sv-print img { object-fit: cover; object-position: 50% 0; }
@@ -234,8 +163,6 @@ body:has(.site-header[data-away]) .area-bar { translate: 0 calc(var(--header-h) 
 .ov-code { margin-top: var(--sec-s); }
 .ov-code li { padding: 0.35rem 0 0.45rem 1.25rem; border-left: 2px solid var(--accent-ink); font-size: clamp(1.375rem, 0.828rem + 1.84vw, 2.645rem); font-stretch: 110%; line-height: 1.12; letter-spacing: -0.042em; color: var(--ink); }
 @media (width >= 48rem) { .ov-code li { margin-left: calc(var(--d) * 7vw); } }
-.ov-shelf { margin-top: var(--sec-s); color: var(--ink); }
-@media (width >= 64rem) { .ov-shelf > li { display: flex; align-items: flex-end; min-height: 11rem; } }
 
 /* ── Results ── */
 .pf { position: relative; overflow: clip; padding-bottom: var(--sec); background: #04262b; color: #fff; }
@@ -342,39 +269,6 @@ body:has(.site-header[data-away]) .area-bar { translate: 0 calc(var(--header-h) 
   .bp-steps > li { padding-right: 1.5rem; padding-left: 1.5rem; }
 }
 
-/* ── E-commerce pages ── */
-.sh-scope { display: grid; gap: 3.5rem 6vw; margin-top: var(--gap-l); }
-@media (width >= 64rem) {
-  .sh-scope { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); }
-  .sh-window > * { position: sticky; top: 7rem; }
-}
-.sh-shelf { display: grid; gap: 3rem 5vw; margin-top: var(--gap-l); }
-.sh-shelf li { padding-top: 1.25rem; border-top: 4px solid var(--shelf, var(--ink)); }
-@media (width >= 48rem) { .sh-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4.5rem 5vw; } }
-.sh-steps li { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 1.25rem; padding-block: 1.75rem; border-top: 1px solid var(--line-strong); }
-.sh-steps li:last-child { border-bottom: 1px solid var(--line-strong); }
-.sh-number { font-family: var(--font-serif); font-size: 7rem; line-height: 0.78; letter-spacing: -0.05em; color: var(--ink); font-variant-numeric: lining-nums; }
-@media (width >= 64rem) { .sh-steps li { grid-template-columns: 11rem minmax(0, 1fr); } .sh-number { font-size: 10rem; } }
-
-/* Reasons along the cut */
-.sh-why { position: relative; isolation: isolate; overflow: clip; background: #04262b; color: #fff; }
-.sh-why-film { position: relative; height: 78vw; max-height: 70svh; }
-.sh-why-edge { display: none; }
-.sh-why-words { padding: 3rem var(--gut) var(--sec); }
-.sh-why-words ul { display: grid; gap: 2.25rem; margin-top: 3rem; }
-@media (width >= 64rem) {
-  .sh-why-film { position: absolute; inset: 0; z-index: -2; height: auto; max-height: none; }
-  /* Midnight right of a line at the logo's angle, whatever the height of the section. */
-  .sh-why-edge { display: block; position: absolute; inset: 0; z-index: -1; container-type: size; }
-  .sh-why-edge i { position: absolute; inset: 0; background: #04262b; clip-path: polygon(61% 0, 100% 0, 100% 100%, calc(61% - 57.74cqh) 100%); }
-  .sh-why-words { padding-top: var(--sec); }
-  .sh-why-head { margin-left: calc(64vw - var(--gut)); }
-  .sh-why-words ul { gap: 0; margin-top: 3.5rem; }
-  /* Each row is at least as tall as its step to the left needs, so words never reach the film. */
-  .sh-why-words li { min-height: 9rem; padding-bottom: 1.75rem; }
-  .sh-why-words :is(li, .sh-why-end) { max-width: 34rem; margin-left: calc(64vw - var(--gut) - 6rem - min(var(--i), 6) * 5rem); }
-}
-
 /* ── Other services ── */
 .rel-list { margin-top: var(--gap-m); }
 .rel-row { display: grid; gap: 0.5rem 4vw; align-items: baseline; padding-block: clamp(1.1rem, 1.7vw, 1.75rem); border-top: 1px solid var(--line-strong); transition: opacity 0.3s; }
@@ -391,13 +285,8 @@ body:has(.site-header[data-away]) .area-bar { translate: 0 calc(var(--header-h) 
 .rel-row p { max-width: 28rem; line-height: 1.5; color: var(--ink-soft); }
 .rel-row:hover .rel-name { translate: 0.2em 0; }
 .rel-list:hover .rel-row:not(:hover) { opacity: 0.55; }
-.rel-logo { position: relative; display: block; width: 6rem; height: 2.25rem; }
-.rel-logo img { object-position: 0 50%; }
 @media (width >= 64rem) {
   .rel-row { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
-  .rel-row.has-logo { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr) 7rem; align-items: center; }
-  .rel-logo { width: 7rem; }
-  .rel-logo img { object-position: 100% 50%; }
 }
 
 /* ── Comparison table (also used in articles) ── */

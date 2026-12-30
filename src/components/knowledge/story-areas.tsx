@@ -7,7 +7,7 @@ import { RichInline } from "@/components/shared/rich-text";
 import { Voices } from "@/components/type/voices";
 
 /**
- * Our Story: the three areas one team covers, as one leaning band of film that crosses the page.
+ * Our Story: the areas one team covers, as one leaning band of film that crosses the page.
  * On a phone the pictures follow each other, each over its own words.
  */
 export function StoryAreas() {

@@ -174,11 +174,11 @@ export function Header({ nav, contact, consultation, viewAllServices, email }: H
   );
 }
 
-/** Every service at once, under its area: three columns of type, nothing to click through. */
+/** Every service at once, under its area: a column of type each, nothing to click through. */
 function ServicesSheet({ item, viewAll }: { item: NavItem; viewAll: string }) {
   return (
     <>
-      <div className="grid gap-x-12 lg:grid-cols-3">
+      <div className="grid gap-x-16 lg:grid-cols-2">
         {item.columns?.map((col, i) => (
           <div key={col.heading ?? i} className="sheet-col" style={{ "--i": i } as React.CSSProperties}>
             <Link href={col.href ?? item.href} className="sheet-area">

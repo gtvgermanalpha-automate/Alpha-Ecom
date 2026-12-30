@@ -7,11 +7,12 @@ import { Button } from "@/components/ui/button";
 
 /** Home banner: the opening film with the statement set across its foot. */
 export function Hero() {
-  const { headline, intro, primaryCta, secondaryCta } = hero;
+  const { headline, intro, primaryCta, secondaryCta, websitesVideo } = hero;
   return (
     <Opening
       headline={headline}
       chapters={categories.map(({ name, href }) => ({ name, href }))}
+      second={websitesVideo || undefined}
     >
       {intro?.trim() ? (
         <p className="lead max-w-[34rem] text-white/85">

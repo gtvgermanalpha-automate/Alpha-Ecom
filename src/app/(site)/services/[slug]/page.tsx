@@ -98,7 +98,7 @@ export default async function ServiceDetailPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceData(m, media.image)).replace(/</g, "\\u003c") }}
       />
       <PageHero
-        layout={areaKey === "ecommerce" || m.unlisted ? "split" : "backdrop"}
+        layout={m.unlisted ? "split" : "backdrop"}
         eyebrow={area?.name}
         title={copy.heroTitle}
         description={m.blurb}

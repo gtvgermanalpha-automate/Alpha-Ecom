@@ -5,7 +5,7 @@ import * as React from "react";
 type Area = { name: string; anchor: string };
 
 /**
- * The bar of the three areas. It stays under the header (and moves up when the header leaves);
+ * The bar of the service areas. It stays under the header (and moves up when the header leaves);
  * the area on screen fills with the logo's slab.
  */
 export function AreaNav({ areas }: { areas: Area[] }) {

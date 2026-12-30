@@ -4,20 +4,16 @@ import Link from "next/link";
 import { buttonLabels, categories, type Category } from "@/lib/content";
 import { FILMS } from "@/lib/films";
 import { Film } from "@/components/film/film";
-import { Container } from "@/components/shared/container";
 import { RichInline } from "@/components/shared/rich-text";
-import { StoreWindow } from "@/components/home/store-window";
-import { serviceMedia } from "@/components/services/media";
 import { Voices } from "@/components/type/voices";
 
-/** The three services, each told in its own way. */
+/** The two service areas, each told in its own way. */
 export function Chapters() {
   const by = Object.fromEntries(categories.map((c) => [c.key, c])) as Record<string, Category | undefined>;
   return (
     <>
       {by.marketing?.services.length ? <MarketingChapter area={by.marketing} /> : null}
       {by.software?.services.length ? <WebChapter area={by.software} /> : null}
-      {by.ecommerce?.services.length ? <StoresChapter area={by.ecommerce} /> : null}
     </>
   );
 }
@@ -102,33 +98,6 @@ function WebChapter({ area }: { area: Category }) {
           </div>
         </div>
       </div>
-    </section>
-  );
-}
-
-/** E-commerce: the stores' names, large enough to walk along, with a window that shows each one. */
-function StoresChapter({ area }: { area: Category }) {
-  return (
-    <section className="chapter-stores" id="home-stores">
-      <Container size="wide">
-        <div className="grid gap-x-12 gap-y-6 pb-[var(--gap-l)] lg:grid-cols-12 lg:items-end">
-          <h2 className="display-1 lg:col-span-7" data-m="lines">
-            <Voices text={area.name} />
-          </h2>
-          <p className="lead max-w-[32rem] text-ink-soft lg:col-span-5" data-m="rise">
-            <RichInline text={area.heroText.trim() || area.description} />
-          </p>
-        </div>
-        <StoreWindow
-          stores={area.services.map((s) => {
-            const media = serviceMedia(s);
-            return { name: s.name, href: `/services/${s.slug}`, blurb: s.blurb, film: media.video, poster: media.poster };
-          })}
-        />
-        <Link href={area.href} className="text-link mt-12">
-          {buttonLabels.exploreArea} {area.name}
-        </Link>
-      </Container>
     </section>
   );
 }

@@ -84,21 +84,15 @@
     "logo": "/images/tools/tiktok.svg"
   },
   {
+    "slug": "shopify",
+    "name": "Shopify",
+    "icon": "",
+    "logo": "/images/tools/shopify.png"
+  },
+  {
     "slug": "wordpress",
     "name": "WordPress",
     "icon": "",
     "logo": "/images/tools/wordpress.svg"
-  },
-  {
-    "slug": "zapier",
-    "name": "Zapier",
-    "icon": "",
-    "logo": "/images/tools/zapier.svg"
-  },
-  {
-    "slug": "make",
-    "name": "Make",
-    "icon": "",
-    "logo": "/images/tools/make.svg"
   }
 ]

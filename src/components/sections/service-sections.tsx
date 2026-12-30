@@ -17,7 +17,6 @@ import {
 } from "@/components/services/parts";
 import { ReportList, ReportReasons, ReportScope, ReportSteps } from "@/components/services/report";
 import { BlueprintList, BlueprintReasons, BlueprintScope, BlueprintSteps } from "@/components/services/blueprint";
-import { ShelfList, ShelfReasons, ShelfScope, ShelfSteps } from "@/components/services/shelf";
 
 /**
  * What a section turns out to be: the layout picked in the CMS, checked against what it holds.
@@ -49,14 +48,12 @@ function kindOf(section: ServiceSection): Kind {
 const TONES: Record<CategoryKey, Record<Kind, Tone>> = {
   marketing: { scope: "mist", list: "white", reasons: "mist", steps: "white", table: "mist", text: "white" },
   software: { scope: "white", list: "mist", reasons: "white", steps: "white", table: "mist", text: "mist" },
-  ecommerce: { scope: "mist", list: "white", reasons: "white", steps: "mist", table: "white", text: "white" },
 };
 
 /** Which kinds may carry the page's film break, in order of preference. */
 const FILM_KINDS: Record<CategoryKey, Kind[]> = {
   marketing: ["text", "reasons"],
   software: ["steps", "text"],
-  ecommerce: ["reasons", "text"],
 };
 
 export type PlannedSection = {
@@ -201,7 +198,6 @@ function TableSection({ section, tone, flush, eyebrow, slug }: LayoutProps) {
 const LAYOUTS: Record<CategoryKey, Record<Exclude<Kind, "table" | "text">, (props: LayoutProps) => React.ReactNode>> = {
   marketing: { scope: ReportScope, list: ReportList, reasons: ReportReasons, steps: ReportSteps },
   software: { scope: BlueprintScope, list: BlueprintList, reasons: BlueprintReasons, steps: BlueprintSteps },
-  ecommerce: { scope: ShelfScope, list: ShelfList, reasons: ShelfReasons, steps: ShelfSteps },
 };
 
 /** One CMS-defined section of a service page, in the layout the editor picked and the area's own style. */

@@ -4,83 +4,89 @@ import * as React from "react";
 import Link from "next/link";
 
 import { cn } from "@/lib/utils";
-import { FILMS, OPENING_CHAPTERS } from "@/lib/films";
+import { FILMS } from "@/lib/films";
 import { Film } from "@/components/film/film";
 import { splitVoices } from "@/components/type/voices";
 
 export type Chapter = { name: string; href: string };
 
-/** The word of the headline each chapter of the film belongs to, in the order of the services. */
-const CUES = [/marketing/i, /web|software|apps?\b/i, /stores?\b|shops?\b|commerce/i];
+/** The word of the headline each clip belongs to, in the order of the services. */
+const CUES = [/marketing/i, /web|software|apps?\b/i];
 
 /**
- * The home page opens like a title sequence. The film is cut in three chapters, one per service,
- * and the headline follows it: the word for the chapter on screen is lit. Pointing at a word
- * takes the film there, and the word is a link to that service.
+ * The home page opens like a title sequence. The marketing clip plays alone until a websites clip
+ * is added in the dashboard; then the two take turns and the headline follows them: the word for
+ * the clip on screen is lit. Pointing at a word takes the film there, and the word is a link to
+ * that service.
  */
 export function Opening({
   headline,
   chapters,
-  film = FILMS.opening.src,
-  poster = FILMS.opening.poster,
+  second,
   children,
 }: {
   headline: string;
   chapters: Chapter[];
-  film?: string;
-  poster?: string;
+  /** The clip that follows the marketing clip. */
+  second?: string;
   /** The line under the headline and the buttons. */
   children: React.ReactNode;
 }) {
-  const video = React.useRef<HTMLVideoElement>(null);
-  const [active, setActive] = React.useState<number | null>(null);
+  const videos = React.useRef<(HTMLVideoElement | null)[]>([]);
   const bars = React.useRef<(HTMLElement | null)[]>([]);
-  const cued = film === FILMS.opening.src;
+  /** The clip whose turn it is, and the one on screen: the last picture stays until the next clip rolls. */
+  const [turn, setTurn] = React.useState(0);
+  const [shown, setShown] = React.useState(0);
+  const [active, setActive] = React.useState<number | null>(null);
+  const [broken, setBroken] = React.useState(false);
+  const paired = Boolean(second) && !broken;
 
   React.useEffect(() => {
-    const el = video.current;
-    if (!el || !cued) return;
-    let next = 0;
+    if (!paired) return;
     let bar: Animation | undefined;
-    // Runs once per chapter: the line under the word is handed to the compositor for the time
-    // the chapter has left, so nothing is computed while the film plays.
-    const sync = () => {
-      window.clearTimeout(next);
-      const t = el.currentTime;
-      const at = Math.min(Math.max(0, OPENING_CHAPTERS.findLastIndex((start) => t >= start - 0.02)), 2);
-      const span = OPENING_CHAPTERS[at + 1] - OPENING_CHAPTERS[at];
-      const done = Math.min(1, Math.max(0, (t - OPENING_CHAPTERS[at]) / span));
-      const left = Math.max(60, (span * (1 - done) * 1000) / (el.playbackRate || 1));
-      setActive(at);
-      bar?.cancel();
-      bar = bars.current[at]?.animate([{ transform: `scaleX(${done})` }, { transform: "scaleX(1)" }], { duration: left, fill: "forwards" });
-      if (el.paused) bar?.pause();
-      else next = window.setTimeout(sync, left + 20);
-    };
-    const rest = () => {
-      window.clearTimeout(next);
-      bar?.pause();
-    };
-    // "seeked" also comes when the film starts over.
-    const starts = ["playing", "seeked"];
-    const stops = ["pause", "waiting"];
-    starts.forEach((name) => el.addEventListener(name, sync));
-    stops.forEach((name) => el.addEventListener(name, rest));
+    const offs = videos.current.map((el, i) => {
+      if (!el) return;
+      // The line under the word is handed to the compositor for the time the clip has left, so
+      // nothing is computed while the film plays.
+      const roll = () => {
+        const span = el.duration || 4;
+        const done = Math.min(1, el.currentTime / span);
+        setShown(i);
+        setActive(i);
+        bar?.cancel();
+        bar = bars.current[i]?.animate([{ transform: `scaleX(${done})` }, { transform: "scaleX(1)" }], {
+          duration: Math.max(60, (span - el.currentTime) * 1000),
+          fill: "forwards",
+        });
+      };
+      const rest = () => bar?.pause();
+      const next = () => setTurn(1 - i);
+      // A clip that cannot be played is left out, and the marketing clip carries on alone.
+      const fail = () => {
+        if (i === 0 || !el.getAttribute("src")) return;
+        setBroken(true);
+        setTurn(0);
+        setShown(0);
+        setActive(null);
+      };
+      const on = { playing: roll, pause: rest, waiting: rest, ended: next, error: fail };
+      Object.entries(on).forEach(([name, fn]) => el.addEventListener(name, fn));
+      return () => Object.entries(on).forEach(([name, fn]) => el.removeEventListener(name, fn));
+    });
     return () => {
-      rest();
       bar?.cancel();
-      starts.forEach((name) => el.removeEventListener(name, sync));
-      stops.forEach((name) => el.removeEventListener(name, rest));
+      offs.forEach((off) => off?.());
     };
-  }, [cued]);
+  }, [paired]);
 
   const cue = (i: number) => {
-    const el = video.current;
-    if (!el || !cued || el.readyState < 1 || i === active) return;
-    el.currentTime = OPENING_CHAPTERS[i] + 0.01;
+    const el = videos.current[i];
+    if (!paired || !el || i === active) return;
+    if (el.readyState > 0) el.currentTime = 0;
+    setTurn(i);
   };
 
-  const [first, second] = splitVoices(headline);
+  const [opens, closes] = splitVoices(headline);
   const taken = new Set<number>();
   const words = (text: string) =>
     text.split(/(\s+)/).map((word, n) => {
@@ -112,7 +118,30 @@ export function Opening({
 
   return (
     <section className="opening under-header on-dark">
-      <Film ref={video} src={film} poster={poster} fill priority sizes="100vw" className="opening-film" />
+      <Film
+        ref={(el) => {
+          videos.current[0] = el;
+        }}
+        src={FILMS.opening.src}
+        poster={FILMS.opening.poster}
+        fill
+        priority
+        loop={!paired}
+        hold={turn !== 0}
+        className="opening-film"
+      />
+      {paired ? (
+        <Film
+          ref={(el) => {
+            videos.current[1] = el;
+          }}
+          src={second}
+          fill
+          loop={false}
+          hold={turn !== 1}
+          className={cn("opening-film", shown !== 1 && "is-waiting")}
+        />
+      ) : null}
       <div className="opening-shade" aria-hidden />
       <div className="opening-gate" aria-hidden>
         <i />
@@ -121,11 +150,11 @@ export function Opening({
       <div className="opening-copy">
         <h1 className="hero-title">
           <span className="rise">
-            <span>{words(first)}</span>
+            <span>{words(opens)}</span>
           </span>{" "}
-          {second ? (
+          {closes ? (
             <span className="rise voice-serif" style={{ "--i": 1 } as React.CSSProperties}>
-              <span>{words(second)}</span>
+              <span>{words(closes)}</span>
             </span>
           ) : null}
         </h1>

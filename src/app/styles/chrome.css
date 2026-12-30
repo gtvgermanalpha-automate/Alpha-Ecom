@@ -207,6 +207,7 @@ body:has(main .under-header) .site-header:not([data-scrolled]) .logo.is-auto,
 [data-topbar="closed"] .opening { min-height: 100svh; }
 [data-topbar="closed"] { --bar: 0rem; }
 .opening-film { z-index: -3; }
+.opening-film.is-waiting { visibility: hidden; }
 /* A light tint over the whole film, then deeper from the left and from below, behind the words. */
 .opening-shade {
   position: absolute;

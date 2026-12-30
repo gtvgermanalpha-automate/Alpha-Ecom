@@ -1,50 +1,30 @@
 import { categoryOf, type CategoryKey, type Marketplace } from "@/lib/content";
 import { FILMS, type FilmSource } from "@/lib/films";
 
-// The service's own photo: used for sharing and search data, and as a picture on store pages.
+// The service's own photo: used for sharing and search data.
 const IMAGES: Record<string, string> = {
-  amazon: "/images/case-home.jpg",
-  ebay: "/images/case-vintage.jpg",
-  etsy: "/images/case-handmade.jpg",
-  onbuy: "/images/case-warehouse.jpg",
-  "tiktok-shop": "/images/case-beauty.jpg",
   shopify: "/images/case-tech.jpg",
-  "automation-workflows": "/images/service-automation-workflows.jpg",
   "web-development": "/images/service-web-development.jpg",
-  "ai-agents": "/images/service-ai-agents.jpg",
-  "mobile-app-development": "/images/service-mobile-app-development.jpg",
-  "custom-software": "/images/service-custom-software.jpg",
 };
 const AREA_IMAGES: Record<CategoryKey, string> = {
-  ecommerce: "/images/case-tech.jpg",
   marketing: "/images/hero-marketing.jpg",
   software: "/images/hero-software.jpg",
 };
 
-const clip = (slug: string, poster = `/videos/posters/service-${slug}.jpg`): FilmSource => ({
+const clip = (slug: string, poster: string): FilmSource => ({
   src: `/videos/service-${slug}.mp4`,
   poster,
 });
 
 /** The film that opens each service's page. */
 const OPENING: Record<string, FilmSource> = {
-  amazon: clip("amazon"),
-  ebay: clip("ebay"),
-  etsy: FILMS.photoReview,
-  onbuy: clip("onbuy"),
-  "tiktok-shop": clip("tiktok-shop"),
-  shopify: clip("shopify"),
-  "automation-workflows": clip("automation-workflows", IMAGES["automation-workflows"]),
+  shopify: FILMS.tabletDesign,
+  wordpress: FILMS.designDesk,
   "web-development": clip("web-development", IMAGES["web-development"]),
-  "ai-agents": clip("ai-agents", IMAGES["ai-agents"]),
-  "mobile-app-development": clip("mobile-app-development", IMAGES["mobile-app-development"]),
-  "custom-software": clip("custom-software", IMAGES["custom-software"]),
-  "ecommerce-website-development": FILMS.wireframes,
   "seo-services": FILMS.analytics,
   "aeo-and-geo-services": FILMS.browsing,
   "social-media-marketing": FILMS.productShoot,
   "ppc-and-paid-social": FILMS.campaign,
-  "seo-services-for-ecommerce": FILMS.photoReview,
   "seo-services-for-shopify": FILMS.rail,
   "seo-services-for-service-businesses": FILMS.designDesk,
   "seo-for-accountants": FILMS.dusk,
@@ -53,7 +33,6 @@ const OPENING: Record<string, FilmSource> = {
   "seo-for-med-spas": FILMS.creator,
 };
 const AREA_OPENING: Record<CategoryKey, FilmSource> = {
-  ecommerce: FILMS.shopping,
   marketing: FILMS.campaign,
   software: FILMS.wireframes,
 };
@@ -64,28 +43,17 @@ const SECOND: Record<string, FilmSource> = {
   "aeo-and-geo-services": FILMS.analytics,
   "social-media-marketing": FILMS.campaign,
   "ppc-and-paid-social": FILMS.productShoot,
-  "seo-services-for-ecommerce": FILMS.productShoot,
-  "seo-services-for-shopify": FILMS.shopping,
+  "seo-services-for-shopify": FILMS.productShoot,
   "seo-services-for-service-businesses": FILMS.analytics,
   "seo-for-accountants": FILMS.analytics,
   "seo-for-lawyers": FILMS.browsing,
   "seo-for-hvac-companies": FILMS.designDesk,
   "seo-for-med-spas": FILMS.analytics,
-  "automation-workflows": FILMS.developer,
   "web-development": FILMS.wireframes,
-  "ai-agents": FILMS.developer,
-  "mobile-app-development": FILMS.designDesk,
-  "custom-software": FILMS.developer,
-  "ecommerce-website-development": FILMS.designDesk,
-  amazon: FILMS.productShoot,
-  ebay: FILMS.shopping,
-  etsy: FILMS.shopping,
-  onbuy: FILMS.dusk,
-  "tiktok-shop": FILMS.campaign,
   shopify: FILMS.productShoot,
+  wordpress: FILMS.developer,
 };
 const AREA_SECOND: Record<CategoryKey, FilmSource> = {
-  ecommerce: FILMS.productShoot,
   marketing: FILMS.analytics,
   software: FILMS.designDesk,
 };
@@ -94,8 +62,6 @@ const AREA_SECOND: Record<CategoryKey, FilmSource> = {
 const OLD_DEFAULTS = new Set([
   "/videos/hero-marketing.mp4",
   "/videos/hero-software.mp4",
-  "/videos/hero-ecommerce-hd.mp4",
-  "/videos/posters/hero-ecommerce-hd.jpg",
   ...Object.values(AREA_IMAGES),
 ]);
 const chosen = (value?: string) => {
@@ -128,14 +94,8 @@ export function serviceMedia(m: Marketplace) {
     poster: opening.poster,
     second,
     /** A still to lay a screenshot on. */
-    photo: area === "ecommerce" ? image : second.poster,
+    photo: second.poster,
   };
 }
 
 export type ServiceMedia = ReturnType<typeof serviceMedia>;
-
-/** A store's logo, or null while the service still has the dashboard's stand-in picture. */
-export function storeLogo(m: Marketplace): string | null {
-  const logo = m.logo?.trim();
-  return logo && !logo.includes("placeholder") ? logo : null;
-}

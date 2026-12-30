@@ -36,6 +36,7 @@ export function Film({
   sizes = "100vw",
   focus,
   hold = false,
+  loop = true,
   ref,
   children,
 }: {
@@ -53,6 +54,8 @@ export function Film({
   focus?: string;
   /** Keep it still for now, e.g. while another picture covers it. */
   hold?: boolean;
+  /** Off when another film follows this one. */
+  loop?: boolean;
   ref?: React.Ref<HTMLVideoElement>;
   children?: React.ReactNode;
 }) {
@@ -123,7 +126,7 @@ export function Film({
         <video
           ref={video}
           muted
-          loop
+          loop={loop}
           playsInline
           preload="none"
           disablePictureInPicture

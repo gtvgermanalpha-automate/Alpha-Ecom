@@ -1,11 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 
 import { categories, categoryOf, marketplaces, type CategoryKey, type Marketplace } from "@/lib/content";
-import { cn } from "@/lib/utils";
 import { RichInline } from "@/components/shared/rich-text";
 import { Voices } from "@/components/type/voices";
-import { storeLogo } from "@/components/services/media";
 import { Band, type Tone } from "@/components/services/parts";
 
 const PARENT = "seo-services";
@@ -41,7 +38,7 @@ export function NicheSeoPages({ tone, flush }: { tone: Tone; flush?: boolean }) 
   );
 }
 
-/** The other services of the same area as a list of names, then a way to the other two areas. */
+/** The other services of the same area as a list of names, then a way to the other area. */
 export function RelatedServices({ m, tone, flush }: { m: Marketplace; tone: Tone; flush?: boolean }) {
   const key: CategoryKey = categoryOf(m);
   const area = categories.find((c) => c.key === key);
@@ -68,24 +65,16 @@ export function RelatedServices({ m, tone, flush }: { m: Marketplace; tone: Tone
 
       {siblings.length ? (
         <ul className="rel-list">
-          {siblings.map((s) => {
-            const logo = key === "ecommerce" ? storeLogo(s) : null;
-            return (
-              <li key={s.slug}>
-                <Link href={`/services/${s.slug}`} className={cn("rel-row", logo && "has-logo")}>
-                  <h3 className={key === "marketing" ? "rel-name is-serif" : "rel-name"}>{s.name}</h3>
-                  <p>
-                    <RichInline text={s.blurb} links={false} />
-                  </p>
-                  {logo ? (
-                    <span className="rel-logo">
-                      <Image src={logo} alt="" fill sizes="7rem" className="object-contain" />
-                    </span>
-                  ) : null}
-                </Link>
-              </li>
-            );
-          })}
+          {siblings.map((s) => (
+            <li key={s.slug}>
+              <Link href={`/services/${s.slug}`} className="rel-row">
+                <h3 className={key === "marketing" ? "rel-name is-serif" : "rel-name"}>{s.name}</h3>
+                <p>
+                  <RichInline text={s.blurb} links={false} />
+                </p>
+              </Link>
+            </li>
+          ))}
         </ul>
       ) : null}
 

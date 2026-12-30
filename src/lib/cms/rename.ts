@@ -13,7 +13,7 @@ export type Redirect = { from: string; to: string };
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-/** A pattern for `<prefix><slug>` that does not match a longer slug (amazon vs amazon-ads). */
+/** A pattern for `<prefix><slug>` that does not match a longer slug (shopify vs shopify-plus). */
 export function linkPattern(prefix: string, slug: string) {
   return new RegExp(`${escape(prefix)}${escape(slug)}(?![a-z0-9-])`, "g");
 }

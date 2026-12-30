@@ -180,8 +180,8 @@ const legalDocFields: FieldSpec[] = [
 const SOCIAL_PLATFORM_NAMES = ["Facebook", "LinkedIn", "Instagram", "X (Twitter)", "YouTube"] as const;
 
 const TEXT_SIZES = ["Small", "Medium", "Large"] as const;
-// "Right" first: it is what a newly created service starts with.
-const SERVICE_AREAS = ["E-Commerce", "Digital Marketing", "Website Design & Development"] as const;
+// The first one is what a newly created service starts with.
+const SERVICE_AREAS = ["Digital Marketing", "Website Design & Development"] as const;
 const SECTION_STYLES = ["Cards", "List", "Steps", "Table", "Text"] as const;
 const sizeFields: FieldSpec[] = [
   {
@@ -204,17 +204,12 @@ const PORTFOLIO_SERVICES = [
   "Social Media Marketing",
   "PPC & Paid Social",
   "Website Design & Development",
-  "AI & Automation",
-  "E-Commerce",
 ] as const;
 const PORTFOLIO_CATEGORIES = [
   "Website",
   "Google",
-  "Amazon",
-  "eBay",
-  "Etsy",
   "Shopify",
-  "TikTok Shop",
+  "WordPress",
 ] as const;
 
 /** Attach a guide panel to the first field of a shared field set. */
@@ -308,7 +303,7 @@ const defs: Omit<Collection, "validate">[] = [
     id: "home",
     label: "Home page",
     description:
-      "Hero headline and buttons, the four figures, the buttons inside the home page sections and the contact-form choices.",
+      "Hero headline and buttons, the large figures, the buttons inside the home page sections and the contact-form choices.",
     file: "src/content/home.json",
     mode: "object",
     fields: [
@@ -322,6 +317,11 @@ const defs: Omit<Collection, "validate">[] = [
       { key: "intro", label: "First screen: the sentences under the headline", type: "text", required: true, max: 260 },
       { key: "primaryCta", label: "First screen: main button (cyan)", type: "object", required: true, fields: ctaFields },
       { key: "secondaryCta", label: "First screen: second button (outlined)", type: "object", required: true, fields: ctaFields },
+      {
+        key: "websitesVideo",
+        label: "First screen: the websites clip. It plays after the marketing clip, then the two repeat. A wide clip of 4 to 8 seconds works best; sound is never played. Empty: only the marketing clip plays",
+        type: "string",
+      },
       {
         key: "showcaseLabel",
         label: "Our Story page, wide video: what it shows (read aloud by screen readers)",
@@ -338,7 +338,7 @@ const defs: Omit<Collection, "validate">[] = [
         key: "stats",
         guide: {
           diagram: "stats",
-          title: "Results: the dark section with the four large figures",
+          title: "Results: the dark section with the large figures",
           steps: [
             "Title and intro line. These are edited under Section headings > Results.",
             "The two buttons.",
@@ -446,7 +446,7 @@ const defs: Omit<Collection, "validate">[] = [
     id: "sections",
     label: "Section headings",
     description:
-      "Menu titles, the three service areas, the heading above each section, and the wording of the buttons used across the site.",
+      "Menu titles, the two service areas, the heading above each section, and the wording of the buttons used across the site.",
     file: "src/content/sections.json",
     mode: "object",
     fields: [
@@ -466,13 +466,12 @@ const defs: Omit<Collection, "validate">[] = [
       {
         key: "categories",
         label:
-          "Service areas: name and summary. Used for the three chapters on the home page, the Services menu columns, the Services page groups and the Our Story page",
+          "Service areas: name and summary. Used for the two chapters on the home page, the Services menu columns, the Services page groups and the Our Story page",
         type: "object",
         required: true,
         fields: [
-          { key: "ecommerce", label: "Area 1: e-commerce (marketplaces)", type: "object", required: true, fields: areaFields },
-          { key: "marketing", label: "Area 2: digital marketing", type: "object", required: true, fields: areaFields },
-          { key: "software", label: "Area 3: website design & development", type: "object", required: true, fields: areaFields },
+          { key: "marketing", label: "Area 1: digital marketing", type: "object", required: true, fields: areaFields },
+          { key: "software", label: "Area 2: website design & development", type: "object", required: true, fields: areaFields },
         ],
       },
       {
@@ -485,7 +484,7 @@ const defs: Omit<Collection, "validate">[] = [
       },
       {
         key: "marqueeLine",
-        label: "Home: heading above the three service areas",
+        label: "Home: heading above the two service areas",
         type: "string",
         required: true,
         max: 120,
@@ -598,7 +597,7 @@ const defs: Omit<Collection, "validate">[] = [
     id: "seo",
     label: "SEO titles & descriptions",
     description:
-      'Search-engine title and meta description for each page. " | Alpha Digital Solutions" is added after every title automatically, except the home page. Service pages and blog articles have their own SEO fields inside each Marketplaces / Insights entry.',
+      'Search-engine title and meta description for each page. " | Alpha Digital Solutions" is added after every title automatically, except the home page. Service pages and blog articles have their own SEO fields inside each Services / Articles entry.',
     file: "src/content/seo.json",
     mode: "object",
     fields: [
@@ -862,7 +861,7 @@ const defs: Omit<Collection, "validate">[] = [
     id: "sizes",
     label: "Text sizes",
     description:
-      "Heading and paragraph size for each page: Small, Medium (the normal size) or Large. The six service pages have their own size options inside each Marketplaces entry.",
+      "Heading and paragraph size for each page: Small, Medium (the normal size) or Large. Service pages have their own size options inside each Services entry.",
     file: "src/content/sizes.json",
     mode: "object",
     fields: [
@@ -929,7 +928,7 @@ const defs: Omit<Collection, "validate">[] = [
     id: "marketplaces",
     label: "Services",
     description:
-      "Every service shown across the site, in three areas: e-commerce, digital marketing and website design & development. Each entry also holds the content of its own service page: sections, FAQs and buttons.",
+      "Every service shown across the site, in two areas: digital marketing and website design & development. Each entry also holds the content of its own service page: sections, FAQs and buttons.",
     file: "src/content/marketplaces.json",
     mode: "list",
     pagePath: "/services/",
@@ -964,7 +963,7 @@ const defs: Omit<Collection, "validate">[] = [
       {
         key: "screenshot",
         label:
-          "Service page: real screenshot shown beside the overview (the marketplace, or work of ours). Empty shows the logo and chart instead",
+          "Service page: real screenshot shown beside the overview (the platform, or work of ours). Empty leaves it out",
         type: "string",
       },
       {
@@ -992,7 +991,7 @@ const defs: Omit<Collection, "validate">[] = [
       {
         key: "proofProject",
         label:
-          "Case study shown on this service page: type its address name from the Case studies list, for example vintage-loft (empty picks the matching one automatically, or none)",
+          "Case study shown on this service page: type its address name from the Case studies list, for example brightline-tech (empty picks the matching one automatically, or none)",
         type: "string",
         max: 80,
       },
@@ -1026,7 +1025,7 @@ const defs: Omit<Collection, "validate">[] = [
           ],
         },
         label:
-          'Service page: main heading (empty = "<Name> Store Creation & Management")',
+          'Service page: main heading (empty = the service name)',
         type: "string",
         max: 120,
       },
@@ -1295,14 +1294,14 @@ const defs: Omit<Collection, "validate">[] = [
       {
         key: "category",
         label:
-          "Marketplace or platform the work was done on (optional: shown on the project's page; None leaves it out)",
+          "Platform the work was done on (optional: shown on the project's page; None leaves it out)",
         type: "string",
         enum: PORTFOLIO_CATEGORIES,
         emptyLabel: "None",
       },
       {
         key: "marketplaceLogo",
-        label: "Marketplace or platform logo (optional: shown on the project's page; empty shows no logo)",
+        label: "Platform logo (optional: shown on the project's page; empty shows no logo)",
         type: "string",
       },
       { key: "tags", label: "Tags (shown as the scope on the project's page)", type: "string[]", required: true },
@@ -1330,7 +1329,7 @@ const defs: Omit<Collection, "validate">[] = [
       },
       {
         key: "imageAlt",
-        label: "Photo description (alt text). Empty uses the title and marketplace",
+        label: "Photo description (alt text). Empty uses the title and platform",
         type: "string",
         max: 160,
       },
@@ -1363,11 +1362,11 @@ const defs: Omit<Collection, "validate">[] = [
     id: "testimonials",
     label: "Testimonials",
     description:
-      "Client reviews in the slider on the home, Our Story and Case Studies pages. Only add reviews real clients gave. Reviews for digital services show first. With no reviews in the list, the section is hidden.",
+      "Client reviews in the slider on the home, Our Story and Case Studies pages. Only add reviews real clients gave. Reviews with a service show first. With no reviews in the list, the section is hidden.",
     file: "src/content/testimonials.json",
     mode: "list",
     orderNote:
-      "Reviews for digital services show first, then E-Commerce, then reviews with no service. Inside each group the site shows them in this order.",
+      "Reviews with a service show first, then reviews with no service. Inside each group the site shows them in this order.",
     titleField: "name",
     fields: [
       { key: "slug", type: "string", format: "slug", required: true },
@@ -1375,7 +1374,7 @@ const defs: Omit<Collection, "validate">[] = [
       {
         key: "service",
         label:
-          "Service the review is about (optional): shown as a small label on the review. Digital services show before E-Commerce and before reviews with None",
+          "Service the review is about (optional): shown as a small label on the review. Reviews with a service show before reviews with None",
         type: "string",
         enum: PORTFOLIO_SERVICES,
         emptyLabel: "None",

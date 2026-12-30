@@ -5,7 +5,7 @@
     "label": "SEO & Content",
     "icon": "search",
     "heading": "Be found by people ready to buy",
-    "description": "Technical fixes, page optimisation and content that help your website or store rank on Google.",
+    "description": "Technical fixes, page optimisation and content that help your website rank on Google.",
     "points": [
       "Technical SEO audits & fixes",
       "Keyword research & page optimisation",
@@ -44,57 +44,15 @@
   {
     "key": "web-apps",
     "slug": "web-apps",
-    "label": "Web & App Development",
+    "label": "Web Development",
     "icon": "code-2",
-    "heading": "Websites and apps that win customers",
-    "description": "Fast websites, online stores and mobile apps, designed around your brand and easy to update.",
+    "heading": "Websites that win customers",
+    "description": "Fast business websites, Shopify stores and WordPress sites, designed around your brand and easy to update.",
     "points": [
       "Business websites & landing pages",
-      "Online stores on Shopify & custom builds",
-      "iOS & Android apps",
+      "Shopify stores",
+      "WordPress sites",
       "Speed & technical SEO built in"
-    ]
-  },
-  {
-    "key": "automation",
-    "slug": "automation",
-    "label": "Automation & AI Agents",
-    "icon": "cpu",
-    "heading": "Less manual work, fewer mistakes",
-    "description": "Workflows and AI agents that move data between your tools and handle routine tasks for your team.",
-    "points": [
-      "Workflow automation",
-      "AI agents for support & sales",
-      "API & system integrations",
-      "Dashboards & internal tools"
-    ]
-  },
-  {
-    "key": "stores",
-    "slug": "stores",
-    "label": "Store Setup & Management",
-    "icon": "store",
-    "heading": "Marketplace stores, launched and run properly",
-    "description": "We open, configure and manage your stores on Amazon, eBay, Etsy, OnBuy, TikTok Shop and Shopify.",
-    "points": [
-      "Account registration & verification",
-      "Catalogue & storefront design",
-      "Orders, inventory & returns",
-      "Account health & compliance"
-    ]
-  },
-  {
-    "key": "ads",
-    "slug": "ads",
-    "label": "Listings & Advertising",
-    "icon": "megaphone",
-    "heading": "Listings and ads focused on profit",
-    "description": "Listings built around what buyers search for, and ad spend managed toward your target return.",
-    "points": [
-      "Keyword & competitor research",
-      "Titles, images & rich content",
-      "Sponsored & promoted campaigns",
-      "Weekly performance reporting"
     ]
   }
 ]

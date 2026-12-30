@@ -1,11 +1,11 @@
 {
   "privacy": {
-    "updated": "10 October 2026",
+    "updated": "30 December 2026",
     "sections": [
       {
         "title": "Introduction",
         "body": [
-          "Alpha Digital Solutions (\"we\", \"us\", \"our\") respects your privacy and is committed to protecting your personal information. This Privacy Policy explains what information we collect when you visit our website or engage our marketplace store creation and management services, how we use it, and the choices you have.",
+          "Alpha Digital Solutions (\"we\", \"us\", \"our\") respects your privacy and is committed to protecting your personal information. This Privacy Policy explains what information we collect when you visit our website or engage our digital marketing and website services, how we use it, and the choices you have.",
           "By using our website or services you agree to the practices described in this policy. If you do not agree, please do not use the website or submit your information to us."
         ]
       },
@@ -14,9 +14,9 @@
         "body": [
           "We collect information you give us directly and information collected automatically when you use the website.",
           "- Contact details — your name, email address, phone number, company name and website when you complete our contact form, request a quote or book a consultation.",
-          "- Project information — details about your products, marketplaces, goals, budget and any files you attach to an enquiry.",
+          "- Project information — details about your business, products, goals, budget and any files you attach to an enquiry.",
           "- Newsletter data — your email address when you subscribe to our newsletter.",
-          "- Account and store data — where you engage us to create or manage a store, information needed to perform the work, such as marketplace account access you grant us, product catalogues, pricing, order and advertising data.",
+          "- Account and website data — where you engage us to build or manage a website, store or campaign, information needed to perform the work, such as the account access you grant us, website content, product details and advertising data.",
           "- Technical data — IP address, browser type, device, pages visited and referring URLs, collected through server logs and analytics cookies."
         ]
       },
@@ -44,7 +44,7 @@
           "We share personal information only with trusted service providers who help us run our business, and only to the extent necessary:",
           "- Email delivery providers that send our transactional emails, enquiry notifications and newsletters.",
           "- Hosting and infrastructure providers that serve this website.",
-          "- Marketplace platforms (such as Amazon, eBay, Etsy, OnBuy, TikTok Shop and Shopify) when we act on your behalf within accounts you have authorised us to manage.",
+          "- Platforms you use (such as Shopify, WordPress, Google and Meta) when we act on your behalf within accounts you have authorised us to manage.",
           "- Professional advisers, regulators or law enforcement where required by law.",
           "Our providers are contractually required to protect your information and use it only for the services they provide to us."
         ]
@@ -95,7 +95,7 @@
       {
         "title": "Third-party links",
         "body": [
-          "Our website may link to third-party websites, including marketplace platforms and social networks. We are not responsible for the privacy practices of those sites and encourage you to read their policies."
+          "Our website may link to third-party websites, including social networks. We are not responsible for the privacy practices of those sites and encourage you to read their policies."
         ]
       },
       {
@@ -113,7 +113,7 @@
     ]
   },
   "terms": {
-    "updated": "10 October 2026",
+    "updated": "30 December 2026",
     "sections": [
       {
         "title": "Agreement to these terms",
@@ -125,7 +125,7 @@
       {
         "title": "Our services",
         "body": [
-          "We provide digital marketing services (SEO, AI search optimisation, social media marketing and paid advertising), website design and development (websites, apps, automation and custom software), and marketplace store creation and management across Amazon, eBay, Etsy, OnBuy, TikTok Shop and Shopify, including store setup, listing optimisation, advertising management, order and inventory support and account health management.",
+          "We provide digital marketing services (SEO, AI search optimisation, social media marketing and paid advertising) and website design and development (business websites, Shopify stores and WordPress sites).",
           "The scope, deliverables, timelines and fees for any engagement are set out in the proposal or agreement we issue to you. Work outside the agreed scope will be quoted separately."
         ]
       },
@@ -134,23 +134,23 @@
         "body": [
           "To allow us to deliver the services you agree to:",
           "- Provide accurate, complete and timely information, content, product data and approvals.",
-          "- Grant and maintain the marketplace account access we reasonably need, and keep that access secure.",
+          "- Grant and maintain the website, hosting and advertising account access we reasonably need, and keep that access secure.",
           "- Hold all rights, licences and permissions for the products, brands, images and content you ask us to use.",
-          "- Comply with the policies of each marketplace and with all applicable laws, including consumer, tax and product-safety requirements.",
+          "- Comply with the policies of each platform you use and with all applicable laws, including consumer, tax and product-safety requirements.",
           "- Pay our fees on time in accordance with the agreed payment terms."
         ]
       },
       {
-        "title": "Marketplace accounts and third-party platforms",
+        "title": "Your accounts and third-party platforms",
         "body": [
-          "Marketplace accounts remain yours at all times. We act on your behalf within the permissions you grant us. Marketplaces are operated by independent third parties whose policies, fees, algorithms and decisions (including listing removals, account suspensions and Buy Box eligibility) are outside our control.",
-          "We will use reasonable skill and care to keep your account compliant, but we do not guarantee any particular ranking, sales volume, approval, reinstatement or outcome on any platform."
+          "Your website, hosting, store and advertising accounts remain yours at all times. We act on your behalf within the permissions you grant us. Platforms such as Google, Meta, Shopify and WordPress are operated by independent third parties whose policies, fees, algorithms and decisions are outside our control.",
+          "We will use reasonable skill and care to keep your account compliant, but we do not guarantee any particular ranking, sales volume, approval or outcome on any platform."
         ]
       },
       {
         "title": "Fees and payment",
         "body": [
-          "Fees are stated in your proposal or agreement and are exclusive of taxes unless stated otherwise. Advertising spend, marketplace fees, subscription fees and other third-party costs are payable by you in addition to our fees unless we agree otherwise in writing.",
+          "Fees are stated in your proposal or agreement and are exclusive of taxes unless stated otherwise. Advertising spend, platform, hosting and subscription fees and other third-party costs are payable by you in addition to our fees unless we agree otherwise in writing.",
           "Invoices are due by the date shown on the invoice. We may suspend work on overdue accounts and charge reasonable interest and recovery costs on late payments. Fees paid for work already performed are non-refundable."
         ]
       },
@@ -164,7 +164,7 @@
       {
         "title": "Intellectual property",
         "body": [
-          "You retain ownership of your brand, products, content and data. Upon full payment, you own the deliverables we create specifically for you (such as listing copy, images and store designs).",
+          "You retain ownership of your brand, products, content and data. Upon full payment, you own the deliverables we create specifically for you (such as website designs, copy and images).",
           "We retain ownership of our methods, templates, tools, know-how and any pre-existing materials, and grant you a licence to use them as part of the deliverables. The website, its design and its content are owned by us and may not be copied or reused without permission.",
           "You grant us permission to reference you as a client and to showcase non-confidential results in our portfolio unless you tell us otherwise in writing."
         ]
@@ -185,14 +185,14 @@
       {
         "title": "Limitation of liability",
         "body": [
-          "To the fullest extent permitted by law, we are not liable for any indirect, consequential or special loss, loss of profit, revenue, sales or goodwill, or for losses caused by marketplace decisions, platform outages, changes to third-party policies or your failure to meet your responsibilities.",
+          "To the fullest extent permitted by law, we are not liable for any indirect, consequential or special loss, loss of profit, revenue, sales or goodwill, or for losses caused by platform decisions or outages, changes to third-party policies or your failure to meet your responsibilities.",
           "Our total liability to you arising from any engagement is limited to the fees you paid us for that engagement in the 12 months before the event giving rise to the claim. Nothing in these Terms limits liability that cannot be limited by law, including for fraud or death or personal injury caused by negligence."
         ]
       },
       {
         "title": "Indemnity",
         "body": [
-          "You agree to indemnify us against claims, losses and costs arising from the products you sell, the content and materials you supply, your breach of marketplace policies or applicable law, or your breach of these Terms."
+          "You agree to indemnify us against claims, losses and costs arising from the products you sell, the content and materials you supply, your breach of platform policies or applicable law, or your breach of these Terms."
         ]
       },
       {

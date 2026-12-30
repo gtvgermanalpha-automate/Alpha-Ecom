@@ -1,1 +1,98 @@
-[]
+[
+  {
+    "from": "/services/automation-workflows",
+    "to": "/services/web-development"
+  },
+  {
+    "from": "/services/ai-agents",
+    "to": "/services/web-development"
+  },
+  {
+    "from": "/services/mobile-app-development",
+    "to": "/services/web-development"
+  },
+  {
+    "from": "/services/custom-software",
+    "to": "/services/web-development"
+  },
+  {
+    "from": "/services/ecommerce-website-development",
+    "to": "/services/shopify"
+  },
+  {
+    "from": "/services/seo-services-for-ecommerce",
+    "to": "/services/seo-services"
+  },
+  {
+    "from": "/services/amazon",
+    "to": "/services"
+  },
+  {
+    "from": "/services/ebay",
+    "to": "/services"
+  },
+  {
+    "from": "/services/etsy",
+    "to": "/services"
+  },
+  {
+    "from": "/services/onbuy",
+    "to": "/services"
+  },
+  {
+    "from": "/services/tiktok-shop",
+    "to": "/services"
+  },
+  {
+    "from": "/portfolio/vintage-loft",
+    "to": "/portfolio"
+  },
+  {
+    "from": "/portfolio/maker-and-moss",
+    "to": "/portfolio"
+  },
+  {
+    "from": "/portfolio/glow-collective",
+    "to": "/portfolio"
+  },
+  {
+    "from": "/portfolio/northwind-home",
+    "to": "/portfolio"
+  },
+  {
+    "from": "/portfolio/harbor-goods",
+    "to": "/portfolio"
+  },
+  {
+    "from": "/blog/ecommerce-seo-strategy-9-steps-to-boost-traffic",
+    "to": "/blog"
+  },
+  {
+    "from": "/blog/how-to-win-the-amazon-buy-box-in-2026",
+    "to": "/blog"
+  },
+  {
+    "from": "/blog/tiktok-shop-a-launch-checklist-for-new-brands",
+    "to": "/blog"
+  },
+  {
+    "from": "/blog/etsy-seo-ranking-your-listings-the-right-way",
+    "to": "/blog"
+  },
+  {
+    "from": "/blog/how-to-put-your-ebay-store-on-vacation-2026-guide",
+    "to": "/blog"
+  },
+  {
+    "from": "/blog/ebay-store-subscription-is-it-worth-it",
+    "to": "/blog"
+  },
+  {
+    "from": "/blog/optimize-ebay-listings",
+    "to": "/blog"
+  },
+  {
+    "from": "/blog/ebay-promoted-listings-cost",
+    "to": "/blog"
+  }
+]

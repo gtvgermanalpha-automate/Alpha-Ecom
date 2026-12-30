@@ -1,6 +1,6 @@
 {
-  "headline": "Digital marketing, websites and stores for businesses that should be busier",
-  "intro": "If people can't find you, we fix the marketing. If they find you and leave, we fix the website. If you sell online, we run the store too.",
+  "headline": "Digital marketing and websites for businesses that should be busier",
+  "intro": "If people can't find you, we fix the marketing. If they find you and leave, we fix the website.",
   "primaryCta": {
     "label": "Book a free call",
     "href": "/contact"
@@ -9,6 +9,7 @@
     "label": "See client results",
     "href": "/portfolio"
   },
+  "websitesVideo": "",
   "showcaseLabel": "A city skyline at dusk",
   "showcaseVideo": "/videos/film/dusk.mp4",
   "showcasePoster": "/videos/film/dusk.jpg",
@@ -24,18 +25,6 @@
       "value": 1,
       "suffix": "M+",
       "label": "Revenue generated"
-    },
-    {
-      "prefix": "",
-      "value": 100,
-      "suffix": "+",
-      "label": "Stores launched"
-    },
-    {
-      "prefix": "",
-      "value": 10,
-      "suffix": "",
-      "label": "Marketplaces mastered"
     }
   ],
   "performanceCtas": {
@@ -55,8 +44,8 @@
   "interestOptions": [
     "Digital marketing (SEO, social, paid ads)",
     "Website design & development",
-    "AI agents & automation",
-    "E-commerce / marketplace stores",
+    "Shopify store",
+    "WordPress website",
     "More than one service"
   ],
   "budgetOptions": [

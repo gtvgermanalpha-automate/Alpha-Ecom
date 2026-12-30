@@ -74,7 +74,7 @@ export function Footer() {
             ) : null}
             <NewsletterForm heading={footerContent.newsletterHeading} />
           </div>
-          <div className="grid grid-cols-2 gap-x-8 gap-y-12 md:grid-cols-4 lg:col-span-8 lg:pl-[8%]">
+          <div className="grid grid-cols-2 gap-x-8 gap-y-12 md:grid-cols-3 lg:col-span-8 lg:pl-[8%]">
             {footerColumns.map((col) => (
               <nav key={col.heading} aria-label={col.heading}>
                 <h2 className="text-base font-medium leading-snug tracking-[-0.015em] text-white">{col.heading}</h2>

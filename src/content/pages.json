@@ -1,8 +1,8 @@
 {
   "services": {
     "eyebrow": "Our Services",
-    "title": "Digital marketing, website design & development, e-commerce",
-    "description": "One partner to grow your search visibility, build the website or software your business needs, and run your marketplace stores.",
+    "title": "Digital marketing, website design & development",
+    "description": "One partner to grow your search visibility and build the website your business needs.",
     "image": "/images/hero-marketing.jpg",
     "video": "/videos/hero-marketing.mp4",
     "poster": "/images/hero-marketing.jpg",
@@ -12,7 +12,7 @@
   "caseStudies": {
     "eyebrow": "Case Studies",
     "title": "Brands we've grown",
-    "description": "Real results in SEO, social media, paid ads, web design and e-commerce. Filter by service and open any project.",
+    "description": "Real results in SEO, social media, paid ads and web design. Filter by service and open any project.",
     "image": "/images/case-home.jpg",
     "video": "/videos/page-case-studies.mp4",
     "poster": "/videos/posters/page-case-studies.jpg",
@@ -21,7 +21,7 @@
   },
   "about": {
     "eyebrow": "Our Story",
-    "title": "We help businesses sell, get found and scale",
+    "title": "We help businesses get found, win customers and grow",
     "description": "Since 2021 we've helped businesses get found, win customers and scale online.",
     "image": "/images/about-team.jpg",
     "video": "/videos/film/design-desk.mp4",
@@ -32,7 +32,7 @@
   "blog": {
     "eyebrow": "Knowledge",
     "title": "Growth insights & guides",
-    "description": "Practical playbooks from the team that runs campaigns, builds websites and manages stores every day.",
+    "description": "Practical playbooks from the team that runs campaigns and builds websites every day.",
     "image": "/images/hero-marketing.jpg",
     "video": "/videos/film/browsing.mp4",
     "poster": "/videos/film/browsing.jpg",
@@ -64,7 +64,7 @@
     "title": "Book a free 60-minute call",
     "text": "Talk to one of our specialists and leave with a plan you can act on, whether you work with us or not.",
     "points": [
-      "A clear review of where your marketing, website or store stands today",
+      "A clear review of where your marketing and website stand today",
       "Honest advice on scope, pricing and the fastest path to growth",
       "A clear next step — no pressure, no jargon, no obligation"
     ],

@@ -29,11 +29,7 @@
  "/videos/film/interior.mp4": {
   "sm": true
  },
- "/videos/film/opening-film.mp4": {
-  "sm": true,
-  "webm": true
- },
- "/videos/film/photo-review.mp4": {
+ "/videos/film/opening-marketing.mp4": {
   "sm": true,
   "webm": true
  },
@@ -46,10 +42,6 @@
  "/videos/film/rail.mp4": {
   "sm": true
  },
- "/videos/film/shopping.mp4": {
-  "sm": true,
-  "webm": true
- },
  "/videos/film/tablet-design.mp4": {
   "sm": true,
   "webm": true
@@ -57,9 +49,6 @@
  "/videos/film/wireframes.mp4": {
   "sm": true,
   "webm": true
- },
- "/videos/hero-ecommerce-hd.mp4": {
-  "sm": true
  },
  "/videos/hero-marketing.mp4": {
   "sm": true
@@ -80,33 +69,6 @@
   "sm": true
  },
  "/videos/page-contact.mp4": {
-  "sm": true
- },
- "/videos/service-ai-agents.mp4": {
-  "sm": true
- },
- "/videos/service-amazon.mp4": {
-  "sm": true
- },
- "/videos/service-automation-workflows.mp4": {
-  "sm": true
- },
- "/videos/service-custom-software.mp4": {
-  "sm": true
- },
- "/videos/service-ebay.mp4": {
-  "sm": true
- },
- "/videos/service-mobile-app-development.mp4": {
-  "sm": true
- },
- "/videos/service-onbuy.mp4": {
-  "sm": true
- },
- "/videos/service-shopify.mp4": {
-  "sm": true
- },
- "/videos/service-tiktok-shop.mp4": {
   "sm": true
  },
  "/videos/service-web-development.mp4": {

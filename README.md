@@ -1,8 +1,8 @@
 # Alpha Digital Solutions
 
-A production-ready, five-page marketing website for **Alpha Digital Solutions** — a marketplace
-**store-creation & management agency**. The site offers six services only:
-**Amazon, eBay, Etsy, OnBuy, TikTok Shop and Shopify** store creation and handling.
+The website of **Alpha Digital Solutions**, a digital marketing and web design agency. It covers two
+service areas: **digital marketing** (SEO, AEO & GEO, social media, PPC & paid social) and
+**website design & development** (web development, Shopify stores, WordPress sites).
 
 The layout, section structure and interaction patterns follow a modern agency reference
 (sticky mega-nav → hero → awards carousel → about + animated counters → services grid →
@@ -56,8 +56,8 @@ npm run gen:assets   # regenerate the in-palette case-study / about artwork
 
 | Route        | Highlights                                                                                  |
 | ------------ | ------------------------------------------------------------------------------------------- |
-| `/`          | Animated hero with a **rotating marketplace word** + floating logo tiles, awards carousel, about + counters, the six-marketplace services grid, "why us", interactive **"what we handle" tabs**, process, featured case studies, testimonials slider, growth timeline, partner marquee, insights, FAQ, CTA |
-| `/services`  | Service grid + **anchored detail rows per marketplace** (`#amazon` … `#shopify`), tabs, process, FAQ, CTA |
+| `/`          | Opening film cut to the two service areas, the two areas, figures, featured case studies, process, testimonials, insights, FAQ, CTA |
+| `/services`  | Both service areas with an anchor per service, FAQ, CTA |
 | `/about`     | Story, animated stats, "why us", journey timeline, testimonials, CTA                        |
 | `/portfolio` | **Filterable case-study grid** with an accessible lightbox (Esc + arrow keys), stats, testimonials |
 | `/contact`   | Free-consultation panel + **validated multi-field form** (file upload + NDA), offices, FAQ  |
@@ -77,8 +77,6 @@ Plus `not-found`, `sitemap.xml`, `robots.txt`, a dynamic `opengraph-image`, and 
 
 - The logo is drawn in `src/components/layout/logo.tsx` (mark + name in the site fonts). Files for use elsewhere:
   `/public/alpha-logo-on-dark` and `alpha-logo-on-light` (.svg, .png), and `/public/logo-mark.svg`.
-- The six marketplace logos are rendered on white tiles across the services grid, nav mega-menu,
-  hero, partner marquee and case-study cards.
 - Case-study thumbnails and the about illustration are generated SVGs in the strict palette
   (`npm run gen:assets`).
 
@@ -92,10 +90,10 @@ src/
 ├─ components/
 │  ├─ layout/      header (sticky mega-nav), mobile-nav, footer (consultation + geo), logo, newsletter
 │  ├─ sections/    hero, awards, about-section, stats, services, why-us, platform-tabs, process,
-│  │               marketplace-showcase, portfolio-grid (+lightbox), testimonials, timeline,
+│  │               portfolio-grid (+lightbox), testimonials, timeline,
 │  │               partner-marquee, insights, faq, cta, page-hero
 │  ├─ forms/       contact-form
-│  ├─ shared/      section, section-heading, container, reveal, parallax, marquee, counter, marketplace-tile
+│  ├─ shared/      section, section-heading, container, reveal, parallax, marquee, counter
 │  └─ ui/          shadcn primitives (button, badge, input, select, checkbox, accordion, …)
 └─ lib/            content.ts (all copy/data), icons.tsx, site.ts, validations.ts, utils.ts
 ```

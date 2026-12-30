@@ -1,5 +1,4 @@
 import * as React from "react";
-import Image from "next/image";
 import Link from "next/link";
 
 import { contactHref, serviceCopy, type CategoryKey, type Marketplace } from "@/lib/content";
@@ -8,7 +7,7 @@ import { RichInline } from "@/components/shared/rich-text";
 import { Voices } from "@/components/type/voices";
 import { Button } from "@/components/ui/button";
 import { DEPTH } from "@/components/services/blueprint";
-import { storeLogo, type ServiceMedia } from "@/components/services/media";
+import type { ServiceMedia } from "@/components/services/media";
 import { Band, Picture } from "@/components/services/parts";
 
 const screenshotOf = (m: Marketplace) => m.screenshot?.trim() || "";
@@ -80,36 +79,6 @@ export function ServiceOverview({
           <ul className="ov-code">
             {features.map((f, i) => (
               <li key={i} style={{ "--d": DEPTH[i % DEPTH.length] } as React.CSSProperties}>
-                {f}
-              </li>
-            ))}
-          </ul>
-        ) : null}
-      </Band>
-    );
-  }
-
-  // E-commerce: the store's sign and window, the features in a row parted by the logo's edge.
-  if (area === "ecommerce") {
-    const logo = storeLogo(m);
-    return (
-      <Band>
-        <div className="grid items-center gap-x-[6vw] gap-y-12 lg:grid-cols-12">
-          {picture ? <div className="lg:order-2 lg:col-span-6">{picture}</div> : null}
-          <div className={picture ? "lg:col-span-6" : "lg:col-span-12"}>
-            {logo ? (
-              <span className="relative mb-8 block h-14 w-44">
-                <Image src={logo} alt={`${m.name} logo`} fill sizes="11rem" className="object-contain object-left" />
-              </span>
-            ) : null}
-            <Title text={title} />
-            <Copy m={m} first="lead max-w-[36rem] text-ink" className={cn("mt-9", !picture && "lg:ml-[41.666%]")} />
-          </div>
-        </div>
-        {features.length ? (
-          <ul className="lean-cols ov-shelf">
-            {features.map((f, i) => (
-              <li key={i} className="display-3">
                 {f}
               </li>
             ))}

@@ -15,19 +15,15 @@ import { paragraphs } from "@/components/services/parts";
  * must actually involve the service's kind of work.
  */
 const RELATED: Record<string, string> = {
-  // Harbor Goods: five channels run under one managed program.
-  onbuy: "harbor-goods",
-  "automation-workflows": "harbor-goods",
-  // Vintage Loft: SEO-rich titles and +73% search visibility.
-  "seo-services": "vintage-loft",
-  "seo-services-for-ecommerce": "vintage-loft",
-  // Glow Collective: creator network and LIVE events on TikTok.
-  "social-media-marketing": "glow-collective",
-  // Northwind Home: a profit-focused PPC program, ACoS down 34%.
-  "ppc-and-paid-social": "northwind-home",
+  // The accounting firm: a full website rebuild with SEO, Top 3 on Google Maps for 12 local terms.
+  "seo-services": "manchester-accounting-firm-website-seo",
+  "web-development": "manchester-accounting-firm-website-seo",
+  // The clinic: organic social with paid local ads on Facebook and Instagram.
+  "social-media-marketing": "aesthetic-clinic-social-media",
+  "ppc-and-paid-social": "aesthetic-clinic-social-media",
   // Brightline Tech: a custom Shopify build that doubled conversion.
+  shopify: "brightline-tech",
   "seo-services-for-shopify": "brightline-tech",
-  "web-development": "brightline-tech",
 };
 
 /** The case study shown on a service page, if one genuinely fits. */

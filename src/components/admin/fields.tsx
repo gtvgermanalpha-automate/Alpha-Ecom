@@ -26,7 +26,7 @@ const IMAGE_KEYS = new Set([
   "showcasePoster",
   "cardImage",
 ]);
-const VIDEO_KEYS = new Set(["video", "heroVideo", "showcaseVideo"]);
+const VIDEO_KEYS = new Set(["video", "heroVideo", "showcaseVideo", "websitesVideo"]);
 
 function FieldShell({
   field,

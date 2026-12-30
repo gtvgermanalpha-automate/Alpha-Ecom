@@ -18,34 +18,26 @@
     "software": {
       "name": "Website Design & Development",
       "heroTitle": "Custom Website Design & Development",
-      "description": "Websites, apps, automation workflows and AI agents, built around the way your business actually works.",
+      "description": "Business websites, Shopify stores and WordPress sites, built around the way your business actually works.",
       "heroVideo": "/videos/film/wireframes.mp4",
       "heroPoster": "/videos/film/wireframes.jpg",
-      "heroText": "We build fast, modern websites and smart software that win customers and save you time."
-    },
-    "ecommerce": {
-      "name": "E-Commerce",
-      "heroTitle": "Sell More with\nExpert E-Commerce",
-      "description": "We set up and run your stores on Amazon, eBay, Etsy, OnBuy, TikTok Shop and Shopify.",
-      "heroVideo": "/videos/film/shopping.mp4",
-      "heroPoster": "/videos/film/shopping.jpg",
-      "heroText": "We manage high-converting stores on Amazon, eBay, Etsy, Shopify, OnBuy and TikTok Shop."
+      "heroText": "We build fast, modern websites, Shopify stores and WordPress sites that win customers."
     }
   },
   "marqueeLine": "Everything Your Online Business Needs in One Place",
   "services": {
     "eyebrow": "What we offer",
-    "title": "Traffic, Websites and Stores. All Under One Roof.",
-    "description": "Your marketing, your website and your online shop all affect each other.\n\nBetter ads won't help if the website is slow, and a better website won't help if nobody visits. \n\nWith one team on all of it, fixing one helps the other two."
+    "title": "More Traffic, Better Websites. All Under One Roof.",
+    "description": "Your marketing and your website affect each other.\n\nBetter ads won't help if the website is slow, and a better website won't help if nobody visits. \n\nWith one team on both, fixing one helps the other."
   },
   "whyUs": {
     "eyebrow": "Why Alpha",
     "title": "Everything handled by one team",
-    "description": "From your first campaign to custom software, handled by specialists who treat your business like their own."
+    "description": "From your first campaign to your finished website, handled by specialists who treat your business like their own."
   },
   "platformTabs": {
     "eyebrow": "What we handle",
-    "title": "From search to software, end to end",
+    "title": "From search to website, end to end",
     "description": "Scroll through everything we take off your plate."
   },
   "caseStudies": {
@@ -62,7 +54,7 @@
   "insights": {
     "eyebrow": "Insights & Resources",
     "title": "Growth Playbooks & Guides",
-    "description": "Practical moves on SEO, AI search, paid ads and marketplaces that you can put to work today."
+    "description": "Practical moves on SEO, AI search, websites and paid ads that you can put to work today."
   },
   "faq": {
     "eyebrow": "FAQ",
@@ -82,7 +74,7 @@
   "performance": {
     "eyebrow": "Proof, Not Promises",
     "title": "Results You Can Measure",
-    "description": "A few numbers from businesses that trusted us with their marketing, websites and online shops."
+    "description": "A few numbers from businesses that trusted us with their marketing and websites."
   },
   "buttons": {
     "consultation": "Book a free consultation",

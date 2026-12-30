@@ -61,57 +61,16 @@
       "heading": "Website Design & Development",
       "links": [
         {
-          "label": "Automation Workflows",
-          "href": "/services/automation-workflows"
-        },
-        {
           "label": "Web Development",
           "href": "/services/web-development"
         },
         {
-          "label": "AI Agents",
-          "href": "/services/ai-agents"
-        },
-        {
-          "label": "Mobile App Development",
-          "href": "/services/mobile-app-development"
-        },
-        {
-          "label": "Custom Software & Integrations",
-          "href": "/services/custom-software"
-        },
-        {
-          "label": "Ecommerce Website Development",
-          "href": "/services/ecommerce-website-development"
-        }
-      ]
-    },
-    {
-      "heading": "E-Commerce",
-      "links": [
-        {
-          "label": "Amazon",
-          "href": "/services/amazon"
-        },
-        {
-          "label": "eBay",
-          "href": "/services/ebay"
-        },
-        {
-          "label": "Etsy",
-          "href": "/services/etsy"
-        },
-        {
-          "label": "OnBuy",
-          "href": "/services/onbuy"
-        },
-        {
-          "label": "TikTok Shop",
-          "href": "/services/tiktok-shop"
-        },
-        {
-          "label": "Shopify",
+          "label": "Shopify Stores",
           "href": "/services/shopify"
+        },
+        {
+          "label": "WordPress Sites",
+          "href": "/services/wordpress"
         }
       ]
     }

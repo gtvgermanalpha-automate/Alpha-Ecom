@@ -42,7 +42,7 @@ export function ContactForm({
   interestOptions: string[];
   budgetOptions: string[];
   sourceOptions: string[];
-  /** Known services, so a link such as /contact?service=amazon fills in the service. */
+  /** Known services, so a link such as /contact?service=shopify fills in the service. */
   services: { slug: string; name: string }[];
 }) {
   const {
