@@ -15,15 +15,15 @@
   "sm": true,
   "webm": true
  },
+ "/videos/film/coding-team.mp4": {
+  "sm": true,
+  "webm": true
+ },
  "/videos/film/creator.mp4": {
   "sm": true,
   "webm": true
  },
  "/videos/film/design-desk.mp4": {
-  "sm": true,
-  "webm": true
- },
- "/videos/film/developer.mp4": {
   "sm": true,
   "webm": true
  },
@@ -57,9 +57,6 @@
  "/videos/hero-marketing.mp4": {
   "sm": true
  },
- "/videos/hero-software.mp4": {
-  "sm": true
- },
  "/videos/home-showcase-hd.mp4": {
   "sm": true
  },
@@ -73,9 +70,6 @@
   "sm": true
  },
  "/videos/page-contact.mp4": {
-  "sm": true
- },
- "/videos/service-web-development.mp4": {
   "sm": true
  }
 }

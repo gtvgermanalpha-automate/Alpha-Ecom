@@ -4,23 +4,18 @@ import { FILMS, type FilmSource } from "@/lib/films";
 // The service's own photo: used for sharing and search data.
 const IMAGES: Record<string, string> = {
   shopify: "/images/case-tech.jpg",
-  "web-development": "/images/service-web-development.jpg",
+  "web-development": FILMS.codeReview.poster,
 };
 const AREA_IMAGES: Record<CategoryKey, string> = {
   marketing: "/images/hero-marketing.jpg",
-  software: "/images/hero-software.jpg",
+  software: FILMS.codingTeam.poster,
 };
-
-const clip = (slug: string, poster: string): FilmSource => ({
-  src: `/videos/service-${slug}.mp4`,
-  poster,
-});
 
 /** The film that opens each service's page. */
 const OPENING: Record<string, FilmSource> = {
   shopify: FILMS.tabletDesign,
   wordpress: FILMS.designDesk,
-  "web-development": clip("web-development", IMAGES["web-development"]),
+  "web-development": FILMS.codeReview,
   "seo-services": FILMS.analytics,
   "aeo-and-geo-services": FILMS.browsing,
   "social-media-marketing": FILMS.productShoot,
@@ -49,9 +44,9 @@ const SECOND: Record<string, FilmSource> = {
   "seo-for-lawyers": FILMS.browsing,
   "seo-for-hvac-companies": FILMS.designDesk,
   "seo-for-med-spas": FILMS.analytics,
-  "web-development": FILMS.codeReview,
+  "web-development": FILMS.codingTeam,
   shopify: FILMS.productShoot,
-  wordpress: FILMS.developer,
+  wordpress: FILMS.codingTeam,
 };
 const AREA_SECOND: Record<CategoryKey, FilmSource> = {
   marketing: FILMS.analytics,
@@ -62,6 +57,7 @@ const AREA_SECOND: Record<CategoryKey, FilmSource> = {
 const OLD_DEFAULTS = new Set([
   "/videos/hero-marketing.mp4",
   "/videos/hero-software.mp4",
+  "/images/hero-software.jpg",
   ...Object.values(AREA_IMAGES),
 ]);
 const chosen = (value?: string) => {

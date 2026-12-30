@@ -1,4 +1,4 @@
-/** The site's own edited films, in /public/videos/film. Shots: Mixkit Free License, and Pexels License for opening-websites and code-review. */
+/** The site's own edited films, in /public/videos/film. Shots: Mixkit Free License, and Pexels License for opening-websites, code-review and coding-team. */
 const film = (name: string) => ({ src: `/videos/film/${name}.mp4`, poster: `/videos/film/${name}.jpg` });
 
 export type FilmSource = { src: string; poster: string };
@@ -11,7 +11,8 @@ export const FILMS = {
   productShoot: film("product-shoot"),
   /** A developer explaining code on a wide screen. */
   codeReview: film("code-review"),
-  developer: film("developer"),
+  /** The same team from further back, four people round the screen. */
+  codingTeam: film("coding-team"),
   designDesk: film("design-desk"),
   /** A line graph on an analytics screen. */
   analytics: film("analytics"),

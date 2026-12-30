@@ -95,7 +95,7 @@ function SoftwareArea({ area }: { area: Category }) {
     <section id={area.anchor} className="wb on-dark">
       <div className="wb-back">
         <div className="wb-screen">
-          <Film src={FILMS.developer.src} poster={FILMS.developer.poster} fill />
+          <Film src={FILMS.codeReview.src} poster={FILMS.codeReview.poster} fill />
         </div>
       </div>
       <div className="wb-head">

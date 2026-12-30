@@ -805,7 +805,7 @@
       "Google Search and Maps ads",
       "Meta and TikTok campaigns",
       "Retargeting and conversion tracking",
-      "Weekly optimisation and reporting"
+      "Weekly optimisation, monthly reporting"
     ],
     "accent": "#062836",
     "headingSize": "",
@@ -2291,8 +2291,8 @@
     "logo": "/images/service-web-development.svg",
     "screenshot": "/images/screenshots/web-development.jpg",
     "screenshotAlt": "alphadigitalsol.com — a website our team designed and built",
-    "heroImage": "/images/service-web-development.jpg",
-    "heroVideo": "/videos/service-web-development.mp4",
+    "heroImage": "/videos/film/code-review.jpg",
+    "heroVideo": "/videos/film/code-review.mp4",
     "heroPoster": "",
     "blurb": "A fast, modern website that explains what you do and brings in customers.",
     "description": "We design and build websites and landing pages that load quickly, work on every screen and are easy to update.",
