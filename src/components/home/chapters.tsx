@@ -64,14 +64,14 @@ function MarketingChapter({ area }: { area: Category }) {
 }
 
 /**
- * Websites and software: the plan on the wall fills the screen, and scrolling cuts it
+ * Websites and software: the design being drawn fills the screen, and scrolling cuts it
  * open on the person building it.
  */
 function WebChapter({ area }: { area: Category }) {
   return (
     <section className="chapter-web on-dark" id="home-web" data-scene="progress">
       <div className="web-stage">
-        <Film src={FILMS.wireframes.src} poster={FILMS.wireframes.poster} fill className="web-code" />
+        <Film src={FILMS.tabletDesign.src} poster={FILMS.tabletDesign.poster} fill className="web-code" />
         <div className="web-front">
           <h2 className="display-1 text-white" data-m="lines">
             <Voices text={area.name} />

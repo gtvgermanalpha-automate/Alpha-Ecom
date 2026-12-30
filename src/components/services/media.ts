@@ -34,7 +34,7 @@ const OPENING: Record<string, FilmSource> = {
 };
 const AREA_OPENING: Record<CategoryKey, FilmSource> = {
   marketing: FILMS.campaign,
-  software: FILMS.wireframes,
+  software: FILMS.codeReview,
 };
 
 /** The film further down the page, never the one at the top or beside its case study. */
@@ -49,7 +49,7 @@ const SECOND: Record<string, FilmSource> = {
   "seo-for-lawyers": FILMS.browsing,
   "seo-for-hvac-companies": FILMS.designDesk,
   "seo-for-med-spas": FILMS.analytics,
-  "web-development": FILMS.wireframes,
+  "web-development": FILMS.codeReview,
   shopify: FILMS.productShoot,
   wordpress: FILMS.developer,
 };

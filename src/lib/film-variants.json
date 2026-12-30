@@ -11,6 +11,10 @@
   "sm": true,
   "webm": true
  },
+ "/videos/film/code-review.mp4": {
+  "sm": true,
+  "webm": true
+ },
  "/videos/film/creator.mp4": {
   "sm": true,
   "webm": true
@@ -33,6 +37,10 @@
   "sm": true,
   "webm": true
  },
+ "/videos/film/opening-websites.mp4": {
+  "sm": true,
+  "webm": true
+ },
  "/videos/film/photographer.mp4": {
   "sm": true
  },
@@ -43,10 +51,6 @@
   "sm": true
  },
  "/videos/film/tablet-design.mp4": {
-  "sm": true,
-  "webm": true
- },
- "/videos/film/wireframes.mp4": {
   "sm": true,
   "webm": true
  },

@@ -1,16 +1,16 @@
-/** The site's own edited films, in /public/videos/film. All shots: Mixkit Free License. */
+/** The site's own edited films, in /public/videos/film. Shots: Mixkit Free License, and Pexels License for opening-websites and code-review. */
 const film = (name: string) => ({ src: `/videos/film/${name}.mp4`, poster: `/videos/film/${name}.jpg` });
 
 export type FilmSource = { src: string; poster: string };
 
 export const FILMS = {
-  /** The home page's opening: the marketing clip. A websites clip can follow it from the dashboard. */
+  /** The home page's opening: the marketing clip. The websites clip after it is chosen in the dashboard. */
   opening: film("opening-marketing"),
   campaign: film("campaign"),
   photographer: film("photographer"),
   productShoot: film("product-shoot"),
-  /** Two people planning a website on a wall of wireframes. */
-  wireframes: film("wireframes"),
+  /** A developer explaining code on a wide screen. */
+  codeReview: film("code-review"),
   developer: film("developer"),
   designDesk: film("design-desk"),
   /** A line graph on an analytics screen. */

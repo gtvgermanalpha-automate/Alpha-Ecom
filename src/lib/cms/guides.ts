@@ -25,7 +25,7 @@ export const COLLECTION_GUIDES: Record<string, Guide> = {
     steps: [
       "The headline and the sentences under it.",
       "The two buttons.",
-      "The moving picture. The marketing clip is built in. Upload a websites clip in this form and it plays after the marketing clip; the matching word in the headline lights up with each clip. The names and summaries of the two service areas are edited under Section headings > Service areas.",
+      "The moving picture. The marketing clip is built in. The websites clip plays after it; change it in this form, or empty the box to show the marketing clip alone; the matching word in the headline lights up with each clip. The names and summaries of the two service areas are edited under Section headings > Service areas.",
       "Further down this form: the large figures, the How we work button and the contact-form choices. The heading above each home page section is under Section headings.",
     ],
   },
