@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
 
-import { seo, pageCopy } from "@/lib/content";
+import { pageCopy, projects, seo } from "@/lib/content";
 import { shareMeta } from "@/lib/og";
-import { PageHero } from "@/components/sections/page-hero";
-import { PortfolioGrid } from "@/components/sections/portfolio-grid";
-import { Testimonials } from "@/components/sections/testimonials";
 import { CTA } from "@/components/sections/cta";
+import { ProjectRow, Reviews } from "@/components/sections/home-sections";
+import { PageTop } from "@/components/sections/page-top";
 import { Sized } from "@/components/shared/sized";
 
-const title = seo.caseStudies.title;
-const description = seo.caseStudies.description;
+const { title, description } = seo.caseStudies;
 
 export const metadata: Metadata = {
   title,
@@ -18,22 +16,17 @@ export const metadata: Metadata = {
   ...shareMeta("/portfolio", title, description),
 };
 
-export default function PortfolioPage() {
+export default function WorkPage() {
   return (
     <Sized page="caseStudies">
-      <PageHero
-        eyebrow={pageCopy.caseStudies.eyebrow}
-        title={pageCopy.caseStudies.title}
-        description={pageCopy.caseStudies.description}
-        breadcrumbs={[{ label: "Case Studies" }]}
-        image={pageCopy.caseStudies.image}
-      />
-      <PortfolioGrid showFilters heading />
-      <Testimonials />
-      <CTA
-        title={pageCopy.caseStudies.ctaTitle || undefined}
-        description={pageCopy.caseStudies.ctaDescription || undefined}
-      />
+      <PageTop title={pageCopy.caseStudies.title} intro={pageCopy.caseStudies.description} crumbs={[{ label: "Work" }]} />
+      <section className="bg-paper pb-[clamp(4.5rem,9vw,8.5rem)]">
+        <div className="wrap space-y-20 lg:space-y-32">
+          {projects.map((p, i) => <ProjectRow key={p.slug} project={p} index={i} as="h2" />)}
+        </div>
+      </section>
+      <Reviews />
+      <CTA title={pageCopy.caseStudies.ctaTitle} description={pageCopy.caseStudies.ctaDescription} />
     </Sized>
   );
 }

@@ -1,30 +1,7 @@
 [
-  {
-    "slug": "01",
-    "number": "01",
-    "title": "Discovery & Audit",
-    "description": "We learn your goals and audit your products, channels and competitors.",
-    "icon": "search"
-  },
-  {
-    "slug": "02",
-    "number": "02",
-    "title": "Strategy & Setup",
-    "description": "We pick the right marketplaces and build your stores the right way.",
-    "icon": "pencil-ruler"
-  },
-  {
-    "slug": "03",
-    "number": "03",
-    "title": "Launch & Optimize",
-    "description": "Listings go live, ads switch on, and we tune for ranking and conversion.",
-    "icon": "rocket"
-  },
-  {
-    "slug": "04",
-    "number": "04",
-    "title": "Scale & Report",
-    "description": "We grow profitably and keep you informed with transparent monthly reports.",
-    "icon": "trending-up"
-  }
+  { "slug": "discover", "number": "01", "title": "Discover", "description": "We look at your store, channels, costs and daily routine before suggesting anything.", "deliverable": "A written audit" },
+  { "slug": "strategize", "number": "02", "title": "Strategize", "description": "We agree what to build, what to leave alone and the order it happens in.", "deliverable": "A plan with fixed scope" },
+  { "slug": "engineer", "number": "03", "title": "Engineer", "description": "We build the store, listings and integrations, and test them with real products.", "deliverable": "A working system" },
+  { "slug": "optimize", "number": "04", "title": "Optimize", "description": "We watch how it behaves with live orders and fix what the numbers show.", "deliverable": "A monthly report" },
+  { "slug": "scale", "number": "05", "title": "Scale", "description": "We add products, channels and automations once the foundation holds.", "deliverable": "The next channel, live" }
 ]

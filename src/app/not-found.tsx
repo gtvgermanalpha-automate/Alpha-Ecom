@@ -1,35 +1,23 @@
-import Link from "next/link";
-import { ArrowLeft, Home } from "lucide-react";
+import { AlphaMark } from "@/components/layout/logo";
+import { ButtonLink } from "@/components/ui/button";
 
-import { Button } from "@/components/ui/button";
-import { Container } from "@/components/shared/container";
+export const metadata = { title: "Page not found" };
 
 export default function NotFound() {
   return (
-    <section className="relative flex min-h-[70vh] items-center overflow-hidden bg-aster-50">
-      <div className="pointer-events-none absolute inset-0 bg-grid opacity-60" aria-hidden />
-      <Container className="relative text-center">
-        <p className="font-display text-[8rem] font-extrabold leading-none text-gradient sm:text-[12rem]">
-          404
-        </p>
-        <h1 className="mt-2 text-3xl font-bold text-navy sm:text-4xl">This page took a day off</h1>
-        <p className="mx-auto mt-4 max-w-md text-lg text-muted-foreground">
-          The page you&apos;re looking for doesn&apos;t exist or has moved. Let&apos;s get you back
-          on track.
-        </p>
-        <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <Button asChild size="lg">
-            <Link href="/">
-              <Home className="size-4" /> Back to home
-            </Link>
-          </Button>
-          <Button asChild size="lg" variant="outline">
-            <Link href="/contact">
-              <ArrowLeft className="size-4" /> Contact support
-            </Link>
-          </Button>
+    <main className="on-dark flex min-h-dvh flex-col bg-ink text-white">
+      <div className="wrap pt-6"><AlphaMark className="h-8 w-auto text-order" /></div>
+      <div className="wrap my-auto grid items-center gap-x-16 gap-y-12 py-16 lg:grid-cols-12">
+        <div className="lg:col-span-6">
+          <h1 className="t-d1">This page is out of stock</h1>
+          <p className="t-lead mt-6 max-w-[42ch] text-body-dark">The address may have changed or never existed. Everything else is still here.</p>
+          <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4"><ButtonLink href="/">Go to the home page</ButtonLink><a href="/contact" className="wire">Contact us</a></div>
         </div>
-      </Container>
-    </section>
+        <svg viewBox="0 0 520 220" className="w-full lg:col-span-6" fill="none" aria-hidden>
+          <path d="M10 110H150L190 70H232" stroke="var(--sky)" strokeWidth="6" strokeLinecap="round" /><path d="M290 150H330L370 110H510" stroke="var(--ink-line)" strokeWidth="6" strokeLinecap="round" />
+          <circle cx="232" cy="70" r="13" fill="var(--order)" /><circle cx="290" cy="150" r="13" stroke="var(--ink-line)" strokeWidth="6" />
+        </svg>
+      </div>
+    </main>
   );
 }

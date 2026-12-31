@@ -25,7 +25,7 @@ export function RichInline({ text }: { text: string }): React.ReactNode {
     if (at > last) out.push(text.slice(last, at));
     if (m[1] !== undefined) {
       out.push(
-        <strong key={key++} className="font-semibold text-navy">
+        <strong key={key++} className="rich-strong">
           <RichInline text={m[1]} />
         </strong>
       );
@@ -37,7 +37,7 @@ export function RichInline({ text }: { text: string }): React.ReactNode {
       );
     } else {
       const href = safeHref(m[4]);
-      const cls = "font-medium text-aster-700 underline underline-offset-2 hover:text-navy";
+      const cls = "rich-link";
       if (!href) out.push(m[3]);
       else if (href.startsWith("/") || href.startsWith("#"))
         out.push(

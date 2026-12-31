@@ -7,21 +7,22 @@ import { seo } from "@/lib/content";
 import { siteConfig } from "@/lib/site";
 import { shareMeta } from "@/lib/og";
 
-// Self-hosted (latin) variable fonts — no build-time network dependency.
-const inter = localFont({
-  src: "./fonts/inter-latin.woff2",
-  variable: "--font-inter",
+// Self-hosted variable fonts (Geist, SIL Open Font License): no request to another server.
+const geist = localFont({
+  src: "./fonts/geist-latin.woff2",
+  variable: "--font-geist",
   display: "swap",
-  weight: "400 700",
-  fallback: ["system-ui", "arial", "sans-serif"],
+  weight: "100 900",
+  adjustFontFallback: "Arial",
 });
 
-const montserrat = localFont({
-  src: "./fonts/montserrat-latin.woff2",
-  variable: "--font-montserrat",
+// Only for real code and file contents in the demonstrations, so it is not preloaded.
+const geistMono = localFont({
+  src: "./fonts/geist-mono-latin.woff2",
+  variable: "--font-geist-mono",
   display: "swap",
-  weight: "500 800",
-  fallback: ["system-ui", "arial", "sans-serif"],
+  weight: "100 900",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -35,7 +36,6 @@ export const metadata: Metadata = {
   keywords: seo.keywords,
   authors: [{ name: siteConfig.name }],
   creator: siteConfig.name,
-  alternates: { canonical: "/" },
   ...shareMeta("/"),
   robots: {
     index: true,
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#111144",
+  themeColor: "#0a1236",
   width: "device-width",
   initialScale: 1,
 };
@@ -57,10 +57,10 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={cn(inter.variable, montserrat.variable)}
+      className={cn(geist.variable, geistMono.variable)}
       suppressHydrationWarning
     >
-      <body className="min-h-dvh bg-background antialiased">{children}</body>
+      <body className="min-h-dvh">{children}</body>
     </html>
   );
 }

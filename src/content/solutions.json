@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "launch-a-store",
+    "name": "Launch a store",
+    "situation": "I have products, but no store yet.",
+    "summary": "You need the whole set-up at once: a storefront, the first marketplace, payments, shipping and a catalog that is right from day one.",
+    "steps": ["Choose the first channels for your products", "Build the storefront and product catalog", "Set up payments, shipping and tax", "Launch, then fix what real orders reveal"],
+    "services": ["ecommerce-development", "marketplace-management"]
+  },
+  {
+    "slug": "sell-on-more-marketplaces",
+    "name": "Sell on more marketplaces",
+    "situation": "I sell on eBay and want to be on OnBuy too.",
+    "summary": "Your catalog already works in one place. We move it to the next marketplace without rebuilding it by hand, and keep stock and prices matched afterwards.",
+    "steps": ["Check which products qualify for the new channel", "Match categories, barcodes and attributes", "Publish in batches and review rejections", "Switch on stock, price and order sync"],
+    "services": ["marketplace-management", "automation-engineering"]
+  },
+  {
+    "slug": "stop-doing-it-by-hand",
+    "name": "Stop doing it by hand",
+    "situation": "Orders and stock updates take up my whole day.",
+    "summary": "Copying orders, changing stock and booking couriers is work a system should do. We map the routine, then automate it one job at a time.",
+    "steps": ["Write down every manual step and how often it happens", "Automate the most frequent job first", "Add alerts for the cases that need a person", "Move on to the next job"],
+    "services": ["automation-engineering", "ecommerce-operations"]
+  },
+  {
+    "slug": "fix-a-store-that-stalled",
+    "name": "Fix a store that has stalled",
+    "situation": "Sales have dropped and I can't see why.",
+    "summary": "It could be traffic, price, page speed, tracking or account health. We find out which before changing anything.",
+    "steps": ["Check that the numbers can be trusted", "Compare traffic, price, stock and account health", "Fix the largest leak first", "Measure again before the next change"],
+    "services": ["performance-marketing", "ecommerce-development"]
+  },
+  {
+    "slug": "hand-over-the-day-to-day",
+    "name": "Hand over the day-to-day",
+    "situation": "The business grew. The team didn't.",
+    "summary": "You need experienced hands on listings, orders and reports without hiring for each role. We take on the routine and report back every month.",
+    "steps": ["Agree what we run and what you keep", "Document each routine", "Take over in stages", "Review the results together monthly"],
+    "services": ["ecommerce-operations", "marketplace-management"]
+  }
+]

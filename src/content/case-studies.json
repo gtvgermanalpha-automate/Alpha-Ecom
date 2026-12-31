@@ -1,86 +1,65 @@
 [
   {
-    "slug": "northwind-home",
-    "title": "Northwind Home",
-    "category": "Amazon",
-    "marketplaceLogo": "/amazon-logo-amazon-icon-transparent-free-png.webp",
-    "tags": ["FBA", "PPC", "A+ Content"],
-    "excerpt": "Scaled a homeware brand from launch to 7 figures on Amazon.",
-    "description": "We rebuilt this homeware brand's Seller Central from the ground up — new A+ content, a restructured catalog and a profit-focused PPC program that tripled revenue in nine months.",
-    "image": "/images/case-home.jpg",
-    "results": [
-      { "label": "Revenue", "value": "+212%" },
-      { "label": "ACoS", "value": "-34%" }
-    ]
+    "slug": "ebay-to-onbuy-sync",
+    "title": "One catalog, two marketplaces",
+    "kind": "Concept demonstration",
+    "client": "",
+    "area": "Automation and engineering",
+    "visual": "Mapping",
+    "image": "",
+    "excerpt": "How we would connect an eBay store to OnBuy so that products, prices, stock and orders never drift apart.",
+    "objective": "Sell an existing eBay catalog on OnBuy without maintaining it twice.",
+    "challenge": "The two marketplaces describe the same product differently. Categories, conditions and required attributes do not line up, and stock has to stay correct on both while orders arrive on either.",
+    "solution": [
+      { "title": "One product record", "text": "Each eBay listing is read into a central record with its barcode, attributes, images and cost." },
+      { "title": "A mapping layer", "text": "Categories and item specifics are translated into OnBuy's fields. Anything that cannot be matched goes to a review list instead of failing quietly." },
+      { "title": "Pricing rules", "text": "The OnBuy price is worked out from cost, delivery, channel fee and target margin, with a floor it never goes below." },
+      { "title": "Stock and orders", "text": "A sale on either side lowers the shared stock figure. Orders arrive in one queue with their channel attached." }
+    ],
+    "stack": ["eBay APIs", "OnBuy API", "Scheduled and event-driven jobs", "Retry queue", "Alerts"],
+    "measures": ["Listings accepted first time", "Time between a sale and the stock update", "Orders that needed a person"],
+    "results": []
   },
   {
-    "slug": "vintage-loft",
-    "title": "Vintage Loft",
-    "category": "eBay",
-    "marketplaceLogo": "/Ebay.png",
-    "tags": ["Bulk Listing", "Promoted Listings"],
-    "excerpt": "Turned a hobby eBay store into a full-time business.",
-    "description": "Bulk-listing automation, SEO-rich titles and a tuned Promoted Listings strategy took this reseller from a few sales a week to consistent daily order volume.",
-    "image": "/images/case-vintage.jpg",
-    "results": [
-      { "label": "Monthly orders", "value": "6x" },
-      { "label": "Search visibility", "value": "+73%" }
-    ]
+    "slug": "shopify-product-page",
+    "title": "A product page that answers first",
+    "kind": "Concept demonstration",
+    "client": "",
+    "area": "E-commerce development",
+    "visual": "Storefront",
+    "image": "",
+    "excerpt": "A Shopify product page planned around the questions buyers ask before they pay.",
+    "objective": "Build a product page that is quick to load, easy to edit and clear about price, stock and delivery.",
+    "challenge": "Most themes add features until the page is slow and the important facts sit below the fold. This concept starts from the facts and adds only what helps someone decide.",
+    "solution": [
+      { "title": "Facts before features", "text": "Price, availability, delivery date and returns sit beside the product image on every screen size." },
+      { "title": "Editable sections", "text": "Each block is a theme section, so the team can reorder a page without touching code." },
+      { "title": "A small page", "text": "Responsive images, no slider library and no script that the page does not use." },
+      { "title": "Live stock", "text": "Availability comes from the same record as the marketplaces, so the page never sells what is gone." }
+    ],
+    "stack": ["Shopify", "Liquid", "Theme sections", "Structured product data"],
+    "measures": ["Largest Contentful Paint", "Add-to-cart rate", "Questions sent to support"],
+    "results": []
   },
   {
-    "slug": "maker-and-moss",
-    "title": "Maker & Moss",
-    "category": "Etsy",
-    "marketplaceLogo": "/Etsy-circular.png",
-    "tags": ["Etsy SEO", "Etsy Ads"],
-    "excerpt": "Helped a handmade brand hit Star Seller status.",
-    "description": "A full shop rebrand, listing-SEO overhaul and disciplined Etsy Ads management lifted conversion and earned this maker Star Seller status within two quarters.",
-    "image": "/images/case-handmade.jpg",
-    "results": [
-      { "label": "Conversion", "value": "+41%" },
-      { "label": "Star Seller", "value": "Achieved" }
-    ]
-  },
-  {
-    "slug": "brightline-tech",
-    "title": "Brightline Tech",
-    "category": "Shopify",
-    "marketplaceLogo": "/Shopify.png",
-    "tags": ["Shopify Build", "CRO"],
-    "excerpt": "A custom Shopify store that doubled conversion rate.",
-    "description": "We designed and built a fast, branded Shopify storefront, wired in every marketplace, and ran a CRO program that doubled the store's conversion rate at launch.",
-    "image": "/images/case-tech.jpg",
-    "results": [
-      { "label": "Conversion", "value": "2x" },
-      { "label": "Page speed", "value": "-48%" }
-    ]
-  },
-  {
-    "slug": "glow-collective",
-    "title": "Glow Collective",
-    "category": "TikTok Shop",
-    "marketplaceLogo": "/TikTok.png",
-    "tags": ["TikTok Shop", "Creators"],
-    "excerpt": "Launched a beauty brand to viral TikTok sales.",
-    "description": "We set up TikTok Shop, recruited an affiliate creator network and ran LIVE shopping events that turned a new beauty brand into a repeatable, viral revenue channel.",
-    "image": "/images/case-beauty.jpg",
-    "results": [
-      { "label": "Units / month", "value": "18k+" },
-      { "label": "Creator ROAS", "value": "4.6x" }
-    ]
-  },
-  {
-    "slug": "harbor-goods",
-    "title": "Harbor Goods",
-    "category": "Amazon",
-    "marketplaceLogo": "/amazon-logo-amazon-icon-transparent-free-png.webp",
-    "tags": ["Multichannel", "Brand Registry"],
-    "excerpt": "Unified five channels under one managed program.",
-    "description": "We consolidated Amazon, eBay and Shopify into one managed, synced program — protecting margins, the brand and inventory while doubling total order volume.",
-    "image": "/images/case-warehouse.jpg",
-    "results": [
-      { "label": "Total orders", "value": "2.1x" },
-      { "label": "Channels", "value": "5 unified" }
-    ]
+    "slug": "order-operations-desk",
+    "title": "The whole day's orders on one screen",
+    "kind": "Concept demonstration",
+    "client": "",
+    "area": "E-commerce operations",
+    "visual": "Dispatch",
+    "image": "",
+    "excerpt": "An operations desk that collects orders from every channel and shows only the ones that need a decision.",
+    "objective": "Replace several seller dashboards and a spreadsheet with one order list.",
+    "challenge": "Each channel has its own order screen, dispatch deadline and message inbox. The routine orders hide the few that need attention.",
+    "solution": [
+      { "title": "One queue", "text": "Orders from every channel arrive in one list, sorted by dispatch deadline." },
+      { "title": "Rules for the routine", "text": "Paid, in stock and complete orders move straight to a courier label." },
+      { "title": "Exceptions first", "text": "Address problems, short stock and courier failures rise to the top with the reason beside them." },
+      { "title": "A daily close", "text": "At the end of the day, one summary shows orders, returns and margin by channel." }
+    ],
+    "stack": ["Marketplace order APIs", "Courier APIs", "Webhooks", "Reporting database"],
+    "measures": ["Orders released without a person", "Late dispatches", "Time spent per order"],
+    "results": []
   }
 ]

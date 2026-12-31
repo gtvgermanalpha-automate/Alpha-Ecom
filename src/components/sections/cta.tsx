@@ -1,60 +1,23 @@
-import Link from "next/link";
-import { ArrowRight, Mail } from "lucide-react";
+import { Suspense } from "react";
 
+import { home, sectionCopy } from "@/lib/content";
 import { siteConfig } from "@/lib/site";
-import { sectionCopy } from "@/lib/content";
-import { Button } from "@/components/ui/button";
-import { Container } from "@/components/shared/container";
-import { Reveal } from "@/components/shared/reveal";
-import { Magnetic } from "@/components/shared/magnetic";
+import { keep } from "@/lib/utils";
+import { BriefStarter } from "@/components/sections/brief-starter";
 
-export function CTA({
-  title = sectionCopy.cta.title,
-  description = sectionCopy.cta.description,
-}: {
-  title?: string;
-  description?: string;
-}) {
+/** Close of every page: the visitor starts the brief here and finishes it on the contact page. */
+export function CTA({ title, description }: { title?: string; description?: string }) {
   return (
-    <section className="bg-aster-50 py-16 lg:py-20">
-      <Container>
-        <Reveal>
-          <div className="relative overflow-hidden rounded-3xl bg-navy px-6 py-14 text-center sm:px-12 lg:py-20">
-            {/* Decorative layers */}
-            <div className="pointer-events-none absolute inset-0 bg-grid-light opacity-60" aria-hidden />
-            <div
-              className="pointer-events-none absolute -left-24 -top-24 size-[26rem] rounded-full bg-aster/30 blur-3xl"
-              aria-hidden
-            />
-            <div
-              className="pointer-events-none absolute -bottom-24 -right-20 size-[24rem] rounded-full bg-aster/30 blur-3xl"
-              aria-hidden
-            />
-
-            <div className="relative mx-auto max-w-2xl">
-              <h2 className="text-3xl font-extrabold leading-tight text-white sm:text-4xl">
-                {title}
-              </h2>
-              <p className="mt-5 text-lg leading-relaxed text-white/70">{description}</p>
-
-              <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                <Magnetic>
-                  <Button asChild size="xl">
-                    <Link href="/contact">
-                      Get a Free Quote <ArrowRight className="size-4" />
-                    </Link>
-                  </Button>
-                </Magnetic>
-                <Button asChild size="xl" variant="outline-white">
-                  <a href={`mailto:${siteConfig.email}`}>
-                    <Mail className="size-4" /> Email Us
-                  </a>
-                </Button>
-              </div>
-            </div>
-          </div>
-        </Reveal>
-      </Container>
+    <section className="on-dark overflow-clip bg-volt text-white">
+      <div className="wrap band grid items-end gap-x-16 gap-y-12 lg:grid-cols-12">
+        <div className="lg:col-span-6">
+          <h2 className="t-d1 !leading-[1]">{keep(title || sectionCopy.cta.title)}</h2>
+          <p className="t-lead mt-7 max-w-[44ch]">{keep(description || sectionCopy.cta.description)}</p>
+        </div>
+        <div className="rise lg:col-span-6 lg:col-start-7">
+          <Suspense><BriefStarter options={home.interestOptions} email={siteConfig.email} /></Suspense>
+        </div>
+      </div>
     </section>
   );
 }

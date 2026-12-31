@@ -1,56 +1,54 @@
 {
-  "marqueeLine": "We create & manage stores on the world's biggest marketplaces",
+  "positioning": {
+    "title": "Selling online is the easy part. Keeping products, prices, stock and orders right across every channel is the work. That work is what we build, automate and run.",
+    "description": "Alpha is an e-commerce company. We develop storefronts, manage marketplaces and engineer the systems between them, for brands and sellers in the USA, UK and UAE."
+  },
+  "ecosystem": {
+    "title": "Every part of a store depends on another part",
+    "description": "Pick a stop to see what it feeds and what it needs. We build the lines between them."
+  },
   "services": {
-    "eyebrow": "What we offer",
-    "title": "Six marketplaces. One expert team.",
-    "description": "We create, optimize and fully manage your stores across the channels your customers already shop on — so you can focus on the product, not the platform."
+    "title": "Five kinds of work, one team",
+    "description": "Take one, or hand us the whole line."
+  },
+  "pipeline": {
+    "title": "Watch one product go through the system",
+    "description": "Seven steps that usually mean seven people and a spreadsheet. Open a step, change a number and see what the automation does with it."
+  },
+  "platforms": {
+    "title": "Connect any two",
+    "description": "Choose where your data comes from and where it should go. This is what can move between them."
   },
   "whyUs": {
-    "eyebrow": "Why Alpha",
-    "title": "Everything your store needs, handled by one team",
-    "description": "From setup to scale, every part of your marketplace channel is covered by specialists who treat your store like their own."
-  },
-  "platformTabs": {
-    "eyebrow": "What we handle",
-    "title": "Your whole channel, managed end-to-end",
-    "description": "Scroll through everything we take off your plate."
+    "title": "Fewer handovers, fewer things lost between them",
+    "description": "A typical store has a developer, a listing agency, an ads agency and an assistant for orders. The problems live in the gaps."
   },
   "caseStudies": {
-    "eyebrow": "Case studies",
-    "title": "Real stores, real results",
-    "description": "A look at the marketplace stores we've launched, fixed and scaled."
+    "title": "How we would solve it",
+    "description": "Concept demonstrations that show how we think and build. They are not client projects."
+  },
+  "approach": {
+    "title": "Five steps, each one finished before the next",
+    "description": ""
   },
   "testimonials": {
-    "eyebrow": "Client love",
-    "title": "Sellers grow with Alpha",
-    "description": "Founders and store owners on what it's like to work with us."
+    "title": "What clients say",
+    "description": ""
   },
   "insights": {
-    "eyebrow": "Insights",
-    "title": "Marketplace playbooks & guides",
-    "description": "Practical tips from the team that runs stores every day."
+    "title": "Guides from the work",
+    "description": "Practical reading on marketplaces, stores and search."
   },
   "faq": {
-    "eyebrow": "FAQ",
-    "title": "Questions, answered",
-    "description": "Everything you need to know before getting started."
-  },
-  "capabilities": {
-    "eyebrow": "What we do",
-    "title": "Everything it takes to run a marketplace store",
-    "description": "Pick one piece or hand us the whole operation — here's the full scope of what we manage for you."
+    "title": "Before you ask",
+    "description": "Something else on your mind? Email us and a person will answer."
   },
   "locations": {
-    "eyebrow": "Where we work",
-    "title": "Serving brands around the world",
-    "description": "Our head office runs on UK hours, and we work with sellers across three regions — there's always a team awake and shipping for your store."
+    "title": "Where we work",
+    "description": "We keep UK office hours and work with sellers in three regions."
   },
   "cta": {
-    "title": "Ready to grow on every marketplace?",
-    "description": "Book a free 60-minute consultation. We'll review your products, pick the right channels and show you the fastest path to more sales."
-  },
-  "servicesMenu": {
-    "leftHeading": "Platforms",
-    "rightHeading": "Organic Growth"
+    "title": "Your next stage of e-commerce starts here",
+    "description": "Tell us what you need help with. We reply within one business day with a clear next step."
   }
 }

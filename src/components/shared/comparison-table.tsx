@@ -24,16 +24,16 @@ export function ComparisonTable({
   if (!valueColumns.length || !rows.length) return null;
 
   return (
-    <div className={cn("overflow-hidden rounded-2xl border border-border bg-white shadow-soft", className)}>
+    <div className={cn("overflow-hidden rounded-[10px] bg-white shadow-[inset_0_0_0_1px_var(--line)]", className)}>
       <table className="w-full border-collapse text-left">
         {caption ? <caption className="sr-only">{caption}</caption> : null}
         <thead className="max-md:sr-only">
-          <tr className="bg-aster-100">
+          <tr className="bg-ink text-white">
             {columns.map((col, i) => (
               <th
                 key={`${col}-${i}`}
                 scope="col"
-                className={cn("px-6 py-4 text-sm font-bold text-aster-700", i === 0 && "w-[18%]")}
+                className={cn("px-6 py-4 text-[0.9375rem] font-[540]", i === 0 && "w-[18%]")}
               >
                 <RichInline text={col} />
               </th>
@@ -44,11 +44,11 @@ export function ComparisonTable({
           {rows.map((row, r) => (
             <tr
               key={`${row.label}-${r}`}
-              className="border-t border-border even:bg-aster-50 max-md:block max-md:px-5 max-md:py-5 max-md:first:border-t-0"
+              className="border-t border-line max-md:block max-md:px-5 max-md:py-5 max-md:first:border-t-0"
             >
               <th
                 scope="row"
-                className="px-6 py-4 align-top text-base font-bold text-navy max-md:block max-md:px-0 max-md:pb-3 max-md:pt-0 max-md:text-lg"
+                className="px-6 py-4 align-top text-base font-[600] text-ink max-md:block max-md:px-0 max-md:pb-3 max-md:pt-0 max-md:text-lg"
               >
                 <RichInline text={row.label} />
               </th>
@@ -56,7 +56,7 @@ export function ComparisonTable({
                 <td
                   key={`${col}-${i}`}
                   data-label={col.replace(/\*/g, "")}
-                  className="px-6 py-4 align-top text-base leading-relaxed text-muted-foreground max-md:block max-md:px-0 max-md:py-2 max-md:before:mb-0.5 max-md:before:block max-md:before:text-xs max-md:before:font-bold max-md:before:uppercase max-md:before:tracking-wide max-md:before:text-aster-700 max-md:before:content-[attr(data-label)]"
+                  className="px-6 py-4 align-top text-base leading-relaxed text-body max-md:block max-md:px-0 max-md:py-2 max-md:before:mb-0.5 max-md:before:block max-md:before:text-[0.8125rem] max-md:before:font-[540] max-md:before:text-ink max-md:before:content-[attr(data-label)]"
                 >
                   <RichInline text={row.cells?.[i] ?? ""} />
                 </td>

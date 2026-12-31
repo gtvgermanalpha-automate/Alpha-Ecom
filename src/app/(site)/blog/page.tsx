@@ -1,16 +1,13 @@
 import type { Metadata } from "next";
 
-import { insights, seo, pageCopy } from "@/lib/content";
+import { insights, pageCopy, seo } from "@/lib/content";
 import { shareMeta } from "@/lib/og";
-import { Section } from "@/components/shared/section";
-import { RevealGroup, RevealItem } from "@/components/shared/reveal";
-import { BlogCard } from "@/components/shared/blog-card";
-import { PageHero } from "@/components/sections/page-hero";
+import { ArticleCard } from "@/components/shared/article-card";
 import { CTA } from "@/components/sections/cta";
+import { PageTop } from "@/components/sections/page-top";
 import { Sized } from "@/components/shared/sized";
 
-const title = seo.blog.title;
-const description = seo.blog.description;
+const { title, description } = seo.blog;
 
 export const metadata: Metadata = {
   title,
@@ -20,30 +17,20 @@ export const metadata: Metadata = {
 };
 
 export default function BlogIndexPage() {
+  const [lead, ...rest] = insights;
   return (
     <Sized page="blog">
-      <PageHero
-        eyebrow={pageCopy.blog.eyebrow}
-        title={pageCopy.blog.title}
-        description={pageCopy.blog.description}
-        breadcrumbs={[{ label: "Blog" }]}
-        image={pageCopy.blog.image}
-      />
-
-      <Section tone="white">
-        <RevealGroup className="grid gap-6 md:grid-cols-2 lg:grid-cols-3" stagger={0.08}>
-          {insights.map((post) => (
-            <RevealItem key={post.slug}>
-              <BlogCard post={post} />
-            </RevealItem>
-          ))}
-        </RevealGroup>
-      </Section>
-
-      <CTA
-        title={pageCopy.blog.ctaTitle || undefined}
-        description={pageCopy.blog.ctaDescription || undefined}
-      />
+      <PageTop title={pageCopy.blog.title} intro={pageCopy.blog.description} crumbs={[{ label: "Guides" }]} />
+      <section className="bg-paper pb-[clamp(4.5rem,9vw,8.5rem)]">
+        <h2 className="sr-only">All guides</h2>
+        <div className="wrap">
+          {lead ? <ArticleCard post={lead} wide /> : null}
+          <div className="mt-14 grid gap-x-8 gap-y-7 sm:gap-y-14 sm:grid-cols-2 lg:mt-20 lg:grid-cols-3">
+            {rest.map((post) => <ArticleCard key={post.slug} post={post} />)}
+          </div>
+        </div>
+      </section>
+      <CTA title={pageCopy.blog.ctaTitle} description={pageCopy.blog.ctaDescription} />
     </Sized>
   );
 }

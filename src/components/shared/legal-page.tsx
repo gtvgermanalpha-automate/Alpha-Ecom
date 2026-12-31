@@ -1,10 +1,8 @@
 import Link from "next/link";
 
-import { siteConfig, fullAddress } from "@/lib/site";
 import { slugify } from "@/lib/cms/limits";
-import { PageHero } from "@/components/sections/page-hero";
-import { Container } from "@/components/shared/container";
-import { Reveal } from "@/components/shared/reveal";
+import { fullAddress, siteConfig } from "@/lib/site";
+import { PageTop } from "@/components/sections/page-top";
 import { Sized } from "@/components/shared/sized";
 
 export type LegalSection = {
@@ -12,9 +10,8 @@ export type LegalSection = {
   /** Ordered blocks: a line starting with "- " is a bullet, anything else is a paragraph. */
   body: string[];
 };
-
 export type LegalDoc = { updated: string; sections: LegalSection[] };
-export type LegalBanner = { eyebrow: string; title: string; description: string; image: string };
+export type LegalBanner = { title: string; description: string };
 
 /** Group consecutive "- " lines into bullet lists; everything else is a paragraph. */
 function LegalBody({ blocks }: { blocks: string[] }) {
@@ -23,114 +20,41 @@ function LegalBody({ blocks }: { blocks: string[] }) {
     if (blocks[i].startsWith("- ")) {
       const items: string[] = [];
       while (i < blocks.length && blocks[i].startsWith("- ")) items.push(blocks[i++].slice(2));
-      out.push(
-        <ul key={out.length} className="mt-4 space-y-2 pl-5 text-base leading-relaxed text-muted-foreground">
-          {items.map((item, j) => (
-            <li key={j} className="list-disc">
-              {item}
-            </li>
-          ))}
-        </ul>
-      );
+      out.push(<ul key={out.length} className="t-body mt-4 list-disc space-y-2 pl-5 text-body marker:text-volt">{items.map((item, j) => <li key={j} className="pl-1">{item}</li>)}</ul>);
     } else {
-      out.push(
-        <p key={out.length} className="mt-4 text-base leading-relaxed text-muted-foreground">
-          {blocks[i]}
-        </p>
-      );
-      i++;
+      out.push(<p key={out.length} className="t-body mt-4 text-body">{blocks[i++]}</p>);
     }
   }
   return <>{out}</>;
 }
 
-/** Shared layout for the Privacy Policy and Terms & Conditions pages (content comes from the CMS). */
+/** Shared layout for the Privacy Policy and Terms & Conditions (text comes from the dashboard). */
 export function LegalPage({ banner, doc }: { banner: LegalBanner; doc: LegalDoc }) {
   const sections = doc.sections.map((s, i) => ({ ...s, id: slugify(s.title) || `section-${i + 1}` }));
-
   return (
     <Sized page="legal">
-      <PageHero
-        eyebrow={banner.eyebrow}
-        title={banner.title}
-        description={banner.description}
-        breadcrumbs={[{ label: banner.title }]}
-        image={banner.image}
-      />
-
-      <section className="bg-aster-50 py-16 lg:py-24">
-        <Container className="grid gap-12 lg:grid-cols-12">
-          {/* Table of contents */}
+      <PageTop title={banner.title} intro={banner.description} crumbs={[{ label: banner.title }]} tone="mist" />
+      <section className="bg-white">
+        <div className="wrap band-tight grid gap-x-16 gap-y-12 lg:grid-cols-12">
           <aside className="lg:col-span-4">
-            <div className="rounded-2xl border border-border bg-white p-6 lg:sticky lg:top-28">
-              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                Last updated
-              </p>
-              <p className="mt-1 font-semibold text-navy">{doc.updated}</p>
-              <nav aria-label="On this page" className="mt-6">
-                <ol className="space-y-2 text-sm">
-                  {sections.map((s, i) => (
-                    <li key={s.id}>
-                      <a
-                        href={`#${s.id}`}
-                        className="flex gap-2 text-muted-foreground transition-colors hover:text-aster-700"
-                      >
-                        <span className="w-5 shrink-0 font-semibold text-aster-700">{i + 1}.</span>
-                        {s.title}
-                      </a>
-                    </li>
-                  ))}
-                </ol>
+            <div className="no-bar lg:sticky lg:top-28 lg:max-h-[calc(100dvh-9rem)] lg:overflow-y-auto">
+              <p className="t-small text-body">Last updated {doc.updated}</p>
+              <nav aria-label="On this page" className="mt-5">
+                <ol>{sections.map((s, i) => <li key={s.id}><a href={`#${s.id}`} className="t-small flex gap-3 py-1.5 text-body hover:text-volt"><span className="num w-5 shrink-0">{i + 1}.</span>{s.title}</a></li>)}</ol>
               </nav>
-              <div className="mt-6 border-t border-border pt-5 text-sm text-muted-foreground">
-                Questions? Email{" "}
-                <a href={`mailto:${siteConfig.email}`} className="font-semibold text-navy hover:text-aster-700">
-                  {siteConfig.email}
-                </a>
-                {siteConfig.phone ? (
-                  <>
-                    {" "}
-                    or call{" "}
-                    <a href={`tel:${siteConfig.phoneHref}`} className="font-semibold text-navy hover:text-aster-700">
-                      {siteConfig.phone}
-                    </a>
-                  </>
-                ) : null}
-                .
-                {fullAddress ? (
-                  <p className="mt-3">
-                    <span className="font-semibold text-navy">Head office:</span> {fullAddress}
-                  </p>
-                ) : null}
-              </div>
             </div>
           </aside>
-
-          {/* Body */}
-          <article className="rounded-3xl border border-border bg-white p-7 sm:p-10 lg:col-span-8">
+          <article className="max-w-[46rem] lg:col-span-8">
             {sections.map((s, i) => (
-              <Reveal key={s.id} as="section" className={i === 0 ? "" : "mt-12"}>
-                <h2 id={s.id} className="scroll-mt-32 text-2xl font-bold text-navy">
-                  <span className="mr-2 text-aster-700">{i + 1}.</span>
-                  {s.title}
-                </h2>
-                <LegalBody blocks={s.body} />
-              </Reveal>
+              <section key={s.id} className={i ? "mt-12" : undefined}><h2 id={s.id} className="t-h3">{i + 1}. {s.title}</h2><LegalBody blocks={s.body} /></section>
             ))}
-
-            <div className="mt-12 rounded-2xl bg-aster-50 p-6 text-sm text-muted-foreground">
-              This document is provided by {siteConfig.legalName}. See also our{" "}
-              <Link href="/privacy-policy" className="font-semibold text-navy hover:text-aster-700">
-                Privacy Policy
-              </Link>{" "}
-              and{" "}
-              <Link href="/terms-and-conditions" className="font-semibold text-navy hover:text-aster-700">
-                Terms &amp; Conditions
-              </Link>
-              .
-            </div>
+            <p className="t-small mt-14 border-t border-line pt-6 text-body">
+              This document is provided by {siteConfig.legalName}{fullAddress ? `, ${fullAddress}` : ""}. Questions: <a href={`mailto:${siteConfig.email}`} className="rich-link">{siteConfig.email}</a>
+              {siteConfig.phone ? <> or <a href={`tel:${siteConfig.phoneHref}`} className="rich-link">{siteConfig.phone}</a></> : null}. See also our{" "}
+              <Link href="/privacy-policy" className="rich-link">Privacy Policy</Link> and <Link href="/terms-and-conditions" className="rich-link">Terms &amp; Conditions</Link>.
+            </p>
           </article>
-        </Container>
+        </div>
       </section>
     </Sized>
   );

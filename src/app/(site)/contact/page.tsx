@@ -1,19 +1,13 @@
 import type { Metadata } from "next";
-import { Mail, Phone, Clock, Check, MapPin } from "lucide-react";
 
-import { offices, sectionCopy, seo, pageCopy } from "@/lib/content";
-import { siteConfig, fullAddress } from "@/lib/site";
+import { home, offices, pageCopy, sectionCopy, seo } from "@/lib/content";
 import { shareMeta } from "@/lib/og";
-import { Container } from "@/components/shared/container";
-import { Reveal } from "@/components/shared/reveal";
-import { SectionHeading } from "@/components/shared/section-heading";
-import { PageHero } from "@/components/sections/page-hero";
-import { FAQ } from "@/components/sections/faq";
+import { fullAddress, siteConfig } from "@/lib/site";
 import { ContactForm } from "@/components/forms/contact-form";
+import { Questions } from "@/components/sections/home-sections";
 import { Sized } from "@/components/shared/sized";
 
-const title = seo.contact.title;
-const description = seo.contact.description;
+const { title, description } = seo.contact;
 
 export const metadata: Metadata = {
   title,
@@ -22,175 +16,45 @@ export const metadata: Metadata = {
   ...shareMeta("/contact", title, description),
 };
 
-const consultationPoints = [
-  "A channel-by-channel review of where your store stands today",
-  "Honest advice on scope, pricing and the fastest path to growth",
-  "A clear next step — no pressure, no jargon, no obligation",
+const next = [
+  "We read your message and look at your store or listings.",
+  "Within one business day you hear from us, with questions or a time to talk.",
+  "On a free 60-minute call we go through what we found and what we would do first.",
 ];
-
-const contactMethods = [
-  {
-    icon: Mail,
-    label: "Email us",
-    value: siteConfig.email,
-    hint: "We reply within one business day",
-    href: `mailto:${siteConfig.email}`,
-  },
-  {
-    icon: Phone,
-    label: "Call us",
-    value: siteConfig.phone,
-    hint: "Mon–Fri, for a quick chat",
-    href: `tel:${siteConfig.phoneHref}`,
-  },
-  {
-    icon: Clock,
-    label: "Office hours",
-    value: siteConfig.officeHours,
-    hint: siteConfig.timezone,
-    href: undefined,
-  },
-  {
-    icon: MapPin,
-    label: "Head office",
-    value: fullAddress,
-    hint: "Visits by appointment",
-    href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`,
-    external: true,
-  },
-  // A method left empty in the dashboard is not shown.
-].filter((method) => method.value);
 
 export default function ContactPage() {
   return (
     <Sized page="contact">
-      <PageHero
-        eyebrow={pageCopy.contact.eyebrow}
-        title={pageCopy.contact.title}
-        description={pageCopy.contact.description}
-        breadcrumbs={[{ label: "Contact" }]}
-        image={pageCopy.contact.image}
-      />
-
-      {/* Consultation + form */}
-      <section className="bg-aster-50 py-20 lg:py-28">
-        <Container>
-          <div className="grid gap-10 lg:grid-cols-5">
-            {/* LEFT — consultation card + contact methods */}
-            <div className="lg:col-span-2">
-              <Reveal direction="left">
-                <div className="relative overflow-hidden rounded-3xl bg-navy p-8 text-white shadow-card">
-                  <div
-                    className="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-aster/30 blur-3xl"
-                    aria-hidden
-                  />
-                  <div className="relative">
-                    <span className="eyebrow text-aster-700">
-                      <span className="h-px w-6 bg-aster" aria-hidden />
-                      Free consultation
-                    </span>
-                    <h2 className="mt-4 text-2xl font-extrabold leading-tight text-white sm:text-3xl">
-                      Book a 60-minute strategy session
-                    </h2>
-                    <p className="mt-3 leading-relaxed text-white/70">
-                      Hop on a call with a marketplace specialist and walk away with a plan you can
-                      act on — whether you work with us or not.
-                    </p>
-
-                    <ul className="mt-7 space-y-4">
-                      {consultationPoints.map((point) => (
-                        <li key={point} className="flex items-start gap-3">
-                          <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-aster-100 text-aster">
-                            <Check className="size-3.5" strokeWidth={3} />
-                          </span>
-                          <span className="text-sm leading-relaxed text-white/80">{point}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </Reveal>
-
-              {/* Contact-method cards */}
-              <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-                {contactMethods.map((method, i) => {
-                  const MethodIcon = method.icon;
-                  const inner = (
-                    <div className="flex items-start gap-4 rounded-2xl border border-border bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-aster hover:shadow-card">
-                      <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-aster-100 text-aster-700">
-                        <MethodIcon className="size-5" />
-                      </span>
-                      <div className="min-w-0">
-                        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                          {method.label}
-                        </p>
-                        <p className="mt-1 break-words font-semibold text-navy">{method.value}</p>
-                        <p className="mt-1 text-xs text-muted-foreground">{method.hint}</p>
-                      </div>
-                    </div>
-                  );
-                  return (
-                    <Reveal key={method.label} direction="up" delay={i + 1}>
-                      {method.href ? (
-                        <a
-                          href={method.href}
-                          className="block"
-                          {...("external" in method && method.external
-                            ? { target: "_blank", rel: "noopener noreferrer" }
-                            : {})}
-                        >
-                          {inner}
-                        </a>
-                      ) : (
-                        inner
-                      )}
-                    </Reveal>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* RIGHT — form */}
-            <div className="lg:col-span-3">
-              <Reveal direction="right">
-                <ContactForm />
-              </Reveal>
-            </div>
+      <section className="page-in bg-mist pb-[clamp(4rem,8vw,7rem)] pt-[calc(var(--head)+2rem)] lg:pt-[calc(var(--head)+3.25rem)]">
+        <div className="wrap grid gap-x-16 gap-y-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <h1 className="t-d2">{pageCopy.contact.title}</h1>
+            <p className="t-lead mt-6 max-w-[42ch] text-body">{pageCopy.contact.description}</p>
+            <a href={`mailto:${siteConfig.email}`} className="wire mt-8 inline-block text-[1.25rem] tracking-[-0.02em]">{siteConfig.email}</a>
+            {siteConfig.phone ? <p className="mt-3"><a href={`tel:${siteConfig.phoneHref}`} className="wire text-[1.25rem]">{siteConfig.phone}</a></p> : null}
+            <p className="t-small mt-3 text-body">{siteConfig.officeHours}, {siteConfig.timezone}</p>
+            {fullAddress ? <p className="t-small mt-1 text-body">{fullAddress}</p> : null}
+            <h2 className="t-h4 mt-14">What happens next</h2>
+            <ol className="mt-5">
+              {next.map((n, i) => (
+                <li key={n} className="relative flex gap-4 pb-6 last:pb-0">
+                  {i < next.length - 1 ? <span className="absolute bottom-0 left-[0.8125rem] top-7 w-[3px] bg-volt" aria-hidden /> : null}
+                  <span className="num relative grid size-[1.8125rem] shrink-0 place-items-center rounded-full border-[3px] border-volt bg-white text-[0.8125rem] font-[620]">{i + 1}</span>
+                  <span className="t-body max-w-[42ch] text-body">{n}</span>
+                </li>
+              ))}
+            </ol>
           </div>
-        </Container>
+          <div className="lg:col-span-7"><ContactForm interests={home.interestOptions} budgets={home.budgetOptions} sources={home.sourceOptions} email={siteConfig.email} /></div>
+        </div>
       </section>
-
-      {/* Offices */}
-      <section className="bg-aster-50 py-20 lg:py-28">
-        <Container>
-          <SectionHeading
-            eyebrow={sectionCopy.locations.eyebrow}
-            title={sectionCopy.locations.title}
-            description={sectionCopy.locations.description}
-            className="mb-14"
-          />
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {offices.map((office, i) => (
-              <Reveal key={office.country} direction="up" delay={i + 1}>
-                <article className="h-full rounded-2xl border border-border bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-aster hover:shadow-card">
-                  <div className="flex items-center justify-between">
-                    <span className="text-3xl leading-none" aria-hidden>
-                      {office.flag}
-                    </span>
-                    <span className="grid size-9 place-items-center rounded-lg bg-aster-100 text-aster-700">
-                      <MapPin className="size-4" />
-                    </span>
-                  </div>
-                  <h3 className="mt-5 text-lg font-bold text-navy">{office.country}</h3>
-                  <p className="text-sm font-semibold text-aster-700">Marketplace store creation &amp; management</p>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </Container>
+      <section className="on-dark bg-ink text-white">
+        <div className="wrap band-tight grid items-end gap-x-16 gap-y-8 lg:grid-cols-12">
+          <div className="lg:col-span-5"><h2 className="t-h2">{sectionCopy.locations.title}</h2><p className="t-body mt-4 max-w-[40ch] text-body-dark">{sectionCopy.locations.description}</p></div>
+          <ul className="flex flex-wrap gap-x-12 gap-y-2 lg:col-span-7 lg:justify-end">{offices.map((o) => <li key={o.country} className="t-d1">{o.country}</li>)}</ul>
+        </div>
       </section>
-
-      <FAQ />
+      <Questions tone="white" />
     </Sized>
   );
 }

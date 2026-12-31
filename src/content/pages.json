@@ -1,60 +1,50 @@
 {
   "services": {
-    "eyebrow": "Our Services",
-    "title": "Marketplace store creation & management",
-    "description": "One partner to build, optimize and run your stores across Amazon, eBay, Etsy, OnBuy, TikTok Shop and Shopify.",
-    "image": "/images/case-tech.jpg",
-    "ctaTitle": "Ready to launch on a new marketplace?",
+    "title": "What we build, run and automate",
+    "description": "Five kinds of e-commerce work, from the storefront buyers see to the systems they never do.",
+    "ctaTitle": "",
     "ctaDescription": ""
   },
-  "whatWeDo": {
-    "eyebrow": "What We Do",
-    "title": "Everything your store needs, handled end-to-end",
-    "description": "From first listing to account health, we run the day-to-day of your marketplace channels so you can focus on the product and the brand.",
-    "image": "/images/case-warehouse.jpg",
-    "ctaTitle": "Not sure where to start?",
-    "ctaDescription": "Tell us your goals and we'll map the exact services your store needs to grow."
+  "solutions": {
+    "title": "Start with the problem you have",
+    "description": "Most people don't come to us asking for a service. They describe a day that isn't working. Find yours.",
+    "ctaTitle": "None of these sound like you?",
+    "ctaDescription": "Describe it in your own words. We reply within one business day."
+  },
+  "platforms": {
+    "title": "The platforms we work with",
+    "description": "Storefronts, marketplaces, ad channels and couriers, connected through their own APIs wherever they offer one.",
+    "ctaTitle": "Using something that isn't listed?",
+    "ctaDescription": "If it has an API or can export a file, there is usually a way. Ask us."
   },
   "caseStudies": {
-    "eyebrow": "Case Studies",
-    "title": "Stores we've grown",
-    "description": "Real marketplace results across Amazon, eBay, Etsy, Shopify and TikTok Shop. Filter by channel and open any project.",
-    "image": "/images/case-home.jpg",
-    "ctaTitle": "Want to see your store here?",
-    "ctaDescription": ""
+    "title": "How we think, shown rather than told",
+    "description": "These are concept demonstrations: complete solutions to problems online sellers face. We label them clearly, because they are not client projects.",
+    "ctaTitle": "Want one of these for your store?",
+    "ctaDescription": "Tell us what you sell and where. We'll tell you what it would take."
   },
   "about": {
-    "eyebrow": "About Alpha",
-    "title": "We build & run marketplace stores that grow",
-    "description": "Since 2021 we've launched 100+ stores on the world's biggest marketplaces.",
-    "image": "/images/about-team.jpg",
+    "title": "We build stores and the systems behind them",
+    "description": "An e-commerce company of developers, marketplace managers and automation engineers.",
     "ctaTitle": "",
     "ctaDescription": ""
   },
   "blog": {
-    "eyebrow": "Blog",
-    "title": "Marketplace insights & guides",
-    "description": "Practical playbooks from the team that builds and runs marketplace stores every day.",
-    "image": "/images/insight-amazon.jpg",
+    "title": "Guides from the work",
+    "description": "Practical reading for people who sell online.",
     "ctaTitle": "Want this handled for you?",
-    "ctaDescription": "Tell us your products and goals and we'll map the fastest path to growth across your marketplaces."
+    "ctaDescription": "Tell us about your products and channels. We reply within one business day."
   },
   "contact": {
-    "eyebrow": "Contact Us",
-    "title": "Let's grow your store",
-    "description": "Tell us about your products and goals — we'll reply within one business day with a clear plan.",
-    "image": "/images/case-beauty.jpg"
+    "title": "Tell us how your store works today",
+    "description": "A few details are enough to start. We reply within one business day."
   },
   "privacy": {
-    "eyebrow": "Legal",
     "title": "Privacy Policy",
-    "description": "How we collect, use and protect your information when you use our website and services.",
-    "image": "/images/about-team.jpg"
+    "description": "How we collect, use and protect your information when you use our website and services."
   },
   "terms": {
-    "eyebrow": "Legal",
     "title": "Terms & Conditions",
-    "description": "The terms that govern your use of our website and our marketplace services.",
-    "image": "/images/about-team.jpg"
+    "description": "The terms that govern your use of our website and our services."
   }
 }

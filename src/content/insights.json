@@ -6,7 +6,7 @@
     "readingTime": "6 min read",
     "date": "16 December 2026",
     "excerpt": "The pricing, fulfillment and account-health signals Amazon uses to pick the Featured Offer, and how to get them in your favor.",
-    "image": "/images/insight-amazon.jpg",
+    "image": "/images/guides/amazon-buy-box.webp",
     "body": [
       "To win the Amazon Buy Box in 2027, you need four things. Keep a fair total price (item plus shipping). Use fast, Prime-eligible delivery like FBA or Seller-Fulfilled Prime. Keep your account health strong, with an Order Defect Rate under 1%. And never run out of stock. Amazon checks these signals all the time, so you must keep working on them every day.",
       "The Buy Box is the box on the right side of a product page. It holds the \"Add to Cart\" and \"Buy Now\" buttons. Most Amazon sales go through it. If you do not have it, most shoppers will never see your offer.",
@@ -158,7 +158,7 @@
     "readingTime": "5 min read",
     "date": "26 February 2026",
     "excerpt": "Everything you need to set up Shop, connect creators and run your first LIVE.",
-    "image": "/images/insight-tiktok.jpg",
+    "image": "/images/guides/tiktok-shop-launch.webp",
     "body": [
       "TikTok Shop has become one of the fastest routes from discovery to checkout — but a rushed launch leaves sales on the table. Here's the checklist we run for every new brand we onboard.",
       "## 1. Set up Shop correctly",
@@ -184,7 +184,7 @@
     "readingTime": "7 min read",
     "date": "9 April 2026",
     "excerpt": "How tags, titles and attributes work together inside the Etsy search algorithm.",
-    "image": "/images/insight-etsy.jpg",
+    "image": "/images/guides/etsy-search.webp",
     "body": [
       "Etsy SEO rewards relevance and quality together. Stuffing keywords won't save a listing that buyers scroll past — but the right tags, titles and attributes put you in front of shoppers who are ready to buy.",
       "## How Etsy search actually works",
@@ -208,7 +208,7 @@
     "readingTime": "5 min read",
     "date": "",
     "excerpt": "Going away or need a break? Here’s how to put your eBay store on vacation, what to sort out before you leave, and how to switch it back on.",
-    "image": "/uploads/blog-z7m8ap.jpg",
+    "image": "/images/guides/ebay-vacation.webp",
     "body": [
       "eBay now calls its vacation mode feature Time Away. To put your eBay store on vacation, you need to go to My eBay, then Account settings, then Time Away settings.",
       "After that, select Schedule time away, choose Allow item sales or Pause item sales, set your start and end dates, and select Apply. You can pause sales for up to 30 days, or keep selling with later delivery dates for up to 15 days.",
@@ -307,7 +307,7 @@
     "readingTime": "6 min read",
     "date": "",
     "excerpt": "Is an eBay Store subscription worth the monthly fee? Here are the current plans and prices, who each one suits, how to get a discount, and how to cancel.\n",
-    "image": "/uploads/ebay-store-subscription-ea0y9m.webp",
+    "image": "/images/guides/ebay-subscription.webp",
     "body": [
       "## eBay Store Subscription: Is It Worth It?",
       "An eBay Store subscription costs between $4.95 and $2,999.95 a month on eBay.com, depending on the plan and whether you pay yearly or monthly. For most small and growing sellers, the plan to look at is Basic, which is $21.95 a month on a yearly plan or $27.95 on a monthly plan. It's usually worth it once you list enough items to use the extra free listings and the lower fees.",
@@ -390,7 +390,7 @@
     "readingTime": "6 min read",
     "date": "Nov 25, 2026",
     "excerpt": "Learn how to build an ecommerce SEO strategy that brings more buyers to your store. A simple step-by-step guide covering technical SEO, keywords, product pages and links.",
-    "image": "/uploads/seo-for-ecommerce-9l4zum.webp",
+    "image": "/images/guides/ecommerce-seo-steps.webp",
     "body": [
       "A successful ecommerce SEO strategy makes your product catalogue easy for search engines to crawl and aligns your pages with commercial buyer intent.",
       "This guide walks through the steps we follow when we plan SEO for an online store.",
@@ -485,7 +485,7 @@
     "readingTime": "6 min read",
     "date": "",
     "excerpt": "Want more organic sales from your Shopify store? Work through this Shopify SEO checklist to fix technical issues, improve your collection and product pages, speed up your store and rank higher on Google in 2026.",
-    "image": "/uploads/shopify-seo-qv2jwo.webp",
+    "image": "/images/guides/shopify-checklist.webp",
     "body": [
       "Shopify already handles a few things for you, like SSL, sitemaps and canonical tags. The rest is up to you: page titles, collection pages, speed, and content.",
       "And that is where most stores lose traffic.",
@@ -590,7 +590,7 @@
     "readingTime": "5 min read",
     "date": "",
     "excerpt": "SEO helps you rank, AEO helps you become the answer, and GEO helps AI tools mention your brand. Here is how AEO vs GEO and SEO differ, how they work together and which one to start with.",
-    "image": "/uploads/seo-geo-aeo-explained-dk25oo.webp",
+    "image": "/images/guides/seo-geo-aeo.webp",
     "body": [
       "SEO helps your website appear in traditional search results. AEO formats your pages so search engines can pull quick, direct answers into featured snippets and AI Overviews. GEO helps your brand and content get discovered, referenced, or cited in AI-generated responses.",
       "You do not have to pick just one. In fact, all three work together.",
@@ -708,7 +708,7 @@
     "readingTime": "9 min read",
     "date": "",
     "excerpt": "SEO isn't dead, but AI search has changed how people find businesses. Here is what still works, what to stop doing and what to fix this week.",
-    "image": "/uploads/is-seo-dead-4r8780.webp",
+    "image": "/images/guides/is-seo-dead.webp",
     "body": [
       "***Last updated: December 2026***",
       "No, SEO isn't dead. But **AI search has changed how people find answers, and it has killed a few old SEO habits.** Publishing generic 1,500-word blog posts just to answer basic definitions no longer brings easy traffic because Google AI Overviews and ChatGPT answer those questions right on the screen.",
@@ -822,7 +822,7 @@
     "readingTime": "10 min read",
     "date": "",
     "excerpt": "AI search is hard to measure, but not impossible. Here is how to track visibility, traffic and revenue from GEO and AEO, and how to choose the prompts to track.\n",
-    "image": "/uploads/roi-of-geo-and-aeo-qlp0ej.webp",
+    "image": "/images/guides/measure-roi.webp",
     "body": [
       "## How to Measure the ROI of GEO and AEO",
       "**To measure the ROI of GEO and AEO work, you need to track more than AI mentions and citations. You need to connect visibility with website visits, customer actions, qualified leads, and eventually revenue.**",
@@ -973,7 +973,7 @@
     "readingTime": "6 min read",
     "date": "",
     "excerpt": "Want more views and buyers on eBay? Follow these 10 practical steps to optimize your eBay listings, fix common SEO mistakes, and boost your daily sales.",
-    "image": "/uploads/ebay-listing-optimization-6ulqn9.webp",
+    "image": "/images/guides/optimize-listings.webp",
     "body": [
       "To optimize an eBay listing, write a title that uses close to all 80 characters, fill in every item specific that applies, upload clear photos, price against recent sold items, and set fast shipping with easy returns.",
       "These details help eBay match your products with relevant searches and give buyers the information they need to make a purchase.",
@@ -1099,7 +1099,7 @@
     "readingTime": "8 min read",
     "date": "",
     "excerpt": "Promoted Listings can lift your sales, but the ad fee comes straight out of your profit. This guide shows what they cost in 2026 and how the fee is worked out.",
-    "image": "/uploads/ebay-promoted-listings-cost-1vqhrd.webp",
+    "image": "/images/guides/promoted-cost.webp",
     "body": [
       "**The eBay Promoted Listings cost depends on the campaign type you choose.** With the General strategy, you pay an agreed percentage of the sale amount when an item sells after an ad click. With the Priority strategy, you pay for valid clicks, whether or not those clicks result in a sale.",
       "Are they worth it? Yes, when your profit margin can comfortably cover the ad rate. No, when the ad fee would eat most of what you earn on the item.",
@@ -1210,7 +1210,7 @@
     "readingTime": "9 min read",
     "date": "",
     "excerpt": "Google's Search Generative Experience (SGE) officially evolved into AI Overviews and AI Mode. Here is how these AI summaries change search rankings and how your business can get cited at the top of Google.",
-    "image": "/uploads/search-generative-experience-co6gob.webp",
+    "image": "/images/guides/search-generative.webp",
     "body": [
       "Search Generative Experience, or SGE, was Google's 2023 test of AI-written answers at the top of search results. It doesn't go by that name anymore. SGE grew into AI Overviews, which launched in the US in May 2024, and into AI Mode.",
       "In May 2026, Google connected the two so users can jump straight from an AI Overview into a follow-up conversation in AI Mode.",

@@ -1,16 +1,16 @@
 /**
  * Single source of truth for site content.
- * Alpha Digital Solutions is a marketplace store-creation & management agency.
- * The six services we offer: Amazon, eBay, Etsy, OnBuy, TikTok Shop, Shopify.
- * Icons are string keys resolved through `@/lib/icons`.
  *
- * Data now lives in JSON files under `@/content` (a git-backed JSON CMS).
- * This module imports that JSON, casts it to the existing TypeScript types
- * and re-exports everything under the same names so consumers are unchanged.
+ * The data lives in JSON files under `@/content` (a git-backed CMS, edited at /admin).
+ * This module types that JSON for the pages.
+ *
+ * Import it from server components only: pulling it into a "use client" file would send
+ * every article and service page to the browser. Client components take what they need as props.
  */
 
 import marketplacesData from "@/content/marketplaces.json";
-import capabilitiesData from "@/content/capabilities.json";
+import servicesData from "@/content/services.json";
+import solutionsData from "@/content/solutions.json";
 import caseStudiesData from "@/content/case-studies.json";
 import testimonialsData from "@/content/testimonials.json";
 import insightsData from "@/content/insights.json";
@@ -18,7 +18,6 @@ import faqsData from "@/content/faqs.json";
 import officesData from "@/content/offices.json";
 import whyUsData from "@/content/why-us.json";
 import processData from "@/content/process.json";
-import awardsData from "@/content/awards.json";
 import homeData from "@/content/home.json";
 import aboutData from "@/content/about.json";
 import sectionsData from "@/content/sections.json";
@@ -28,11 +27,45 @@ import footerData from "@/content/footer.json";
 import sizesData from "@/content/sizes.json";
 import legalData from "@/content/legal.json";
 
-export type IconKey = string;
+/* ─── Services: the five kinds of work ─── */
 
-/* ------------------------------------------------------------------ */
-/* Marketplaces (the six services)                                     */
-/* ------------------------------------------------------------------ */
+export const VISUALS = ["Storefront", "Listings", "Mapping", "Campaigns", "Dispatch"] as const;
+export type Visual = (typeof VISUALS)[number];
+
+export type Service = {
+  slug: string;
+  name: string;
+  /** One line for menus and lists. */
+  line: string;
+  title: string;
+  summary: string;
+  visual: Visual;
+  items: { title: string; text: string }[];
+  deliverables: string[];
+  /** Slugs of related platform or service pages. */
+  platforms: string[];
+  faqs: { question: string; answer: string }[];
+  seoTitle?: string;
+  seoDescription?: string;
+};
+
+export const services = servicesData as Service[];
+
+/* ─── Solutions: the same work, found by problem ─── */
+
+export type Solution = {
+  slug: string;
+  name: string;
+  situation: string;
+  summary: string;
+  steps: string[];
+  /** Slugs of the services involved. */
+  services: string[];
+};
+
+export const solutions = solutionsData as Solution[];
+
+/* ─── Platform pages (Shopify, eBay, OnBuy...) and the SEO service pages ─── */
 
 export type Marketplace = {
   slug: string;
@@ -84,156 +117,42 @@ export type ServiceSection = {
 
 export const marketplaces = marketplacesData as Marketplace[];
 
-/** The selling platforms (left menu column). The home headline and floating logos use only these. */
+/** Selling platforms ("Left" in the dashboard). */
 export const platforms = marketplaces.filter((m) => m.menuColumn === "Left");
 
-/* ------------------------------------------------------------------ */
-/* Navigation                                                          */
-/* ------------------------------------------------------------------ */
+/** Search and AI visibility pages ("Right" in the dashboard). */
+export const searchServices = marketplaces.filter((m) => m.menuColumn !== "Left" && m.menuColumn !== "Hidden");
 
-export type NavChild = { label: string; href: string; description?: string; logo?: string; icon?: IconKey };
-export type NavColumn = { heading?: string; items: NavChild[] };
-export type NavItem = { label: string; href: string; columns?: NavColumn[] };
-
-const menuItem = (m: Marketplace): NavChild => ({
-  label: m.name,
-  href: `/services#${m.slug}`,
-  description: m.blurb,
-  logo: m.logo,
-});
-
-export const mainNav: NavItem[] = [
-  { label: "Home", href: "/" },
-  {
-    label: "Services",
-    href: "/services",
-    // Each service picks its column in the CMS (Marketplaces > Services menu column).
-    columns: [
-      { heading: sectionsData.servicesMenu.leftHeading, items: platforms.map(menuItem) },
-      {
-        heading: sectionsData.servicesMenu.rightHeading,
-        items: marketplaces
-          .filter((m) => m.menuColumn !== "Left" && m.menuColumn !== "Hidden")
-          .map(menuItem),
-      },
-    ].filter((col) => col.items.length > 0),
-  },
-  {
-    label: "What we do",
-    href: "/what-we-do",
-    columns: [
-      {
-        items: [
-          { label: "Store Creation & Setup", href: "/what-we-do#setup", description: "Launch on any marketplace, fast", icon: "store" },
-          { label: "Listing & SEO", href: "/what-we-do#listing", description: "Rank higher, convert more", icon: "search" },
-          { label: "Advertising / PPC", href: "/what-we-do#ads", description: "Profitable, managed ad spend", icon: "megaphone" },
-        ],
-      },
-      {
-        items: [
-          { label: "Order & Inventory", href: "/what-we-do#operations", description: "Stay in stock, ship on time", icon: "package" },
-          { label: "Account Health", href: "/what-we-do#health", description: "Stay compliant and protected", icon: "shield-check" },
-          { label: "Branding & Design", href: "/what-we-do#design", description: "Stores that look the part", icon: "palette" },
-        ],
-      },
-    ],
-  },
-  { label: "Case Studies", href: "/portfolio" },
-  { label: "Blog", href: "/blog" },
-  { label: "About", href: "/about" },
-];
-
-/* ------------------------------------------------------------------ */
-/* Hero / generic copy                                                 */
-/* ------------------------------------------------------------------ */
-
-export const hero = {
-  badge: homeData.badge,
-  titleLead: homeData.titleLead,
-  titleRotators: homeData.titleRotators,
-  titleTail: homeData.titleTail,
-  subtitle: homeData.subtitle,
-  primaryCta: homeData.primaryCta,
-  secondaryCta: homeData.secondaryCta,
-};
-
-/* ------------------------------------------------------------------ */
-/* Awards / certifications (carousel)                                  */
-/* ------------------------------------------------------------------ */
-
-export type Award = { slug?: string; title: string; subtitle: string; icon: IconKey; logo?: string };
-
-export const awards = awardsData as Award[];
-
-/* ------------------------------------------------------------------ */
-/* Stats / counters                                                    */
-/* ------------------------------------------------------------------ */
-
-export type Stat = { value: number; suffix?: string; prefix?: string; label: string; icon: IconKey };
-
-export const stats: Stat[] = [
-  { value: 100, suffix: "+", label: "Stores launched", icon: "store" },
-  { value: 1, prefix: "$", suffix: "M+", label: "Revenue generated", icon: "trending-up" },
-  { value: 10, label: "Marketplaces mastered", icon: "globe" },
-  { value: 98, suffix: "%", label: "Client retention", icon: "smile" },
-];
-
-/* ------------------------------------------------------------------ */
-/* Why choose us (differentiators)                                     */
-/* ------------------------------------------------------------------ */
-
-export type Feature = { slug?: string; icon: IconKey; title: string; description: string };
-
-export const whyUs = whyUsData as Feature[];
-
-/* ------------------------------------------------------------------ */
-/* What we handle (platform tabs)                                      */
-/* ------------------------------------------------------------------ */
-
-export type CapabilityTab = { slug?: string; key: string; label: string; icon: IconKey; heading: string; description: string; points: string[] };
-
-export const capabilities = capabilitiesData as CapabilityTab[];
-
-/* ------------------------------------------------------------------ */
-/* Process                                                             */
-/* ------------------------------------------------------------------ */
-
-export type ProcessStep = { slug?: string; number: string; title: string; description: string; icon: IconKey };
-
-export const processSteps = processData as ProcessStep[];
-
-/* ------------------------------------------------------------------ */
-/* Case studies / success stories (carousel)                          */
-/* ------------------------------------------------------------------ */
-
-export const portfolioCategories = ["All", "Amazon", "eBay", "Etsy", "Shopify", "TikTok Shop"] as const;
-export type PortfolioCategory = (typeof portfolioCategories)[number];
+/* ─── Work ─── */
 
 export type Project = {
   slug: string;
   title: string;
-  category: Exclude<PortfolioCategory, "All">;
-  marketplaceLogo: string;
-  tags: string[];
+  /** Anything that is not a real client project is labeled as a demonstration on the page. */
+  kind: "Concept demonstration" | "Client project";
+  client?: string;
+  area: string;
+  visual: Visual | "Picture";
+  image?: string;
   excerpt: string;
-  description: string;
-  image: string;
+  objective: string;
+  challenge: string;
+  solution: { title: string; text: string }[];
+  stack: string[];
+  measures: string[];
+  /** Shown for client projects only. */
   results: { label: string; value: string }[];
 };
 
 export const projects = caseStudiesData as Project[];
 
-/* ------------------------------------------------------------------ */
-/* Testimonials                                                        */
-/* ------------------------------------------------------------------ */
+/* ─── Reviews: empty until real ones are added in the dashboard ─── */
 
-export type Testimonial = { slug?: string; quote: string; name: string; role: string; company: string; rating: number; initials: string };
+export type Testimonial = { slug: string; quote: string; name: string; role: string; company: string };
 
 export const testimonials = testimonialsData as Testimonial[];
 
-/* ------------------------------------------------------------------ */
-/* Insights / blog                                                     */
-/* ------------------------------------------------------------------ */
+/* ─── Guides (blog) ─── */
 
 export type Insight = {
   slug?: string;
@@ -258,70 +177,51 @@ export const insights = (insightsData as Insight[]).map((post) => ({
   image: post.image?.startsWith("/") ? post.image : INSIGHT_IMAGE_FALLBACK,
 }));
 
-/* ------------------------------------------------------------------ */
-/* Offices                                                             */
-/* ------------------------------------------------------------------ */
+/* ─── Everything else ─── */
 
 export type Office = { slug?: string; country: string; flag: string };
-
 export const offices = officesData as Office[];
 
-/* ------------------------------------------------------------------ */
-/* FAQ                                                                 */
-/* ------------------------------------------------------------------ */
-
 export type Faq = { slug?: string; question: string; answer: string };
-
 export const faqs = faqsData as Faq[];
 
-/* ------------------------------------------------------------------ */
-/* Contact form options                                                */
-/* ------------------------------------------------------------------ */
+export type Reason = { slug: string; title: string; description: string };
+export const whyUs = whyUsData as Reason[];
 
-export const interestOptions = homeData.interestOptions;
+export type ProcessStep = { slug: string; number: string; title: string; description: string; deliverable: string };
+export const processSteps = processData as ProcessStep[];
 
-export const budgetOptions = homeData.budgetOptions;
-
-export const sourceOptions = homeData.sourceOptions;
-
-/* ------------------------------------------------------------------ */
-/* Footer                                                              */
-/* ------------------------------------------------------------------ */
-
-export type FooterColumn = { heading: string; links: { label: string; href: string }[] };
-
-/** Footer copy + link columns, edited under "Footer" in the CMS. */
+export const home = homeData;
+export const about = aboutData;
+export const sectionCopy = sectionsData;
+export const seo = seoData;
+export const pageCopy = pagesData;
 export const footerContent = footerData;
+export const legal = legalData;
 
-/** Heading / paragraph size per page ("Small" | "Medium" | "Large"), from the CMS. */
+/** Heading / paragraph size per page ("Small" | "Medium" | "Large"), from the dashboard. */
 export const textSizes = sizesData;
 
-export const footerColumns: FooterColumn[] = footerData.columns;
+/* ─── Navigation ─── */
 
-/* ------------------------------------------------------------------ */
-/* About section + section headings (CMS-editable copy)                */
-/* ------------------------------------------------------------------ */
+export type NavData = {
+  services: { label: string; href: string; line: string; items: string[] }[];
+  search: { label: string; href: string }[];
+  solutions: { label: string; href: string; line: string }[];
+  platforms: { label: string; href: string; logo: string }[];
+};
 
-export type SectionCopy = { eyebrow: string; title: string; description: string };
+export const navData: NavData = {
+  services: services.map((s) => ({ label: s.name, href: `/services/${s.slug}`, line: s.line, items: s.items.map((i) => i.title) })),
+  search: searchServices.map((m) => ({ label: m.name, href: `/services/${m.slug}` })),
+  solutions: solutions.map((s) => ({ label: s.name, href: `/solutions#${s.slug}`, line: s.situation })),
+  platforms: platforms.map((m) => ({ label: m.name, href: `/services/${m.slug}`, logo: m.logo })),
+};
 
-export const aboutContent = aboutData;
-
-/** Eyebrow / title / intro line for each section, edited under "Section headings" in the CMS. */
-export const sectionCopy = sectionsData;
-
-/* ------------------------------------------------------------------ */
-/* SEO titles + meta descriptions (CMS-editable)                       */
-/* ------------------------------------------------------------------ */
-
-/** Per-page SEO title + meta description, edited under "SEO" in the CMS. */
-export const seo = seoData;
-
-/* ------------------------------------------------------------------ */
-/* Page banners + legal pages (CMS-editable)                           */
-/* ------------------------------------------------------------------ */
-
-/** Top banner (and bottom call-to-action) copy for each inner page. */
-export const pageCopy = pagesData;
-
-/** Privacy Policy + Terms & Conditions text. */
-export const legal = legalData;
+/** Name + address of any page under /services, whichever list it comes from. */
+export function serviceLink(slug: string): { label: string; href: string; logo?: string } | null {
+  const service = services.find((s) => s.slug === slug);
+  if (service) return { label: service.name, href: `/services/${slug}` };
+  const platform = marketplaces.find((m) => m.slug === slug);
+  return platform ? { label: platform.name, href: `/services/${slug}`, logo: platform.logo } : null;
+}

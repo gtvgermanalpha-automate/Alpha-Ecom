@@ -1,18 +1,18 @@
 [
   {
     "slug": "which-marketplaces-do-you-work-with",
-    "question": "Which marketplaces do you work with?",
-    "answer": "We create and manage stores on Amazon, eBay, Etsy, OnBuy, TikTok Shop and Shopify. We can run a single channel or manage all of them together from one place."
+    "question": "Which platforms do you work with?",
+    "answer": "Shopify, eBay, OnBuy, Amazon, Etsy and TikTok Shop every day. We also connect Google, Meta, payment providers and couriers. If your platform has an API or can export a file, ask us."
   },
   {
     "slug": "do-you-just-set-up-the-store-or-manage-it-too",
-    "question": "Do you just set up the store, or manage it too?",
-    "answer": "Both. We can do a one-off store creation, or run your channel end-to-end — listings, advertising, orders, account health and reporting. Most clients choose ongoing management."
+    "question": "Do you only build, or do you run it too?",
+    "answer": "Both. Some clients want a store or an integration built and handed over. Others keep us on to manage listings, orders, ads and reporting every month."
   },
   {
     "slug": "how-much-does-it-cost",
     "question": "How much does it cost?",
-    "answer": "It depends on the marketplaces and the level of management you need. After a short discovery call we'll send a clear, fixed proposal with no surprises."
+    "answer": "It depends on the channels, the catalog and how much we take on. After a first call we send a written proposal with a fixed scope and price."
   },
   {
     "slug": "how-quickly-can-my-store-go-live",
@@ -23,5 +23,10 @@
     "slug": "can-you-fix-or-recover-an-existing-account",
     "question": "Can you fix or recover an existing account?",
     "answer": "Yes. We regularly audit, clean up and recover under-performing or suspended accounts, then rebuild them into healthy, profitable channels."
+  },
+  {
+    "slug": "can-you-connect-ebay-and-onbuy",
+    "question": "Can you connect my eBay store to OnBuy?",
+    "answer": "Yes. We read your eBay listings, match them to OnBuy's catalog and keep stock, prices and orders in sync. You can see the steps in the automation section on our home page."
   }
 ]

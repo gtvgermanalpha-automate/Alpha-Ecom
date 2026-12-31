@@ -1,0 +1,121 @@
+[
+  {
+    "slug": "ecommerce-development",
+    "name": "E-commerce development",
+    "line": "Storefronts built to load fast and sell clearly.",
+    "title": "Storefronts engineered to sell",
+    "summary": "We design and build Shopify stores and custom storefronts, then keep improving the parts that decide a sale: product pages, search, cart and speed.",
+    "visual": "Storefront",
+    "items": [
+      { "title": "Shopify store development", "text": "A complete store: catalog, payments, shipping, tax and the apps you need, and none you don't." },
+      { "title": "Custom theme development", "text": "A theme written for your products, with sections your team can edit without a developer." },
+      { "title": "Shopify Liquid customization", "text": "Changes inside the theme code: product options, bundles, templates and cart logic." },
+      { "title": "Redesign and optimization", "text": "We keep what sells, rebuild what gets in the way and protect your search rankings during the move." },
+      { "title": "Custom e-commerce development", "text": "Storefronts and tools for businesses a standard platform cannot cover." },
+      { "title": "Storefront performance", "text": "Lighter images, less script and cleaner theme code, measured before and after." }
+    ],
+    "deliverables": ["A storefront your team can edit", "Theme code in your own Shopify account", "Speed measurements before and after", "A handover session for your team"],
+    "platforms": ["shopify"],
+    "faqs": [
+      { "question": "Do you work with an existing theme?", "answer": "Yes. If the theme is sound we improve it. If fixing it would cost more than replacing it, we tell you before any work starts." },
+      { "question": "Who owns the store and the code?", "answer": "You do. The store sits in your Shopify account and the theme code stays there." },
+      { "question": "Can you connect the store to our marketplaces?", "answer": "Yes. Products, prices, stock and orders can be connected as part of the build or later on." }
+    ]
+  },
+  {
+    "slug": "marketplace-management",
+    "name": "Marketplace management",
+    "line": "eBay, OnBuy and more, run as one operation.",
+    "title": "Every marketplace, run as one operation",
+    "summary": "We set up, manage and expand marketplace accounts. Listings, catalog, promotions, orders and account health stay with one team that knows each platform's rules.",
+    "visual": "Listings",
+    "items": [
+      { "title": "eBay management", "text": "Store set-up, item specifics, promoted listings, returns and seller standards." },
+      { "title": "OnBuy management", "text": "Product codes, catalog matching, pricing and day-to-day account work." },
+      { "title": "Marketplace expansion", "text": "Moving a catalog that already sells onto the next channel, in the right order." },
+      { "title": "Listing optimization", "text": "Titles, attributes, images and descriptions written for how each marketplace searches." },
+      { "title": "Catalog management", "text": "Variations, categories, barcodes and bulk edits kept consistent across channels." },
+      { "title": "Orders and compliance", "text": "Dispatch times, messages and policy checks, so account health is never a surprise." }
+    ],
+    "deliverables": ["A named account manager", "A clean, complete catalog", "A monthly report in plain language", "Policy issues flagged early"],
+    "platforms": ["ebay", "onbuy", "amazon", "etsy", "tiktok-shop", "shopify"],
+    "faqs": [
+      { "question": "Can you take over an account that is already running?", "answer": "Yes. We start with an audit of listings, policies and orders, then agree what changes first." },
+      { "question": "Which marketplace should we add next?", "answer": "It depends on your products, margins and stock. We compare the channels with your own numbers before recommending one." },
+      { "question": "Do we keep access to our accounts?", "answer": "Always. The accounts stay in your name and we work through user access you control." }
+    ]
+  },
+  {
+    "slug": "automation-engineering",
+    "name": "Automation and engineering",
+    "line": "The systems that keep stock, prices and orders in step.",
+    "title": "Automation that runs your store's back office",
+    "summary": "We build the connections between your channels, stock and couriers. A sale in one place updates every other place, and nobody has to copy anything by hand.",
+    "visual": "Mapping",
+    "items": [
+      { "title": "eBay to OnBuy integrations", "text": "Listings read from eBay, matched to OnBuy's catalog and kept up to date from then on." },
+      { "title": "API integrations", "text": "Direct connections to marketplaces, storefronts, couriers and the tools you already use." },
+      { "title": "Product synchronization", "text": "One product record that feeds every channel in the format it expects." },
+      { "title": "Inventory synchronization", "text": "Stock that drops everywhere when something sells anywhere." },
+      { "title": "Price synchronization", "text": "Pricing rules per channel, worked out from your costs, fees and margin." },
+      { "title": "Order automation", "text": "Orders collected, checked, labeled and tracked without retyping." },
+      { "title": "Workflow engineering", "text": "Custom automations for the jobs your team repeats every day." },
+      { "title": "Data synchronization systems", "text": "Scheduled and event-driven syncs with logs, retries and alerts when something fails." }
+    ],
+    "deliverables": ["A map of your current workflow", "Integrations with logs and alerts", "Documentation your team can read", "Support after launch"],
+    "platforms": ["ebay", "onbuy", "shopify", "amazon"],
+    "faqs": [
+      { "question": "What happens when a marketplace's API is down?", "answer": "Updates wait in a queue and are tried again. If something still fails, the system raises an alert with the product or order affected." },
+      { "question": "Do we have to change the tools we use?", "answer": "Not usually. We connect what you have first, and only suggest replacing a tool when it blocks the work." },
+      { "question": "Can you automate only one job?", "answer": "Yes. Many projects start with a single job, such as stock sync between two channels, and grow from there." }
+    ]
+  },
+  {
+    "slug": "performance-marketing",
+    "name": "Performance marketing and growth",
+    "line": "Meta and Google ads that know what is in stock.",
+    "title": "Advertising connected to your catalog",
+    "summary": "We run Meta and Google campaigns from your product data, fix the tracking behind them and work on the pages people land on. Spend follows margin and stock, not guesswork.",
+    "visual": "Campaigns",
+    "items": [
+      { "title": "Meta Ads", "text": "Catalog, prospecting and creative testing across Facebook and Instagram." },
+      { "title": "Google Ads", "text": "Shopping, Search and Performance Max campaigns, built on a clean product feed." },
+      { "title": "Conversion rate optimization", "text": "Finding where buyers stop, then testing a better version." },
+      { "title": "Growth strategy", "text": "Which products, channels and offers to push next, and which to stop." },
+      { "title": "Tracking and analytics", "text": "Events that fire once, in the right place, so reports match your orders." },
+      { "title": "Retargeting", "text": "Bringing back people who looked, with stock and price still correct." },
+      { "title": "Campaign optimization", "text": "Regular work on bids, budgets, search terms and products." }
+    ],
+    "deliverables": ["A tracking check before any spend", "Campaigns in your own ad accounts", "A product feed that stays clean", "A monthly report tied to orders"],
+    "platforms": ["shopify", "seo-services-for-ecommerce", "seo-services-for-shopify", "aeo-and-geo-services"],
+    "faqs": [
+      { "question": "Do you guarantee a return on ad spend?", "answer": "No, and nobody honestly can. We agree a target with you, show what the data says each month and change course when it is not working." },
+      { "question": "Who owns the ad accounts?", "answer": "You do. We work inside your accounts, so the history and data stay with you." },
+      { "question": "Do you also handle SEO?", "answer": "Yes. We cover SEO for online stores and Shopify, plus visibility in AI search." }
+    ]
+  },
+  {
+    "slug": "ecommerce-operations",
+    "name": "E-commerce operations",
+    "line": "The daily work, done properly and on time.",
+    "title": "The daily work behind every order",
+    "summary": "We take on the running of your store: products, orders, courier bookings and reporting. You keep the decisions and the overview. We keep the day moving.",
+    "visual": "Dispatch",
+    "items": [
+      { "title": "Store management", "text": "The routine jobs that keep a storefront correct: products, promotions, pages and stock." },
+      { "title": "Product management", "text": "New products added properly, old ones retired and every record kept complete." },
+      { "title": "Order processing", "text": "Orders checked, released and followed through to delivery." },
+      { "title": "Fulfillment workflows", "text": "Pick lists, packing rules and cut-off times that suit your warehouse or supplier." },
+      { "title": "Courier integrations", "text": "Labels, tracking numbers and service rules passed between your store and couriers." },
+      { "title": "Operational optimization", "text": "Finding the step that costs the most time, then removing it." },
+      { "title": "Reporting and business intelligence", "text": "Sales, stock and margin by channel in one place." }
+    ],
+    "deliverables": ["A written daily routine", "One view of orders across channels", "Courier rules set up and tested", "A monthly operations review"],
+    "platforms": ["shopify", "ebay", "onbuy", "amazon", "etsy", "tiktok-shop"],
+    "faqs": [
+      { "question": "Do you store or ship the products?", "answer": "No. We run the systems and the order flow. Your warehouse, supplier or fulfillment partner ships the goods." },
+      { "question": "Can you work with our existing team?", "answer": "Yes. We agree who does what, write it down and work from the same order list." },
+      { "question": "When is your team available?", "answer": "Monday to Friday, 9am to 6pm UK time." }
+    ]
+  }
+]

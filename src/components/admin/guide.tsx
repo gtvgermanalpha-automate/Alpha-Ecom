@@ -9,7 +9,8 @@ export type FieldGuide = { diagram: string; title: string; steps: string[] };
 
 const BG = "#f4f6fd";
 const BLOCK = "#d9dff2";
-const DARK = "#111144";
+const DARK = "#0a1236";
+const BLUE = "#1f49ff";
 const HOT = "#f98513";
 
 function Marker({ x, y, n }: { x: number; y: number; n: number }) {
@@ -78,20 +79,21 @@ const DIAGRAMS: Record<string, React.ReactNode> = {
       <Marker x={304} y={91} n={2} />
     </>
   ),
-  // Dark banner at the top of a page
+  // Top of an inner page
   hero: (
     <>
       <Chrome />
-      <rect x="0" y="16" width="320" height="96" fill={DARK} />
-      <Line x={24} y={34} w={50} h={4} />
-      <Line x={24} y={48} w={190} h={10} hot />
-      <Line x={24} y={64} w={130} h={10} hot />
-      <Line x={24} y={86} w={170} h={4} />
-      <Line x={24} y={95} w={140} h={4} />
-      <Box x={24} y={126} w={130} h={40} />
-      <Box x={166} y={126} w={130} h={40} />
-      <Marker x={232} y={58} n={1} />
-      <Marker x={210} y={92} n={2} />
+      <Line x={24} y={40} w={130} h={11} hot />
+      <Line x={24} y={57} w={96} h={11} hot />
+      <Line x={200} y={56} w={92} h={4} />
+      <Line x={200} y={65} w={70} h={4} />
+      <Box x={24} y={84} w={272} h={38} />
+      <rect x="0" y="136" width="320" height="44" fill={BLUE} />
+      <Line x={24} y={150} w={110} h={9} />
+      <Box x={200} y={144} w={92} h={28} />
+      <Marker x={168} y={46} n={1} />
+      <Marker x={186} y={60} n={2} />
+      <Marker x={150} y={155} n={3} />
     </>
   ),
   // Heading / paragraph size
@@ -224,70 +226,54 @@ const DIAGRAMS: Record<string, React.ReactNode> = {
       <Marker x={190} y={134} n={3} />
     </>
   ),
-  // Home page hero
+  // First screen of the home page
   homeHero: (
     <>
       <Chrome />
       <rect x="0" y="16" width="320" height="164" fill={DARK} />
-      <rect x={24} y={34} width={70} height={12} rx="6" fill="none" stroke={HOT} strokeWidth="1.5" />
-      <Line x={24} y={58} w={150} h={10} />
-      <Line x={24} y={74} w={110} h={10} hot />
-      <Line x={24} y={98} w={160} h={4} />
-      <Line x={24} y={107} w={130} h={4} />
-      <rect x={24} y={126} width={64} height={18} rx="9" fill={HOT} />
-      <rect x={96} y={126} width={64} height={18} rx="9" fill="none" stroke="#fff" />
-      <Box x={212} y={36} w={88} h={124} />
-      <Line x={222} y={48} w={50} h={5} />
-      {[0, 1, 2].map((i) => (
-        <rect key={i} x={222} y={62 + i * 22} width={68} height={14} rx="4" fill="none" stroke={i ? HOT : BLOCK} strokeWidth="1.5" />
-      ))}
-      <rect x={222} y={132} width={68} height={16} rx="8" fill={HOT} />
-      <Marker x={106} y={40} n={1} />
-      <Marker x={190} y={70} n={2} />
-      <Marker x={198} y={103} n={3} />
-      <Marker x={174} y={135} n={4} />
-      <Marker x={302} y={92} n={5} />
+      <Line x={24} y={50} w={104} h={11} hot />
+      <Line x={24} y={67} w={84} h={11} hot />
+      <Line x={24} y={92} w={110} h={4} />
+      <Line x={24} y={101} w={90} h={4} />
+      <rect x={24} y={120} width={58} height={18} rx="4" fill={BLUE} />
+      <Line x={92} y={127} w={36} h={4} />
+      {[0, 1, 2].map((i) => <Box key={i} x={162} y={44 + i * 34} w={42} h={26} />)}
+      <Box x={220} y={52} w={38} h={74} />
+      <Box x={272} y={48} w={34} h={34} fill="#1b2658" />
+      <Box x={272} y={92} w={34} h={34} fill="#1b2658" />
+      <Marker x={146} y={62} n={1} />
+      <Marker x={146} y={97} n={2} />
+      <Marker x={24} y={150} n={3} />
     </>
   ),
-  // About block: image left, text right
+  // About page
   about: (
     <>
       <Chrome />
-      <Box x={20} y={34} w={120} h={126} hot fill={BLOCK} />
-      <rect x={84} y={126} width={48} height={26} rx="6" fill="#fff" stroke={HOT} strokeWidth="1.5" />
-      <Line x={166} y={36} w={44} h={4} hot />
-      <Line x={166} y={48} w={126} h={9} hot />
-      <Line x={166} y={70} w={130} />
-      <Line x={166} y={80} w={120} />
-      <Line x={166} y={90} w={100} />
-      {[0, 1, 2].map((i) => (
-        <g key={i}>
-          <circle cx={170} cy={110 + i * 11} r="3" fill={HOT} />
-          <Line x={178} y={108 + i * 11} w={80 + i * 8} h={4} />
-        </g>
-      ))}
-      <rect x={166} y={144} width={62} height={16} rx="8" fill={HOT} />
-      <Marker x={80} y={84} n={1} />
-      <Marker x={154} y={48} n={2} />
-      <Marker x={154} y={82} n={3} />
-      <Marker x={154} y={121} n={4} />
-      <Marker x={242} y={152} n={5} />
+      <Line x={24} y={34} w={150} h={10} hot />
+      <Line x={24} y={50} w={110} h={10} hot />
+      {[0, 1, 2].map((i) => <Line key={i} x={160} y={72 + i * 9} w={i === 2 ? 90 : 130} h={4} />)}
+      {[0, 1, 2].map((i) => <Line key={i} x={24 + i * 92} y={112} w={44} h={10} hot={i === 0} />)}
+      <rect x="0" y="136" width="320" height="44" fill={DARK} />
+      <Line x={24} y={149} w={100} h={7} />
+      <Line x={170} y={150} w={110} h={4} />
+      <Marker x={190} y={44} n={1} />
+      <Marker x={146} y={80} n={2} />
+      <Marker x={82} y={117} n={3} />
+      <Marker x={136} y={152} n={4} />
     </>
   ),
-  // Centred heading above a block
+  // Heading of a block, with its intro line
   heading: (
     <>
       <Chrome />
-      <Line x={134} y={36} w={52} h={4} hot />
-      <Line x={80} y={50} w={160} h={10} hot />
-      <Line x={70} y={70} w={180} h={4} hot />
-      {[0, 1, 2].map((i) => (
-        <Box key={i} x={24 + i * 94} y={94} w={84} h={66} />
-      ))}
-      <Marker x={120} y={38} n={1} />
-      <Marker x={66} y={55} n={2} />
-      <Marker x={264} y={72} n={3} />
-      <Marker x={160} y={127} n={4} />
+      <Line x={24} y={40} w={130} h={11} hot />
+      <Line x={24} y={57} w={90} h={11} hot />
+      <Line x={200} y={56} w={92} h={4} hot />
+      <Line x={200} y={65} w={70} h={4} hot />
+      <Box x={24} y={92} w={272} h={70} />
+      <Marker x={168} y={46} n={1} />
+      <Marker x={186} y={60} n={2} />
     </>
   ),
   // Link preview card in a chat app
@@ -359,30 +345,6 @@ const DIAGRAMS: Record<string, React.ReactNode> = {
       <Marker x={98} y={82} n={1} />
       <Marker x={250} y={77} n={2} />
       <Marker x={288} y={112} n={3} />
-    </>
-  ),
-  // Tabbed "what we handle" block
-  tabs: (
-    <>
-      <Chrome />
-      {[0, 1, 2, 3].map((i) => (
-        <rect key={i} x={24 + i * 70} y={34} width={62} height={18} rx="9" fill={i === 1 ? HOT : "#fff"} stroke={BLOCK} />
-      ))}
-      <Box x={24} y={64} w={272} h={100} />
-      <Line x={38} y={78} w={120} h={8} hot />
-      <Line x={38} y={96} w={130} />
-      <Line x={38} y={106} w={110} />
-      <Line x={38} y={116} w={120} />
-      {[0, 1, 2, 3].map((i) => (
-        <g key={i}>
-          <circle cx={196} cy={82 + i * 20} r="5" fill={HOT} />
-          <Line x={208} y={80 + i * 20} w={66 + (i % 2) * 10} h={4} />
-        </g>
-      ))}
-      <Marker x={125} y={30} n={1} />
-      <Marker x={170} y={82} n={2} />
-      <Marker x={30} y={136} n={3} />
-      <Marker x={286} y={150} n={4} />
     </>
   ),
   // Case study card
@@ -466,62 +428,59 @@ const DIAGRAMS: Record<string, React.ReactNode> = {
       <Marker x={84} y={122} n={2} />
     </>
   ),
-  // Icon cards
-  featureCards: (
-    <>
-      <Chrome />
-      {[0, 1, 2].map((i) => (
-        <g key={i}>
-          <Box x={20 + i * 96} y={44} w={86} h={110} hot={i === 0} />
-          <circle cx={40 + i * 96} cy={66} r="10" fill={i === 0 ? HOT : BLOCK} />
-          <Line x={30 + i * 96} y={88} w={56} h={6} hot={i === 0} />
-          <Line x={30 + i * 96} y={104} w={66} h={4} />
-          <Line x={30 + i * 96} y={113} w={58} h={4} />
-          <Line x={30 + i * 96} y={122} w={48} h={4} />
-        </g>
-      ))}
-      <Marker x={66} y={66} n={1} />
-      <Marker x={98} y={91} n={2} />
-      <Marker x={98} y={116} n={3} />
-    </>
-  ),
-  // Numbered process steps
+  // Climbing steps
   steps: (
     <>
       <Chrome />
-      <line x1="50" x2="270" y1="62" y2="62" stroke={BLOCK} strokeDasharray="4 4" />
-      {[0, 1, 2, 3].map((i) => (
+      {[0, 1, 2, 3, 4].map((i) => (
         <g key={i}>
-          <circle cx={50 + i * 73} cy={62} r="13" fill={i === 0 ? HOT : DARK} />
-          <text x={50 + i * 73} y={66} textAnchor="middle" fontSize="11" fontWeight="700" fill="#fff">
-            {i + 1}
-          </text>
-          <Line x={26 + i * 73} y={90} w={48} h={6} hot={i === 0} />
-          <Line x={22 + i * 73} y={106} w={56} h={4} />
-          <Line x={26 + i * 73} y={115} w={46} h={4} />
+          <rect x={20 + i * 56} y={134 - i * 14} width="56" height={30 + i * 14} fill={BLUE} opacity={0.45 + i * 0.13} />
+          <Line x={22 + i * 56} y={98 - i * 14} w={12} h={4} hot={i === 1} />
+          <Line x={22 + i * 56} y={107 - i * 14} w={36} h={6} hot={i === 1} />
+          <Line x={22 + i * 56} y={119 - i * 14} w={44} h={4} />
         </g>
       ))}
-      <Marker x={50} y={38} n={1} />
-      <Marker x={50} y={136} n={2} />
-      <Marker x={123} y={136} n={3} />
+      <Marker x={66} y={82} n={1} />
+      <Marker x={126} y={94} n={2} />
+      <Marker x={66} y={116} n={3} />
     </>
   ),
-  // Moving row of award badges
-  badges: (
+  // A service or a solution: heading, picture, list
+  service: (
     <>
       <Chrome />
-      <Line x={110} y={36} w={100} h={7} />
-      {[0, 1, 2, 3].map((i) => (
+      <Line x={24} y={34} w={110} h={10} hot />
+      <Line x={24} y={52} w={120} h={4} />
+      <Line x={24} y={61} w={90} h={4} />
+      <Box x={176} y={28} w={120} h={52} hot />
+      {[0, 1, 2].map((i) => (
         <g key={i}>
-          <Box x={-10 + i * 88} y={64} w={78} h={70} hot={i === 1} />
-          <circle cx={29 + i * 88} cy={84} r="9" fill={i === 1 ? HOT : BLOCK} />
-          <Line x={4 + i * 88} y={102} w={50} h={6} hot={i === 1} />
-          <Line x={8 + i * 88} y={116} w={42} h={4} />
+          <Line x={24} y={98 + i * 16} w={80} h={6} hot={i === 0} />
+          <Line x={150} y={99 + i * 16} w={140} h={4} />
         </g>
       ))}
-      <Marker x={144} y={84} n={1} />
-      <Marker x={117} y={150} n={2} />
-      <Marker x={147} y={150} n={3} />
+      <Line x={24} y={156} w={60} h={6} />
+      <Line x={96} y={156} w={60} h={6} />
+      <Marker x={150} y={39} n={1} />
+      <Marker x={300} y={54} n={2} />
+      <Marker x={120} y={101} n={3} />
+      <Marker x={172} y={159} n={4} />
+    </>
+  ),
+  // Reasons in two columns
+  reasons: (
+    <>
+      <Chrome />
+      <rect x="24" y="34" width="272" height="12" rx="3" fill={BLUE} />
+      {[0, 1, 2, 3].map((i) => (
+        <g key={i} transform={`translate(${(i % 2) * 144} ${Math.floor(i / 2) * 52})`}>
+          <Line x={24} y={70} w={80} h={7} hot={i === 0} />
+          <Line x={24} y={84} w={112} h={4} />
+          <Line x={24} y={92} w={84} h={4} />
+        </g>
+      ))}
+      <Marker x={118} y={73} n={1} />
+      <Marker x={148} y={90} n={2} />
     </>
   ),
 };

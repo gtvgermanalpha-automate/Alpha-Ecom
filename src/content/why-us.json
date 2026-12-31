@@ -1,32 +1,9 @@
 [
-  {
-    "slug": "truly-end-to-end",
-    "icon": "layers",
-    "title": "Truly end-to-end",
-    "description": "Setup, listings, ads, orders and support — one team handles your entire channel."
-  },
-  {
-    "slug": "listings-that-rank",
-    "icon": "search",
-    "title": "Listings that rank",
-    "description": "Keyword-driven titles, rich content and SEO tuned to each marketplace's algorithm."
-  },
-  {
-    "slug": "profitable-ad-spend",
-    "icon": "megaphone",
-    "title": "Profitable ad spend",
-    "description": "Data-led PPC management focused on ACoS, ROAS and real, sustainable margin."
-  },
-  {
-    "slug": "account-health-first",
-    "icon": "shield-check",
-    "title": "Account health first",
-    "description": "We keep you compliant, protected from suspensions and ready to scale safely."
-  },
-  {
-    "slug": "a-dedicated-manager",
-    "icon": "users-round",
-    "title": "A dedicated manager",
-    "description": "One expert who knows your business, with transparent monthly reporting."
-  }
+  { "slug": "e-commerce-only", "title": "E-commerce is all we do", "description": "No brochure sites and no general marketing. Every person here works on online stores and marketplaces." },
+  { "slug": "technical-and-operational", "title": "Builders who also run stores", "description": "The team that writes an integration sits with the team that ships orders through it." },
+  { "slug": "built-for-you", "title": "Built around your business", "description": "We connect the tools you have and write what is missing, instead of forcing you into a package." },
+  { "slug": "automation-first", "title": "Automation before headcount", "description": "If a job repeats, we ask whether a person should be doing it at all." },
+  { "slug": "ready-to-grow", "title": "Ready for the next channel", "description": "One product record means adding a marketplace does not mean starting again." },
+  { "slug": "decided-by-data", "title": "Decisions from your numbers", "description": "Margin, stock and orders decide what happens next, not opinion." },
+  { "slug": "start-to-finish", "title": "One team, start to finish", "description": "Strategy, build, launch and daily running stay with the same people." }
 ]

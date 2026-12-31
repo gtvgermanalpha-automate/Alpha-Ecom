@@ -1,222 +1,285 @@
 "use client";
 
-import * as React from "react";
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Phone, Star, Mail } from "lucide-react";
+import * as React from "react";
 
+import type { NavData } from "@/lib/content";
 import { cn } from "@/lib/utils";
-import { mainNav, type NavItem } from "@/lib/content";
-import { siteConfig } from "@/lib/site";
-import { Icon } from "@/lib/icons";
-import { Button } from "@/components/ui/button";
-import { Container } from "@/components/shared/container";
-import { Logo } from "@/components/layout/logo";
-import { MobileNav } from "@/components/layout/mobile-nav";
+import { AlphaMark, Logo } from "@/components/layout/logo";
+import { ButtonLink } from "@/components/ui/button";
 
-export function Header() {
-  const [scrolled, setScrolled] = React.useState(false);
-  const [mobileOpen, setMobileOpen] = React.useState(false);
+type MenuKey = "services" | "solutions" | "platforms";
+const MENUS: { key: MenuKey; label: string; href: string }[] = [
+  { key: "services", label: "Services", href: "/services" },
+  { key: "solutions", label: "Solutions", href: "/solutions" },
+  { key: "platforms", label: "Platforms", href: "/platforms" },
+];
+const LINKS = [
+  { label: "Work", href: "/portfolio" },
+  { label: "Guides", href: "/blog" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
+];
+
+/**
+ * Transparent over the first screen (white text on the dark ones, listed in `grounds`), solid once the page moves. It steps out of the
+ * way while reading down and returns on the first scroll up.
+ */
+export function Header({ nav, email, grounds }: { nav: NavData; email: string; grounds: Record<string, "ink" | "volt"> }) {
   const pathname = usePathname();
-  const isHome = pathname === "/";
+  const [solid, setSolid] = React.useState(false);
+  const [away, setAway] = React.useState(false);
+  const [open, setOpen] = React.useState<MenuKey | null>(null);
+  const [preview, setPreview] = React.useState(0);
+  const sheet = React.useRef<HTMLDialogElement>(null);
+  const bar = React.useRef<HTMLElement>(null);
+  const timer = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   React.useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setSolid(y > 24);
+      if (Math.abs(y - last) > 8) {
+        setAway(y > last && y > 480);
+        last = y;
+      }
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // A new page closes everything.
+  React.useEffect(() => {
+    setOpen(null);
+    sheet.current?.close();
+  }, [pathname]);
+
+  React.useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(null);
+      bar.current?.querySelector<HTMLElement>(`[data-menu="${open}"]`)?.focus();
+    };
+    const onDown = (e: PointerEvent) => {
+      if (!bar.current?.contains(e.target as Node)) setOpen(null);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onDown);
+    };
+  }, [open]);
+
+  const show = (key: MenuKey) => {
+    clearTimeout(timer.current);
+    setOpen(key);
+  };
+  const hideSoon = () => {
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setOpen(null), 160);
+  };
+
+  const ground = solid || open ? undefined : grounds[pathname];
+  const dark = Boolean(ground);
+  const isHere = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+
   return (
-    <header className="sticky top-0 z-50 w-full">
-      {/* Top utility bar */}
-      <div
-        className={cn(
-          "hidden overflow-hidden bg-navy text-white transition-all duration-300 lg:block",
-          scrolled ? "max-h-0 opacity-0" : "max-h-12 opacity-100"
-        )}
-      >
-        <Container className="flex h-10 items-center justify-between text-xs">
-          <div className="flex items-center gap-6">
-            {siteConfig.phone ? (
-              <a href={`tel:${siteConfig.phoneHref}`} className="flex items-center gap-1.5 text-white/80 transition-colors hover:text-aster">
-                <Phone className="size-3.5" /> {siteConfig.phone}
-              </a>
-            ) : null}
-            <a href={`mailto:${siteConfig.email}`} className="flex items-center gap-1.5 text-white/80 transition-colors hover:text-aster">
-              <Mail className="size-3.5" /> {siteConfig.email}
-            </a>
-          </div>
-          <div className="flex items-center gap-2 text-white/80">
-            <span className="flex items-center gap-0.5 text-habanero">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <Star key={i} className="size-3.5 fill-current" />
-              ))}
-            </span>
-            5.0 rating
-          </div>
-        </Container>
-      </div>
-
-      {/* Main bar */}
-      <div
-        className={cn(
-          "border-b transition-all duration-300",
-          scrolled
-            ? "border-border bg-white/80 shadow-soft backdrop-blur-md"
-            : isHome
-              ? "border-transparent bg-transparent"
-              : "border-transparent bg-aster-50"
-        )}
-      >
-        <Container
-          className={cn(
-            "flex items-center justify-between gap-4 transition-all duration-300",
-            scrolled ? "h-16" : "h-18"
-          )}
-        >
-          <Logo priority />
-
-          <nav aria-label="Primary" className="hidden items-center gap-1 xl:flex">
-            {mainNav.map((item) =>
-              item.columns ? (
-                <NavDropdown key={item.label} item={item} pathname={pathname} />
-              ) : (
-                <NavLink key={item.label} href={item.href} active={isActive(pathname, item.href)}>
-                  {item.label}
-                </NavLink>
-              )
-            )}
-          </nav>
-
-          <div className="flex items-center gap-2">
-            <Button asChild className="hidden sm:inline-flex">
-              <Link href="/contact">Get a Free Quote</Link>
-            </Button>
-            <button
-              type="button"
-              onClick={() => setMobileOpen(true)}
-              aria-label="Open menu"
-              className="grid size-11 place-items-center rounded-full text-navy transition-colors hover:bg-aster-100 xl:hidden"
-            >
-              <svg viewBox="0 0 24 24" className="size-6" fill="none" aria-hidden="true">
-                <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-              </svg>
-            </button>
-          </div>
-        </Container>
-      </div>
-
-      <MobileNav open={mobileOpen} onClose={() => setMobileOpen(false)} pathname={pathname} />
-    </header>
-  );
-}
-
-function isActive(pathname: string, href: string) {
-  if (href === "/") return pathname === "/";
-  return pathname.startsWith(href);
-}
-
-function NavLink({ href, active, children }: { href: string; active?: boolean; children: React.ReactNode }) {
-  return (
-    <Link
-      href={href}
+    <header
+      ref={bar}
+      onPointerLeave={(e) => e.pointerType === "mouse" && hideSoon()}
+      onBlur={(e) => {
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget as Node)) setOpen(null);
+      }}
+      onFocus={() => setAway(false)}
       className={cn(
-        "link-underline relative rounded-full px-4 py-2 text-sm font-semibold transition-colors",
-        active ? "text-aster-700" : "text-navy hover:text-navy"
+        "fixed inset-x-0 top-0 z-50 transition-[transform,background-color,box-shadow,color] duration-300 ease-[var(--ease)]",
+        away && !open && "-translate-y-full",
+        dark ? "on-dark text-white" : "text-ink",
+        open ? "bg-white" : solid ? "bg-white/95 shadow-[0_1px_0_var(--line)]" : "bg-transparent"
       )}
     >
-      {children}
-    </Link>
-  );
-}
+      <div className="wrap flex h-[var(--head)] items-center justify-between gap-6">
+        <Logo onDark={dark} plain={ground === "volt"} />
 
-function NavDropdown({ item, pathname }: { item: NavItem; pathname: string }) {
-  const [open, setOpen] = React.useState(false);
-  const closeTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  const openNow = () => {
-    if (closeTimer.current) clearTimeout(closeTimer.current);
-    setOpen(true);
-  };
-  const closeSoon = () => {
-    closeTimer.current = setTimeout(() => setOpen(false), 110);
-  };
-
-  const hasLogos = item.columns?.some((c) => c.items.some((i) => i.logo));
-
-  return (
-    <div
-      className="relative"
-      onMouseEnter={openNow}
-      onMouseLeave={closeSoon}
-      onFocus={openNow}
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget as Node)) setOpen(false);
-      }}
-    >
-      <Link
-        href={item.href}
-        aria-haspopup="true"
-        aria-expanded={open}
-        className={cn(
-          "flex items-center gap-1 rounded-full px-4 py-2 text-sm font-semibold transition-colors",
-          isActive(pathname, item.href) ? "text-aster-700" : "text-navy hover:text-navy"
-        )}
-      >
-        {item.label}
-        <ChevronDown className={cn("size-4 transition-transform duration-200", open && "rotate-180 text-aster-700")} />
-      </Link>
-
-      <div
-        className={cn(
-          "absolute left-1/2 top-full z-50 -translate-x-1/2 pt-3 transition-all duration-200",
-          open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"
-        )}
-      >
-        <div
-          className={cn(
-            "grid gap-1 rounded-2xl border border-border bg-white p-3 shadow-card sm:grid-cols-2",
-            hasLogos ? "w-[min(94vw,44rem)]" : "w-[min(92vw,40rem)]"
-          )}
-          role="menu"
-        >
-          {item.columns?.map((col, ci) => (
-            <div key={ci} className="flex flex-col gap-1">
-              {col.heading ? (
-                <p className="px-3 pb-1 pt-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                  {col.heading}
-                </p>
-              ) : null}
-              {col.items.map((child) => (
-                <Link
-                  key={child.label}
-                  href={child.href}
-                  role="menuitem"
-                  className="group flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-aster-50"
-                >
-                  {child.logo ? (
-                    <span className="mt-0.5 grid size-10 shrink-0 place-items-center rounded-lg bg-white p-1.5 ring-1 ring-border">
-                      <Image src={child.logo} alt="" width={40} height={40} className="size-full object-contain" />
-                    </span>
-                  ) : child.icon ? (
-                    <span className="mt-0.5 grid size-10 shrink-0 place-items-center rounded-lg bg-aster-100 text-aster-700 transition-colors group-hover:bg-aster group-hover:text-navy">
-                      <Icon name={child.icon} className="size-5" />
-                    </span>
-                  ) : null}
-                  <span className="flex flex-col">
-                    <span className="text-sm font-semibold text-navy group-hover:text-aster-700">{child.label}</span>
-                    {child.description ? (
-                      <span className="text-xs leading-snug text-muted-foreground">{child.description}</span>
-                    ) : null}
-                  </span>
-                </Link>
-              ))}
-            </div>
+        <nav aria-label="Main" className="hidden items-center gap-1 xl:flex">
+          {MENUS.map((m) => (
+            <button
+              key={m.key}
+              type="button"
+              data-menu={m.key}
+              aria-expanded={open === m.key}
+              aria-controls={`menu-${m.key}`}
+              onPointerEnter={(e) => e.pointerType === "mouse" && show(m.key)}
+              onClick={(e) => setOpen(open === m.key && e.detail === 0 ? null : m.key)}
+              className="group flex h-11 items-center gap-1.5 rounded-md px-3.5 text-[0.9688rem] font-[500] tracking-[-0.01em]"
+            >
+              <span className={cn("nav-word", (open === m.key || isHere(m.href)) && "is-on")}>{m.label}</span>
+              <svg viewBox="0 0 10 6" className={cn("w-2.5 transition-transform duration-300", open === m.key && "rotate-180")} fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
+                <path d="m1 1 4 4 4-4" />
+              </svg>
+            </button>
           ))}
+          {LINKS.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              aria-current={isHere(l.href) ? "page" : undefined}
+              onPointerEnter={(e) => e.pointerType === "mouse" && hideSoon()}
+              className="flex h-11 items-center rounded-md px-3.5 text-[0.9688rem] font-[500] tracking-[-0.01em]"
+            >
+              <span className={cn("nav-word", isHere(l.href) && "is-on")}>{l.label}</span>
+            </Link>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <ButtonLink href="/contact" small look={dark ? "white" : "volt"} className="hidden sm:inline-flex">
+            Discuss your project
+          </ButtonLink>
+          <button
+            type="button"
+            aria-label="Open menu"
+            aria-haspopup="dialog"
+            onClick={() => sheet.current?.showModal()}
+            className="-mr-2.5 grid size-11 place-items-center xl:hidden"
+          >
+            <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+              <path d="M3 8h18M9 16h12" />
+            </svg>
+          </button>
         </div>
       </div>
-    </div>
+
+      {/* Large-screen panels. Their pages are only fetched ahead while the panel is open. */}
+      {MENUS.map((m) => (
+        <div
+          key={m.key}
+          id={`menu-${m.key}`}
+          inert={open !== m.key}
+          onPointerEnter={() => clearTimeout(timer.current)}
+          className={cn(
+            "absolute inset-x-0 top-full hidden overflow-hidden bg-white text-ink shadow-[0_1px_0_var(--line),0_40px_60px_-40px_rgb(10_18_54/0.45)] transition-[clip-path,visibility] duration-[380ms] ease-[var(--ease)] xl:block",
+            open === m.key ? "visible [clip-path:inset(0_0_-4rem_0)]" : "invisible [clip-path:inset(0_0_100%_0)]"
+          )}
+        >
+          <div className="wrap pb-11 pt-6">
+            {m.key === "services" ? (
+              <div className="grid grid-cols-12 gap-x-12">
+                <ul className="col-span-6">
+                  {nav.services.map((s, i) => (
+                    <li key={s.href}>
+                      <Link prefetch={open === m.key ? null : false}
+                        href={s.href}
+                        onPointerEnter={() => setPreview(i)}
+                        onFocus={() => setPreview(i)}
+                        className={cn("block py-2 text-[1.75rem] font-[540] leading-tight tracking-[-0.035em] transition-[color,transform] duration-300", preview === i ? "translate-x-2 text-volt" : "text-ink")}
+                      >
+                        {s.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <div className="col-span-6 border-l border-line pl-12">
+                  <div key={preview} className="swap min-h-[13.5rem]">
+                    <p className="t-lead max-w-[40ch]">{nav.services[preview]?.line}</p>
+                    <ul className="t-small mt-5 grid grid-cols-2 gap-x-6 gap-y-1.5 text-body">
+                      {nav.services[preview]?.items.map((i) => <li key={i}>{i}</li>)}
+                    </ul>
+                  </div>
+                </div>
+                <div className="t-small col-span-12 mt-7 flex flex-wrap items-center gap-x-7 gap-y-2 border-t border-line pt-5">
+                  {nav.search.map((s) => (
+                    <Link prefetch={open === m.key ? null : false} key={s.href} href={s.href} className="text-body hover:text-volt">{s.label}</Link>
+                  ))}
+                  <Link prefetch={open === m.key ? null : false} href="/services" className="wire ml-auto">All services</Link>
+                </div>
+              </div>
+            ) : m.key === "solutions" ? (
+              <div className="grid grid-cols-12 gap-x-12">
+                <p className="t-lead col-span-3 pt-3 text-body">Start with the problem you have.</p>
+                <ul className="col-span-9">
+                  {nav.solutions.map((s) => (
+                    <li key={s.href} className="border-b border-line last:border-0">
+                      <Link prefetch={open === m.key ? null : false} href={s.href} onClick={() => setOpen(null)} className="group grid grid-cols-9 items-baseline gap-6 py-3.5">
+                        <span className="col-span-6 text-[1.375rem] font-[540] leading-snug tracking-[-0.025em] transition-colors group-hover:text-volt">{s.line}</span>
+                        <span className="t-small col-span-3 text-body">{s.label}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <div className="t-small col-span-9 col-start-4 mt-4"><Link prefetch={open === m.key ? null : false} href="/solutions" className="wire">All solutions</Link></div>
+              </div>
+            ) : (
+              <div className="grid grid-cols-12 items-end gap-x-12">
+                <ul className="col-span-9 grid grid-cols-6 gap-3">
+                  {nav.platforms.map((p) => (
+                    <li key={p.href}>
+                      <Link prefetch={open === m.key ? null : false} href={p.href} className="group block">
+                        <span className="grid h-28 place-items-center rounded-[10px] bg-paper px-5 transition-colors duration-300 group-hover:bg-volt-soft">
+                          <Image src={p.logo} alt="" width={120} height={60} className="max-h-11 w-auto max-w-full object-contain" />
+                        </span>
+                        <span className="t-small mt-2.5 block font-[540] group-hover:text-volt">{p.label}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <div className="col-span-3">
+                  <p className="t-small text-body">Also connected: Google, Meta, payment providers and couriers.</p>
+                  <Link prefetch={open === m.key ? null : false} href="/platforms" className="wire t-small mt-4 inline-block">See what can sync</Link>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      ))}
+
+      {/* Small-screen menu: a native modal dialog, so focus and Escape are handled by the browser */}
+      <dialog
+        ref={sheet}
+        aria-label="Site menu"
+        className="sheet on-dark m-0 h-dvh max-h-none w-screen max-w-none flex-col bg-ink text-white open:flex"
+        onClick={(e) => {
+          if ((e.target as HTMLElement).closest("a")) sheet.current?.close();
+        }}
+      >
+        <div className="wrap flex h-[var(--head)] shrink-0 items-center justify-between">
+          <AlphaMark className="h-[1.9rem] w-auto text-order" />
+          <button type="button" autoFocus onClick={() => sheet.current?.close()} aria-label="Close menu" className="-mr-2.5 grid size-11 place-items-center">
+            <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="m5 5 14 14M19 5 5 19" /></svg>
+          </button>
+        </div>
+        <nav aria-label="Mobile" className="wrap flex-1 overflow-y-auto overscroll-contain pb-8 pt-3">
+          {MENUS.map((m) => (
+            <details key={m.key} name="sheet" className="ask !border-ink-line">
+              <summary className="!py-4 hover:!text-sky">
+                <span className="text-[1.75rem] font-[540] leading-none tracking-[-0.035em]">{m.label}</span>
+                <span className="cross" aria-hidden />
+              </summary>
+              <ul className="space-y-0.5 pb-5">
+                {(m.key === "services" ? [...nav.services, ...nav.search] : nav[m.key]).map((item) => (
+                  <li key={item.href}>
+                    <Link href={item.href} className="block py-2.5 text-[1.0625rem] text-body-dark">{item.label}</Link>
+                  </li>
+                ))}
+                <li><Link href={m.href} className="block py-2.5 text-[1.0625rem] font-[540] text-white">All {m.label.toLowerCase()}</Link></li>
+              </ul>
+            </details>
+          ))}
+          {LINKS.map((l) => (
+            <Link key={l.href} href={l.href} className="block border-t border-ink-line py-4 text-[1.75rem] font-[540] leading-none tracking-[-0.035em] last:border-b">{l.label}</Link>
+          ))}
+        </nav>
+        <div className="wrap shrink-0 border-t border-ink-line py-5">
+          <ButtonLink href="/contact" className="w-full">Discuss your project</ButtonLink>
+          <a href={`mailto:${email}`} className="mt-4 block text-center text-body-dark">{email}</a>
+        </div>
+      </dialog>
+    </header>
   );
 }
