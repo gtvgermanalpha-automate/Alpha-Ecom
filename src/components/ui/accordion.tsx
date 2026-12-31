@@ -1,40 +1,62 @@
+"use client";
+
 import * as React from "react";
+import * as AccordionPrimitive from "@radix-ui/react-accordion";
+import { ChevronDownIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
-/**
- * A question that opens. The browser's own <details>: it works before any script has loaded, the
- * browser's "find in page" also finds text in closed answers, and items that share a `name` close
- * each other. The movement is in cut.css (.acc).
- */
-export function Disclosure({
-  name,
-  title,
-  heading = true,
+const Accordion = AccordionPrimitive.Root;
+
+function AccordionItem({
   className,
-  titleClassName,
-  bodyClassName,
-  style,
-  children,
-}: {
-  name: string;
-  title: React.ReactNode;
-  /** False in a menu, where the names are not headings of the page. */
-  heading?: boolean;
-  className?: string;
-  titleClassName?: string;
-  bodyClassName?: string;
-  style?: React.CSSProperties;
-  children: React.ReactNode;
-}) {
-  const Title = heading ? "h3" : "span";
+  ...props
+}: React.ComponentProps<typeof AccordionPrimitive.Item>) {
   return (
-    <details name={name} className={cn("acc", className)} style={style}>
-      <summary className={cn("acc-title", titleClassName)}>
-        <Title className="acc-name">{title}</Title>
-        <span className="acc-mark" aria-hidden />
-      </summary>
-      <div className={bodyClassName}>{children}</div>
-    </details>
+    <AccordionPrimitive.Item
+      data-slot="accordion-item"
+      className={cn("border-b border-border last:border-b-0", className)}
+      {...props}
+    />
   );
 }
+
+function AccordionTrigger({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<typeof AccordionPrimitive.Trigger>) {
+  return (
+    <AccordionPrimitive.Header className="flex">
+      <AccordionPrimitive.Trigger
+        data-slot="accordion-trigger"
+        className={cn(
+          "flex flex-1 items-start justify-between gap-4 py-5 text-left text-lg font-semibold text-navy outline-none transition-all hover:text-primary focus-visible:ring-[3px] focus-visible:ring-primary/20 rounded-md [&[data-state=open]>svg]:rotate-180",
+          className
+        )}
+        {...props}
+      >
+        {children}
+        <ChevronDownIcon className="mt-1 size-5 shrink-0 text-primary transition-transform duration-200" />
+      </AccordionPrimitive.Trigger>
+    </AccordionPrimitive.Header>
+  );
+}
+
+function AccordionContent({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<typeof AccordionPrimitive.Content>) {
+  return (
+    <AccordionPrimitive.Content
+      data-slot="accordion-content"
+      className="overflow-hidden text-base text-muted-foreground data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
+      {...props}
+    >
+      <div className={cn("pb-5 pr-8 leading-relaxed", className)}>{children}</div>
+    </AccordionPrimitive.Content>
+  );
+}
+
+export { Accordion, AccordionItem, AccordionTrigger, AccordionContent };

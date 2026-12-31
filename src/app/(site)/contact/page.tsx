@@ -1,135 +1,195 @@
 import type { Metadata } from "next";
+import { Mail, Phone, Clock, Check, MapPin } from "lucide-react";
 
-import { budgetOptions, interestOptions, marketplaces, navLabels, pageCopy, seo, sourceOptions } from "@/lib/content";
+import { offices, sectionCopy, seo, pageCopy } from "@/lib/content";
 import { siteConfig, fullAddress } from "@/lib/site";
-import { pageTitle, shareMeta } from "@/lib/og";
-import { FILMS } from "@/lib/films";
-import { Film } from "@/components/film/film";
-import { Voices } from "@/components/type/voices";
+import { shareMeta } from "@/lib/og";
 import { Container } from "@/components/shared/container";
+import { Reveal } from "@/components/shared/reveal";
+import { SectionHeading } from "@/components/shared/section-heading";
 import { PageHero } from "@/components/sections/page-hero";
-import { Awards } from "@/components/sections/awards";
 import { FAQ } from "@/components/sections/faq";
 import { ContactForm } from "@/components/forms/contact-form";
 import { Sized } from "@/components/shared/sized";
-import { RichInline } from "@/components/shared/rich-text";
 
 const title = seo.contact.title;
 const description = seo.contact.description;
 
 export const metadata: Metadata = {
-  title: pageTitle(title),
+  title,
   description,
   alternates: { canonical: "/contact" },
   ...shareMeta("/contact", title, description),
 };
 
-// Wording of the consultation card and the contact cards, edited under "Page banners" in the CMS.
-const copy = pageCopy.contactContent;
+const consultationPoints = [
+  "A channel-by-channel review of where your store stands today",
+  "Honest advice on scope, pricing and the fastest path to growth",
+  "A clear next step — no pressure, no jargon, no obligation",
+];
 
 const contactMethods = [
   {
-    label: copy.emailLabel,
+    icon: Mail,
+    label: "Email us",
     value: siteConfig.email,
-    hint: copy.emailHint,
+    hint: "We reply within one business day",
     href: `mailto:${siteConfig.email}`,
   },
   {
-    label: copy.phoneLabel,
-    value: siteConfig.phone.trim(),
-    hint: copy.phoneHint,
+    icon: Phone,
+    label: "Call us",
+    value: siteConfig.phone,
+    hint: "Mon–Fri, for a quick chat",
     href: `tel:${siteConfig.phoneHref}`,
   },
   {
-    label: copy.hoursLabel,
+    icon: Clock,
+    label: "Office hours",
     value: siteConfig.officeHours,
     hint: siteConfig.timezone,
     href: undefined,
   },
   {
-    label: copy.officeLabel,
+    icon: MapPin,
+    label: "Head office",
     value: fullAddress,
-    hint: copy.officeHint,
+    hint: "Visits by appointment",
     href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`,
     external: true,
   },
-  // A method with no value (no phone or address set in the dashboard) is left out.
+  // A method left empty in the dashboard is not shown.
 ].filter((method) => method.value);
 
 export default function ContactPage() {
-  const { video, poster, image } = pageCopy.contact;
-  const film = video ? { src: video, poster: poster || image } : { src: FILMS.codeReview.src, poster: FILMS.codeReview.poster };
   return (
     <Sized page="contact">
-      <div className="contact-open">
-        <PageHero
-          eyebrow={pageCopy.contact.eyebrow}
-          title={pageCopy.contact.title}
-          description={pageCopy.contact.description}
-          breadcrumbs={[{ label: navLabels.contact }]}
-          layout="plain"
-          cta={null}
-        />
-        {/* Large screens only: on a phone the form is the next thing under the title. */}
-        <div className="contact-film slab-l">
-          <Film src={film.src} poster={film.poster} fill sizes="33vw" focus="62% 50%" />
-        </div>
-      </div>
+      <PageHero
+        eyebrow={pageCopy.contact.eyebrow}
+        title={pageCopy.contact.title}
+        description={pageCopy.contact.description}
+        breadcrumbs={[{ label: "Contact" }]}
+        image={pageCopy.contact.image}
+      />
 
-      <section id="enquiry" className="scroll-mt-20 bg-background pb-[var(--sec)] pt-[var(--gap-m)]">
-        <Container size="wide" className="grid gap-x-[clamp(3rem,6vw,8rem)] gap-y-16 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-          <div className="relative min-w-0">
-            <ContactForm
-              email={siteConfig.email}
-              interestOptions={interestOptions}
-              budgetOptions={budgetOptions}
-              sourceOptions={sourceOptions}
-              services={marketplaces.map(({ slug, name }) => ({ slug, name }))}
-            />
-          </div>
+      {/* Consultation + form */}
+      <section className="bg-aster-50 py-20 lg:py-28">
+        <Container>
+          <div className="grid gap-10 lg:grid-cols-5">
+            {/* LEFT — consultation card + contact methods */}
+            <div className="lg:col-span-2">
+              <Reveal direction="left">
+                <div className="relative overflow-hidden rounded-3xl bg-navy p-8 text-white shadow-card">
+                  <div
+                    className="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-aster/30 blur-3xl"
+                    aria-hidden
+                  />
+                  <div className="relative">
+                    <span className="eyebrow text-aster-700">
+                      <span className="h-px w-6 bg-aster" aria-hidden />
+                      Free consultation
+                    </span>
+                    <h2 className="mt-4 text-2xl font-extrabold leading-tight text-white sm:text-3xl">
+                      Book a 60-minute strategy session
+                    </h2>
+                    <p className="mt-3 leading-relaxed text-white/70">
+                      Hop on a call with a marketplace specialist and walk away with a plan you can
+                      act on — whether you work with us or not.
+                    </p>
 
-          <div className="min-w-0 lg:sticky lg:top-28 lg:self-start">
-            <h2 className="display-2 is-compact">
-              <Voices text={copy.title} />
-            </h2>
-            <p className="mt-5 max-w-[32rem] leading-relaxed text-ink-soft">
-              <RichInline text={copy.text} />
-            </p>
-            <ul className="mt-7 max-w-[32rem] space-y-4">
-              {copy.points.map((point, i) => (
-                <li key={i} className="flex items-start gap-3.5 leading-relaxed text-ink">
-                  <span className="lean-mark mt-[0.4em]" aria-hidden />
-                  {point}
-                </li>
-              ))}
-            </ul>
-
-            <dl className="mt-10">
-              {contactMethods.map((method) => (
-                <div key={method.label} className="border-t border-line-strong py-5">
-                  <dt className="text-[1rem] text-ink-soft">{method.label}</dt>
-                  <dd className="mt-1 break-words text-[clamp(1.25rem,1rem+0.7vw,1.75rem)] leading-tight tracking-[-0.035em] text-ink">
-                    {method.href ? (
-                      <a
-                        href={method.href}
-                        className="underline decoration-line-strong decoration-1 underline-offset-[0.25em] transition-colors hover:text-accent-ink hover:decoration-accent-ink"
-                        {...("external" in method && method.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      >
-                        {method.value}
-                      </a>
-                    ) : (
-                      method.value
-                    )}
-                  </dd>
-                  {method.hint ? <dd className="mt-1.5 text-[1rem] text-ink-soft">{method.hint}</dd> : null}
+                    <ul className="mt-7 space-y-4">
+                      {consultationPoints.map((point) => (
+                        <li key={point} className="flex items-start gap-3">
+                          <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-aster-100 text-aster">
+                            <Check className="size-3.5" strokeWidth={3} />
+                          </span>
+                          <span className="text-sm leading-relaxed text-white/80">{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
-              ))}
-            </dl>
+              </Reveal>
+
+              {/* Contact-method cards */}
+              <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+                {contactMethods.map((method, i) => {
+                  const MethodIcon = method.icon;
+                  const inner = (
+                    <div className="flex items-start gap-4 rounded-2xl border border-border bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-aster hover:shadow-card">
+                      <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-aster-100 text-aster-700">
+                        <MethodIcon className="size-5" />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                          {method.label}
+                        </p>
+                        <p className="mt-1 break-words font-semibold text-navy">{method.value}</p>
+                        <p className="mt-1 text-xs text-muted-foreground">{method.hint}</p>
+                      </div>
+                    </div>
+                  );
+                  return (
+                    <Reveal key={method.label} direction="up" delay={i + 1}>
+                      {method.href ? (
+                        <a
+                          href={method.href}
+                          className="block"
+                          {...("external" in method && method.external
+                            ? { target: "_blank", rel: "noopener noreferrer" }
+                            : {})}
+                        >
+                          {inner}
+                        </a>
+                      ) : (
+                        inner
+                      )}
+                    </Reveal>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* RIGHT — form */}
+            <div className="lg:col-span-3">
+              <Reveal direction="right">
+                <ContactForm />
+              </Reveal>
+            </div>
           </div>
         </Container>
       </section>
 
-      <Awards dark />
+      {/* Offices */}
+      <section className="bg-aster-50 py-20 lg:py-28">
+        <Container>
+          <SectionHeading
+            eyebrow={sectionCopy.locations.eyebrow}
+            title={sectionCopy.locations.title}
+            description={sectionCopy.locations.description}
+            className="mb-14"
+          />
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {offices.map((office, i) => (
+              <Reveal key={office.country} direction="up" delay={i + 1}>
+                <article className="h-full rounded-2xl border border-border bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-aster hover:shadow-card">
+                  <div className="flex items-center justify-between">
+                    <span className="text-3xl leading-none" aria-hidden>
+                      {office.flag}
+                    </span>
+                    <span className="grid size-9 place-items-center rounded-lg bg-aster-100 text-aster-700">
+                      <MapPin className="size-4" />
+                    </span>
+                  </div>
+                  <h3 className="mt-5 text-lg font-bold text-navy">{office.country}</h3>
+                  <p className="text-sm font-semibold text-aster-700">Marketplace store creation &amp; management</p>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </Container>
+      </section>
+
       <FAQ />
     </Sized>
   );

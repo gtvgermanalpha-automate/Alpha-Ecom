@@ -1,12 +1,22 @@
+"use client";
+
 import * as React from "react";
+import * as LabelPrimitive from "@radix-ui/react-label";
 
 import { cn } from "@/lib/utils";
 
-function Label({ className, ...props }: React.ComponentProps<"label">) {
+function Label({
+  className,
+  ...props
+}: React.ComponentProps<typeof LabelPrimitive.Root>) {
   return (
-    <label
+    <LabelPrimitive.Root
       data-slot="label"
-      className={cn("flex items-center gap-1 text-sm font-semibold text-navy select-none", className)}
+      className={cn(
+        "flex items-center gap-1 text-sm font-semibold text-navy select-none",
+        "peer-disabled:cursor-not-allowed peer-disabled:opacity-50",
+        className
+      )}
       {...props}
     />
   );

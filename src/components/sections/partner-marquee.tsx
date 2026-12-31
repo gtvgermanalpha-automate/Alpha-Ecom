@@ -1,42 +1,34 @@
 import Image from "next/image";
 
+import { Container } from "@/components/shared/container";
 import { Marquee } from "@/components/shared/marquee";
-import { Icon, iconMap, type IconName } from "@/lib/icons";
-import { logoBar, sectionCopy, type LogoBarItem } from "@/lib/content";
+import { marketplaces, sectionCopy } from "@/lib/content";
 
-/** One tool in a bar: its own logo (or a stand-in icon) with its name beside it. */
-function BarItem({ item }: { item: LogoBarItem }) {
-  const logo = item.logo?.trim();
-  const icon = item.icon && item.icon in iconMap ? (item.icon as IconName) : "sparkles";
-  return (
-    <span className="flex h-12 shrink-0 items-center gap-3">
-      {logo ? (
-        // Vector logos are served as they are; a bitmap is requested large enough for dense screens.
-        <Image src={logo} alt="" width={96} height={96} className="size-7 object-contain" />
-      ) : (
-        <span className="grid size-7 place-items-center text-accent-ink">
-          <Icon name={icon} className="size-5" aria-hidden />
-        </span>
-      )}
-      <span className="whitespace-nowrap text-[1.125rem] tracking-[-0.02em] text-ink">{item.name}</span>
-    </span>
-  );
-}
-
-/** The tools we work with, drifting in one line across the whole window. */
+/**
+ * Trust strip: an infinite marquee of the six marketplace logos we build &
+ * manage stores on. Logos render large and borderless (no tile/ring) for
+ * prominence. Server component — no interactivity beyond the CSS marquee.
+ */
 export function PartnerMarquee() {
-  if (!logoBar.length) return null;
-  // A short list is repeated until the bar is wider than a large screen, so the loop never shows a gap.
-  const passes = Math.max(1, Math.ceil(16 / logoBar.length));
-  const run = Array.from({ length: passes }, () => logoBar).flat();
-
   return (
-    <div role="group" aria-label={sectionCopy.marqueeLine} className="mt-[var(--sec-s)] border-y border-line py-5">
-      <Marquee duration={Math.max(48, run.length * 4.2)} itemClassName="gap-16 pr-16" className="pr-[var(--gut)]">
-        {run.map((item, i) => (
-          <BarItem key={`${item.slug ?? item.name}-${i}`} item={item} />
-        ))}
-      </Marquee>
-    </div>
+    <section className="border-y border-border bg-white py-14">
+      <Container>
+        <p className="mb-10 text-center text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+          {sectionCopy.marqueeLine}
+        </p>
+        <Marquee itemClassName="gap-20">
+          {marketplaces.map((m) => (
+            <Image
+              key={m.name}
+              src={m.logo}
+              alt={`${m.name} logo`}
+              width={260}
+              height={104}
+              className="h-16 w-auto max-w-[20rem] shrink-0 object-contain transition-transform duration-300 hover:scale-110"
+            />
+          ))}
+        </Marquee>
+      </Container>
+    </section>
   );
 }

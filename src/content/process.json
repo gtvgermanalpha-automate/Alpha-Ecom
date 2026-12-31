@@ -2,29 +2,29 @@
   {
     "slug": "01",
     "number": "01",
-    "title": "Start With a Free Call ",
-    "description": "We talk through your business, look at your website and ads, and work out where you're losing customers. ",
+    "title": "Discovery & Audit",
+    "description": "We learn your goals and audit your products, channels and competitors.",
     "icon": "search"
   },
   {
     "slug": "02",
     "number": "02",
-    "title": "Agree on the Plan ",
-    "description": "We show you what needs fixing first, what we're going to build, and a fixed price for all of it. ",
+    "title": "Strategy & Setup",
+    "description": "We pick the right marketplaces and build your stores the right way.",
     "icon": "pencil-ruler"
   },
   {
     "slug": "03",
     "number": "03",
-    "title": "Build and Launch ",
-    "description": "We get to work on your campaigns and website and put everything live. ",
+    "title": "Launch & Optimize",
+    "description": "Listings go live, ads switch on, and we tune for ranking and conversion.",
     "icon": "rocket"
   },
   {
     "slug": "04",
     "number": "04",
-    "title": "Run It and Report Back ",
-    "description": "We manage the day-to-day, fix what isn't working, and send you a clear monthly report on what's bringing in business.",
+    "title": "Scale & Report",
+    "description": "We grow profitably and keep you informed with transparent monthly reports.",
     "icon": "trending-up"
   }
 ]

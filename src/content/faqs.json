@@ -1,32 +1,27 @@
 [
   {
-    "slug": "what-does-alpha-digital-solutions-do",
-    "question": "What does Alpha Digital Solutions do?",
-    "answer": "We work in two areas. Digital marketing: SEO, AEO and GEO (AI search), social media marketing, and PPC and paid social. Website design & development: business websites, Shopify stores and WordPress sites. You can use one service or combine them under one team."
+    "slug": "which-marketplaces-do-you-work-with",
+    "question": "Which marketplaces do you work with?",
+    "answer": "We create and manage stores on Amazon, eBay, Etsy, OnBuy, TikTok Shop and Shopify. We can run a single channel or manage all of them together from one place."
   },
   {
-    "slug": "which-digital-marketing-services-do-you-offer",
-    "question": "Which digital marketing services do you offer?",
-    "answer": "Four: SEO, AEO and GEO (visibility in AI search such as ChatGPT, Gemini and Google's AI Overviews), social media marketing, and PPC and paid social on Google and Meta. You can take one on its own or run them together under one plan."
-  },
-  {
-    "slug": "do-you-work-with-service-businesses",
-    "question": "Which kinds of business do you work with?",
-    "answer": "HVAC and home service companies, lawyers, accountants, med spas, salons, clinics, consultants, agencies and brands with a Shopify store. The plan is built around how your customers find and choose you."
-  },
-  {
-    "slug": "how-long-before-marketing-shows-results",
-    "question": "How long before I see results from marketing?",
-    "answer": "Paid ads can bring enquiries within days of launch. SEO and AI search usually show clear movement in three to six months, and social media builds steadily over a similar period. We report every month so you can see the trend."
+    "slug": "do-you-just-set-up-the-store-or-manage-it-too",
+    "question": "Do you just set up the store, or manage it too?",
+    "answer": "Both. We can do a one-off store creation, or run your channel end-to-end — listings, advertising, orders, account health and reporting. Most clients choose ongoing management."
   },
   {
     "slug": "how-much-does-it-cost",
     "question": "How much does it cost?",
-    "answer": "It depends on the services and the level of support you need. After a short discovery call we'll send a clear, fixed proposal with no surprises."
+    "answer": "It depends on the marketplaces and the level of management you need. After a short discovery call we'll send a clear, fixed proposal with no surprises."
   },
   {
-    "slug": "what-kind-of-software-do-you-build",
-    "question": "What kind of websites do you build?",
-    "answer": "Business websites and landing pages, Shopify stores and WordPress sites. We also redesign and speed up existing ones. Every project starts with a short discovery call and a fixed proposal."
+    "slug": "how-quickly-can-my-store-go-live",
+    "question": "How quickly can my store go live?",
+    "answer": "A new marketplace store is typically live within 5–10 business days, depending on verification and catalog size. We'll give you an exact timeline up front."
+  },
+  {
+    "slug": "can-you-fix-or-recover-an-existing-account",
+    "question": "Can you fix or recover an existing account?",
+    "answer": "Yes. We regularly audit, clean up and recover under-performing or suspended accounts, then rebuild them into healthy, profitable channels."
   }
 ]

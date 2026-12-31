@@ -1,50 +1,35 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowLeft, Home } from "lucide-react";
 
-import { categories, navLabels } from "@/lib/content";
-import { FILMS } from "@/lib/films";
-import { Film } from "@/components/film/film";
-import { SiteChrome } from "@/components/layout/site-chrome";
 import { Button } from "@/components/ui/button";
-import { Voices } from "@/components/type/voices";
-
-export const metadata: Metadata = { title: "Page not found", robots: { index: false } };
+import { Container } from "@/components/shared/container";
 
 export default function NotFound() {
-  const links = [
-    ...categories.map((c) => ({ label: c.name, href: c.href })),
-    { label: navLabels.caseStudies, href: "/portfolio" },
-    { label: navLabels.blog, href: "/blog" },
-  ];
   return (
-    <SiteChrome>
-      <section className="lost under-header on-dark">
-        <div className="lost-film">
-          <Film src={FILMS.browsing.src} poster={FILMS.browsing.poster} fill priority sizes="(min-width: 64rem) 57vw, 100vw" focus="45% 45%" />
+    <section className="relative flex min-h-[70vh] items-center overflow-hidden bg-aster-50">
+      <div className="pointer-events-none absolute inset-0 bg-grid opacity-60" aria-hidden />
+      <Container className="relative text-center">
+        <p className="font-display text-[8rem] font-extrabold leading-none text-gradient sm:text-[12rem]">
+          404
+        </p>
+        <h1 className="mt-2 text-3xl font-bold text-navy sm:text-4xl">This page took a day off</h1>
+        <p className="mx-auto mt-4 max-w-md text-lg text-muted-foreground">
+          The page you&apos;re looking for doesn&apos;t exist or has moved. Let&apos;s get you back
+          on track.
+        </p>
+        <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <Button asChild size="lg">
+            <Link href="/">
+              <Home className="size-4" /> Back to home
+            </Link>
+          </Button>
+          <Button asChild size="lg" variant="outline">
+            <Link href="/contact">
+              <ArrowLeft className="size-4" /> Contact support
+            </Link>
+          </Button>
         </div>
-        <div className="lost-copy">
-          <h1 className="display-1">
-            <Voices text="We can't find that page" rise />
-          </h1>
-          <div className="lost-say settle max-lg:mt-6">
-            <p className="lead text-ink-soft">
-              The address may have changed, or the page may be gone. The home page, or one of these, should get you there.
-            </p>
-            <Button asChild variant="cyan" size="xl" className="mt-8">
-              <Link href="/" data-magnet>
-                Go to the home page
-              </Link>
-            </Button>
-          </div>
-          <ul className="lost-links max-lg:mt-12">
-            {links.map((link) => (
-              <li key={link.href}>
-                <Link href={link.href}>{link.label}</Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    </SiteChrome>
+      </Container>
+    </section>
   );
 }

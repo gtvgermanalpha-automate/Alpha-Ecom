@@ -1,13 +1,11 @@
 import Link from "next/link";
-import { Archive, ArrowRight, Database, FileText } from "lucide-react";
+import { ArrowRight, Database, FileText } from "lucide-react";
 
 import { collections } from "@/lib/cms/registry";
 
 export default function AdminDashboard() {
-  const objects = collections.filter((c) => c.mode === "object" && !c.unused);
-  const lists = collections.filter((c) => c.mode === "list" && !c.unused);
-  // Kept for later, but no page shows them, so editing them changes nothing on the site.
-  const parked = collections.filter((c) => c.unused);
+  const objects = collections.filter((c) => c.mode === "object");
+  const lists = collections.filter((c) => c.mode === "list");
 
   return (
     <div>
@@ -18,9 +16,6 @@ export default function AdminDashboard() {
 
       <Section title="Site" icon={<FileText className="size-4" />} items={objects} />
       <Section title="Collections" icon={<Database className="size-4" />} items={lists} />
-      {parked.length ? (
-        <Section title="Not on the site at present" icon={<Archive className="size-4" />} items={parked} />
-      ) : null}
     </div>
   );
 }

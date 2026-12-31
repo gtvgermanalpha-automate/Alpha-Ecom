@@ -15,49 +15,21 @@ export type Collection = {
   file: string; // repo-relative path
   mode: CollectionMode;
   idField?: string; // list entries are addressed by this field (default "slug")
-  /** Where an entry's page lives: its address is this followed by the slug. */
-  pagePath?: string;
-  /** The page path is a real page, so a changed slug leaves a redirect from the old address. */
-  pageRedirects?: boolean;
-  /** How the order of this list shows on the site (the line under the list's title in the dashboard). */
-  orderNote?: string;
   titleField?: string; // which field to show as an entry's title in lists
   fields: FieldSpec[];
   guide?: FieldSpec["guide"]; // picture + directions shown at the top of the section
-  unused?: boolean; // kept for later, but no page shows it at present
   validate: (data: unknown) => ValidationResult;
 };
 
 const ctaFields: FieldSpec[] = [
-  { key: "label", label: "Button text", type: "string", required: true, max: 40 },
-  { key: "href", label: "Link (for example /contact)", type: "string", required: true },
-];
-
-const areaFields: FieldSpec[] = [
-  { key: "name", label: "Name", type: "string", required: true, max: 40 },
-  {
-    key: "heroTitle",
-    label:
-      "Headline of this area (kept, but not shown at present: the home page uses the name)",
-    type: "text",
-    plain: true,
-    max: 90,
-  },
-  {
-    key: "heroText",
-    label: "Text beside this area on the home page. Empty: the summary below is used",
-    type: "text",
-    max: 220,
-  },
-  { key: "description", label: "Summary (Services page, and the home page when the text above is empty)", type: "text", required: true, max: 220 },
-  { key: "heroVideo", label: "Clip shown for this area on the Our Story page", type: "string" },
-  { key: "heroPoster", label: "The clip's still frame (shown until it plays)", type: "string" },
+  { key: "label", type: "string", required: true },
+  { key: "href", type: "string", required: true },
 ];
 
 const headingFields: FieldSpec[] = [
   {
     key: "eyebrow",
-    label: "Small label (used in the menus; most sections no longer show it above the title)",
+    label: "Small label",
     type: "string",
     required: true,
     max: 60,
@@ -78,7 +50,6 @@ const seoFields: FieldSpec[] = [
     key: "description",
     label: "Meta description (aim for 140-160 characters)",
     type: "text",
-    plain: true,
     required: true,
     max: 220,
   },
@@ -95,7 +66,6 @@ const seoOverrideFields: FieldSpec[] = [
     key: "seoDescription",
     label: "Meta description (optional - leave empty to use the default)",
     type: "text",
-    plain: true,
     max: 220,
   },
 ];
@@ -117,16 +87,6 @@ const bannerFields: FieldSpec[] = [
     max: 300,
   },
   { key: "image", label: "Background image", type: "string", required: true },
-  {
-    key: "video",
-    label: "Background clip that plays over the image (optional - empty shows the image alone)",
-    type: "string",
-  },
-  {
-    key: "poster",
-    label: "Clip's first frame, shown until it plays (optional - empty uses the background image)",
-    type: "string",
-  },
 ];
 
 const bannerWithCtaFields: FieldSpec[] = [
@@ -168,7 +128,6 @@ const legalDocFields: FieldSpec[] = [
         key: "body",
         label: 'Paragraphs (start a line with "- " for a bullet point)',
         type: "string[]",
-        rich: true,
         required: true,
         max: 1500,
       },
@@ -176,12 +135,17 @@ const legalDocFields: FieldSpec[] = [
   },
 ];
 
-// Keep in step with SOCIAL_PLATFORMS in src/lib/site.ts (each needs an icon there).
-const SOCIAL_PLATFORM_NAMES = ["Facebook", "LinkedIn", "Instagram", "X (Twitter)", "YouTube"] as const;
+const socialFields: FieldSpec[] = [
+  { key: "facebook", type: "string", format: "url" },
+  { key: "linkedin", type: "string", format: "url" },
+  { key: "instagram", type: "string", format: "url" },
+  { key: "twitter", type: "string", format: "url" },
+  { key: "youtube", type: "string", format: "url" },
+];
 
 const TEXT_SIZES = ["Small", "Medium", "Large"] as const;
-// The first one is what a newly created service starts with.
-const SERVICE_AREAS = ["Digital Marketing", "Website Design & Development"] as const;
+// "Right" first: it is what a newly created service starts with.
+const MENU_COLUMNS = ["Right", "Left", "Hidden"] as const;
 const SECTION_STYLES = ["Cards", "List", "Steps", "Table", "Text"] as const;
 const sizeFields: FieldSpec[] = [
   {
@@ -197,19 +161,12 @@ const sizeFields: FieldSpec[] = [
     enum: TEXT_SIZES,
   },
 ];
-// Keep in step with `portfolioServices` in lib/content.
-const PORTFOLIO_SERVICES = [
-  "SEO",
-  "AEO & GEO",
-  "Social Media Marketing",
-  "PPC & Paid Social",
-  "Website Design & Development",
-] as const;
 const PORTFOLIO_CATEGORIES = [
-  "Website",
-  "Google",
+  "Amazon",
+  "eBay",
+  "Etsy",
   "Shopify",
-  "WordPress",
+  "TikTok Shop",
 ] as const;
 
 /** Attach a guide panel to the first field of a shared field set. */
@@ -233,165 +190,53 @@ const defs: Omit<Collection, "validate">[] = [
       { key: "tagline", type: "string" },
       { key: "description", type: "text", required: true },
       { key: "email", type: "string", format: "email", required: true },
-      {
-        key: "phone",
-        label: "Phone number as shown (empty hides it from the footer, mobile menu, Contact and legal pages)",
-        type: "string",
-      },
-      {
-        key: "phoneHref",
-        label: "Phone number for the tap-to-call link: digits only, with country code, for example +923001234567",
-        type: "string",
-      },
-      {
-        key: "whatsapp",
-        label:
-          "WhatsApp number for the floating chat button, with country code (for example +923001234567). Empty hides the button",
-        type: "string",
-        max: 20,
-      },
-      {
-        key: "gaMeasurementId",
-        label:
-          "Google Analytics 4 measurement ID (looks like G-XXXXXXXXXX). Empty keeps analytics and the cookie bar off; with an ID set, analytics only runs for visitors who press Accept",
-        type: "string",
-        max: 20,
-      },
+      { key: "phone", label: "Phone (empty: not shown)", type: "string" },
+      { key: "phoneHref", label: "Phone for the call link, digits only", type: "string" },
       { key: "foundedYear", type: "number" },
       {
         key: "address",
         type: "object",
         fields: [
-          { key: "street", label: "Street (leave the address empty to hide it everywhere)", type: "string" },
+          { key: "street", label: "Street (leave the address empty to hide it)", type: "string" },
           { key: "city", type: "string" },
           { key: "country", type: "string" },
-          { key: "countryCode", label: "Country code (two letters, for search engines)", type: "string" },
+          { key: "countryCode", type: "string" },
         ],
       },
       { key: "officeHours", type: "string" },
       { key: "timezone", type: "string" },
-      {
-        key: "topBar",
-        label: "Announcement bar (the dark strip above the menu)",
-        type: "object",
-        fields: [
-          { key: "text", label: "Text (leave empty to hide the bar)", type: "string", max: 110 },
-          { key: "linkLabel", label: "Link text", type: "string", max: 40 },
-          { key: "linkHref", label: "Link address, for example /contact", type: "string" },
-        ],
-      },
       { key: "ogImage", type: "string" },
-      {
-        key: "social",
-        label: "Social links: the round icons in the footer, in this order. Add or remove as needed",
-        type: "object[]",
-        itemLabel: "Social link",
-        fields: [
-          { key: "platform", label: "Network", type: "string", required: true, enum: SOCIAL_PLATFORM_NAMES },
-          {
-            key: "url",
-            label: "Page address (the full link, starting with https://)",
-            type: "string",
-            format: "url",
-            required: true,
-          },
-        ],
-      },
+      { key: "social", type: "object", fields: socialFields },
     ],
   },
   {
     id: "home",
-    label: "Home page",
-    description:
-      "Hero headline and buttons, the large figures, the buttons inside the home page sections and the contact-form choices.",
+    label: "Home & hero copy",
+    description: "Hero headline, subtitle, CTAs and contact-form options.",
     file: "src/content/home.json",
     mode: "object",
     fields: [
+      { key: "badge", type: "string", required: true },
+      { key: "titleLead", type: "string", required: true },
+      { key: "titleRotators", type: "string[]", required: true },
+      { key: "titleTail", type: "string", required: true },
+      { key: "subtitle", type: "text", required: true },
+      { key: "primaryCta", type: "object", required: true, fields: ctaFields },
       {
-        key: "headline",
-        label: "First screen: the headline (short; about 45 characters looks best)",
-        type: "string",
-        required: true,
-        max: 90,
-      },
-      { key: "intro", label: "First screen: the sentences under the headline", type: "text", required: true, max: 260 },
-      { key: "primaryCta", label: "First screen: main button (cyan)", type: "object", required: true, fields: ctaFields },
-      { key: "secondaryCta", label: "First screen: second button (outlined)", type: "object", required: true, fields: ctaFields },
-      {
-        key: "websitesVideo",
-        label: "First screen: the websites clip. It plays after the marketing clip, then the two repeat. A wide clip of 4 to 8 seconds works best; sound is never played. Empty: only the marketing clip plays",
-        type: "string",
-      },
-      {
-        key: "showcaseLabel",
-        label: "Our Story page, wide video: what it shows (read aloud by screen readers)",
-        type: "string",
-        max: 160,
-      },
-      { key: "showcaseVideo", label: "Our Story page, wide video: the clip", type: "string" },
-      {
-        key: "showcasePoster",
-        label: "Our Story page, wide video: its first frame, shown until it plays",
-        type: "string",
-      },
-      {
-        key: "stats",
-        guide: {
-          diagram: "stats",
-          title: "Results: the dark section with the large figures",
-          steps: [
-            "Title and intro line. These are edited under Section headings > Results.",
-            "The two buttons.",
-            "The figures. Each has a number that counts up, optional characters before and after it, and a caption. Four fit the row.",
-          ],
-        },
-        label: "Results: the figures (four fit the row)",
-        type: "object[]",
-        itemLabel: "Figure",
-        required: true,
-        fields: [
-          { key: "prefix", label: "Before the number (for example $)", type: "string", max: 6 },
-          { key: "value", label: "Number (digits only; it counts up on screen)", type: "number", required: true },
-          { key: "suffix", label: "After the number (for example +, % or M+)", type: "string", max: 6 },
-          { key: "label", label: "Caption", type: "string", required: true, max: 60 },
-        ],
-      },
-      {
-        key: "performanceCtas",
-        label: "Results: buttons",
-        type: "object",
-        required: true,
-        fields: [
-          { key: "primary", label: "Main button (cyan)", type: "object", required: true, fields: ctaFields },
-          { key: "secondary", label: "Second button (outlined)", type: "object", required: true, fields: ctaFields },
-        ],
-      },
-      {
-        key: "processCta",
-        label: "How we work: button under the steps",
+        key: "secondaryCta",
         type: "object",
         required: true,
         fields: ctaFields,
       },
-      {
-        key: "interestOptions",
-        label: 'Contact form: choices under "I\'m interested in"',
-        type: "string[]",
-        required: true,
-      },
-      { key: "budgetOptions", label: 'Contact form: choices under "Project budget"', type: "string[]", required: true },
-      {
-        key: "sourceOptions",
-        label: 'Contact form: choices under "How did you hear about us"',
-        type: "string[]",
-        required: true,
-      },
+      { key: "interestOptions", type: "string[]", required: true },
+      { key: "budgetOptions", type: "string[]", required: true },
+      { key: "sourceOptions", type: "string[]", required: true },
     ],
   },
   {
     id: "about",
-    label: "About Alpha",
-    description: "The About block on the Our Story page: image, title, paragraphs, ticked points and button.",
+    label: "About Alpha section",
+    description: 'The "About Alpha" block on the home and About pages.',
     file: "src/content/about.json",
     mode: "object",
     fields: [
@@ -407,7 +252,6 @@ const defs: Omit<Collection, "validate">[] = [
         key: "paragraphs",
         label: "Paragraphs",
         type: "string[]",
-        rich: true,
         required: true,
         max: 800,
       },
@@ -417,6 +261,13 @@ const defs: Omit<Collection, "validate">[] = [
         type: "string[]",
         required: true,
         max: 80,
+      },
+      {
+        key: "cta",
+        label: "Button",
+        type: "object",
+        required: true,
+        fields: ctaFields,
       },
       { key: "image", type: "string", required: true },
       {
@@ -428,14 +279,14 @@ const defs: Omit<Collection, "validate">[] = [
       },
       {
         key: "statValue",
-        label: "Badge on the image: number",
+        label: "Floating stat - number",
         type: "string",
         required: true,
         max: 24,
       },
       {
         key: "statLabel",
-        label: "Badge on the image: caption",
+        label: "Floating stat - caption",
         type: "string",
         required: true,
         max: 40,
@@ -446,150 +297,99 @@ const defs: Omit<Collection, "validate">[] = [
     id: "sections",
     label: "Section headings",
     description:
-      "Menu titles, the two service areas, the heading above each section, and the wording of the buttons used across the site.",
+      "The small label, title and intro line above each section of the site.",
     file: "src/content/sections.json",
     mode: "object",
     fields: [
       {
-        key: "nav",
-        label: "Top navigation: menu titles",
+        key: "servicesMenu",
+        label: "Services menu (top navigation): column headings",
         type: "object",
         required: true,
         fields: [
-          { key: "services", label: "Services menu (the dropdown)", type: "string", required: true, max: 30 },
-          { key: "caseStudies", label: "Case studies page", type: "string", required: true, max: 30 },
-          { key: "blog", label: "Knowledge page (Blog)", type: "string", required: true, max: 30 },
-          { key: "about", label: "Our Story page (About)", type: "string", required: true, max: 30 },
-          { key: "contact", label: "Contact page (card in the Our Story menu)", type: "string", required: true, max: 30 },
+          { key: "leftHeading", label: "Left column heading", type: "string", required: true, max: 40 },
+          { key: "rightHeading", label: "Right column heading", type: "string", required: true, max: 40 },
         ],
-      },
-      {
-        key: "categories",
-        label:
-          "Service areas: name and summary. Used for the two chapters on the home page, the Services menu columns, the Services page groups and the Our Story page",
-        type: "object",
-        required: true,
-        fields: [
-          { key: "marketing", label: "Area 1: digital marketing", type: "object", required: true, fields: areaFields },
-          { key: "software", label: "Area 2: website design & development", type: "object", required: true, fields: areaFields },
-        ],
-      },
-      {
-        key: "services",
-        label:
-          "Services. Title: the large opening statement on the home page. Intro line: the sentence under it. All three: the heading of the list on the Services page",
-        type: "object",
-        required: true,
-        fields: headingFields,
       },
       {
         key: "marqueeLine",
-        label: "Home: heading above the two service areas",
+        label: "Line above the marketplace logos",
         type: "string",
         required: true,
         max: 120,
       },
       {
-        key: "performance",
-        label: "Home: Results (the dark section). The figures are under Home page",
-        type: "object",
-        required: true,
-        fields: headingFields,
-      },
-      {
-        key: "process",
-        label: "Home: How we work. The small label is also a card in the Our Story menu",
-        type: "object",
-        required: true,
-        fields: headingFields,
-      },
-      {
-        key: "testimonials",
-        label: "Testimonials (home, Our Story and Case Studies pages)",
-        type: "object",
-        required: true,
-        fields: [
-          ...headingFields,
-          {
-            key: "ratingLine",
-            label: "Line beside the Google stars (empty hides it)",
-            type: "string",
-            max: 60,
-          },
-        ],
-      },
-      {
-        key: "insights",
-        label: "Articles: heading on the home page, and inside the Knowledge menu",
-        type: "object",
-        required: true,
-        fields: headingFields,
-      },
-      {
-        key: "faq",
-        label: "FAQ (home, Services and Contact pages)",
-        type: "object",
-        required: true,
-        fields: headingFields,
-      },
-      {
-        key: "cta",
-        label: "Closing banner near the end of each page. A page can set its own title and text under Page banners",
-        type: "object",
-        required: true,
-        fields: [
-          { key: "title", type: "string", required: true },
-          { key: "description", label: "Text", type: "text", required: true, max: 300 },
-          { key: "emailLabel", label: "Email button text", type: "string", required: true, max: 40 },
-        ],
-      },
-      {
-        key: "caseStudies",
-        label: "Case studies: heading on the Case Studies page and inside the Case Studies menu",
+        key: "services",
+        label: "Marketplaces grid (home)",
         type: "object",
         required: true,
         fields: headingFields,
       },
       {
         key: "whyUs",
-        label: "Why Alpha (Our Story page). The small label is also a card in the Our Story menu",
+        label: "Why Alpha",
         type: "object",
         required: true,
         fields: headingFields,
-      },
-      {
-        key: "buttons",
-        label: "Buttons and small labels used across the site",
-        type: "object",
-        required: true,
-        fields: [
-          { key: "consultation", label: "The main button, on every page (opens the contact form)", type: "string", required: true, max: 32 },
-          {
-            key: "exploreArea",
-            label: "Home: button on each area card (the area name is added after it)",
-            type: "string",
-            required: true,
-            max: 24,
-          },
-          { key: "viewAllServices", label: "Services menu: link under the list", type: "string", required: true, max: 40 },
-          { key: "viewAllCaseStudies", label: "Case Studies menu: button", type: "string", required: true, max: 40 },
-          {
-            key: "viewAllArticles",
-            label: "Home articles row and Knowledge menu: button",
-            type: "string",
-            required: true,
-            max: 40,
-          },
-          { key: "readMore", label: "Article cards: link text", type: "string", required: true, max: 30 },
-          { key: "talkToUs", label: "Our Story page: button in the Why Alpha block", type: "string", required: true, max: 40 },
-        ],
       },
       {
         key: "platformTabs",
-        label: 'Not shown on the site at present: heading of the "What we handle" cards',
+        label: "What we handle (scrolling tabs)",
         type: "object",
         required: true,
         fields: headingFields,
+      },
+      {
+        key: "caseStudies",
+        label: "Case studies",
+        type: "object",
+        required: true,
+        fields: headingFields,
+      },
+      {
+        key: "testimonials",
+        label: "Testimonials",
+        type: "object",
+        required: true,
+        fields: headingFields,
+      },
+      {
+        key: "insights",
+        label: "Insights / blog",
+        type: "object",
+        required: true,
+        fields: headingFields,
+      },
+      {
+        key: "faq",
+        label: "FAQ",
+        type: "object",
+        required: true,
+        fields: headingFields,
+      },
+      {
+        key: "capabilities",
+        label: "Capabilities (What we do page)",
+        type: "object",
+        required: true,
+        fields: headingFields,
+      },
+      {
+        key: "locations",
+        label: "Locations (Contact page)",
+        type: "object",
+        required: true,
+        fields: headingFields,
+      },
+      {
+        key: "cta",
+        label: "Bottom call-to-action banner",
+        type: "object",
+        required: true,
+        fields: [
+          { key: "title", type: "string", required: true },
+          { key: "description", type: "text", required: true, max: 300 },
+        ],
       },
     ],
   },
@@ -597,7 +397,7 @@ const defs: Omit<Collection, "validate">[] = [
     id: "seo",
     label: "SEO titles & descriptions",
     description:
-      'Search-engine title and meta description for each page. " | Alpha Digital Solutions" is added after every title automatically, except the home page. Service pages and blog articles have their own SEO fields inside each Services / Articles entry.',
+      'Search-engine title and meta description for each page. " | Alpha Digital Solutions" is added after every title automatically, except the home page. Service pages and blog articles have their own SEO fields inside each Marketplaces / Insights entry.',
     file: "src/content/seo.json",
     mode: "object",
     fields: [
@@ -616,6 +416,13 @@ const defs: Omit<Collection, "validate">[] = [
         fields: seoFields,
       },
       {
+        key: "whatWeDo",
+        label: "What We Do page",
+        type: "object",
+        required: true,
+        fields: seoFields,
+      },
+      {
         key: "caseStudies",
         label: "Case Studies page",
         type: "object",
@@ -624,7 +431,7 @@ const defs: Omit<Collection, "validate">[] = [
       },
       {
         key: "about",
-        label: "Our Story page (About)",
+        label: "About page",
         type: "object",
         required: true,
         fields: seoFields,
@@ -638,7 +445,7 @@ const defs: Omit<Collection, "validate">[] = [
       },
       {
         key: "blog",
-        label: "Knowledge page (Blog index)",
+        label: "Blog index page",
         type: "object",
         required: true,
         fields: seoFields,
@@ -676,7 +483,6 @@ const defs: Omit<Collection, "validate">[] = [
             key: "description",
             label: "Preview description",
             type: "text",
-            plain: true,
             required: true,
             max: 220,
           },
@@ -695,13 +501,20 @@ const defs: Omit<Collection, "validate">[] = [
     id: "pages",
     label: "Page banners",
     description:
-      "The banner at the top of each inner page (label, title, intro line, background image), the closing banner at the bottom, and the Contact page's own text.",
+      "The banner at the top of each inner page (label, title, intro line, background image) and the call-to-action banner at the bottom.",
     file: "src/content/pages.json",
     mode: "object",
     fields: [
       {
         key: "services",
         label: "Services page",
+        type: "object",
+        required: true,
+        fields: bannerWithCtaFields,
+      },
+      {
+        key: "whatWeDo",
+        label: "What We Do page",
         type: "object",
         required: true,
         fields: bannerWithCtaFields,
@@ -715,14 +528,14 @@ const defs: Omit<Collection, "validate">[] = [
       },
       {
         key: "about",
-        label: "Our Story page (About)",
+        label: "About page",
         type: "object",
         required: true,
         fields: bannerWithCtaFields,
       },
       {
         key: "blog",
-        label: "Knowledge page (Blog)",
+        label: "Blog page",
         type: "object",
         required: true,
         fields: bannerWithCtaFields,
@@ -733,31 +546,6 @@ const defs: Omit<Collection, "validate">[] = [
         type: "object",
         required: true,
         fields: bannerFields,
-      },
-      {
-        key: "contactContent",
-        label: "Contact page: consultation card and contact cards (beside the form)",
-        type: "object",
-        required: true,
-        fields: [
-          { key: "eyebrow", label: "Consultation card: small label", type: "string", required: true, max: 60 },
-          { key: "title", label: "Consultation card: title", type: "string", required: true },
-          { key: "text", label: "Consultation card: text", type: "text", required: true, max: 300 },
-          { key: "points", label: "Consultation card: ticked points", type: "string[]", required: true, max: 140 },
-          { key: "emailLabel", label: "Email card: label", type: "string", required: true, max: 30 },
-          { key: "emailHint", label: "Email card: small line under the address", type: "string", max: 80 },
-          { key: "phoneLabel", label: "Phone card: label", type: "string", required: true, max: 30 },
-          { key: "phoneHint", label: "Phone card: small line under the number", type: "string", max: 80 },
-          {
-            key: "hoursLabel",
-            label: "Office hours card: label (the hours and time zone are under Site settings)",
-            type: "string",
-            required: true,
-            max: 30,
-          },
-          { key: "officeLabel", label: "Address card: label", type: "string", required: true, max: 30 },
-          { key: "officeHint", label: "Address card: small line under the address", type: "string", max: 80 },
-        ],
       },
       {
         key: "privacy",
@@ -861,7 +649,7 @@ const defs: Omit<Collection, "validate">[] = [
     id: "sizes",
     label: "Text sizes",
     description:
-      "Heading and paragraph size for each page: Small, Medium (the normal size) or Large. Service pages have their own size options inside each Services entry.",
+      "Heading and paragraph size for each page: Small, Medium (the normal size) or Large. The six service pages have their own size options inside each Marketplaces entry.",
     file: "src/content/sizes.json",
     mode: "object",
     fields: [
@@ -888,6 +676,13 @@ const defs: Omit<Collection, "validate">[] = [
         fields: sizeFields,
       },
       {
+        key: "whatWeDo",
+        label: "What We Do page",
+        type: "object",
+        required: true,
+        fields: sizeFields,
+      },
+      {
         key: "caseStudies",
         label: "Case Studies page",
         type: "object",
@@ -896,7 +691,7 @@ const defs: Omit<Collection, "validate">[] = [
       },
       {
         key: "about",
-        label: "Our Story page (About)",
+        label: "About page",
         type: "object",
         required: true,
         fields: sizeFields,
@@ -910,7 +705,7 @@ const defs: Omit<Collection, "validate">[] = [
       },
       {
         key: "blog",
-        label: "Knowledge page and all articles",
+        label: "Blog page and all articles",
         type: "object",
         required: true,
         fields: sizeFields,
@@ -926,15 +721,11 @@ const defs: Omit<Collection, "validate">[] = [
   },
   {
     id: "marketplaces",
-    label: "Services",
+    label: "Marketplaces",
     description:
-      "Every service shown across the site, in two areas: digital marketing and website design & development. Each entry also holds the content of its own service page: sections, FAQs and buttons.",
+      "The six marketplace services shown across the site. Each entry also holds the content of its own service page: sections, FAQs and buttons.",
     file: "src/content/marketplaces.json",
     mode: "list",
-    pagePath: "/services/",
-    pageRedirects: true,
-    orderNote:
-      "Cards are grouped by service area. Inside an area the site shows them in this order; set a card's position with the number box or the arrows.",
     titleField: "name",
     fields: [
       { key: "slug", type: "string", format: "slug", required: true },
@@ -954,57 +745,16 @@ const defs: Omit<Collection, "validate">[] = [
         },
       },
       { key: "logo", type: "string", required: true },
-      {
-        key: "unlisted",
-        label:
-          "Hide from the menus, the Services page and the home page. The page itself stays live, in search and in the sitemap",
-        type: "boolean",
-      },
-      {
-        key: "screenshot",
-        label:
-          "Service page: real screenshot shown beside the overview (the platform, or work of ours). Empty leaves it out",
-        type: "string",
-      },
-      {
-        key: "screenshotAlt",
-        label: "Screenshot: one-line description for screen readers and search engines",
-        type: "string",
-        max: 200,
-      },
-      {
-        key: "heroImage",
-        label: "Service page: banner photo (also the still frame behind the banner clip)",
-        type: "string",
-      },
-      { key: "heroVideo", label: "Service page: looping clip behind the banner", type: "string" },
-      {
-        key: "heroPoster",
-        label: "Service page: the clip's first frame, shown until it plays (optional - empty uses the banner photo)",
-        type: "string",
-      },
-      {
-        key: "cardImage",
-        label: "Photo beside this service on the Services page (optional: website and software services show it; empty uses the page's own film or photo)",
-        type: "string",
-      },
-      {
-        key: "proofProject",
-        label:
-          "Case study shown on this service page: type its address name from the Case studies list, for example brightline-tech (empty picks the matching one automatically, or none)",
-        type: "string",
-        max: 80,
-      },
       { key: "blurb", type: "text", required: true },
       { key: "description", type: "text", required: true },
       { key: "features", type: "string[]", required: true },
       { key: "accent", type: "string", format: "hex", required: true },
       {
-        key: "category",
+        key: "menuColumn",
         label:
-          "Service area: decides the Services menu column, the group on the Services page and the chapter on the home page. Default = Digital Marketing. The area names are edited under Section headings",
+          "Services menu column: Left (platforms), Right (other services) or Hidden (not in the menu). Default = Right. The column headings are edited under Section headings",
         type: "string",
-        enum: SERVICE_AREAS,
+        enum: MENU_COLUMNS,
       },
       ...withGuide(seoOverrideFields, {
         diagram: "seo",
@@ -1025,7 +775,7 @@ const defs: Omit<Collection, "validate">[] = [
           ],
         },
         label:
-          'Service page: main heading (empty = the service name)',
+          'Service page: main heading (empty = "<Name> Store Creation & Management")',
         type: "string",
         max: 120,
       },
@@ -1069,7 +819,6 @@ const defs: Omit<Collection, "validate">[] = [
         label:
           "Service page: opening paragraphs (empty uses the description above)",
         type: "string[]",
-        rich: true,
         max: 800,
       },
       {
@@ -1077,14 +826,6 @@ const defs: Omit<Collection, "validate">[] = [
         label: "Service page: button text under the opening paragraphs",
         type: "string",
         max: 60,
-      },
-      {
-        key: "body",
-        label:
-          "Service page: page text in one box (optional). Shown under the overview, above the content sections. Use it in place of the sections below, or together with them",
-        type: "string[]",
-        longText: true,
-        longTextNoun: "page text",
       },
       {
         key: "sections",
@@ -1095,8 +836,7 @@ const defs: Omit<Collection, "validate">[] = [
             "Add one entry per section. They appear on the page in the same order.",
             "Pick a layout for each: Cards (grid), List (heading on the left, points on the right), Steps (numbered), Table (comparison table) or Text (paragraphs only).",
             "Each point gets an icon. Leave it on Default to pick one from the point title, or choose one.",
-            "Fill in Button text to show a cyan button in that section.",
-            "Add an image to a section and it appears in a browser-style frame: beside the text in the List layout, above the points elsewhere.",
+            "Fill in Button text to show an orange button in that section.",
           ],
         },
         label: "Service page: content sections (shown in this order)",
@@ -1130,17 +870,6 @@ const defs: Omit<Collection, "validate">[] = [
             max: 2000,
           },
           {
-            key: "image",
-            label: "Real screenshot or photo shown in this section (optional)",
-            type: "string",
-          },
-          {
-            key: "imageAlt",
-            label: "Image: one-line description for screen readers (fill in when an image is set)",
-            type: "string",
-            max: 200,
-          },
-          {
             key: "items",
             label: "Points",
             type: "object[]",
@@ -1155,14 +884,8 @@ const defs: Omit<Collection, "validate">[] = [
               },
               { key: "text", label: "Point text", type: "text", max: 600 },
               {
-                key: "href",
-                label: "Link (optional): makes the whole point open this page, for example /services/seo-services-for-shopify",
-                type: "string",
-                max: 200,
-              },
-              {
                 key: "icon",
-                label: "Icon (kept, but not shown at present)",
+                label: "Icon (Default picks one from the point title)",
                 type: "string",
                 enum: SERVICE_ICONS,
               },
@@ -1181,7 +904,7 @@ const defs: Omit<Collection, "validate">[] = [
             itemLabel: "Row",
             fields: [
               { key: "label", label: "Row name (first column)", type: "string", required: true, max: 80 },
-              { key: "cells", label: "Values, one per remaining column, in order", type: "string[]", rich: true, max: 300 },
+              { key: "cells", label: "Values, one per remaining column, in order", type: "string[]", max: 300 },
             ],
           },
           {
@@ -1253,8 +976,7 @@ const defs: Omit<Collection, "validate">[] = [
   {
     id: "capabilities",
     label: "Capabilities",
-    description: 'Not shown on the site at present. The "What we handle" cards, kept in case that section returns.',
-    unused: true,
+    description: '"What we handle" tabs and the capabilities grid.',
     file: "src/content/capabilities.json",
     mode: "list",
     titleField: "label",
@@ -1271,114 +993,44 @@ const defs: Omit<Collection, "validate">[] = [
   {
     id: "case-studies",
     label: "Case studies",
-    description:
-      "The projects on the Case Studies page, in the order of this list. The first three also show in the Case Studies menu and the first five on the home page. Every card opens the project's own page.",
+    description: "Portfolio projects with photos, tags and results.",
     file: "src/content/case-studies.json",
     mode: "list",
-    pagePath: "/portfolio/",
-    pageRedirects: true,
-    orderNote:
-      "The site shows the projects in exactly this order: number 1 comes first. The first three also show in the Case Studies menu and the first five on the home page. Set a card's position with the number box or the arrows.",
     titleField: "title",
     fields: [
       { key: "slug", type: "string", format: "slug", required: true },
       { key: "title", type: "string", required: true },
       {
-        key: "service",
-        label:
-          "Service the project shows (the dark label on the card and the filter button on the Case Studies page)",
-        type: "string",
-        required: true,
-        enum: PORTFOLIO_SERVICES,
-      },
-      {
         key: "category",
-        label:
-          "Platform the work was done on (optional: shown on the project's page; None leaves it out)",
-        type: "string",
-        enum: PORTFOLIO_CATEGORIES,
-        emptyLabel: "None",
-      },
-      {
-        key: "marketplaceLogo",
-        label: "Platform logo (optional: shown on the project's page; empty shows no logo)",
-        type: "string",
-      },
-      { key: "tags", label: "Tags (shown as the scope on the project's page)", type: "string[]", required: true },
-      { key: "excerpt", label: "Short text on the card and in the menu", type: "text", required: true },
-      { key: "description", label: "Longer text: the opening paragraph of the project's page", type: "text", required: true },
-      {
-        key: "body",
-        label:
-          "Full case study (optional): the write-up on the project's page, under the results and the opening paragraph. Empty, the page shows those alone",
-        type: "string[]",
-        longText: true,
-        longTextNoun: "case study",
-      },
-      {
-        key: "cardImage",
-        label:
-          "Card picture (kept, but not shown at present: the Photo below is used everywhere)",
-        type: "string",
-      },
-      {
-        key: "image",
-        label: "Photo (the banner of the project's page)",
         type: "string",
         required: true,
+        enum: PORTFOLIO_CATEGORIES,
       },
-      {
-        key: "imageAlt",
-        label: "Photo description (alt text). Empty uses the title and platform",
-        type: "string",
-        max: 160,
-      },
+      { key: "marketplaceLogo", type: "string", required: true },
+      { key: "tags", type: "string[]", required: true },
+      { key: "excerpt", type: "text", required: true },
+      { key: "description", type: "text", required: true },
+      { key: "image", type: "string", required: true },
       {
         key: "results",
-        label: "Results. The first one is the badge on the card; all show on the project's page",
         type: "object[]",
-        itemLabel: "Result",
         fields: [
-          { key: "value", label: "Figure (for example +212%)", type: "string", required: true },
-          { key: "label", label: "What it measures (for example Revenue)", type: "string", required: true },
+          { key: "label", type: "string", required: true },
+          { key: "value", type: "string", required: true },
         ],
-      },
-      {
-        key: "seoTitle",
-        label: "SEO title of the case study's own page (optional - empty uses the title)",
-        type: "string",
-        max: 90,
-      },
-      {
-        key: "seoDescription",
-        label: "Meta description of the case study's own page (optional - empty uses the short text)",
-        type: "text",
-        plain: true,
-        max: 220,
       },
     ],
   },
   {
     id: "testimonials",
     label: "Testimonials",
-    description:
-      "Client reviews in the slider on the home, Our Story and Case Studies pages. Only add reviews real clients gave. Reviews with a service show first. With no reviews in the list, the section is hidden.",
+    description: "Client quotes shown in the slider.",
     file: "src/content/testimonials.json",
     mode: "list",
-    orderNote:
-      "Reviews with a service show first, then reviews with no service. Inside each group the site shows them in this order.",
     titleField: "name",
     fields: [
       { key: "slug", type: "string", format: "slug", required: true },
-      { key: "quote", label: "Review (the client's own words)", type: "text", required: true },
-      {
-        key: "service",
-        label:
-          "Service the review is about (optional): shown as a small label on the review. Reviews with a service show before reviews with None",
-        type: "string",
-        enum: PORTFOLIO_SERVICES,
-        emptyLabel: "None",
-      },
+      { key: "quote", type: "text", required: true },
       { key: "name", type: "string", required: true },
       { key: "role", type: "string", required: true },
       { key: "company", type: "string", required: true },
@@ -1388,46 +1040,19 @@ const defs: Omit<Collection, "validate">[] = [
   },
   {
     id: "insights",
-    label: "Articles (Knowledge)",
-    description:
-      "Blog articles. They show in list order: the list on the home page, the Knowledge page (the first is the large lead story) and the Knowledge menu (the first three).",
+    label: "Insights",
+    description: "Blog/guide cards.",
     file: "src/content/insights.json",
     mode: "list",
-    pagePath: "/blog/",
-    pageRedirects: true,
-    orderNote:
-      "The site shows the articles in exactly this order: number 1 is the large featured card, and the first three show in the Knowledge menu. Set an article's position with the number box or the arrows.",
     titleField: "title",
     fields: [
       { key: "slug", type: "string", format: "slug", required: true },
-      { key: "title", label: "Title (the card heading and the main heading of the article)", type: "string", required: true },
-      {
-        key: "category",
-        label: "Topic (the small label above the article title and on its card in the Knowledge menu)",
-        type: "string",
-        required: true,
-      },
-      { key: "readingTime", label: "Reading time (for example 6 min read)", type: "string", required: true },
-      { key: "date", label: "Date (shown on the article page)", type: "string" },
-      {
-        key: "excerpt",
-        label: "Summary: the text on the card and under the article title. Home page cards show its first two lines",
-        type: "text",
-        required: true,
-      },
-      {
-        key: "image",
-        label:
-          "Image (the card picture and the article banner). Best shape: 16:9, for example 1600 x 900 px. The picture always fills its frame, so other shapes are trimmed at the edges",
-        type: "string",
-        required: true,
-      },
-      {
-        key: "imageAlt",
-        label: "Image description (alt text). Empty uses the title",
-        type: "string",
-        max: 160,
-      },
+      { key: "title", type: "string", required: true },
+      { key: "category", type: "string", required: true },
+      { key: "readingTime", type: "string", required: true },
+      { key: "date", type: "string" },
+      { key: "excerpt", type: "text", required: true },
+      { key: "image", type: "string", required: true },
       { key: "body", label: "Article body", type: "string[]", longText: true },
       ...seoOverrideFields,
     ],
@@ -1435,7 +1060,7 @@ const defs: Omit<Collection, "validate">[] = [
   {
     id: "faqs",
     label: "FAQs",
-    description: "The question list on the home, Services and Contact pages.",
+    description: "Questions and answers.",
     file: "src/content/faqs.json",
     mode: "list",
     titleField: "question",
@@ -1446,15 +1071,29 @@ const defs: Omit<Collection, "validate">[] = [
     ],
   },
   {
+    id: "offices",
+    label: "Offices",
+    description:
+      "Countries we operate in (flag + name) shown in the footer and contact page.",
+    file: "src/content/offices.json",
+    mode: "list",
+    titleField: "country",
+    fields: [
+      { key: "slug", type: "string", format: "slug", required: true },
+      { key: "country", type: "string" },
+      { key: "flag", type: "string", required: true },
+    ],
+  },
+  {
     id: "why-us",
     label: "Why-us points",
-    description: 'The reasons listed in the "Why Alpha" block on the Our Story page.',
+    description: 'The differentiators in the "Why Alpha" section.',
     file: "src/content/why-us.json",
     mode: "list",
     titleField: "title",
     fields: [
       { key: "slug", type: "string", format: "slug", required: true },
-      { key: "icon", label: "Icon (kept, but not shown at present)", type: "string", required: true },
+      { key: "icon", type: "string", required: true },
       { key: "title", type: "string", required: true },
       { key: "description", type: "text", required: true },
     ],
@@ -1462,74 +1101,22 @@ const defs: Omit<Collection, "validate">[] = [
   {
     id: "process",
     label: "Process steps",
-    description: "The numbered How we work steps on the home page.",
+    description: "The how-it-works steps.",
     file: "src/content/process.json",
     mode: "list",
     titleField: "title",
     fields: [
       { key: "slug", type: "string", format: "slug", required: true },
-      { key: "number", label: "Number (kept for ordering notes; not shown on the site)", type: "string" },
+      { key: "number", type: "string", required: true },
       { key: "title", type: "string", required: true },
       { key: "description", type: "text", required: true },
-      { key: "icon", label: "Icon (kept, but not shown at present)", type: "string", required: true },
-    ],
-  },
-  {
-    id: "logo-bar",
-    label: "Moving bar",
-    description:
-      "The moving bar under the home page banner: the tools you work with. The order here is the order on the page.",
-    file: "src/content/logo-bar.json",
-    mode: "list",
-    titleField: "name",
-    fields: [
-      { key: "slug", type: "string", format: "slug", required: true },
-      { key: "name", label: "Name shown beside the logo", type: "string", required: true, max: 40 },
-      {
-        key: "icon",
-        label: "Stand-in icon (used only when there is no logo)",
-        type: "string",
-        enum: [
-          "search",
-          "sparkles",
-          "share-2",
-          "mouse-pointer-click",
-          "megaphone",
-          "target",
-          "globe",
-          "map-pin",
-          "line-chart",
-          "bar-chart",
-          "trending-up",
-          "bot",
-          "message-square-quote",
-          "eye",
-          "instagram",
-          "facebook",
-          "linkedin",
-          "youtube",
-          "play-circle",
-          "mail",
-          "code-2",
-          "layout-dashboard",
-          "smartphone",
-          "workflow",
-          "zap",
-          "repeat",
-          "cpu",
-          "cloud",
-          "shopping-cart",
-          "store",
-          "star",
-        ],
-      },
-      { key: "logo", label: "Logo: the tool's own mark, square if possible (SVG, or PNG at least 512 pixels wide, so it stays sharp)", type: "string" },
+      { key: "icon", type: "string", required: true },
     ],
   },
   {
     id: "awards",
     label: "Awards & badges",
-    description: "The moving Recognition strip of badges on the Our Story and Contact pages, in this order.",
+    description: "Recognition badges in the awards strip.",
     file: "src/content/awards.json",
     mode: "list",
     titleField: "title",
@@ -1537,22 +1124,8 @@ const defs: Omit<Collection, "validate">[] = [
       { key: "slug", type: "string", format: "slug", required: true },
       { key: "title", type: "string", required: true },
       { key: "subtitle", type: "string", required: true },
-      { key: "icon", label: "Icon (kept, but not shown at present)", type: "string", required: true },
+      { key: "icon", type: "string", required: true },
       { key: "logo", type: "string" },
-    ],
-  },
-  {
-    id: "redirects",
-    label: "Redirects",
-    description:
-      "Old page addresses that forward to new ones. One is added for you when you change the slug of a service or an article; remove one only if the old address should stop working.",
-    file: "src/content/redirects.json",
-    mode: "list",
-    idField: "from",
-    titleField: "from",
-    fields: [
-      { key: "from", label: "Old address (for example /services/old-name)", type: "string", format: "path", required: true, max: 200 },
-      { key: "to", label: "New address (for example /services/new-name)", type: "string", format: "path", required: true, max: 200 },
     ],
   },
 ];

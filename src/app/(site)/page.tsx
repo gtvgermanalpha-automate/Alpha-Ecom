@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 
 import { seo } from "@/lib/content";
-import { websiteData } from "@/lib/structured-data";
 import { Hero } from "@/components/sections/hero";
-import { Manifesto } from "@/components/home/manifesto";
-import { Chapters } from "@/components/home/chapters";
-import { Performance } from "@/components/sections/performance";
-import { Work } from "@/components/home/work";
-import { Process } from "@/components/sections/process";
+import { AboutSection } from "@/components/sections/about-section";
+import { ServicesGrid } from "@/components/sections/services";
+import { WhyUs } from "@/components/sections/why-us";
+import { PlatformTabs } from "@/components/sections/platform-tabs";
+import { PortfolioGrid } from "@/components/sections/portfolio-grid";
 import { Testimonials } from "@/components/sections/testimonials";
+import { PartnerMarquee } from "@/components/sections/partner-marquee";
 import { Insights } from "@/components/sections/insights";
 import { FAQ } from "@/components/sections/faq";
 import { CTA } from "@/components/sections/cta";
@@ -21,16 +21,16 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <Sized page="home">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteData()) }} />
       <Hero />
-      <Manifesto />
-      <Chapters />
-      <Performance />
-      <Work />
-      <Process />
+      <PartnerMarquee />
+      <AboutSection />
+      <ServicesGrid />
+      <WhyUs />
+      <PlatformTabs />
+      <PortfolioGrid limit={6} showFilters={false} heading />
       <Testimonials />
       <Insights />
-      <FAQ structuredData />
+      <FAQ />
       <CTA />
     </Sized>
   );

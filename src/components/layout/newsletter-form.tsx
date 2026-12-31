@@ -1,34 +1,28 @@
 "use client";
 
+import { footerContent } from "@/lib/content";
 import * as React from "react";
 import { ArrowRight, Check, Loader2 } from "lucide-react";
 
-import { TRAP_FIELD } from "@/lib/spam";
+import { cn } from "@/lib/utils";
 
-type Status = "idle" | "loading" | "done" | "error" | "invalid";
+type Status = "idle" | "loading" | "done" | "error";
 
 /** Newsletter capture — posts to /api/newsletter (Resend). */
-export function NewsletterForm({ heading }: { heading: string }) {
+export function NewsletterForm() {
   const [email, setEmail] = React.useState("");
   const [status, setStatus] = React.useState<Status>("idle");
-  const input = React.useRef<HTMLInputElement>(null);
-  const trap = React.useRef<HTMLInputElement>(null);
-  const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+  const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (status === "loading") return;
-    if (!valid) {
-      setStatus("invalid");
-      input.current?.focus();
-      return;
-    }
+    if (!valid || status === "loading") return;
     setStatus("loading");
     try {
       const res = await fetch("/api/newsletter", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, [TRAP_FIELD]: trap.current?.value ?? "" }),
+        body: JSON.stringify({ email }),
       });
       if (!res.ok) throw new Error("request failed");
       setStatus("done");
@@ -39,17 +33,13 @@ export function NewsletterForm({ heading }: { heading: string }) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="mt-10 max-w-[26rem]" noValidate>
-      <label htmlFor="newsletter-email" className="font-medium text-white">
-        {heading}
+    <form onSubmit={onSubmit} className="mt-4" noValidate>
+      <label htmlFor="newsletter-email" className="text-sm font-semibold text-white">
+        {footerContent.newsletterHeading}
       </label>
-      <div className="mt-1 flex items-center border-b border-line-strong transition-colors focus-within:border-habanero">
+      <div className="mt-2 flex gap-2">
         <input
-          ref={input}
           id="newsletter-email"
-          autoComplete="email"
-          aria-invalid={status === "invalid"}
-          aria-describedby="newsletter-status"
           type="email"
           required
           value={email}
@@ -58,13 +48,16 @@ export function NewsletterForm({ heading }: { heading: string }) {
             if (status !== "loading") setStatus("idle");
           }}
           placeholder="you@company.com"
-          className="h-14 w-full min-w-0 bg-transparent text-lg text-white outline-none placeholder:text-white/60"
+          className="h-11 w-full min-w-0 rounded-full border border-white/15 bg-white/10 px-4 text-sm text-white placeholder:text-white/50 outline-none transition-colors focus-visible:border-aster focus-visible:ring-[3px] focus-visible:ring-aster/40"
         />
         <button
           type="submit"
           aria-label="Subscribe"
           disabled={status === "loading"}
-          className="grid size-12 shrink-0 cursor-pointer place-items-center text-white transition-colors hover:text-habanero disabled:opacity-70"
+          className={cn(
+            "grid size-11 shrink-0 place-items-center rounded-full bg-habanero text-white transition-all hover:bg-aster hover:text-navy disabled:opacity-70",
+            !valid && status !== "loading" && "opacity-60"
+          )}
         >
           {status === "loading" ? (
             <Loader2 className="size-5 animate-spin" />
@@ -75,18 +68,12 @@ export function NewsletterForm({ heading }: { heading: string }) {
           )}
         </button>
       </div>
-      {/* Hidden from people; see lib/spam. */}
-      <div className="absolute -left-[9999px]" aria-hidden>
-        <input ref={trap} name={TRAP_FIELD} type="text" tabIndex={-1} autoComplete="off" />
-      </div>
-      <p id="newsletter-status" className="mt-2 min-h-5 text-sm text-white/75" aria-live="polite">
+      <p className="mt-2 h-4 text-xs text-white/60" aria-live="polite">
         {status === "done"
-          ? "Thank you. You're on the list."
-          : status === "invalid"
-            ? "Please enter a full email address, like name@company.com."
-            : status === "error"
-              ? "That didn't go through. Please try again."
-              : ""}
+          ? "Thanks! You're subscribed."
+          : status === "error"
+            ? "Something went wrong — please try again."
+            : ""}
       </p>
     </form>
   );

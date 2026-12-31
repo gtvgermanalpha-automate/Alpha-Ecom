@@ -3,15 +3,15 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 import { Container } from "@/components/shared/container";
 
-type Tone = "white" | "luster" | "luster-strong" | "mist" | "navy";
+type Tone = "white" | "luster" | "luster-strong" | "navy";
 
 const toneClass: Record<Tone, string> = {
-  // Paper, stone and midnight. The names are older than the colours.
-  white: "bg-background text-foreground",
-  luster: "bg-luster-50 text-foreground",
-  "luster-strong": "bg-luster-50 text-navy",
-  mist: "bg-wash text-foreground",
-  navy: "bg-petrol-900 text-white",
+  // "white" now renders the light aster-blue surface — the site uses no plain-white
+  // section backgrounds; cards stay white to pop against it.
+  white: "bg-aster-50 text-foreground",
+  luster: "bg-aster-50 text-foreground",
+  "luster-strong": "bg-aster-100 text-navy",
+  navy: "bg-navy text-white",
 };
 
 /**
@@ -35,7 +35,7 @@ export function Section({
   bare?: boolean;
 }) {
   return (
-    <section id={id} className={cn("relative scroll-mt-16 py-[var(--sec-s)]", tone === "navy" && "on-dark", toneClass[tone], className)}>
+    <section id={id} className={cn("relative py-20 lg:py-28", toneClass[tone], className)}>
       {bare ? children : <Container className={containerClassName}>{children}</Container>}
     </section>
   );

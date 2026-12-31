@@ -5,17 +5,16 @@ type Guide = NonNullable<FieldSpec["guide"]>;
 /**
  * "Where does this show up?" panel shown at the top of each dashboard section:
  * a diagram key (see components/admin/guide.tsx) plus numbered directions.
- * Services and Text sizes carry their guides on individual fields instead.
+ * Marketplaces and Text sizes carry their guides on individual fields instead.
  */
 export const COLLECTION_GUIDES: Record<string, Guide> = {
   settings: {
     diagram: "settings",
     title: "Site settings: details used all over the site",
     steps: [
-      "Phone and email: the Contact page, the mobile menu and the footer.",
+      "Phone and email: the dark bar at the very top, the Contact page and the footer.",
       "Address, office hours and time zone: the footer and the Contact page.",
-      "Social links: the round icons in the footer. Use Add for a new network, the bin to remove one, and the arrows to change the order. Pick the network and paste the full page address.",
-      "Announcement bar: the dark strip above the menu on every page. Empty its text to hide it.",
+      "Social links: the round icons in the footer.",
       "Name is the brand name used in page titles and the copyright line. Url is the live site address; do not change it unless the domain changes.",
     ],
   },
@@ -23,40 +22,39 @@ export const COLLECTION_GUIDES: Record<string, Guide> = {
     diagram: "homeHero",
     title: "Home page: the first screen visitors see",
     steps: [
-      "The headline and the sentences under it.",
-      "The two buttons.",
-      "The moving picture. The marketing clip is built in. The websites clip plays after it; change it in this form, or empty the box to show the marketing clip alone; the matching word in the headline lights up with each clip. The names and summaries of the two service areas are edited under Section headings > Service areas.",
-      "Further down this form: the large figures, the How we work button and the contact-form choices. The heading above each home page section is under Section headings.",
+      "Badge: the small pill above the headline.",
+      "Headline: Title lead, then the rotating words (one shows at a time), then Title tail.",
+      "Subtitle: the sentence under the headline.",
+      "Primary and secondary buttons.",
+      "Interest, budget and source options: the dropdown choices in the contact form.",
     ],
   },
   about: {
     diagram: "about",
-    title: "About Alpha: the block on the Our Story page",
+    title: "About Alpha: the block on the home page and About page",
     steps: [
-      "Image. The number and caption stand under the paragraphs, beside the founding year.",
+      "Image, with the stat badge (value and label) on top of it.",
       "Small label and title.",
       "Paragraphs. Add one item per paragraph.",
-      "Tick-list: the short ticked points.",
-      "The home page no longer shows this block; its figures panel has an About button that opens the Our Story page.",
+      "Checklist: the short ticked points.",
+      "Button text and link.",
     ],
   },
   sections: {
     diagram: "heading",
-    title: "Section headings: the text above each block of the site",
+    title: "Section headings: the text above each block on the home page",
     steps: [
-      "Small label: the short line above the title. Only some blocks show it, so a page does not repeat labels over every heading.",
+      "Small label: the short line in capitals.",
       "Title: the large heading.",
       "Intro line: the sentence under the heading.",
-      "Each group below is one block. Its name says which pages show it.",
-      "The first two groups are different: the menu titles in the top navigation, and the name and summary of the two service areas.",
-      "Buttons and small labels, near the end, holds the wording of the buttons that repeat across the site.",
+      "Each group below is one block of the page (Services, Why us, Case studies, FAQ and so on).",
     ],
   },
   seo: {
     diagram: "seo",
     title: "SEO: how each page looks in Google",
     steps: [
-      "SEO title: the blue link. \" | Alpha Digital Solutions\" is added automatically when there is room (Google cuts titles at about 60 characters), and never on the home page.",
+      "SEO title: the blue link. \" | Alpha Digital Solutions\" is added automatically, except on the home page.",
       "Meta description: the grey text under it. This is also the text shown when the page is shared.",
     ],
   },
@@ -67,7 +65,6 @@ export const COLLECTION_GUIDES: Record<string, Guide> = {
       "Banner title, with the small label above it.",
       "Banner intro line. The image is the photo behind the banner.",
       "Bottom banner title and text change the closing banner near the end of that page.",
-      "The Contact page has one more group: the consultation card and the contact cards beside the form.",
     ],
   },
   footer: {
@@ -84,92 +81,74 @@ export const COLLECTION_GUIDES: Record<string, Guide> = {
     title: "Legal pages: Privacy Policy and Terms & Conditions",
     steps: [
       "Last updated date, shown in the box on the left.",
-      "Section title. The contents list on the left is built from these.",
+      "Section title. The numbered list on the left is built from these.",
       "Paragraphs. Start a line with \"- \" to make it a bullet point.",
     ],
   },
   capabilities: {
     diagram: "tabs",
-    title: "Capabilities: not shown on the site at present",
+    title: "Capabilities: the \"What we handle\" tabs",
     steps: [
-      "These were the \"What we handle\" cards on the old home page. No page shows them now.",
-      "The entries are kept so the section can return without retyping. Editing them changes nothing on the live site.",
+      "Label and icon: the tab button.",
+      "Heading shown when the tab is open.",
+      "Description.",
+      "Points: the short list beside it.",
     ],
   },
   "case-studies": {
     diagram: "caseStudy",
     title: "Case studies: the project cards",
     steps: [
-      "The Photo fills the screen on the home page, the Case Studies page and the project's own page. Some projects show a short film until you choose a new Photo; from then on your Photo is shown. The first two results show as large figures beside it.",
-      "Service: the label on the card and the filter button on the Case Studies page. The platform and its logo are optional and show on the project's page: for a website or SEO project choose Website or Google, or None.",
+      "Image.",
+      "Category and marketplace logo. The category is also the filter button on the Case Studies page.",
       "Title.",
-      "Short text on the card. The longer text opens the project's page.",
-      "Every card opens the project's own page. Full case study: paste the whole write-up from Google Docs, as with an article; it shows on that page.",
-      "Order: the cards show in the order of the Case studies list. In that list, set a card's position with the number box or the arrows. The menu shows the first three and the home page the first five.",
+      "Excerpt: the short text on the card. Description is the longer text shown when the project is opened.",
     ],
   },
   testimonials: {
     diagram: "testimonial",
     title: "Testimonials: the client review cards",
     steps: [
-      "Quote: the client's own words. Add only reviews that real clients gave.",
-      "Service: pick what the review is about (SEO, PPC & Paid Social and so on). Reviews with a service show first.",
+      "Quote.",
       "Rating: the number of stars (1 to 5).",
       "Name, role and company. Initials show in the round badge.",
-      "The heading and the line beside the Google stars are edited under Section headings > Testimonials.",
     ],
   },
   insights: {
     diagram: "blogCard",
-    title: "Articles: the Knowledge page, the home page and the menu",
+    title: "Insights: blog articles",
     steps: [
-      "Image: used on the card and behind the article's banner. Add an image description for search engines and screen readers.",
-      "Reading time. The topic and date show on the article page, not on the card.",
+      "Image: used on the card and at the top of the article.",
+      "Category, date and reading time.",
       "Title.",
-      "Summary: the short text on the card.",
-      "Body: one text box for the whole article. Paste it from Google Docs; headings, bullets, tables, bold and links are kept. Use Heading 2 for sections and Heading 3 for the parts inside them: the contents list indents Heading 3. Use Insert image for pictures.",
-      "Order matters: the first article is the large lead story on the Knowledge page, the first three appear in the Knowledge menu, and the home page list follows the same order. A new article is added at the end; use the arrows in the list to move it up.",
+      "Excerpt: the short text on the card.",
+      "Body: one text box for the whole article. Paste it from Google Docs; headings, bullets, tables, bold and links are kept. Use Insert image for pictures.",
     ],
   },
   faqs: {
     diagram: "faq",
-    title: "FAQs: the question list on the home, Services and Contact pages",
-    steps: [
-      "The heading is edited under Section headings.",
-      "Question and answer. One entry per question, shown in the order of this list.",
-    ],
+    title: "FAQs: the question list on the home page",
+    steps: ["The heading is edited under Section headings.", "Question and answer. One entry per question."],
+  },
+  offices: {
+    diagram: "flags",
+    title: "Offices: the \"Serving brands in\" country pills",
+    steps: ["Flag: the two-letter country code (US, GB, AE).", "Country name."],
   },
   "why-us": {
     diagram: "featureCards",
-    title: "Why-us points: the reasons listed on the Our Story page",
+    title: "Why-us points: the reasons cards on the home page",
     steps: ["Icon.", "Title.", "Description."],
   },
   process: {
     diagram: "steps",
-    title: "Process steps: the \"How we work\" steps on the home page",
-    steps: [
-      "Number.",
-      "Title.",
-      "Description.",
-      "The heading is under Section headings; the button under the steps is under Home page.",
-    ],
-  },
-  "logo-bar": {
-    diagram: "badges",
-    title: "Moving bar: under the home page banner",
-    steps: [
-      "Each entry is one tool in the bar: its logo with its name beside it.",
-      "Upload the tool's own logo (SVG, or a PNG at least 512 pixels wide). Without one, the stand-in icon shows.",
-      "The order of this list is the order in the bar.",
-    ],
+    title: "Process steps: the numbered \"how we work\" steps",
+    steps: ["Number.", "Title, with its icon.", "Description."],
   },
   awards: {
     diagram: "badges",
-    title: "Awards & badges: not shown on the site at present",
-    steps: [
-      "No page shows the badge row now. The entries are kept so it can return without retyping.",
-      "Editing them changes nothing on the live site.",
-    ],
+    title: "Awards & badges: the moving row of badges",
+    steps: ["Icon or logo. A logo replaces the icon when one is set.", "Title.", "Subtitle."],
   },
 };
 

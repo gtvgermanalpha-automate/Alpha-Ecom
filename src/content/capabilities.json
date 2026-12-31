@@ -1,58 +1,86 @@
 [
   {
-    "key": "seo",
-    "slug": "seo",
-    "label": "SEO & Content",
+    "key": "setup",
+    "slug": "setup",
+    "label": "Store Creation",
+    "icon": "store",
+    "heading": "Launch on any marketplace, the right way",
+    "description": "We open and configure your store correctly from day one, so there's nothing to redo later.",
+    "points": [
+      "Account registration & verification",
+      "Catalog & category setup",
+      "Tax, shipping & payment config",
+      "Brand & storefront design"
+    ]
+  },
+  {
+    "key": "listing",
+    "slug": "listing",
+    "label": "Listing & SEO",
     "icon": "search",
-    "heading": "Be found by people ready to buy",
-    "description": "Technical fixes, page optimisation and content that help your website rank on Google.",
+    "heading": "Listings engineered to rank and convert",
+    "description": "Every listing is built around the keywords your buyers actually search.",
     "points": [
-      "Technical SEO audits & fixes",
-      "Keyword research & page optimisation",
-      "Content & blog writing",
-      "Monthly reporting"
+      "Keyword & competitor research",
+      "Title, bullet & description copy",
+      "Image & A+ / rich content",
+      "Variation & catalog structure"
     ]
   },
   {
-    "key": "ai-search",
-    "slug": "ai-search",
-    "label": "AI Search Visibility",
-    "icon": "eye",
-    "heading": "Get recommended in AI answers",
-    "description": "AEO and GEO work that helps ChatGPT, Gemini, Perplexity and AI Overviews mention your brand.",
-    "points": [
-      "AI visibility analysis",
-      "Answer-focused content",
-      "Structured data & schema",
-      "Brand mentions & citations"
-    ]
-  },
-  {
-    "key": "social-ads",
-    "slug": "social-ads",
-    "label": "Social Media & Paid Ads",
+    "key": "ads",
+    "slug": "ads",
+    "label": "Advertising",
     "icon": "megaphone",
-    "heading": "Reach the right people, twice",
-    "description": "Social content and paid campaigns on Google, Meta, TikTok and LinkedIn, managed toward enquiries and sales.",
+    "heading": "Ad management focused on profit",
+    "description": "We manage spend toward your target ROAS — not vanity impressions.",
     "points": [
-      "Content calendar & creative",
-      "Community management",
-      "Google & Meta ad campaigns",
-      "Monthly reporting"
+      "Sponsored Products & Brands",
+      "TikTok Spark & Promoted Listings",
+      "Bid & budget optimization",
+      "Weekly performance reporting"
     ]
   },
   {
-    "key": "web-apps",
-    "slug": "web-apps",
-    "label": "Web Development",
-    "icon": "code-2",
-    "heading": "Websites that win customers",
-    "description": "Fast business websites, Shopify stores and WordPress sites, designed around your brand and easy to update.",
+    "key": "operations",
+    "slug": "operations",
+    "label": "Orders & Inventory",
+    "icon": "package",
+    "heading": "Operations that just run",
+    "description": "Stay in stock and ship on time across every channel, from one place.",
     "points": [
-      "Business websites & landing pages",
-      "Shopify stores",
-      "WordPress sites",
-      "Speed & technical SEO built in"
+      "Inventory & restock planning",
+      "Order & returns handling",
+      "FBA / fulfillment coordination",
+      "Multichannel sync"
+    ]
+  },
+  {
+    "key": "health",
+    "slug": "health",
+    "label": "Account Health",
+    "icon": "shield-check",
+    "heading": "Compliant, protected, scalable",
+    "description": "We monitor metrics and policy so a single issue never derails your growth.",
+    "points": [
+      "Policy & compliance monitoring",
+      "Suspension prevention & appeals",
+      "Performance metric management",
+      "Buyer-message & feedback handling"
+    ]
+  },
+  {
+    "key": "design",
+    "slug": "design",
+    "label": "Branding & Design",
+    "icon": "palette",
+    "heading": "Stores that look the part",
+    "description": "Cohesive branding that builds trust and lifts conversion across channels.",
+    "points": [
+      "Storefront & banner design",
+      "Listing image & infographics",
+      "Brand guidelines & assets",
+      "Shopify theme customization"
     ]
   }
 ]

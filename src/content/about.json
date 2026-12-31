@@ -1,20 +1,24 @@
 {
   "eyebrow": "About Alpha Digital Solutions",
-  "title": "From Getting Found to Winning Customers",
+  "title": "From Marketplace Setup to Daily Operations, Alpha Digital Helps You Grow",
   "paragraphs": [
-    "Growing online is easy to start. Hard to keep up with. We help with the hard part.",
-    "Our digital marketing team grows your visibility on Google and in AI search, runs your social media and manages your paid ads.",
-    "Our developers build the business websites, Shopify stores and WordPress sites that turn that attention into customers.",
-    "Since 2021 we have helped clients generate more than $1 million in revenue.",
-    "More enquiries, a better website or both: we have the experience to help you move forward."
+    "Selling online is easy to start. Hard to keep up with. We help with the hard part.  ",
+    "Since 2021, Alpha Digital has been helping businesses build and grow on online marketplaces. With 100+ stores launched and more than $1 million in revenue generated, we understand what it takes to set up, run and scale a marketplace business.",
+    "We handle the work that keeps a store moving: optimising listings, managing advertising and promotions, fixing catalogue issues and keeping day-to-day operations on track.",
+    "From Amazon, eBay and Etsy to OnBuy, TikTok Shop and Shopify, we work with businesses at every stage.",
+    "Whether you’re entering a new marketplace or want more from an established store, Alpha Digital Solutions brings the experience and operational support to help you move forward."
   ],
   "checklist": [
-    "One team for marketing and websites",
+    "One team for every marketplace",
     "Senior, certified specialists",
     "Transparent monthly reporting"
   ],
-  "image": "/videos/film/product-shoot.jpg",
-  "imageAlt": "A photographer shooting a handbag on a yellow studio backdrop",
+  "cta": {
+    "label": "More about Alpha",
+    "href": "/about"
+  },
+  "image": "/images/about-team.jpg",
+  "imageAlt": "Alpha Digital Solutions specialists managing marketplace stores",
   "statValue": "$1M+",
   "statLabel": "revenue generated"
 }

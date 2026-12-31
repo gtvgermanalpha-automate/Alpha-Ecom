@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Archive, ExternalLink, LogOut, Loader2, UploadCloud, Undo2, FileText, Database, AlertTriangle } from "lucide-react";
+import { ExternalLink, LogOut, Loader2, UploadCloud, Undo2, FileText, Database, AlertTriangle } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import {
@@ -14,7 +14,7 @@ import {
   type StatusInfo,
 } from "@/components/admin/cms-client";
 
-type NavItem = { id: string; label: string; mode: "object" | "list"; unused?: boolean };
+type NavItem = { id: string; label: string; mode: "object" | "list" };
 
 type Ctx = { status: StatusInfo | null; refresh: () => void };
 const StatusContext = React.createContext<Ctx>({ status: null, refresh: () => {} });
@@ -38,17 +38,15 @@ export function AdminShell({ nav, children }: { nav: NavItem[]; children: React.
   // The login page renders without the admin chrome.
   if (pathname === "/admin/login") return <>{children}</>;
 
-  const objects = nav.filter((n) => n.mode === "object" && !n.unused);
-  const lists = nav.filter((n) => n.mode === "list" && !n.unused);
-  // Kept for later, but no page shows them.
-  const parked = nav.filter((n) => n.unused);
+  const objects = nav.filter((n) => n.mode === "object");
+  const lists = nav.filter((n) => n.mode === "list");
 
   return (
     <StatusContext.Provider value={{ status, refresh }}>
       <div className="min-h-dvh bg-aster-50">
         <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-border bg-white px-4 sm:px-6">
           <Link href="/admin" className="flex items-center gap-2 font-display font-extrabold text-navy">
-            Alpha<span className="text-habanero-600">.</span>
+            Alpha<span className="text-habanero">.</span>
             <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">CMS</span>
           </Link>
           <div className="flex items-center gap-2 text-sm">
@@ -90,9 +88,6 @@ export function AdminShell({ nav, children }: { nav: NavItem[]; children: React.
               </Link>
               <NavGroup title="Site" icon={<FileText className="size-3.5" />} items={objects} pathname={pathname} />
               <NavGroup title="Collections" icon={<Database className="size-3.5" />} items={lists} pathname={pathname} />
-              {parked.length ? (
-                <NavGroup title="Not on the site" icon={<Archive className="size-3.5" />} items={parked} pathname={pathname} />
-              ) : null}
             </nav>
           </aside>
 
@@ -191,7 +186,7 @@ function PublishBar() {
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-white/95 backdrop-blur">
       <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-3 px-4 py-3 sm:flex-row sm:items-center sm:px-6">
         <p className="text-sm text-navy">
-          <span className="font-bold text-habanero-600">{status.pending}</span> unpublished change
+          <span className="font-bold text-habanero">{status.pending}</span> unpublished change
           {status.pending === 1 ? "" : "s"}
           {msg ? <span className="ml-2 text-muted-foreground">· {msg}</span> : null}
         </p>
@@ -208,7 +203,7 @@ function PublishBar() {
             type="button"
             onClick={() => run("publish")}
             disabled={busy !== null}
-            className="inline-flex items-center gap-1.5 rounded-full bg-accent-fill px-5 py-2 text-sm font-semibold text-white shadow-glow hover:bg-aster hover:text-navy disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 rounded-full bg-habanero px-5 py-2 text-sm font-semibold text-white shadow-glow hover:bg-aster hover:text-navy disabled:opacity-60"
           >
             {busy === "publish" ? <Loader2 className="size-4 animate-spin" /> : <UploadCloud className="size-4" />}
             Publish {status.pending}

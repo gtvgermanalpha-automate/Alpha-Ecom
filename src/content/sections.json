@@ -1,88 +1,56 @@
 {
-  "nav": {
-    "services": "What we do",
-    "caseStudies": "Case Studies",
-    "blog": "Knowledge",
-    "about": "Our Story",
-    "contact": "Contact"
-  },
-  "categories": {
-    "marketing": {
-      "name": "Digital Marketing",
-      "heroTitle": "Get Found Everywhere with\nExpert Digital Marketing",
-      "description": "SEO, AI search, social media and paid ads that bring the right people to you.",
-      "heroVideo": "/videos/film/campaign.mp4",
-      "heroPoster": "/videos/film/campaign.jpg",
-      "heroText": "We grow your traffic and sales through social media marketing, search engine optimisation, conversion-focused content, and AI search visibility."
-    },
-    "software": {
-      "name": "Website Design & Development",
-      "heroTitle": "Custom Website Design & Development",
-      "description": "Business websites, Shopify stores and WordPress sites, built around the way your business actually works.",
-      "heroVideo": "/videos/film/code-review.mp4",
-      "heroPoster": "/videos/film/code-review.jpg",
-      "heroText": "We build fast, modern websites, Shopify stores and WordPress sites that win customers."
-    }
-  },
-  "marqueeLine": "Everything Your Online Business Needs in One Place",
+  "marqueeLine": "We create & manage stores on the world's biggest marketplaces",
   "services": {
     "eyebrow": "What we offer",
-    "title": "More Traffic, Better Websites. All Under One Roof.",
-    "description": "Your marketing and your website affect each other.\n\nBetter ads won't help if the website is slow, and a better website won't help if nobody visits. \n\nWith one team on both, fixing one helps the other."
+    "title": "Six marketplaces. One expert team.",
+    "description": "We create, optimize and fully manage your stores across the channels your customers already shop on — so you can focus on the product, not the platform."
   },
   "whyUs": {
     "eyebrow": "Why Alpha",
-    "title": "Everything handled by one team",
-    "description": "From your first campaign to your finished website, handled by specialists who treat your business like their own."
+    "title": "Everything your store needs, handled by one team",
+    "description": "From setup to scale, every part of your marketplace channel is covered by specialists who treat your store like their own."
   },
   "platformTabs": {
     "eyebrow": "What we handle",
-    "title": "From search to website, end to end",
+    "title": "Your whole channel, managed end-to-end",
     "description": "Scroll through everything we take off your plate."
   },
   "caseStudies": {
     "eyebrow": "Case studies",
-    "title": "What changed for our clients",
-    "description": "Where they started, what we did, and what happened next."
+    "title": "Real stores, real results",
+    "description": "A look at the marketplace stores we've launched, fixed and scaled."
   },
   "testimonials": {
-    "eyebrow": "Client Results",
-    "title": "Brands That Grow With Alpha",
-    "description": "Hear directly from founders and business owners who trust us with their daily growth.",
-    "ratingLine": "5.0 rating"
+    "eyebrow": "Client love",
+    "title": "Sellers grow with Alpha",
+    "description": "Founders and store owners on what it's like to work with us."
   },
   "insights": {
-    "eyebrow": "Insights & Resources",
-    "title": "Growth Playbooks & Guides",
-    "description": "Practical moves on SEO, AI search, websites and paid ads that you can put to work today."
+    "eyebrow": "Insights",
+    "title": "Marketplace playbooks & guides",
+    "description": "Practical tips from the team that runs stores every day."
   },
   "faq": {
     "eyebrow": "FAQ",
-    "title": "Common Questions, Answered",
-    "description": "Everything you need to know about our pricing, timelines, and process before getting started."
+    "title": "Questions, answered",
+    "description": "Everything you need to know before getting started."
+  },
+  "capabilities": {
+    "eyebrow": "What we do",
+    "title": "Everything it takes to run a marketplace store",
+    "description": "Pick one piece or hand us the whole operation — here's the full scope of what we manage for you."
+  },
+  "locations": {
+    "eyebrow": "Where we work",
+    "title": "Serving brands around the world",
+    "description": "Our head office runs on UK hours, and we work with sellers across three regions — there's always a team awake and shipping for your store."
   },
   "cta": {
-    "title": "Let's Have a Proper Look at Your Business",
-    "description": "Book a free 60-minute call. We will find what is holding you back and give you a clear plan to grow.",
-    "emailLabel": "Email Us"
+    "title": "Ready to grow on every marketplace?",
+    "description": "Book a free 60-minute consultation. We'll review your products, pick the right channels and show you the fastest path to more sales."
   },
-  "process": {
-    "eyebrow": "How we work",
-    "title": "From First Call to Full Scale",
-    "description": "Four clear steps with one dedicated team, so you always know what we are building and what comes next."
-  },
-  "performance": {
-    "eyebrow": "Proof, Not Promises",
-    "title": "Results You Can Measure",
-    "description": "A few numbers from businesses that trusted us with their marketing and websites."
-  },
-  "buttons": {
-    "consultation": "Book a free consultation",
-    "exploreArea": "Explore",
-    "viewAllServices": "View all services",
-    "viewAllCaseStudies": "View all case studies",
-    "viewAllArticles": "View all articles",
-    "readMore": "Read more",
-    "talkToUs": "Talk to us"
+  "servicesMenu": {
+    "leftHeading": "Platforms",
+    "rightHeading": "Organic Growth"
   }
 }

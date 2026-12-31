@@ -1,23 +1,22 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import * as React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowLeft, ArrowRight, CalendarDays, Check, Clock } from "lucide-react";
 
-import { buttonLabels, insights, navLabels, pageCopy } from "@/lib/content";
-import { siteConfig } from "@/lib/site";
-import { pageTitle, shareMeta } from "@/lib/og";
-import { ORG_ID, absolute } from "@/lib/structured-data";
-import { plainInline } from "@/lib/inline-text";
+import { insights } from "@/lib/content";
+import { shareMeta } from "@/lib/og";
 import { Container } from "@/components/shared/container";
+import { Section } from "@/components/shared/section";
+import { SectionHeading } from "@/components/shared/section-heading";
+import { RevealGroup, RevealItem } from "@/components/shared/reveal";
+import { BlogCard } from "@/components/shared/blog-card";
 import { PageHero } from "@/components/sections/page-hero";
 import { CTA } from "@/components/sections/cta";
+import { Button } from "@/components/ui/button";
 import { Sized } from "@/components/shared/sized";
-import { ArticleBody, bodyBlocks, bodyContents } from "@/components/shared/article-body";
-import { RichInline } from "@/components/shared/rich-text";
-import { Contents } from "@/components/knowledge/contents";
-import { EnquiryPrompt } from "@/components/knowledge/enquiry-prompt";
-import { isoDate, titleVoices } from "@/components/knowledge/meta";
-import { serviceForTopic } from "@/components/work/service-match";
+import { RichInline, parseImageLine } from "@/components/shared/rich-text";
+import { ComparisonTable, isTableLine, parseTableLines } from "@/components/shared/comparison-table";
 
 export function generateStaticParams() {
   return insights.filter((p) => p.slug).map((p) => ({ slug: p.slug as string }));
@@ -32,14 +31,79 @@ export async function generateMetadata({
   const post = insights.find((p) => p.slug === slug);
   if (!post) return {};
   const title = post.seoTitle?.trim() || post.title;
-  const description = post.seoDescription?.trim() || plainInline(post.excerpt ?? "");
-  const publishedTime = isoDate(post.date);
+  const description = post.seoDescription?.trim() || post.excerpt;
   return {
-    title: pageTitle(title),
+    title,
     description,
     alternates: { canonical: `/blog/${post.slug}` },
-    ...shareMeta(`/blog/${post.slug}`, title, description, post.image, publishedTime ? { publishedTime } : {}),
+    ...shareMeta(`/blog/${post.slug}`, title, description),
   };
+}
+
+/** Render the article body: "## …" = heading, consecutive "- …" = bullet list, else paragraph. */
+function ArticleBody({ blocks }: { blocks: string[] }) {
+  const out: React.ReactNode[] = [];
+  for (let i = 0; i < blocks.length; ) {
+    const block = blocks[i];
+    if (isTableLine(block)) {
+      const lines: string[] = [];
+      while (i < blocks.length && isTableLine(blocks[i])) lines.push(blocks[i++]);
+      const { columns, rows } = parseTableLines(lines);
+      out.push(<ComparisonTable key={out.length} columns={columns} rows={rows} className="mt-8" />);
+      continue;
+    }
+    const image = parseImageLine(block);
+    if (image) {
+      out.push(
+        <figure key={out.length} className="mt-8">
+          {/* Uploaded through the CMS: size is unknown at build time, so a plain <img> is used. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={image.src}
+            alt={image.alt}
+            loading="lazy"
+            className="w-full rounded-2xl border border-border"
+          />
+        </figure>
+      );
+      i++;
+    } else if (block.startsWith("## ")) {
+      out.push(
+        <h2 key={out.length} className="mt-12 text-2xl font-bold text-navy">
+          {block.slice(3)}
+        </h2>
+      );
+      i++;
+    } else if (block.startsWith("- ")) {
+      const items: string[] = [];
+      while (i < blocks.length && blocks[i].startsWith("- ")) {
+        items.push(blocks[i].slice(2));
+        i++;
+      }
+      out.push(
+        <ul key={out.length} className="mt-5 space-y-3">
+          {items.map((it, j) => (
+            <li key={j} className="flex items-start gap-3 text-navy/80">
+              <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-aster-100 text-aster-700">
+                <Check className="size-3.5" strokeWidth={3} />
+              </span>
+              <span>
+                <RichInline text={it} />
+              </span>
+            </li>
+          ))}
+        </ul>
+      );
+    } else {
+      out.push(
+        <p key={out.length} className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
+          <RichInline text={block} />
+        </p>
+      );
+      i++;
+    }
+  }
+  return <>{out}</>;
 }
 
 export default async function BlogPostPage({
@@ -51,124 +115,76 @@ export default async function BlogPostPage({
   const post = insights.find((p) => p.slug === slug);
   if (!post) notFound();
 
-  const body = bodyBlocks(post.body);
-  const contents = bodyContents(body);
-  const service = serviceForTopic(post.category);
-  // The prompt stands before the section nearest the middle; a short piece has it at the end.
-  const half = body.length / 2;
-  const middle =
-    contents.length >= 5
-      ? contents
-          .filter((h) => h.level === 2)
-          .slice(1)
-          .reduce((best, h) => (best < 0 || Math.abs(h.at - half) < Math.abs(best - half) ? h.at : best), -1)
-      : -1;
-
-  // Related guides: same topic first, then the rest in order.
-  const others = insights.filter((p) => p.slug && p.slug !== slug);
-  const related = [
-    ...others.filter((p) => p.category === post.category),
-    ...others.filter((p) => p.category !== post.category),
-  ].slice(0, 3);
-
-  const datePublished = isoDate(post.date);
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: post.title,
-    description: plainInline(post.excerpt ?? ""),
-    ...(post.image ? { image: [absolute(post.image)] } : {}),
-    mainEntityOfPage: absolute(`/blog/${post.slug}`),
-    author: { "@type": "Organization", "@id": ORG_ID, name: siteConfig.name, url: siteConfig.url },
-    publisher: { "@type": "Organization", "@id": ORG_ID, name: siteConfig.name },
-    ...(datePublished ? { datePublished } : {}),
-  };
+  const related = insights.filter((p) => p.slug !== slug).slice(0, 3);
 
   return (
     <Sized page="blog">
-      <div className="article-open">
-        <PageHero
-          eyebrow={post.category}
-          title={titleVoices(post.title)}
-          description={post.excerpt}
-          breadcrumbs={[{ label: navLabels.blog, href: "/blog" }, { label: post.title }]}
-          layout="plain"
-          cta={null}
-        >
-          {post.readingTime || post.date?.trim() ? (
-            <p className="text-lg text-ink-soft lg:text-right">
-              {post.readingTime ? <span className="block">{post.readingTime}</span> : null}
-              {post.date?.trim() ? <span className="block">{post.date}</span> : null}
-            </p>
-          ) : null}
-        </PageHero>
-        {post.image ? (
-          <div className="article-cover" data-shared-to="">
-            <Image src={post.image} alt={post.imageAlt?.trim() || ""} fill priority fetchPriority="high" sizes="(min-width: 64rem) 80vw, 100vw" className="object-cover" />
-          </div>
-        ) : null}
-      </div>
+      <PageHero
+        eyebrow={post.category}
+        title={post.title}
+        description={post.excerpt}
+        breadcrumbs={[{ label: "Blog", href: "/blog" }, { label: post.title }]}
+        image={post.image}
+      />
 
-      <article className="read relative bg-background">
-        <div className="read-line" aria-hidden />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
-        />
-        <div className="longread">
-          <div>
-            <div className="lg:sticky lg:top-24 lg:-mx-1 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto lg:px-1">
-              <Contents label="In this guide" entries={contents} />
-              <div className="mt-8 max-lg:hidden">
-                <Link href="/blog" className="text-link">
-                  {buttonLabels.viewAllArticles}
-                </Link>
-              </div>
-            </div>
+      <article className="bg-aster-50 py-16 lg:py-24">
+        <Container className="max-w-3xl">
+          {/* byline */}
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-border pb-6 text-sm text-muted-foreground">
+            <span className="inline-flex items-center gap-1.5">
+              <Clock className="size-4" /> {post.readingTime}
+            </span>
+            {post.date ? (
+              <span className="inline-flex items-center gap-1.5">
+                <CalendarDays className="size-4" /> {post.date}
+              </span>
+            ) : null}
+            <span className="inline-flex items-center gap-2">
+              <span className="grid size-6 place-items-center rounded-full bg-navy text-[0.6rem] font-bold text-white">
+                A
+              </span>
+              By the Alpha Digital Solutions team
+            </span>
           </div>
 
-          <div className="reading min-w-0">
-            {body.length ? (
-              <ArticleBody
-                blocks={body}
-                insert={middle >= 0 ? { before: middle, node: <EnquiryPrompt service={service} /> } : undefined}
-              />
-            ) : (
-              <p className="text-lg leading-relaxed text-ink-soft">
-                <RichInline text={post.excerpt ?? ""} />
-              </p>
-            )}
-            {middle < 0 ? <EnquiryPrompt service={service} /> : null}
+          {/* body */}
+          {post.body && post.body.length ? (
+            <ArticleBody blocks={post.body} />
+          ) : (
+            <p className="mt-6 text-lg leading-relaxed text-muted-foreground">{post.excerpt}</p>
+          )}
+
+          {/* footer actions */}
+          <div className="mt-12 flex flex-col gap-3 border-t border-border pt-8 sm:flex-row sm:items-center sm:justify-between">
+            <Button asChild variant="outline">
+              <Link href="/blog">
+                <ArrowLeft className="size-4" /> All articles
+              </Link>
+            </Button>
+            <Button asChild>
+              <Link href="/contact">
+                Get a free quote <ArrowRight className="size-4" />
+              </Link>
+            </Button>
           </div>
-        </div>
+        </Container>
       </article>
 
+      {/* related */}
       {related.length ? (
-        <section className="bg-wash py-[var(--sec)]">
-          <Container size="wide">
-            <h2 className="font-serif text-[clamp(2.5rem,1.6rem+2.4vw,4.5rem)] leading-none tracking-[-0.035em]">Keep reading</h2>
-            <ul className="next-reads mt-[var(--gap-m)]">
-              {related.map((p) => (
-                <li key={p.slug}>
-                  <Link href={`/blog/${p.slug}`}>
-                    <h3>{p.title}</h3>
-                    <span className="text-[1.125rem] text-ink-soft">
-                      {p.category ? <span className="block text-accent-ink">{p.category}</span> : null}
-                      {p.readingTime ? <span className="block">{p.readingTime}</span> : null}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </Container>
-        </section>
+        <Section tone="luster-strong">
+          <SectionHeading eyebrow="Keep reading" title="More marketplace guides" className="mb-12" />
+          <RevealGroup className="grid gap-6 md:grid-cols-3" stagger={0.08}>
+            {related.map((post) => (
+              <RevealItem key={post.slug}>
+                <BlogCard post={post} />
+              </RevealItem>
+            ))}
+          </RevealGroup>
+        </Section>
       ) : null}
 
-      <CTA
-        title={pageCopy.blog.ctaTitle || undefined}
-        description={pageCopy.blog.ctaDescription || undefined}
-        service={service?.slug}
-      />
+      <CTA />
     </Sized>
   );
 }

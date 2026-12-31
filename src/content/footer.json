@@ -1,9 +1,9 @@
 {
-  "stripTitle": "Your digital growth partner",
+  "stripTitle": "Your marketplace growth partner",
   "stripText": "",
   "stripButton": {
-    "label": "Book a free consultation",
-    "href": "/contact#enquiry"
+    "label": "Contact Us",
+    "href": "/contact"
   },
   "newsletterHeading": "Get growth insights monthly",
   "columns": [
@@ -11,7 +11,7 @@
       "heading": "Company",
       "links": [
         {
-          "label": "Our Story",
+          "label": "About Us",
           "href": "/about"
         },
         {
@@ -19,7 +19,7 @@
           "href": "/portfolio"
         },
         {
-          "label": "Knowledge",
+          "label": "Blog",
           "href": "/blog"
         },
         {
@@ -37,40 +37,52 @@
       ]
     },
     {
-      "heading": "Digital Marketing",
+      "heading": "Marketplaces",
       "links": [
         {
-          "label": "SEO",
-          "href": "/services/seo-services"
+          "label": "Amazon",
+          "href": "/services#amazon"
         },
         {
-          "label": "AEO & GEO",
-          "href": "/services/aeo-and-geo-services"
+          "label": "eBay",
+          "href": "/services#ebay"
         },
         {
-          "label": "Social Media Marketing",
-          "href": "/services/social-media-marketing"
+          "label": "Etsy",
+          "href": "/services#etsy"
         },
         {
-          "label": "PPC & Paid Social",
-          "href": "/services/ppc-and-paid-social"
+          "label": "OnBuy",
+          "href": "/services#onbuy"
+        },
+        {
+          "label": "TikTok Shop",
+          "href": "/services#tiktok-shop"
+        },
+        {
+          "label": "Shopify",
+          "href": "/services#shopify"
         }
       ]
     },
     {
-      "heading": "Website Design & Development",
+      "heading": "What we do",
       "links": [
         {
-          "label": "Web Development",
-          "href": "/services/web-development"
+          "label": "Store Creation",
+          "href": "/services"
         },
         {
-          "label": "Shopify Stores",
-          "href": "/services/shopify"
+          "label": "Listing & SEO",
+          "href": "/services"
         },
         {
-          "label": "WordPress Sites",
-          "href": "/services/wordpress"
+          "label": "Advertising / PPC",
+          "href": "/services"
+        },
+        {
+          "label": "Account Management",
+          "href": "/services"
         }
       ]
     }

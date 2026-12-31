@@ -1,37 +1,37 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { cn } from "@/lib/utils";
 import { siteConfig } from "@/lib/site";
 
-/** The "AD" mark. Every edge leans at the angle the whole site is cut along. */
-export function LogoMark({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 183 100" aria-hidden className={cn("logo-mark", className)}>
-      <path fill="currentColor" d="M0 100L57.74 0L74.26 0L112.71 66.6L85.71 66.6L66 32.5L27 100Z" />
-      <path className="logo-accent" d="M39 100L66 53.24L93 100Z" />
-      <path className="logo-accent" d="M86.26 0H133A50 50 0 0 1 133 100H105L91.72 77H133A27 27 0 0 0 133 23H99.54Z" />
-    </svg>
-  );
-}
-
 /**
- * The logo, linking home: the mark alone, or `named` with the company name set small beside it.
- * `ground` is what it sits on: "light", "dark", or "auto" for the header bar, which is clear
- * over a dark banner and light once the page scrolls (see chrome.css).
+ * Brand wordmark. On dark backgrounds pass `inverted` to render a white
+ * monochrome version of the logo.
  */
 export function Logo({
-  ground = "light",
-  named = false,
+  inverted = false,
+  priority = false,
   className,
 }: {
-  ground?: "light" | "dark" | "auto";
-  named?: boolean;
+  inverted?: boolean;
+  priority?: boolean;
   className?: string;
 }) {
   return (
-    <Link href="/" aria-label={`${siteConfig.name} — home`} className={cn("logo", `is-${ground}`, className)}>
-      <LogoMark />
-      {named ? <span className="logo-name">{siteConfig.name}</span> : null}
+    <Link
+      href="/"
+      aria-label={`${siteConfig.name} — home`}
+      className={cn("inline-flex items-center transition-opacity hover:opacity-90", className)}
+    >
+      <Image
+        src="/alpha-logo-wordmark.png"
+        alt={siteConfig.legalName}
+        width={600}
+        height={219}
+        priority={priority}
+        sizes="180px"
+        className={cn("h-9 w-auto sm:h-10", inverted && "brightness-0 invert")}
+      />
     </Link>
   );
 }

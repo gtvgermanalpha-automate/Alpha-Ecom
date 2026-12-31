@@ -1,40 +1,48 @@
 import Image from "next/image";
 
-import { cn } from "@/lib/utils";
-import { awards } from "@/lib/content";
 import { Container } from "@/components/shared/container";
+import { SectionHeading } from "@/components/shared/section-heading";
+import { Marquee } from "@/components/shared/marquee";
+import { Reveal } from "@/components/shared/reveal";
+import { Icon } from "@/lib/icons";
+import { awards } from "@/lib/content";
 
-/** Partnerships and ratings, read out as one roll of names. Edited under "Awards" in the CMS. */
-export function Awards({ dark = false }: { dark?: boolean }) {
-  if (!awards.length) return null;
+export function Awards() {
   return (
-    <section
-      aria-label="Partnerships and recognition"
-      className={cn("py-[var(--sec)]", dark ? "on-dark bg-petrol-900" : "bg-background")}
-    >
-      <Container size="wide">
-        <ul className="roll">
-          {awards.map((a) => (
-            <li key={a.slug ?? a.title}>
-              <span className="roll-name">{a.title}</span>
-              {a.subtitle || a.logo ? (
-                <span className="roll-note">
-                  {a.subtitle}
-                  {/* Logos are drawn for a light ground, so on midnight each brings its own. */}
-                  {a.logo ? (
-                    <Image
-                      src={a.logo}
-                      alt=""
-                      width={120}
-                      height={60}
-                      className={cn("h-9 w-auto object-contain", dark ? "roll-logo" : "mix-blend-darken")}
-                    />
-                  ) : null}
+    <section className="bg-white py-12 lg:py-14">
+      <Container>
+        <SectionHeading
+          eyebrow="Recognition"
+          title="Trusted, certified & rated 5 stars by sellers"
+          className="mb-10"
+        />
+
+        <Reveal direction="up" delay={1}>
+          <Marquee>
+            {awards.map((a) => (
+              <div
+                key={a.title}
+                className="flex shrink-0 items-center gap-4 rounded-2xl border border-border bg-white px-6 py-4 shadow-soft transition-colors duration-300 hover:border-aster"
+              >
+                {a.logo ? (
+                  <Image
+                    src={a.logo}
+                    alt={`${a.title} logo`}
+                    width={140}
+                    height={56}
+                    className="h-11 w-auto max-w-[7rem] object-contain"
+                  />
+                ) : (
+                  <Icon name={a.icon} className="size-10 text-aster-700" />
+                )}
+                <span className="flex flex-col">
+                  <span className="text-sm font-bold text-navy">{a.title}</span>
+                  <span className="text-xs text-muted-foreground">{a.subtitle}</span>
                 </span>
-              ) : null}
-            </li>
-          ))}
-        </ul>
+              </div>
+            ))}
+          </Marquee>
+        </Reveal>
       </Container>
     </section>
   );

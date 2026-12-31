@@ -1,73 +1,89 @@
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, Check, TrendingUp } from "lucide-react";
 
 import { aboutContent } from "@/lib/content";
-import { siteConfig } from "@/lib/site";
-import { RichInline } from "@/components/shared/rich-text";
-import { Voices } from "@/components/type/voices";
+import { Section } from "@/components/shared/section";
+import { Reveal } from "@/components/shared/reveal";
+import { Button } from "@/components/ui/button";
 
-/**
- * Our Story, in the dashboard's own paragraphs: the first one said out loud across the page, the
- * others told beside the photograph, and the two figures as large as the page allows.
- */
 export function AboutSection() {
-  const [opening, ...paragraphs] = aboutContent.paragraphs.filter((p) => p.trim());
-  const checklist = aboutContent.checklist.filter((item) => item.trim());
-  const facts = [
-    { value: String(siteConfig.foundedYear || ""), label: "Founded" },
-    { value: aboutContent.statValue, label: aboutContent.statLabel },
-  ].filter((f) => f.value?.trim() && f.label?.trim());
-
   return (
-    <section className="tale px-[var(--gut)]">
-      {aboutContent.eyebrow ? <p className="text-lg text-ink-soft">{aboutContent.eyebrow}</p> : null}
-      <h2 className="display-2 mt-4 max-w-[22ch]" data-m="lines">
-        <Voices text={aboutContent.title} />
-      </h2>
-      {opening ? (
-        <p className={opening.length > 130 ? "tale-say is-long" : "tale-say"} data-m="ink">
-          <RichInline text={opening} />
-        </p>
-      ) : null}
+    <Section tone="luster">
+      <div className="grid items-center gap-12 lg:grid-cols-2">
+        {/* Left: copy */}
+        <Reveal direction="right">
+          <span className="eyebrow">{aboutContent.eyebrow}</span>
+          <h2 className="mt-4 text-3xl font-extrabold text-navy sm:text-4xl">{aboutContent.title}</h2>
 
-      {paragraphs.length || checklist.length || aboutContent.image ? (
-        <div className={aboutContent.image ? "tale-split" : "mt-[var(--gap-l)] lg:ml-[33%]"}>
-          {aboutContent.image ? (
-            <div className="tale-photo" data-m="cut">
-              <div className="absolute inset-0">
-                <Image src={aboutContent.image} alt={aboutContent.imageAlt ?? ""} fill sizes="(min-width: 64rem) 47vw, 100vw" className="object-cover" />
+          {aboutContent.paragraphs.map((paragraph, i) => (
+            <p
+              key={paragraph}
+              className={`${i === 0 ? "mt-5" : "mt-4"} text-base leading-relaxed text-muted-foreground`}
+            >
+              {paragraph}
+            </p>
+          ))}
+
+          <ul className="mt-7 space-y-3">
+            {aboutContent.checklist.map((item) => (
+              <li key={item} className="flex items-center gap-3">
+                <span className="grid size-6 shrink-0 place-items-center rounded-full bg-aster-100">
+                  <Check className="size-4 text-aster-700" strokeWidth={3} />
+                </span>
+                <span className="font-medium text-navy">{item}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-8">
+            <Button asChild>
+              <Link href={aboutContent.cta.href}>
+                {aboutContent.cta.label} <ArrowRight className="size-4" />
+              </Link>
+            </Button>
+          </div>
+        </Reveal>
+
+        {/* Right: framed visual + floating stat */}
+        <Reveal direction="left" delay={1}>
+          <div className="relative">
+            {/* Blurred glow behind the frame */}
+            <div
+              className="pointer-events-none absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-aster/15 to-aster/25 blur-2xl"
+              aria-hidden
+            />
+
+            {/* Framed visual */}
+            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-border shadow-card">
+              <Image
+                src={aboutContent.image}
+                alt={aboutContent.imageAlt}
+                fill
+                sizes="(min-width: 1024px) 40rem, 100vw"
+                className="object-cover"
+              />
+            </div>
+
+            {/* Floating stat card */}
+            <div className="absolute -bottom-5 left-5 rounded-2xl bg-white p-4 shadow-card ring-1 ring-border">
+              <div className="flex items-center gap-3">
+                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-aster-100">
+                  <TrendingUp className="size-5 text-aster-700" />
+                </span>
+                <div>
+                  <p className="font-display text-xl font-extrabold leading-none text-navy">
+                    {aboutContent.statValue}
+                  </p>
+                  <p className="mt-1 text-xs font-medium text-muted-foreground">
+                    {aboutContent.statLabel}
+                  </p>
+                </div>
               </div>
             </div>
-          ) : null}
-          <div className="tale-words">
-            {paragraphs.map((paragraph, i) => (
-              <p key={i} className="mt-7 max-w-[36rem] text-lg leading-relaxed text-ink-soft first:mt-0 lg:text-xl lg:leading-relaxed">
-                <RichInline text={paragraph} />
-              </p>
-            ))}
-            {checklist.length ? (
-              <ul className="mt-14 max-w-[36rem]">
-                {checklist.map((item, i) => (
-                  <li key={i} className="display-3 border-t border-line-strong py-5 text-ink">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            ) : null}
           </div>
-        </div>
-      ) : null}
-
-      {facts.length ? (
-        <dl className="tale-figures">
-          {facts.map((f) => (
-            // Label first for screen readers, figure first on screen.
-            <div key={f.label}>
-              <dt className="first-letter:uppercase">{f.label}</dt>
-              <dd>{f.value}</dd>
-            </div>
-          ))}
-        </dl>
-      ) : null}
-    </section>
+        </Reveal>
+      </div>
+    </Section>
   );
 }

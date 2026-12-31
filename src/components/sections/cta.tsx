@@ -1,52 +1,60 @@
 import Link from "next/link";
+import { ArrowRight, Mail } from "lucide-react";
 
 import { siteConfig } from "@/lib/site";
-import { buttonLabels, contactHref, sectionCopy } from "@/lib/content";
-import { FILMS } from "@/lib/films";
-import { Film } from "@/components/film/film";
+import { sectionCopy } from "@/lib/content";
 import { Button } from "@/components/ui/button";
-import { RichInline } from "@/components/shared/rich-text";
-import { Voices } from "@/components/type/voices";
+import { Container } from "@/components/shared/container";
+import { Reveal } from "@/components/shared/reveal";
+import { Magnetic } from "@/components/shared/magnetic";
 
-/**
- * The end of every page: a film seen through the logo itself, larger than the window, running on
- * into the footer. The footer's own strip steps aside on pages that have it (see globals.css).
- */
 export function CTA({
   title = sectionCopy.cta.title,
   description = sectionCopy.cta.description,
-  service,
 }: {
   title?: string;
   description?: string;
-  /** Slug of the service the page is about, filled in on the enquiry form. */
-  service?: string;
 }) {
   return (
-    <section className="closing-cta closing on-dark">
-      <div className="closing-mark" aria-hidden>
-        <Film src={FILMS.photographer.src} poster={FILMS.photographer.poster} fill />
-      </div>
-      <div className="closing-copy">
-        <h2 className="display-1 max-w-[15ch]" data-m="lines">
-          <Voices text={title} />
-        </h2>
-        <div className="closing-foot">
-          <p className="lead max-w-[32rem] text-white/85">
-            <RichInline text={description} light />
-          </p>
-          <div className="flex flex-wrap items-center gap-3">
-            <Button asChild variant="cyan" size="xl">
-              <Link href={contactHref(service)} data-magnet>
-                {buttonLabels.consultation}
-              </Link>
-            </Button>
-            <Button asChild variant="outline-white" size="xl">
-              <a href={`mailto:${siteConfig.email}`}>{sectionCopy.cta.emailLabel}</a>
-            </Button>
+    <section className="bg-aster-50 py-16 lg:py-20">
+      <Container>
+        <Reveal>
+          <div className="relative overflow-hidden rounded-3xl bg-navy px-6 py-14 text-center sm:px-12 lg:py-20">
+            {/* Decorative layers */}
+            <div className="pointer-events-none absolute inset-0 bg-grid-light opacity-60" aria-hidden />
+            <div
+              className="pointer-events-none absolute -left-24 -top-24 size-[26rem] rounded-full bg-aster/30 blur-3xl"
+              aria-hidden
+            />
+            <div
+              className="pointer-events-none absolute -bottom-24 -right-20 size-[24rem] rounded-full bg-aster/30 blur-3xl"
+              aria-hidden
+            />
+
+            <div className="relative mx-auto max-w-2xl">
+              <h2 className="text-3xl font-extrabold leading-tight text-white sm:text-4xl">
+                {title}
+              </h2>
+              <p className="mt-5 text-lg leading-relaxed text-white/70">{description}</p>
+
+              <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                <Magnetic>
+                  <Button asChild size="xl">
+                    <Link href="/contact">
+                      Get a Free Quote <ArrowRight className="size-4" />
+                    </Link>
+                  </Button>
+                </Magnetic>
+                <Button asChild size="xl" variant="outline-white">
+                  <a href={`mailto:${siteConfig.email}`}>
+                    <Mail className="size-4" /> Email Us
+                  </a>
+                </Button>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
+        </Reveal>
+      </Container>
     </section>
   );
 }
