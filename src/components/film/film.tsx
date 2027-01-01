@@ -4,10 +4,9 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 /** Pictures from Alpha's own studio, made for this site. "tall" ones were also shot upright for phones. */
-const TALL = new Set(["gates", "shopfront", "market", "hero-gates", "hero-store", "hero-market", "hero-line", "hero-climb"]);
+const TALL = new Set(["gates", "shopfront", "market"]);
 export type FilmName =
-  | "gates" | "ride" | "over" | "shopfront" | "market" | "climb" | "racks"
-  | "hero-gates" | "hero-store" | "hero-market" | "hero-line" | "hero-climb";
+  | "gates" | "ride" | "over" | "shopfront" | "market" | "climb" | "racks";
 
 /** The picture itself, upright on phones where there is one. `name` can also be an uploaded picture ("/uploads/…"). */
 function Still({ name, priority, sizes, now }: { name: string; priority?: boolean; sizes: string; now?: boolean }) {

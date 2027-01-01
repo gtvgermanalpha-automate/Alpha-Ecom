@@ -19,14 +19,14 @@ export const metadata: Metadata = {
 };
 
 /** The studio picture behind each choice in the dashboard. An uploaded picture wins. */
-const PICTURES: Record<string, Slide["picture"]> = { Gates: "hero-gates", Storefront: "hero-store", Marketplace: "hero-market", "Production line": "hero-line", Climb: "hero-climb" };
+const PICTURES: Record<string, Slide["picture"]> = { "Logo gate": "gate", Storefront: "shop", "Market stalls": "stalls", "Delivery van": "van", "Rising steps": "steps" };
 const slides: Slide[] = [
-  { title: home.title, text: home.subtitle, picture: "hero-gates" },
+  { title: home.title, text: home.subtitle, picture: "gate" },
   ...home.slides.map((s) => ({
     title: s.title,
     text: s.text,
     href: s.href,
-    picture: (s.image ? (s.image as Slide["picture"]) : undefined) ?? PICTURES[s.picture] ?? "hero-gates",
+    picture: (s.image ? (s.image as Slide["picture"]) : undefined) ?? PICTURES[s.picture] ?? "gate",
   })),
 ];
 

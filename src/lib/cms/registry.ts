@@ -206,7 +206,7 @@ const defs: Omit<Collection, "validate">[] = [
           { key: "title", label: "Headline", type: "string", required: true, max: 50 },
           { key: "text", label: "Text under the headline", type: "text", required: true, max: 160 },
           { key: "href", label: "Page the headline opens (e.g. /services/shopify)", type: "string", required: true },
-          { key: "picture", label: "Studio picture", type: "string", required: true, enum: ["Gates", "Storefront", "Marketplace", "Production line", "Climb"] },
+          { key: "picture", label: "Studio picture", type: "string", required: true, enum: ["Logo gate", "Storefront", "Market stalls", "Delivery van", "Rising steps"] },
           { key: "image", label: "Or your own picture (at least 1920 px wide, calm in the upper middle, where the words sit)", type: "string" },
         ],
       },

@@ -259,7 +259,9 @@
 @keyframes flash { 0% { background-color: var(--flash, var(--stone-soft)); } 100% { background-color: transparent; } }
 @keyframes drop-in { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
 @keyframes hs-fade { from { opacity: 0; } }
-@keyframes hs-near { from { transform: scale(1.055); } to { transform: none; } }
+@keyframes hs-near { from { transform: scale(0.965); } to { transform: none; } }
+@keyframes hs-open { from { clip-path: inset(100% -4rem 0 -4rem); } to { clip-path: inset(-2rem -4rem 0 -4rem); } }
+@keyframes hs-word { from { transform: translateY(115%); } to { transform: none; } }
 @keyframes swap { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
 @keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
@@ -307,45 +309,64 @@
 
   /* Opening of the home page: the carousel */
   .opening { height: 100svh; min-height: 36rem; touch-action: pan-y; }
-  .hs-pic { position: absolute; inset: 0; visibility: hidden; overflow: clip; }
+  .hs-pic { position: absolute; inset: 0; visibility: hidden; overflow: clip; background: var(--wall); }
   .hs-pic[data-state] { visibility: visible; }
   .hs-pic[data-state="on"] { z-index: 2; }
   .hs-pic[data-state="out"] { z-index: 1; }
-  .hs-pic .film img { object-position: 50% 0; }
-  .hs-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(230 232 235 / 0.94), rgb(230 232 235 / 0.82) 38%, rgb(230 232 235 / 0) 60%); }
-  .hs-body { height: 100%; padding-top: calc(var(--head) + clamp(1rem, 11.5svh, 9rem)); pointer-events: none; }
+  /* Sized by height and standing on the floor of the frame, so the whole subject always fits. */
+  .hs-set { position: absolute; bottom: calc(var(--round) * 0.5); left: 50%; height: var(--tall, 96%); aspect-ratio: 12 / 5; translate: -50% 0; }
+  /* The edges of the set melt into the wall around it. */
+  .hs-set:not([data-cut])::after { content: ""; position: absolute; inset: -1px; background: linear-gradient(var(--wall), transparent 22%), linear-gradient(90deg, var(--wall), transparent 12% 88%, var(--wall)); }
+  .hs-set img { object-fit: cover; }
+  .hs-upload { object-fit: cover; }
+  /* The overlay: a doorway of light the words stand in, with the subject in front of it. */
+  .hs-arch { position: absolute; left: 50%; top: calc(var(--head) + 0.25rem); bottom: 0; width: min(64rem, 118svh, 100vw - 11rem); translate: -50% 0; border-radius: 50% 50% 0 0 / min(19rem, 36svh) min(19rem, 36svh) 0 0; background: linear-gradient(rgb(255 255 255 / 0.82), rgb(255 255 255 / 0.66) 45%, rgb(255 255 255 / 0) 84%); }
+  .hs-arch::before { content: ""; position: absolute; inset: -1.5rem -3.5rem 0; border-radius: inherit; background: linear-gradient(rgb(255 255 255 / 0.34), rgb(255 255 255 / 0) 72%); }
+  .hs-body { height: 100%; padding-top: calc(var(--head) + clamp(0.5rem, 3.6svh, 4.5rem)); pointer-events: none; }
   .hs-words { display: grid; justify-items: center; }
-  .hs-text { grid-area: 1 / 1; width: fit-content; max-width: 100%; text-align: center; visibility: hidden; }
+  .hs-text { grid-area: 1 / 1; width: fit-content; max-width: 100%; text-align: center; visibility: hidden; color: var(--deep); }
   .hs-text[data-on] { visibility: visible; pointer-events: auto; }
-  .opening-title { font-size: calc(clamp(2.7rem, min(5.9vw, 10.5svh), 6.5rem) * var(--h, 1)); max-width: 11em; margin-inline: auto; text-wrap: balance; }
-  .hs-line { max-width: 44ch; margin: clamp(1rem, 2.6svh, 1.75rem) auto 0; text-wrap: balance; }
-  .hs-link { text-decoration: underline transparent 0.045em; text-underline-offset: 0.12em; transition: text-decoration-color 0.25s; }
-  .hs-link:hover { text-decoration-color: currentColor; }
+  .opening-title { font-size: calc(clamp(2.5rem, min(5.9vw, 9.2svh), 6.25rem) * var(--h, 1)); max-width: 11em; margin-inline: auto; text-wrap: balance; }
+  .hs-word { display: inline-block; overflow: clip; overflow-clip-margin: 0.04em; padding-block: 0.06em 0.18em; margin-block: -0.06em -0.18em; }
+  .hs-word > span { display: inline-block; }
+  .hs-line { max-width: 60ch; margin: clamp(0.5rem, 1.9svh, 1.5rem) auto 0; text-wrap: balance; }
+  .hs-link { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 96% / 0 0.045em no-repeat; transition: background-size 0.5s var(--ease); }
+  .hs-link:hover, .hs-link:focus-visible { background-size: 100% 0.045em; }
   .hs-arrow { position: absolute; z-index: 3; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: #fff; color: var(--ink); box-shadow: 0 0.75rem 2rem -0.75rem rgb(24 33 43 / 0.35); transition: background-color 0.25s, color 0.25s; }
   .hs-arrow[data-side="start"] { left: clamp(1rem, 2.5vw, 2.5rem); }
   .hs-arrow[data-side="end"] { right: clamp(1rem, 2.5vw, 2.5rem); }
   .hs-arrow:hover { background: var(--ink); color: #fff; }
+  /* Landscape tablets and squarish windows: the set is measured by width instead. */
+  @media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 3/2) { .hs-set { --tall: calc(100vw / 1.5); } }
   @media (max-aspect-ratio: 4/5) {
-    .hs-shade { background: linear-gradient(180deg, rgb(230 232 235 / 0.96) 20%, rgb(230 232 235 / 0.78) 42%, rgb(230 232 235 / 0) 58%); }
-    .hs-body { padding-top: calc(var(--head) + clamp(0.5rem, 4.5svh, 4rem)); }
-    .hs-arrow { top: 72%; width: 2.875rem; height: 2.875rem; }
+    .hs-set { --tall: min(96%, 198vw); aspect-ratio: 4 / 5; }
+    .opening-title { max-width: 8.8em; }
+    .hs-arch { width: calc(100vw - 1.5rem); border-radius: 50% 50% 0 0 / 9rem 9rem 0 0; }
+    .hs-arch::before { display: none; }
+    .hs-body { padding-top: calc(var(--head) + clamp(0.75rem, 4svh, 4rem)); }
+    .hs-arrow { top: 48%; width: 2.875rem; height: 2.875rem; }
   }
-  /* Short screens: the pictures start lower, clear of the caption. */
+  /* Short laptop windows: the sentence takes one line and the set gives up a little height. */
+  @media (min-aspect-ratio: 3/2) and (height < 53rem) {
+    .hs-set { --tall: 89%; }
+    .hs-arch { width: min(64rem, 142svh, 100vw - 11rem); }
+    .hs-body { padding-top: calc(var(--head) + 0.5rem); }
+    .hs-line { max-width: none; }
+  }
   @media (max-aspect-ratio: 4/5) and (height < 46rem) {
-    .hs-pic .film { inset: 13svh 0 -13svh; }
-    .hs-shade { background: linear-gradient(180deg, rgb(230 232 235) 14%, rgb(230 232 235 / 0.82) 48%, rgb(230 232 235 / 0) 66%); }
-  }
-  @media (min-aspect-ratio: 16/9) and (height < 46rem) {
-    .hs-pic .film { inset: 5svh 0 -5svh; }
-    .hs-shade { background: linear-gradient(180deg, rgb(230 232 235) 6%, rgb(230 232 235 / 0.84) 50%, rgb(230 232 235 / 0) 72%); }
+    .hs-body { padding-top: calc(var(--head) + 0.5rem); }
+    .opening-title { font-size: calc(2.2rem * var(--h, 1)); }
+    .hs-line { margin-top: 0.375rem; font-size: 0.9375rem; line-height: 1.42; }
+    .hs-arrow { top: 51%; }
   }
   @media (prefers-reduced-motion: no-preference) {
-    /* One soft fade from picture to picture, each coming slowly to rest. */
-    .hs-pic[data-state="on"]:not([data-first]) { animation: hs-fade 1.1s cubic-bezier(0.45, 0, 0.3, 1) both; }
-    .hs-pic[data-state="on"] .film { animation: hs-near 8.5s cubic-bezier(0.2, 0.5, 0.4, 1) both; transform-origin: 50% 80%; }
-    .hs-text[data-on]:not([data-first]) > * { animation: settle 0.75s var(--ease) 0.3s both; }
-    .hs-text[data-on]:not([data-first]) > :nth-child(2) { animation-delay: 0.4s; }
-    .hs-text:not([data-on]) { transition: opacity 0.25s linear, visibility 0s 0.25s; opacity: 0; }
+    /* The next set fades in, its doorway opens upwards and the subject comes to rest in front. */
+    .hs-pic[data-state="on"]:not([data-first]) { animation: hs-fade 0.9s cubic-bezier(0.45, 0, 0.3, 1) both; }
+    .hs-pic[data-state="on"]:not([data-first]) .hs-arch { animation: hs-open 1.1s var(--ease) 0.15s both; }
+    .hs-pic[data-state="on"]:not([data-first]) .hs-set { animation: hs-near 1.5s var(--ease) both; transform-origin: 50% 88%; }
+    .hs-text[data-on]:not([data-first]) .hs-word > span { animation: hs-word 0.8s var(--ease) calc(0.25s + var(--i) * 55ms) both; }
+    .hs-text[data-on]:not([data-first]) > p { animation: settle 0.75s var(--ease) 0.5s both; }
+    .hs-text:not([data-on]) { transition: opacity 0.2s linear, visibility 0s 0.2s; opacity: 0; }
   }
   @supports (animation-timeline: scroll()) {
     @media (prefers-reduced-motion: no-preference) {

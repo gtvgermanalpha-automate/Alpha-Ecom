@@ -35,7 +35,7 @@ const grounds: Record<Kind, Ground[]> = {
   table: ["mist", "paper"],
   text: ["stone", "mist"],
 };
-const beside: FilmName[] = ["racks", "hero-gates", "market", "over"];
+const beside: FilmName[] = ["racks", "gates", "market", "over"];
 
 type Placed = { section: ServiceSection; kind: Kind; ground: Ground; film: FilmName; flip: boolean };
 

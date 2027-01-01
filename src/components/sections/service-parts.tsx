@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import * as React from "react";
 
-import { product } from "@/lib/demo";
+import { shelf } from "@/lib/demo";
 import { cn, keep } from "@/lib/utils";
 
 /** Address of one kind of work inside its service page. */
@@ -60,19 +60,19 @@ export function SearchDemo({ answers }: { answers?: boolean }) {
     <div role="img" aria-label={answers ? "Example of an AI answer that names a store as its source" : "Example of a product search where a store's page comes first"} className="mx-auto w-full max-w-[34rem] text-ink">
       <div className="sv-query !min-h-0 !px-6 !py-5 [&>svg]:!w-6">
         <Lens />
-        <span className="t-h4 min-w-0 overflow-hidden font-[540]"><span className="sv-typed">{answers ? "Which headphones suit a studio?" : "studio headphones wired"}</span><span className="sv-caret" /></span>
+        <span className="t-h4 min-w-0 overflow-hidden font-[540]"><span className="sv-typed">{answers ? "Which handbag suits a working day?" : "sage green handbag"}</span><span className="sv-caret" /></span>
       </div>
       <div className="panel mt-4 !rounded-[2rem] p-6 sm:p-7">
         {answers ? (
           <>
-            <p className="sv-found t-lead font-[480]" style={at(0)}>For long studio sessions, look for a closed back, 40 mm drivers and a cable you can replace.</p>
-            <p className="sv-found t-small mt-5 inline-flex items-center gap-3 rounded-full bg-stone py-2 pl-2 pr-5 font-[560]" style={at(2)}><span className="relative size-9 rounded-full bg-white"><Image src={product.image} alt="" fill sizes="36px" className="rounded-full object-contain p-1 mix-blend-multiply" /></span>Source: your store</p>
+            <p className="sv-found t-lead font-[480]" style={at(0)}>For a working day, look for a firm base, a zipped inside pocket and a strap you can adjust.</p>
+            <p className="sv-found t-small mt-5 inline-flex items-center gap-3 rounded-full bg-stone py-2 pl-2 pr-5 font-[560]" style={at(2)}><span className="relative size-9 rounded-full bg-white"><Image src={shelf.bag.image} alt="" fill sizes="36px" className="rounded-full object-contain p-1 mix-blend-multiply" /></span>Source: your store</p>
           </>
         ) : (
           <>
             <div className="sv-found flex items-center gap-5" style={at(0)}>
-              <span className="relative size-24 shrink-0 rounded-[1.25rem] bg-mist"><Image src={product.image} alt="" fill sizes="96px" className="object-contain p-2 mix-blend-multiply" /></span>
-              <p><span className="t-small inline-block rounded-full bg-stone px-3 py-0.5 font-[560]">Your store</span><span className="t-h3 mt-2 block font-display font-[500]">{product.name}</span></p>
+              <span className="relative size-24 shrink-0 rounded-[1.25rem] bg-mist"><Image src={shelf.bag.image} alt="" fill sizes="96px" className="object-contain p-2 mix-blend-multiply" /></span>
+              <p><span className="t-small inline-block rounded-full bg-stone px-3 py-0.5 font-[560]">Your store</span><span className="t-h3 mt-2 block font-display font-[500]">{shelf.bag.name}</span></p>
             </div>
             {[78, 62].map((w, i) => (
               <div key={w} className="sv-found mt-5 border-t border-line pt-5" style={at(i + 1)}><span className="block h-3 rounded-full bg-line" style={{ width: `${w}%` }} /><span className="mt-2.5 block h-2.5 rounded-full bg-mist" style={{ width: `${w - 20}%` }} /></div>

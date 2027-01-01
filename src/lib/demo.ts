@@ -1,15 +1,23 @@
 /**
- * The one example product used in every demonstration on the site.
- * It is sample data, and the pages say so. Fees are examples, not quotes of any platform's rates.
+ * The example products in the demonstrations. They are sample data, and the pages say so.
+ * Fees are examples, not quotes of any platform's rates.
  */
+const terms = { delivery: 4.2, margin: 0.22, stock: 48 };
+/** One product per demonstration, so no two of them show the same thing. */
+export const shelf = {
+  trainers: { name: "Canvas trainers, sky blue", sku: "ALP-0318", image: "/images/product-trainers.webp", cost: 34 },
+  camera: { name: "Compact camera, slate", sku: "ALP-0526", image: "/images/product-camera.webp", cost: 96 },
+  lamp: { name: "Dome desk lamp, lilac", sku: "ALP-0231", image: "/images/product-lamp.webp", cost: 27 },
+  bag: { name: "Everyday handbag, sage", sku: "ALP-0644", image: "/images/product-handbag.webp", cost: 41 },
+  speaker: { name: "Shelf speaker, ice blue", sku: "ALP-0418", image: "/images/product-speaker.webp", cost: 88 },
+} as const;
+
+/** The product followed from supplier file to order in the production line. */
 export const product = {
   name: "Studio headphones, black",
   sku: "ALP-0417",
-  image: "/images/product-headphones.jpg",
   cost: 62,
-  delivery: 4.2,
-  margin: 0.22,
-  stock: 48,
+  ...terms,
 };
 
 export type Channel = { id: string; name: string; logo: string; fee: number };

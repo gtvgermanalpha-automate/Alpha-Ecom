@@ -1,16 +1,16 @@
 import Image from "next/image";
 import * as React from "react";
 
-import { channels, pounds, priceFor, product } from "@/lib/demo";
+import { channels, pounds, priceFor, shelf } from "@/lib/demo";
 import type { Visual } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 /**
  * Still pictures of the work, built from live text so they stay sharp and light.
- * Each one shows the same example product, seen from one kind of work.
+ * Each one shows an example product, seen from one kind of work.
  */
 
-const price = (id: string) => pounds(priceFor(product.cost, channels.find((c) => c.id === id)!.fee));
+const price = (id: string, item: { cost: number }) => pounds(priceFor(item.cost, channels.find((c) => c.id === id)!.fee));
 const Frame = ({ label, className, children }: { label: string; className?: string; children: React.ReactNode }) => (
   <div role="img" aria-label={label} className={cn("select-none", className)}>{children}</div>
 );
@@ -18,37 +18,37 @@ const Frame = ({ label, className, children }: { label: string; className?: stri
 /** A Shopify product page, with the theme code behind one of its lines. */
 export function Storefront({ className }: { className?: string }) {
   return (
-    <Frame label="Example Shopify product page for a pair of headphones, with the Liquid theme code that shows live stock" className={cn("relative pb-[4.75rem] sm:pr-10", className)}>
+    <Frame label="Example Shopify product page for a pair of trainers, with the Liquid theme code that shows live stock" className={cn("relative pb-[4.75rem] sm:pr-10", className)}>
       <div className="panel panel-lift overflow-hidden">
         <div className="flex items-center justify-between border-b border-line px-5 py-3.5 text-[0.8125rem]">
-          <span className="text-[1.0625rem] font-[620] tracking-[-0.04em]">Fieldnote Audio</span>
-          <span className="hidden gap-5 text-body sm:flex"><span>Headphones</span><span>Speakers</span><span>Support</span></span>
+          <span className="text-[1.0625rem] font-[620] tracking-[-0.04em]">Fieldnote Footwear</span>
+          <span className="hidden gap-5 text-body sm:flex"><span>Trainers</span><span>Boots</span><span>Support</span></span>
           <span>Cart (1)</span>
         </div>
         <div className="grid sm:grid-cols-[1.15fr_1fr]">
           <div className="relative aspect-[1/0.86] bg-mist sm:aspect-auto sm:min-h-[21rem]">
-            <Image src={product.image} alt="" fill sizes="(max-width: 640px) 90vw, 380px" className="object-contain p-[9%] mix-blend-multiply" />
+            <Image src={shelf.trainers.image} alt="" fill sizes="(max-width: 640px) 90vw, 380px" className="object-contain p-[9%] mix-blend-multiply" />
           </div>
           <div className="num p-6">
-            <p className="text-[1.5rem] font-[560] leading-[1.08] tracking-[-0.035em]">{product.name}</p>
-            <p className="mt-3 text-[1.25rem] tracking-[-0.02em]">{price("shopify")}</p>
+            <p className="text-[1.5rem] font-[560] leading-[1.08] tracking-[-0.035em]">{shelf.trainers.name}</p>
+            <p className="mt-3 text-[1.25rem] tracking-[-0.02em]">{price("shopify", shelf.trainers)}</p>
             <p className="t-note mt-4 flex items-center gap-2"><span className="size-2 rounded-full bg-good" />48 in stock</p>
             <p className="t-note mt-1 text-body">Order by 3pm for delivery tomorrow</p>
-            <div className="mt-5 flex gap-2">{["#18212b", "#a9c6df", "#8fb39f"].map((c, i) => <span key={c} className={cn("size-7 rounded-full", i === 0 && "ring-2 ring-ink ring-offset-2")} style={{ background: c }} />)}</div>
+            <div className="mt-5 flex gap-2">{["#8db9df", "#18212b", "#8fb39f"].map((c, i) => <span key={c} className={cn("size-7 rounded-full", i === 0 && "ring-2 ring-ink ring-offset-2")} style={{ background: c }} />)}</div>
             <p className="mt-6 rounded-full bg-ink py-3 text-center text-[0.875rem] font-[540] text-white">Add to cart</p>
             <p className="t-note mt-3 text-body">30-day returns</p>
           </div>
         </div>
       </div>
-      <pre className="panel-sys absolute bottom-0 right-0 max-w-[92%] overflow-hidden px-3.5 py-3.5 font-code text-[clamp(0.5625rem,2.85vw,0.75rem)] leading-[1.7] sm:px-5 sm:py-4 text-body-dark sm:text-[0.8125rem]"><code><span className="text-silver">{"{% if"}</span> variant.inventory_quantity <span className="text-silver">{"> 0 %}"}</span>{"\n  "}<span className="text-white">{"{{ variant.inventory_quantity }}"}</span> left{"\n"}<span className="text-silver">{"{% endif %}"}</span></code></pre>
+      <pre className="panel-sys absolute bottom-0 right-0 max-w-[92%] overflow-hidden px-3.5 py-3.5 font-code text-[clamp(0.5625rem,2.85vw,0.75rem)] leading-[1.7] sm:px-5 sm:py-4 text-body-dark sm:text-[0.8125rem]"><code><span className="text-silver">{"{% if"}</span> variant.inventory_quantity <span className="text-silver">{"> 0 %}"}</span>{"\n  "}<span className="text-fore">{"{{ variant.inventory_quantity }}"}</span> left{"\n"}<span className="text-silver">{"{% endif %}"}</span></code></pre>
     </Frame>
   );
 }
 
 const listings = [
-  { id: "ebay", title: "Studio Headphones Over-Ear Wired 40mm Black", note: "14 item specifics complete", state: "Live" },
-  { id: "onbuy", title: "Studio Headphones, Black", note: "Matched by barcode", state: "Live" },
-  { id: "amazon", title: "Studio Headphones, Over-Ear, 40 mm Drivers, Black", note: "Image 1 needs a white background", state: "Fix" },
+  { id: "ebay", title: "Compact Digital Camera 24MP 3in Screen Slate Boxed", note: "14 item specifics complete", state: "Live" },
+  { id: "onbuy", title: "Compact Digital Camera, Slate", note: "Matched by barcode", state: "Live" },
+  { id: "amazon", title: "Compact Digital Camera, 24 MP, 3-Inch Screen, Slate", note: "Image 1 needs a white background", state: "Fix" },
 ];
 
 /** One product written three ways, because every marketplace searches differently. */
@@ -60,14 +60,14 @@ export function Listings({ className }: { className?: string }) {
           const c = channels.find((x) => x.id === l.id)!;
           return (
             <div key={l.id} className="panel panel-lift flex items-stretch overflow-hidden" style={{ marginLeft: `${i * 5}%`, marginRight: `${(2 - i) * 5}%` }}>
-              <div className="relative w-24 shrink-0 bg-mist sm:w-32"><Image src={product.image} alt="" fill sizes="128px" className="object-contain p-2.5 mix-blend-multiply" /></div>
+              <div className="relative w-24 shrink-0 bg-mist sm:w-32"><Image src={shelf.camera.image} alt="" fill sizes="128px" className="object-contain p-2.5 mix-blend-multiply" /></div>
               <div className="min-w-0 flex-1 p-4 sm:p-5">
                 <div className="flex items-center justify-between gap-4">
                   <Image src={c.logo} alt="" width={80} height={28} className="h-5 w-auto max-w-20 object-contain object-left" />
                   <span className={cn("t-note rounded-full px-2.5 py-0.5 font-[540]", l.state === "Live" ? "bg-stone-soft text-strong" : "bg-[#f3f5f9] text-strong")}>{l.state === "Live" ? "Live" : "To fix"}</span>
                 </div>
                 <p className="mt-3 text-[0.9375rem] font-[540] leading-snug tracking-[-0.015em]">{l.title}</p>
-                <p className="t-note num mt-1.5 text-body">{price(l.id)}, {l.note.toLowerCase()}</p>
+                <p className="t-note num mt-1.5 text-body">{price(l.id, shelf.camera)}, {l.note.toLowerCase()}</p>
               </div>
             </div>
           );
@@ -78,11 +78,11 @@ export function Listings({ className }: { className?: string }) {
 }
 
 const map: [string, string, string, boolean][] = [
-  ["Title", "Studio Headphones Over-Ear…", "Product name", true],
+  ["Title", "Compact Digital Camera 24MP…", "Product name", true],
   ["EAN", "5 012345 678900", "Barcode", true],
   ["Condition: New", "1000", "Condition: new", true],
-  ["Color", "Black", "Attribute: color", true],
-  ["Connectivity", "Wired", "Needs a person", false],
+  ["Color", "Slate", "Attribute: color", true],
+  ["Sensor size", "1 inch", "Needs a person", false],
 ];
 
 /** Fields of an eBay listing translated for OnBuy. */
@@ -122,8 +122,8 @@ export function Campaigns({ className }: { className?: string }) {
     <Frame label="Example advertising rules that decide by margin and stock whether a product is advertised, slowed down or left out" className={className}>
       <div className="panel panel-lift p-5 sm:p-7">
         <div className="flex items-center gap-4 border-b border-line pb-5">
-          <span className="relative size-16 shrink-0 rounded-2xl bg-mist"><Image src={product.image} alt="" fill sizes="64px" className="object-contain p-1.5 mix-blend-multiply" /></span>
-          <p className="num text-[0.9375rem] leading-snug"><span className="block font-[560]">{product.name}</span><span className="text-body">Margin 22%, 48 in stock</span></p>
+          <span className="relative size-16 shrink-0 rounded-2xl bg-mist"><Image src={shelf.lamp.image} alt="" fill sizes="64px" className="object-contain p-1.5 mix-blend-multiply" /></span>
+          <p className="num text-[0.9375rem] leading-snug"><span className="block font-[560]">{shelf.lamp.name}</span><span className="text-body">Margin 22%, 48 in stock</span></p>
         </div>
         <ul className="mt-2">
           {rows.map(([a, b, out, on], i) => (
@@ -165,7 +165,7 @@ export function Dispatch({ className }: { className?: string }) {
       <div className="panel panel-lift num absolute bottom-0 left-6 w-60 rotate-[-2.5deg] p-4 text-[0.75rem]">
         <div className="flex justify-between border-b-2 border-ink pb-2"><span className="font-[620]">NEXT DAY</span><span>1 of 1</span></div>
         <svg viewBox="0 0 200 40" className="mt-3 h-9 w-full" preserveAspectRatio="none" aria-hidden>{Array.from({ length: 46 }, (_, i) => <rect key={i} x={i * 4.4} width={[1.2, 2.6, 1.8, 3][(i * 7) % 4]} height="40" fill="var(--ink)" />)}</svg>
-        <p className="mt-2">Order 2041, {product.sku}</p>
+        <p className="mt-2">Order 2041, {shelf.speaker.sku}</p>
       </div>
     </Frame>
   );

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import * as React from "react";
 
-import { channels, pounds, priceFor, product } from "@/lib/demo";
+import { channels, pounds, priceFor, product, shelf } from "@/lib/demo";
 import { cn } from "@/lib/utils";
 
 type Order = { no: number; channel: string; state: "New" | "Labeled" | "Sent"; fresh?: boolean };
@@ -151,7 +151,7 @@ export function OrderBoard() {
             <li key={c.id} data-node={c.id} onPointerEnter={() => setHot(c.id)} onPointerLeave={() => setHot(null)} className="panel settle board-channel" style={{ animationDelay: `${120 + i * 70}ms` }}>
               <Image src={c.logo} alt={c.name} width={96} height={36} sizes="96px" className="board-logo" />
               <p className="board-facts num">
-                <span className="block text-[0.9375rem] font-[560] tracking-[-0.02em]">{pounds(priceFor(product.cost, c.fee))}</span>
+                <span className="block text-[0.9375rem] font-[560] tracking-[-0.02em]">{pounds(priceFor(shelf.trainers.cost, c.fee))}</span>
                 <span key={shown[c.id]} className={cn("t-note -mx-1 rounded px-1 text-body", shown[c.id] !== product.stock && "flash")}>{shown[c.id]} left</span>
               </p>
               <button
@@ -167,10 +167,10 @@ export function OrderBoard() {
         </ul>
 
         <div data-node="core" className="panel settle board-core" style={{ animationDelay: "60ms" }}>
-          <div className="board-pic"><Image src={product.image} alt="" fill sizes="(max-width: 640px) 120px, 260px" className="object-contain mix-blend-multiply" /></div>
+          <div className="board-pic"><Image src={shelf.trainers.image} alt="" fill sizes="(max-width: 640px) 120px, 260px" className="object-contain mix-blend-multiply" /></div>
           <div className="p-4">
-            <p className="text-[0.9375rem] font-[560] leading-tight tracking-[-0.02em]">{product.name}</p>
-            <p className="t-note mt-1 text-body">{product.sku}</p>
+            <p className="text-[0.9375rem] font-[560] leading-tight tracking-[-0.02em]">{shelf.trainers.name}</p>
+            <p className="t-note mt-1 text-body">{shelf.trainers.sku}</p>
             <p className="num mt-3 flex items-end gap-2 border-t border-line pt-3">
               <span key={stock} className="drop-in text-[2.75rem] font-[560] leading-[0.85] tracking-[-0.05em]">{stock}</span>
               <span className="t-note leading-tight text-body">in stock,<br />one record</span>
