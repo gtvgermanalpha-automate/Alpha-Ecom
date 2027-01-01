@@ -23,8 +23,8 @@ export const COLLECTION_GUIDES: Record<string, Guide> = {
     title: "Home page: the first screen visitors see",
     steps: [
       "Title: the large headline.",
-      "Subtitle: the sentence under the headline.",
-      "Primary and secondary buttons. The working model on the right is fixed.",
+      "Subtitle: the short text beside the headline.",
+      "Primary and secondary buttons. The film behind them is fixed.",
       "Interest, budget and source options: the choices in the contact form and in the closing block of every page.",
     ],
   },
@@ -61,7 +61,7 @@ export const COLLECTION_GUIDES: Record<string, Guide> = {
     steps: [
       "Title: the main heading of the page.",
       "Intro line beside it.",
-      "Closing title and text change the blue block at the end of that page. Leave them empty to use the standard one.",
+      "Closing title and text change the orange block at the end of that page. Leave them empty to use the standard one.",
     ],
   },
   footer: {
@@ -161,7 +161,7 @@ export const COLLECTION_GUIDES: Record<string, Guide> = {
     steps: [
       "Number.",
       "Title.",
-      "Description, with what the client gets shown in the blue step.",
+      "Description, with what the client gets shown in the orange step.",
     ],
   },
 };

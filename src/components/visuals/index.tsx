@@ -34,13 +34,13 @@ export function Storefront({ className }: { className?: string }) {
             <p className="mt-3 text-[1.25rem] tracking-[-0.02em]">{price("shopify")}</p>
             <p className="t-note mt-4 flex items-center gap-2"><span className="size-2 rounded-full bg-good" />48 in stock</p>
             <p className="t-note mt-1 text-body">Order by 3pm for delivery tomorrow</p>
-            <div className="mt-5 flex gap-2">{["#1a1d24", "#c9c4ba", "#31456e"].map((c, i) => <span key={c} className={cn("size-7 rounded-full", i === 0 && "ring-2 ring-ink ring-offset-2")} style={{ background: c }} />)}</div>
-            <p className="mt-6 rounded-md bg-ink py-3 text-center text-[0.875rem] font-[540] text-white">Add to cart</p>
+            <div className="mt-5 flex gap-2">{["#190a05", "#e8d3c0", "#d9661a"].map((c, i) => <span key={c} className={cn("size-7 rounded-full", i === 0 && "ring-2 ring-ink ring-offset-2")} style={{ background: c }} />)}</div>
+            <p className="mt-6 rounded-full bg-ink py-3 text-center text-[0.875rem] font-[540] text-white">Add to cart</p>
             <p className="t-note mt-3 text-body">30-day returns</p>
           </div>
         </div>
       </div>
-      <pre className="panel-sys absolute bottom-0 right-0 max-w-[92%] overflow-hidden px-3.5 py-3.5 font-code text-[clamp(0.5625rem,2.85vw,0.75rem)] leading-[1.7] sm:px-5 sm:py-4 text-body-dark sm:text-[0.8125rem]"><code><span className="text-sky">{"{% if"}</span> variant.inventory_quantity <span className="text-sky">{"> 0 %}"}</span>{"\n  "}<span className="text-white">{"{{ variant.inventory_quantity }}"}</span> left{"\n"}<span className="text-sky">{"{% endif %}"}</span></code></pre>
+      <pre className="panel-sys absolute bottom-0 right-0 max-w-[92%] overflow-hidden px-3.5 py-3.5 font-code text-[clamp(0.5625rem,2.85vw,0.75rem)] leading-[1.7] sm:px-5 sm:py-4 text-body-dark sm:text-[0.8125rem]"><code><span className="text-glow">{"{% if"}</span> variant.inventory_quantity <span className="text-glow">{"> 0 %}"}</span>{"\n  "}<span className="text-white">{"{{ variant.inventory_quantity }}"}</span> left{"\n"}<span className="text-glow">{"{% endif %}"}</span></code></pre>
     </Frame>
   );
 }
@@ -64,7 +64,7 @@ export function Listings({ className }: { className?: string }) {
               <div className="min-w-0 flex-1 p-4 sm:p-5">
                 <div className="flex items-center justify-between gap-4">
                   <Image src={c.logo} alt="" width={80} height={28} className="h-5 w-auto max-w-20 object-contain object-left" />
-                  <span className={cn("t-note rounded px-2 py-0.5 font-[540]", l.state === "Live" ? "bg-volt-soft text-volt-deep" : "bg-[#fde8dc] text-order-text")}>{l.state === "Live" ? "Live" : "To fix"}</span>
+                  <span className={cn("t-note rounded-full px-2.5 py-0.5 font-[540]", l.state === "Live" ? "bg-flame-soft text-rust" : "bg-[#fde8dc] text-rust")}>{l.state === "Live" ? "Live" : "To fix"}</span>
                 </div>
                 <p className="mt-3 text-[0.9375rem] font-[540] leading-snug tracking-[-0.015em]">{l.title}</p>
                 <p className="t-note num mt-1.5 text-body">{price(l.id)}, {l.note.toLowerCase()}</p>
@@ -100,10 +100,10 @@ export function Mapping({ className }: { className?: string }) {
           <div key={from} className="grid grid-cols-[1fr_3rem_1fr] items-center border-b border-ink-line text-[0.875rem] last:border-0 sm:grid-cols-[1fr_6rem_1fr]">
             <div className="min-w-0 px-4 py-3.5 sm:px-6"><p className="font-[540]">{from}</p><p className="t-note num truncate text-body-dark">{value}</p></div>
             <svg viewBox="0 0 96 20" className="w-full" fill="none" aria-hidden>
-              <path d="M4 10H92" pathLength={1} className="draw" stroke={ok ? "var(--sky)" : "var(--order)"} strokeWidth="3" style={{ animationRange: `entry ${20 + i * 8}% cover ${36 + i * 3}%` }} />
-              <circle cx="4" cy="10" r="4" fill={ok ? "var(--sky)" : "var(--order)"} /><circle cx="92" cy="10" r="4" fill={ok ? "var(--sky)" : "var(--order)"} />
+              <path d="M4 10H92" pathLength={1} className="draw" stroke={ok ? "var(--glow)" : "var(--flame)"} strokeWidth="3" style={{ animationRange: `entry ${20 + i * 8}% cover ${36 + i * 3}%` }} />
+              <circle cx="4" cy="10" r="4" fill={ok ? "var(--glow)" : "var(--flame)"} /><circle cx="92" cy="10" r="4" fill={ok ? "var(--glow)" : "var(--flame)"} />
             </svg>
-            <p className={cn("px-4 py-3.5 font-[540] sm:px-6", !ok && "text-[#ffb07a]")}>{to}</p>
+            <p className={cn("px-4 py-3.5 font-[540] sm:px-6", !ok && "text-glow")}>{to}</p>
           </div>
         ))}
       </div>
@@ -122,19 +122,19 @@ export function Campaigns({ className }: { className?: string }) {
     <Frame label="Example advertising rules that decide by margin and stock whether a product is advertised, slowed down or left out" className={className}>
       <div className="panel panel-lift p-5 sm:p-7">
         <div className="flex items-center gap-4 border-b border-line pb-5">
-          <span className="relative size-16 shrink-0 rounded-md bg-mist"><Image src={product.image} alt="" fill sizes="64px" className="object-contain p-1.5 mix-blend-multiply" /></span>
+          <span className="relative size-16 shrink-0 rounded-2xl bg-mist"><Image src={product.image} alt="" fill sizes="64px" className="object-contain p-1.5 mix-blend-multiply" /></span>
           <p className="num text-[0.9375rem] leading-snug"><span className="block font-[560]">{product.name}</span><span className="text-body">Margin 22%, 48 in stock</span></p>
         </div>
         <ul className="mt-2">
           {rows.map(([a, b, out, on], i) => (
             <li key={a + b} className={cn("flex items-center justify-between gap-4 border-b border-line py-4 text-[0.9375rem] last:border-0", i === 0 ? "text-ink" : "text-body")}>
               <span className="leading-snug"><span className="block font-[540]">{a}</span><span className="t-note">{b}</span></span>
-              <span className={cn("shrink-0 rounded-md px-3 py-1.5 text-[0.875rem] font-[540]", i === 0 ? "bg-volt text-white" : on ? "bg-volt-soft text-volt-deep" : "bg-mist text-body")}>{out}</span>
+              <span className={cn("shrink-0 rounded-full px-3.5 py-1.5 text-[0.875rem] font-[540]", i === 0 ? "bg-flame text-ink" : on ? "bg-flame-soft text-rust" : "bg-mist text-body")}>{out}</span>
             </li>
           ))}
         </ul>
         <div className="mt-3 grid grid-cols-2 gap-3 text-center text-[0.875rem] font-[540]">
-          <span className="rounded-md bg-paper py-3">Google Shopping</span><span className="rounded-md bg-paper py-3">Meta catalog</span>
+          <span className="rounded-full bg-mist py-3">Google Shopping</span><span className="rounded-full bg-mist py-3">Meta catalog</span>
         </div>
       </div>
     </Frame>
@@ -157,7 +157,7 @@ export function Dispatch({ className }: { className?: string }) {
           {rows.map(([no, ch, note, kind]) => (
             <li key={no} className={cn("grid grid-cols-[3.2rem_4.5rem_1fr] items-center gap-3 border-b border-line px-5 py-3.5 last:border-0", kind === "wait" && "bg-[#fff1e6]")}>
               <span className="font-[560]">{no}</span><span className="text-body">{ch}</span>
-              <span className={cn("text-right", kind === "wait" ? "font-[540] text-order-text" : "text-body")}>{note}</span>
+              <span className={cn("text-right", kind === "wait" ? "font-[540] text-rust" : "text-body")}>{note}</span>
             </li>
           ))}
         </ul>

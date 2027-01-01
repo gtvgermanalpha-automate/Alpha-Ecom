@@ -3,6 +3,7 @@ import * as React from "react";
 
 import { siteConfig } from "@/lib/site";
 import { cn, keep } from "@/lib/utils";
+import { Film, type FilmName } from "@/components/film/film";
 
 type Crumb = { label: string; href?: string };
 
@@ -10,10 +11,19 @@ const tones = {
   paper: "bg-paper text-ink",
   mist: "bg-mist text-ink",
   ink: "bg-ink text-white on-dark",
-  volt: "bg-volt text-white on-dark",
+  flame: "bg-flame text-ink on-flame",
 };
 
-/** Opening of every inner page: heading and intro on the left, something to look at on the right. */
+/** Under the words when they sit on a film: solid where the text is, clear where the picture is. */
+const shades = {
+  ink: "bg-[linear-gradient(20deg,rgb(25_10_5/.94)_12%,rgb(25_10_5/.35)_52%,rgb(25_10_5/.55))]",
+  flame: "bg-[linear-gradient(20deg,rgb(250_132_40/.95)_14%,rgb(250_132_40/.25)_58%,transparent)]",
+};
+
+/**
+ * Opening of every inner page. With a film it fills most of the first screen and the words stand
+ * at its foot; without one, the heading and intro share a coloured ground with `aside`.
+ */
 export function PageTop({
   title,
   intro,
@@ -21,6 +31,9 @@ export function PageTop({
   tone = "paper",
   children,
   aside,
+  film,
+  focus,
+  shade,
 }: {
   title: string;
   intro?: string;
@@ -30,9 +43,13 @@ export function PageTop({
   children?: React.ReactNode;
   /** The visual. Without one, the intro moves to the right-hand column. */
   aside?: React.ReactNode;
+  /** Fills the opening. Use tone "ink" for night films and "flame" for day films. */
+  film?: FilmName;
+  focus?: string;
+  /** Replaces the standard shade, as Tailwind classes. */
+  shade?: string;
 }) {
-  const dark = tone === "ink" || tone === "volt";
-  const quiet = tone === "ink" ? "text-body-dark" : tone === "volt" ? "text-white" : "text-body";
+  const quiet = tone === "ink" ? (film ? "text-white/85" : "text-body-dark") : tone === "flame" ? "text-ink font-[450]" : "text-body";
   const breadcrumbs = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -45,9 +62,16 @@ export function PageTop({
   };
 
   return (
-    <section className={cn("page-in overflow-clip pb-16 pt-[calc(var(--head)+2rem)] lg:pb-24 lg:pt-[calc(var(--head)+3.25rem)]", tones[tone])}>
+    <section data-ground={tone} className={cn("page-in relative overflow-clip", film ? "flex min-h-[min(86svh,54rem)] items-end pb-12 pt-[calc(var(--head)+16svh)] lg:pb-16" : "pb-16 pt-[calc(var(--head)+2rem)] lg:pb-24 lg:pt-[calc(var(--head)+3.25rem)]", tones[tone])}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs).replace(/</g, "\\u003c") }} />
-      <div className="wrap">
+      {film ? (
+        <>
+          <Film name={film} fill priority focus={focus} />
+          <div className={cn("absolute inset-0", shade ?? shades[tone === "flame" ? "flame" : "ink"])} aria-hidden />
+          <div className={cn("absolute inset-x-0 bottom-0 h-1/2", tone === "flame" ? "bg-[linear-gradient(0deg,rgb(255_146_56/.92)_12%,rgb(255_146_56/.62)_52%,rgb(255_146_56/0))]" : "bg-[linear-gradient(0deg,rgb(25_10_5/.92)_12%,rgb(25_10_5/.62)_52%,rgb(25_10_5/0))]")} aria-hidden />
+        </>
+      ) : null}
+      <div className="wrap relative">
         {crumbs.length > 1 ? (
           <nav aria-label="Breadcrumb" className="mb-8">
             <ol className={cn("t-small flex flex-wrap gap-x-2.5", quiet)}>
@@ -55,7 +79,7 @@ export function PageTop({
                 <li key={c.label} className="flex gap-x-2.5">
                   {i > 0 ? <span aria-hidden>/</span> : null}
                   {c.href ? (
-                    <Link href={c.href} className={cn("underline-offset-4 hover:underline", dark ? "hover:text-white" : "hover:text-ink")}>
+                    <Link href={c.href} className={cn("py-0.5 underline-offset-4 hover:underline", tone === "ink" ? "hover:text-white" : "hover:text-ink")}>
                       {c.label}
                     </Link>
                   ) : (
@@ -67,8 +91,8 @@ export function PageTop({
           </nav>
         ) : null}
         <div className={cn("grid gap-x-16 gap-y-10 lg:grid-cols-12", aside ? "items-center" : "items-end")}>
-          <div className={aside ? "lg:col-span-6" : "lg:col-span-7"}>
-            <h1 className="t-d2">
+          <div className={aside ? "lg:col-span-6" : "lg:col-span-8"}>
+            <h1 className="t-d1">
               <span className="line"><span className="block">{keep(title)}</span></span>
             </h1>
             {aside && intro ? <p className={cn("t-lead mt-6 max-w-[54ch]", quiet)}>{keep(intro)}</p> : null}
@@ -77,7 +101,7 @@ export function PageTop({
           {aside ? (
             <div className="min-w-0 lg:col-span-6">{aside}</div>
           ) : (
-            <div className="lg:col-span-5">
+            <div className="lg:col-span-4">
               {intro ? <p className={cn("t-lead max-w-[54ch]", quiet)}>{keep(intro)}</p> : null}
               {children ? <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">{children}</div> : null}
             </div>

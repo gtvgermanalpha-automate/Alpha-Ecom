@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 
-import { pageCopy, platforms, searchServices, seo } from "@/lib/content";
+import { pageCopy, platforms, searchServices, seo, services } from "@/lib/content";
 import { shareMeta } from "@/lib/og";
+import { keep } from "@/lib/utils";
 import { CTA } from "@/components/sections/cta";
-import { Questions, ServicesSpread } from "@/components/sections/home-sections";
+import { Questions } from "@/components/sections/home-sections";
 import { PageTop } from "@/components/sections/page-top";
+import { QueryLinks, SignRail, anchor } from "@/components/sections/service-parts";
+import { serviceFilm } from "@/components/sections/service-scenes";
+import { ServiceSlats } from "@/components/sections/service-stage";
 import { Sized } from "@/components/shared/sized";
+import "@/styles/services.css";
 
 const { title, description } = seo.services;
 
@@ -21,36 +25,40 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <Sized page="services">
-      <PageTop title={pageCopy.services.title} intro={pageCopy.services.description} crumbs={[{ label: "Services" }]} />
-      <ServicesSpread heading={false} />
-      <section className="bg-white">
-        <div className="wrap band grid gap-x-16 gap-y-14 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <h2 className="t-h2">By platform</h2>
-            <ul className="mt-8">
-              {platforms.map((p) => (
-                <li key={p.slug} id={p.slug} className="border-t border-line last:border-b">
-                  <Link href={`/services/${p.slug}`} className="group grid grid-cols-[6rem_1fr] items-center gap-6 py-5 sm:grid-cols-[8rem_1fr]">
-                    <Image src={p.logo} alt="" width={120} height={48} className="max-h-10 w-auto max-w-full object-contain object-left" />
-                    <span><span className="t-h4 block font-[560] group-hover:text-volt">{p.name}</span><span className="t-small text-body">{p.blurb}</span></span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="lg:col-span-5">
-            <h2 className="t-h2">Search and AI visibility</h2>
-            <ul className="mt-8 space-y-8">
-              {searchServices.map((s) => (
-                <li key={s.slug} id={s.slug}>
-                  <Link href={`/services/${s.slug}`} className="group block">
-                    <span className="t-h3 block font-[560] tracking-[-0.03em] group-hover:text-volt">{s.name}</span>
-                    <span className="t-body mt-2 block text-body">{s.blurb}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+      <PageTop title={pageCopy.services.title} intro={pageCopy.services.description} crumbs={[{ label: "Services" }]} tone="ink" />
+      <section className="on-dark bg-ink pb-[calc(var(--round)+3rem)] text-white" aria-label="The five services">
+        <div className="px-2.5 lg:-mt-10">
+          <ServiceSlats items={services.map((s) => {
+            const f = serviceFilm[s.visual] ?? serviceFilm.Storefront;
+            return { href: `/services/${s.slug}`, name: s.name, line: s.line, film: f.film, focus: f.focus };
+          })} />
+        </div>
+      </section>
+
+      <section className="sheet-top z-10 bg-paper" aria-label="Everything we do, by service">
+        <div className="wrap band">
+          {services.map((s) => (
+            <div key={s.slug} className="reason grid gap-x-12 gap-y-4 border-t border-line py-9 first:border-0 first:pt-0 lg:grid-cols-12 lg:py-14">
+              <p className="t-h4 max-w-[16ch] font-[540] text-rust lg:col-span-3 lg:pt-2"><Link href={`/services/${s.slug}`} className="wire">{keep(s.name)}</Link></p>
+              <ul className="sv-run-on lg:col-span-9">
+                {s.items.map((i) => <li key={i.title}><Link href={`/services/${s.slug}#${anchor(i.title)}`} prefetch={false} className="svc-link">{keep(i.title)}</Link></li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="on-flame bg-flame text-ink">
+        <div className="wrap band">
+          <h2 className="t-d1 max-w-[12ch]">By platform</h2>
+          <div className="mt-12 lg:mt-16"><SignRail signs={platforms} /></div>
+        </div>
+      </section>
+
+      <section className="on-dark bg-ink text-white">
+        <div className="wrap band">
+          <h2 className="t-d1 max-w-[12ch]">Search and AI visibility</h2>
+          <div className="mt-12 lg:mt-16"><QueryLinks items={searchServices.map((s) => ({ href: `/services/${s.slug}`, label: s.name, blurb: s.blurb }))} /></div>
         </div>
       </section>
       <Questions />

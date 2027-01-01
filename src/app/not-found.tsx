@@ -1,23 +1,43 @@
+import Link from "next/link";
+
+import { FilmSwitch } from "@/components/film/film-switch";
+import { Film } from "@/components/film/film";
 import { AlphaMark } from "@/components/layout/logo";
+import { ParcelLabel } from "@/components/shared/parcel-label";
 import { ButtonLink } from "@/components/ui/button";
 
 export const metadata = { title: "Page not found" };
 
+const places = [["Services", "/services"], ["Work", "/portfolio"], ["Guides", "/blog"], ["Contact", "/contact"]];
+
+/** Shelves full of parcels, and one label with nothing to go with it. */
 export default function NotFound() {
   return (
-    <main className="on-dark flex min-h-dvh flex-col bg-ink text-white">
-      <div className="wrap pt-6"><AlphaMark className="h-8 w-auto text-order" /></div>
-      <div className="wrap my-auto grid items-center gap-x-16 gap-y-12 py-16 lg:grid-cols-12">
-        <div className="lg:col-span-6">
-          <h1 className="t-d1">This page is out of stock</h1>
-          <p className="t-lead mt-6 max-w-[42ch] text-body-dark">The address may have changed or never existed. Everything else is still here.</p>
-          <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4"><ButtonLink href="/">Go to the home page</ButtonLink><a href="/contact" className="wire">Contact us</a></div>
-        </div>
-        <svg viewBox="0 0 520 220" className="w-full lg:col-span-6" fill="none" aria-hidden>
-          <path d="M10 110H150L190 70H232" stroke="var(--sky)" strokeWidth="6" strokeLinecap="round" /><path d="M290 150H330L370 110H510" stroke="var(--ink-line)" strokeWidth="6" strokeLinecap="round" />
-          <circle cx="232" cy="70" r="13" fill="var(--order)" /><circle cx="290" cy="150" r="13" stroke="var(--ink-line)" strokeWidth="6" />
-        </svg>
+    <main className="on-dark relative flex min-h-dvh flex-col overflow-clip bg-ink text-white">
+      <Film name="racks" fill priority focus="55% 50%" />
+      <div className="absolute inset-0 bg-[linear-gradient(75deg,rgb(25_10_5/.95)_22%,rgb(25_10_5/.4)_78%)]" aria-hidden />
+      <div className="wrap relative flex items-center justify-between gap-6 pt-6">
+        <Link href="/" aria-label="Alpha E-Commerce, home"><AlphaMark className="h-9 w-auto text-flame" /></Link>
+        <nav aria-label="Main"><ul className="flex flex-wrap justify-end gap-x-5 sm:gap-x-8">{places.map(([label, href]) => <li key={href}><Link href={href} className="inline-block py-1 font-[520] decoration-flame decoration-2 underline-offset-[6px] hover:underline">{label}</Link></li>)}</ul></nav>
       </div>
+      <div className="wrap relative my-auto grid items-center gap-x-16 gap-y-12 py-16 pb-24 lg:grid-cols-12">
+        <div className="lg:col-span-7">
+          <h1 className="t-d1 !text-[clamp(3.25rem,8.6vw,9rem)]">This page is out of stock</h1>
+          <p className="t-lead mt-7 max-w-[42ch] text-white/85">The address may have changed or never existed. Everything else is still here.</p>
+          <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4"><ButtonLink href="/">Go to the home page</ButtonLink><ButtonLink href="/contact" look="line">Contact us</ButtonLink></div>
+        </div>
+        <div className="lg:col-span-5" aria-hidden>
+          <ParcelLabel
+            className="max-w-[27rem] rotate-3 lg:ml-auto"
+            status="Return to sender"
+            from={{ name: "Contents", value: "The page you asked for", hint: "" }}
+            fromNote="Not found on any shelf"
+            lines={[{ name: "Order", value: "404", hint: "" }, { name: "In stock", value: "0", hint: "" }]}
+            done={0.3}
+          />
+        </div>
+      </div>
+      <FilmSwitch />
     </main>
   );
 }

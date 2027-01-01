@@ -1,0 +1,147 @@
+/*
+  Company pages: about, contact, work, guides, legal, not found, footer.
+  Imported by the components that need it. Everything that moves here is tied to scrolling or a
+  press, and stands still for visitors who prefer less motion.
+*/
+
+@keyframes co-circle { from { clip-path: circle(0 at 50% 50%); } to { clip-path: circle(75% at 50% 50%); } }
+@keyframes co-shift { from { transform: translateX(var(--from, 0)); } to { transform: translateX(var(--to, -12%)); } }
+@keyframes co-stamp { from { opacity: 0; transform: rotate(-24deg) scale(1.9); } 60% { opacity: 1; } to { opacity: 1; transform: rotate(-9deg) scale(1); } }
+@keyframes co-fill { from { background-size: 0% 100%, 100% 100%; } to { background-size: 100% 100%, 100% 100%; } }
+@keyframes co-grow { from { scale: 0 1; } to { scale: 1 1; } }
+
+@layer components {
+  /* ─── Choices: the disc of the logo rolls in when one is picked, like the buttons ─── */
+  .pick {
+    position: relative; isolation: isolate; overflow: clip; display: inline-flex; align-items: center; min-height: 3rem; padding: 0.5rem 1.25rem;
+    border-radius: 99rem; background: var(--mist); color: var(--ink); font-size: 1rem; font-weight: 520; letter-spacing: -0.008em; line-height: 1.2; cursor: pointer;
+    transition: background-color 0.25s, scale 0.2s var(--ease);
+  }
+  .pick::before {
+    content: ""; position: absolute; z-index: -1; left: -12%; top: 50%; width: 124%; aspect-ratio: 1; border-radius: 50%;
+    background: var(--flame); translate: -100% -50%; transition: translate 0.5s var(--ease);
+  }
+  .pick svg { width: 0.95rem; height: 0.95rem; margin-right: -0.95rem; scale: 0; transition: scale 0.35s var(--ease), margin 0.35s var(--ease); }
+  .pick:hover { background: var(--flame-soft); }
+  .pick:active { scale: 0.97; }
+  .pick:has(:checked)::before { translate: 0 -50%; }
+  .pick:has(:checked) svg { margin-right: 0.5rem; scale: 1; }
+  .pick:has(:focus-visible) { outline: 2.5px solid var(--rust); outline-offset: 3px; }
+  @media (forced-colors: active) { .pick { border: 1px solid; } .pick:has(:checked) { outline: 3px solid; } }
+
+  /* ─── A panel that tears off along a dashed line ─── */
+  .tear { position: relative; }
+  .tear > * { border-radius: 1.5rem; background: #fff; color: var(--ink); }
+  .tear > * + * { position: relative; }
+  .tear > * + *::before { content: ""; position: absolute; left: 1.5rem; right: 1.5rem; top: -1px; border-top: 2px dashed #cfb29d; }
+
+  /* ─── Courier label ─── */
+  .label-stamp { rotate: 0deg; transform: rotate(-9deg); animation: co-stamp 0.55s var(--ease) 0.15s both; }
+
+  /* Room under an opening for the round shoulders of the sheet that slides over it. */
+  .page-in:has(+ .after-top) { padding-bottom: calc(3.5rem + var(--round)) !important; }
+
+  /* ─── Films that follow the text beside them ─── */
+  .story-film { position: absolute; inset: 0; z-index: 0; visibility: hidden; }
+  .story-film[data-state="under"] { z-index: 1; visibility: visible; }
+  .story-film[data-state="on"] { z-index: 2; visibility: visible; animation: co-circle 0.9s cubic-bezier(0.5, 0, 0.15, 1) both; }
+  .story-film[data-state="first"] { z-index: 2; visibility: visible; }
+  .story-text { transition: opacity 0.5s; }
+  @media (width >= 1024px) {
+    .story-text { min-height: 78svh; display: flex; align-items: center; }
+    .story-text[data-on="false"] { opacity: 0.6; }
+    .story-text:first-child { min-height: 62svh; }
+  }
+
+  /* ─── Promises stacked like parcels ─── */
+  .stack-card { border-radius: var(--round); min-height: 21rem; }
+  @media (width >= 1024px) and (height >= 40rem) {
+    .stack-card { position: sticky; top: calc(3.5rem + var(--i) * 1.25rem); min-height: min(66svh, 34rem); }
+  }
+
+  /* ─── Work: every project fills the screen and slides over the one before ─── */
+  .case { position: relative; min-height: 100svh; overflow: clip; border-radius: var(--round) var(--round) 0 0; margin-top: calc(var(--round) * -1); }
+  @media (width >= 1024px) and (height >= 42rem) {
+    .case { position: sticky; top: 0; height: 100svh; }
+  }
+  .hold { position: relative; }
+  @media (width >= 1024px) and (height >= 40rem) { .hold { position: sticky; top: 3.5rem; height: calc(100svh - 7rem); } }
+
+  /* ─── Covers passing behind the guides heading ─── */
+  .covers { display: flex; gap: clamp(0.75rem, 1.4vw, 1.5rem); width: max-content; }
+  .cover { position: relative; flex: none; width: clamp(15rem, 27vw, 30rem); aspect-ratio: 16 / 9; overflow: clip; border-radius: clamp(1rem, 1.8vw, 1.75rem); background: var(--ink-2); }
+  .cover img { transition: scale 0.9s var(--ease); }
+  .cover:hover img { scale: 1.05; }
+
+  /* ─── Guides: pick a subject ─── */
+  .guide-item { transition: opacity 0.4s, translate 0.5s var(--ease), display 0.4s allow-discrete; }
+  @starting-style { .guide-item { opacity: 0; translate: 0 1.5rem; } }
+  @media (width >= 768px) { .guides:has(#subject-0:checked) .guide-item:nth-child(even) { margin-top: clamp(3rem, 7vw, 7rem); } }
+
+  /* ─── Reading ─── */
+  .prose-body { font-size: calc(clamp(1.125rem, 1.06rem + 0.25vw, 1.25rem) * var(--t, 1)); line-height: 1.72; letter-spacing: -0.004em; color: #452a1d; }
+  .prose-body > p { margin-top: 1.35em; }
+  .prose-body > p:first-child { margin-top: 0; font-family: var(--font-display); font-size: calc(clamp(1.375rem, 1.15rem + 0.95vw, 1.875rem) * var(--t, 1)); line-height: 1.38; letter-spacing: -0.022em; color: var(--ink); }
+  .prose-body h2 { margin-top: 2em; font-size: calc(clamp(1.75rem, 1.35rem + 1.5vw, 2.75rem) * var(--h, 1)); line-height: 1.08; letter-spacing: -0.036em; color: var(--ink); }
+  .prose-body h3 { margin-top: 1.7em; font-size: calc(clamp(1.3125rem, 1.2rem + 0.5vw, 1.625rem) * var(--h, 1)); line-height: 1.2; letter-spacing: -0.026em; color: var(--ink); }
+  .prose-body h2 + *, .prose-body h3 + * { margin-top: 0.85em; }
+  .prose-body ul { margin-top: 1.35em; display: grid; gap: 0.7em; }
+  .prose-body li { position: relative; padding-left: 1.75em; }
+  .prose-body li::before { content: ""; position: absolute; left: 0.15em; top: 0.56em; width: 0.62em; height: 0.62em; border-radius: 50%; border: 0.19em solid var(--flame); }
+
+  .rail-list { position: relative; }
+  .rail-list a { position: relative; display: block; padding: 0.4rem 0 0.4rem 1.75rem; color: var(--body); line-height: 1.35; transition: color 0.25s; }
+  .rail-list a::before { content: ""; position: absolute; left: 5px; top: 0; bottom: 0; width: 4px; background: var(--line); }
+  .rail-list li:first-child a::before { top: 0.95rem; }
+  .rail-list li:last-child a::before { bottom: calc(100% - 0.95rem); }
+  .rail-list li:only-child a::before { display: none; }
+  .rail-list a::after { content: ""; position: absolute; left: 0; top: 0.6rem; width: 14px; height: 14px; border-radius: 50%; background: var(--paper); border: 3.5px solid var(--line); scale: 0.72; transition: background-color 0.3s, border-color 0.3s, scale 0.35s var(--ease); }
+  .rail-list a:hover { color: var(--ink); }
+  .rail-list a[data-state="past"]::before { background: var(--flame); }
+  .rail-list a[data-state="past"]::after { background: var(--flame); border-color: var(--flame); }
+  .rail-list a[data-state="on"] { color: var(--ink); font-weight: 560; }
+  .rail-list a[data-state="on"]::after { border-color: var(--flame); background: #fff; scale: 1.1; }
+
+  /* Progress: a parcel rides along the top of the window as the guide is read. */
+  .belt { position: fixed; z-index: 60; inset: 0 0 auto 0; height: 5px; pointer-events: none; opacity: 0; transition: opacity 0.3s; }
+  .belt[data-on="true"] { opacity: 1; }
+  .belt-line { position: absolute; inset: 0; background: var(--flame); transform-origin: left; transform: scaleX(var(--p, 0)); }
+  .belt-box { position: absolute; top: 0; left: calc(var(--p, 0) * (100% - 1.75rem)); width: 1.75rem; height: 1.375rem; border-radius: 0 0 0.4rem 0.4rem; background: linear-gradient(90deg, transparent 40%, #fff 40% 60%, transparent 60%), var(--rust); box-shadow: 0 6px 12px -4px rgb(25 10 5 / 0.5); }
+
+  /* ─── Questions ─── */
+  .faq .ask > summary { align-items: center; padding-block: 1.5rem; }
+  .faq .ask > summary:hover { color: var(--rust); }
+  .faq .cross { width: 2.75rem; height: 2.75rem; margin: 0; border-radius: 50%; background: var(--flame-soft); transition: background-color 0.3s, color 0.3s; color: var(--ink); }
+  .faq .cross::before { width: 0.9375rem; }
+  .faq .cross::after { height: 0.9375rem; }
+  .faq .ask > summary:hover .cross, .faq .ask[open] .cross { background: var(--flame); }
+
+  /* ─── Clocks: the round letter of the logo, telling the time ─── */
+  .clock { container-type: inline-size; position: relative; aspect-ratio: 1; border-radius: 50%; border: clamp(0.9rem, 2.4vw, 2.25rem) solid var(--flame); }
+  .clock i { position: absolute; left: 50%; bottom: 50%; width: clamp(4px, 0.5vw, 8px); margin-left: calc(clamp(4px, 0.5vw, 8px) / -2); border-radius: 9px; background: #fff; transform-origin: 50% 100%; transition: rotate 0.8s var(--ease); }
+  .clock i:first-child { height: 25cqw; }
+  .clock i:last-child { height: 36cqw; background: var(--glow); }
+
+  /* ─── Footer ─── */
+  .foot-link { background: linear-gradient(var(--flame), var(--flame)) 0 100% / 0 2px no-repeat; transition: background-size 0.45s var(--ease); }
+  .foot-link:hover, .foot-link:focus-visible { background-size: 100% 2px; }
+
+  /* A statement on a dark or orange ground that fills as it is read. */
+  .co-read > span { --off: #7a5340; --on: #fff; }
+  .on-flame .co-read > span { --off: #8a3f00; --on: var(--ink); }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .co-read > span {
+        color: transparent; background: linear-gradient(var(--on), var(--on)) no-repeat, linear-gradient(var(--off), var(--off));
+        -webkit-background-clip: text; background-clip: text;
+        animation: co-fill linear both; animation-timeline: view(); animation-range: cover 20% cover 55%;
+      }
+      /* In a picture that is held still, the lines finish drawing as it arrives. */
+      .hold .draw, .case .draw { animation-range: entry 10% entry 100% !important; }
+      .covers { animation: co-shift linear both; animation-timeline: scroll(root); animation-range: 0 110svh; }
+      .co-grow { transform-origin: left; animation: co-grow linear both; animation-timeline: view(); animation-range: entry 20% cover 45%; }
+      .case > .film, .case > .still { animation: drift linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+    }
+  }
+}

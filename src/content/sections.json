@@ -1,11 +1,15 @@
 {
+  "day": {
+    "title": "Open all night, without staying up all night",
+    "description": "Orders, stock and couriers keep moving while you sleep. We build it and run it for sellers in the USA, UK and UAE."
+  },
   "positioning": {
-    "title": "Selling online is the easy part. Keeping products, prices, stock and orders right across every channel is the work. That work is what we build, automate and run.",
-    "description": "Alpha is an e-commerce company. We develop storefronts, manage marketplaces and engineer the systems between them, for brands and sellers in the USA, UK and UAE."
+    "title": "We build the store, run the marketplaces and automate the work in between.",
+    "description": "Selling online is the easy part. Keeping products, prices, stock and orders right on every channel is the work, and that is the part we take on."
   },
   "ecosystem": {
-    "title": "Every part of a store depends on another part",
-    "description": "Pick a stop to see what it feeds and what it needs. We build the lines between them."
+    "title": "Buy one. Watch everything else move.",
+    "description": "A sale on any channel changes the stock on all of them, creates the order and books the courier. Try it."
   },
   "services": {
     "title": "Five kinds of work, one team",
@@ -13,11 +17,11 @@
   },
   "pipeline": {
     "title": "Watch one product go through the system",
-    "description": "Seven steps that usually mean seven people and a spreadsheet. Open a step, change a number and see what the automation does with it."
+    "description": "Seven steps that usually mean seven people and a spreadsheet. Change a number and see what happens."
   },
   "platforms": {
-    "title": "Connect any two",
-    "description": "Choose where your data comes from and where it should go. This is what can move between them."
+    "title": "Wherever your customers already shop",
+    "description": "One product record feeds every channel, so adding the next marketplace does not mean starting again."
   },
   "whyUs": {
     "title": "Fewer handovers, fewer things lost between them",

@@ -7,14 +7,9 @@ import { seo } from "@/lib/content";
 import { siteConfig } from "@/lib/site";
 import { shareMeta } from "@/lib/og";
 
-// Self-hosted variable fonts (Geist, SIL Open Font License): no request to another server.
-const geist = localFont({
-  src: "./fonts/geist-latin.woff2",
-  variable: "--font-geist",
-  display: "swap",
-  weight: "100 900",
-  adjustFontFallback: "Arial",
-});
+// Self-hosted variable fonts (Funnel Display and Funnel Sans, SIL Open Font License): no request to another server.
+const funnelDisplay = localFont({ src: "./fonts/funnel-display-latin.woff2", variable: "--font-head", display: "swap", weight: "300 800", adjustFontFallback: "Arial" });
+const funnelSans = localFont({ src: "./fonts/funnel-sans-latin.woff2", variable: "--font-text", display: "swap", weight: "300 800", adjustFontFallback: "Arial" });
 
 // Only for real code and file contents in the demonstrations, so it is not preloaded.
 const geistMono = localFont({
@@ -45,7 +40,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a1236",
+  themeColor: "#190a05",
   width: "device-width",
   initialScale: 1,
 };
@@ -57,7 +52,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={cn(geist.variable, geistMono.variable)}
+      className={cn(funnelDisplay.variable, funnelSans.variable, geistMono.variable)}
       suppressHydrationWarning
     >
       <body className="min-h-dvh">{children}</body>

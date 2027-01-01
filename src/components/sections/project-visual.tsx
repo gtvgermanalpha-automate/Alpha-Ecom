@@ -1,24 +1,28 @@
 import Image from "next/image";
 
-import type { Project } from "@/lib/content";
+import type { Project, Visual } from "@/lib/content";
 import { cn } from "@/lib/utils";
+import { Film, type FilmName } from "@/components/film/film";
 import { WorkVisual } from "@/components/visuals";
 
-const ground = { Storefront: "bg-[#c9d3e6]", Listings: "bg-volt-soft", Mapping: "bg-ink", Campaigns: "bg-volt", Dispatch: "bg-[#ffd9b8]" } as const;
+const film: Record<Visual, FilmName> = { Storefront: "shopfront", Listings: "market", Mapping: "ride", Campaigns: "climb", Dispatch: "racks" };
 
-/** Large picture of a project: a demonstration on its own ground, or the uploaded picture. */
-export function ProjectVisual({ project: p, tall }: { project: Project; tall?: boolean }) {
+/** Large picture of a project: its screen, standing in the studio. An uploaded picture replaces both. */
+export function ProjectVisual({ project: p, tall, flip }: { project: Project; tall?: boolean; flip?: boolean }) {
   if (p.visual === "Picture" && p.image?.startsWith("/")) {
     return (
-      <div className={cn("relative overflow-hidden rounded-[10px] bg-mist", tall ? "aspect-[2/1]" : "aspect-[3/2]")}>
-        <Image src={p.image} alt={p.title} fill sizes="(max-width: 1024px) 100vw, 1000px" className="object-cover" />
+      <div className={cn("frame relative bg-mist", tall ? "aspect-[2/1]" : "aspect-[16/9]")}>
+        <Image src={p.image} alt={p.title} fill sizes="(max-width: 1024px) 100vw, 1400px" className="object-cover transition-transform duration-1000 ease-[var(--ease)] group-hover:scale-[1.03]" />
       </div>
     );
   }
   const visual = p.visual === "Picture" ? "Storefront" : p.visual;
   return (
-    <div className={cn("grid place-items-center overflow-hidden rounded-[10px] px-4 py-10 sm:px-12 sm:py-14 lg:px-16", !tall && "lg:min-h-[34rem]", ground[visual])}>
-      <WorkVisual name={visual} className="w-full max-w-[42rem]" />
+    <div className="frame parallax relative flex min-h-[30rem] items-end lg:aspect-[16/8.4] lg:items-center">
+      <Film name={film[visual]} fill sizes="(max-width: 1536px) 100vw, 1424px" />
+      <div className={cn("rise relative w-full p-4 pt-52 sm:p-10 sm:pt-60 lg:w-[56%] lg:max-w-[46rem] lg:p-14", flip && "lg:ml-auto")}>
+        <WorkVisual name={visual} />
+      </div>
     </div>
   );
 }

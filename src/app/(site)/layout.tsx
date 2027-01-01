@@ -1,15 +1,24 @@
 import { Footer } from "@/components/layout/footer";
+import { FilmSwitch } from "@/components/film/film-switch";
 import { Header } from "@/components/layout/header";
-import { navData, services } from "@/lib/content";
+import { PageChange } from "@/components/layout/page-change";
+import { marketplaces, navData, projects, services } from "@/lib/content";
 import { siteConfig } from "@/lib/site";
 
-/** Pages that open on a dark colour, so the menu over them turns white. */
-const grounds: Record<string, "ink" | "volt"> = {
+/** Colour each page opens on, so the menu over it is readable before scripts run. After that the menu reads it from the page itself. */
+const day = ["Storefront", "Campaigns"];
+const grounds: Record<string, "ink" | "flame"> = {
   "/": "ink",
-  "/solutions": "ink",
-  "/about": "volt",
-  ...Object.fromEntries(services.filter((s) => s.visual === "Mapping").map((s) => [`/services/${s.slug}`, "ink" as const])),
-  ...Object.fromEntries(services.filter((s) => s.visual === "Campaigns").map((s) => [`/services/${s.slug}`, "volt" as const])),
+  "/services": "ink",
+  "/platforms": "ink",
+  "/contact": "ink",
+  "/portfolio": "ink",
+  "/blog": "ink",
+  "/privacy-policy": "flame",
+  "/terms-and-conditions": "flame",
+  ...Object.fromEntries(projects.map((p) => [`/portfolio/${p.slug}`, day.includes(p.visual) ? ("flame" as const) : ("ink" as const)])),
+  ...Object.fromEntries(marketplaces.map((m) => [`/services/${m.slug}`, m.slug === "shopify" ? ("flame" as const) : ("ink" as const)])),
+  ...Object.fromEntries(services.map((s) => [`/services/${s.slug}`, day.includes(s.visual) ? ("flame" as const) : ("ink" as const)])),
 };
 
 /** Public pages: header, footer and the structured data that describes the company. */
@@ -38,12 +47,14 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
 
   return (
     <>
-      <a href="#main-content" className="btn btn-volt fixed left-4 top-3 z-[100] -translate-y-24 focus:translate-y-0">
+      <a href="#main-content" className="btn btn-flame fixed left-4 top-3 z-[100] -translate-y-24 focus:translate-y-0">
         Skip to content
       </a>
+      <PageChange />
       <Header nav={navData} email={siteConfig.email} grounds={grounds} />
       <main id="main-content" tabIndex={-1} className="outline-none">{children}</main>
       <Footer />
+      <FilmSwitch />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     </>
   );

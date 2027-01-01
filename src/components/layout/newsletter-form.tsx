@@ -40,29 +40,31 @@ export function NewsletterForm({ heading }: { heading: string }) {
         : "";
 
   return (
-    <form onSubmit={onSubmit} noValidate>
-      <label htmlFor="newsletter-email" className="t-small font-[540]">{heading}</label>
-      <div className="mt-3 flex max-w-md rounded-[7px] bg-ink-2 shadow-[inset_0_0_0_1px_#6377bf] focus-within:shadow-[inset_0_0_0_2px_#fff]">
-        <input
-          id="newsletter-email"
-          type="email"
-          autoComplete="email"
-          value={email}
-          aria-invalid={invalid}
-          aria-describedby="newsletter-note"
-          onChange={(e) => {
-            setEmail(e.target.value);
-            setInvalid(false);
-            if (status !== "loading") setStatus("idle");
-          }}
-          placeholder="you@company.com"
-          className="h-12 min-w-0 flex-1 bg-transparent px-4 text-white placeholder:text-body-dark focus-visible:outline-none"
-        />
-        <button type="submit" disabled={status === "loading"} className="m-1 rounded-[5px] bg-white px-4 text-[0.9375rem] font-[540] text-ink transition-colors hover:bg-volt-soft disabled:opacity-70">
-          {status === "loading" ? "Signing up" : "Sign up"}
-        </button>
+    <form onSubmit={onSubmit} noValidate className="grid items-end gap-x-16 gap-y-7 lg:grid-cols-12">
+      <label htmlFor="newsletter-email" className="t-d2 min-w-0 max-w-[14ch] font-display max-sm:text-[2rem] lg:col-span-6">{heading}</label>
+      <div className="min-w-0 lg:col-span-6">
+        <div className="flex rounded-full bg-white p-2 focus-within:outline-[3px] focus-within:outline-offset-4 focus-within:outline-white">
+          <input
+            id="newsletter-email"
+            type="email"
+            autoComplete="email"
+            value={email}
+            aria-invalid={invalid}
+            aria-describedby="newsletter-note"
+            onChange={(e) => {
+              setEmail(e.target.value);
+              setInvalid(false);
+              if (status !== "loading") setStatus("idle");
+            }}
+            placeholder="you@company.com"
+            className="h-14 w-full min-w-0 flex-1 bg-transparent pl-5 pr-3 text-[1.125rem] text-ink placeholder:text-[#84695b] focus-visible:outline-none sm:pl-7"
+          />
+          <button type="submit" disabled={status === "loading"} className="btn btn-flame !min-h-14 shrink-0 !px-6 [--over:var(--ink)] [--over-text:#fff] disabled:opacity-70 sm:!px-9">
+            {status === "loading" ? "Signing up" : "Sign up"}
+          </button>
+        </div>
+        <p id="newsletter-note" className={cn("t-small mt-3 min-h-6 pl-5 text-body-dark sm:pl-7", (invalid || status === "error") && "text-white")} aria-live="polite">{message}</p>
       </div>
-      <p id="newsletter-note" className={cn("t-note mt-2 min-h-5 text-body-dark", (invalid || status === "error") && "text-white")} aria-live="polite">{message}</p>
     </form>
   );
 }

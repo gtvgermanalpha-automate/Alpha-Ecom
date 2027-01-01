@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { pageCopy, seo, serviceLink, solutions } from "@/lib/content";
+import { pageCopy, seo, serviceLink, services, solutions } from "@/lib/content";
 import { shareMeta } from "@/lib/og";
-import { cn } from "@/lib/utils";
+import { keep } from "@/lib/utils";
+import { Film } from "@/components/film/film";
 import { CTA } from "@/components/sections/cta";
 import { Approach } from "@/components/sections/home-sections";
 import { PageTop } from "@/components/sections/page-top";
+import { serviceFilm } from "@/components/sections/service-scenes";
+import { ProblemStage } from "@/components/sections/service-stage";
 import { Sized } from "@/components/shared/sized";
+import "@/styles/services.css";
 
 const { title, description } = seo.solutions;
 
@@ -18,50 +22,47 @@ export const metadata: Metadata = {
   ...shareMeta("/solutions", title, description),
 };
 
+/** The answer to one problem: what it needs, what happens in which order, and who does it. */
+function Answer({ solution: s }: { solution: (typeof solutions)[number] }) {
+  const f = serviceFilm[services.find((x) => x.slug === s.services[0])?.visual ?? "Storefront"];
+  return (
+    <div className="sv-stage-answer on-flame flex flex-col bg-flame text-ink">
+      <div className="relative min-h-44 flex-1"><Film name={f.film} fill focus={f.focus} sizes="(max-width: 1024px) 100vw, 60vw" /></div>
+      <div className="p-6 sm:p-9 lg:px-11">
+        <h3 className="t-d2">{keep(s.name)}</h3>
+        <p className="t-lead mt-4 max-w-[52ch] font-[450]">{keep(s.summary)}</p>
+        <h4 className="t-small mt-7 font-[600] !tracking-normal">What we would do, in order</h4>
+        <ol className="sv-stage-steps mt-5">
+          {s.steps.map((step, n) => (
+            <li key={step}>
+              <span className="num absolute left-0 top-0 grid size-[2.375rem] place-items-center rounded-full bg-ink text-[0.9375rem] font-[600] text-white" aria-hidden>{n + 1}</span>
+              <span className="t-h4 block pt-1.5 font-[520]">{step}</span>
+            </li>
+          ))}
+        </ol>
+        <ul className="mt-8 flex flex-wrap gap-2.5" aria-label="Services involved">
+          {s.services.map(serviceLink).filter((l) => l !== null).map((l) => (
+            <li key={l.href}><Link href={l.href} className="flex min-h-12 items-center rounded-full bg-white px-6 font-[540] transition-colors hover:bg-ink hover:text-white">{keep(l.label)}</Link></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
 export default function SolutionsPage() {
   return (
     <Sized page="solutions">
-      <PageTop title={pageCopy.solutions.title} intro={pageCopy.solutions.description} crumbs={[{ label: "Solutions" }]} tone="ink" />
-      <nav aria-label="Situations" className="on-dark bg-ink pb-16 text-white lg:pb-24">
-        <ul className="wrap">
-          {solutions.map((s) => (
-            <li key={s.slug} className="border-t border-ink-line last:border-b">
-              <a href={`#${s.slug}`} className="t-h2 block py-4 font-[540] text-body-dark transition-colors duration-300 hover:text-white lg:py-5">{s.situation}</a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-      {solutions.map((s, i) => (
-        <section key={s.slug} id={s.slug} className={i % 2 ? "bg-white" : "bg-paper"}>
-          <div className="wrap band grid gap-x-16 gap-y-10 lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              <div className="lg:sticky lg:top-28">
-                <h2 className="t-d2">{s.name}</h2>
-                <p className="t-lead mt-5 max-w-[46ch] text-body">{s.summary}</p>
-              </div>
-            </div>
-            <div className="lg:col-span-6">
-              <h3 className="t-small tracking-normal text-body">What we would do, in order</h3>
-              <ol className="relative mt-5">
-                {s.steps.map((step, n) => (
-                  <li key={step} className="relative flex gap-5 pb-8 last:pb-0">
-                    {n < s.steps.length - 1 ? <span className="absolute bottom-0 left-[0.9375rem] top-8 w-[3px] bg-volt" aria-hidden /> : null}
-                    <span className={cn("num relative grid size-[2.0625rem] shrink-0 place-items-center rounded-full text-[0.9375rem] font-[600]", n === s.steps.length - 1 ? "bg-volt text-white" : "border-[3px] border-volt bg-white")}>{n + 1}</span>
-                    <span className="t-h4 pt-1">{step}</span>
-                  </li>
-                ))}
-              </ol>
-              <ul className="mt-9 flex flex-wrap gap-2" aria-label="Services involved">
-                {s.services.map(serviceLink).filter((l) => l !== null).map((l) => (
-                  <li key={l.href}><Link href={l.href} className="flex min-h-11 items-center rounded-md bg-mist px-4 text-[0.9375rem] font-[540] transition-colors hover:bg-volt hover:text-white">{l.label}</Link></li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-      ))}
-      <Approach tone={solutions.length % 2 ? "white" : "paper"} />
+      <div className="sv-opened">
+      <PageTop title={pageCopy.solutions.title} intro={pageCopy.solutions.description} crumbs={[{ label: "Solutions" }]} tone="ink" film="ride" focus="62% 50%" shade="sv-shade-Mapping" />
+      <section className="on-dark sheet-top z-10 bg-ink text-white" aria-label="Choose your problem">
+        <div className="wrap pb-[clamp(4.5rem,9vw,8.5rem)] pt-[clamp(3rem,6vw,5.5rem)]">
+          <ProblemStage items={solutions.map((s) => ({ slug: s.slug, situation: s.situation, panel: <Answer solution={s} /> }))} />
+        </div>
+      </section>
+      <Approach />
       <CTA title={pageCopy.solutions.ctaTitle} description={pageCopy.solutions.ctaDescription} />
+      </div>
     </Sized>
   );
 }

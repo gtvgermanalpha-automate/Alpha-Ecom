@@ -86,7 +86,7 @@ export function OrderBoard() {
     const p = path.cloneNode() as SVGPathElement;
     p.removeAttribute("data-wire");
     p.setAttribute("class", "");
-    p.setAttribute("stroke", kind === "order" ? "var(--order)" : "#fff");
+    p.setAttribute("stroke", kind === "order" ? "var(--flame)" : "#fff");
     p.setAttribute("stroke-width", kind === "order" ? "4" : "3");
     p.setAttribute("stroke-linecap", "round");
     p.setAttribute("stroke-dasharray", `${seg} ${len + seg}`);
@@ -141,7 +141,7 @@ export function OrderBoard() {
       <div ref={board} className="board relative">
         <svg className="pointer-events-none absolute inset-0 size-full overflow-visible" fill="none" aria-hidden>
           {wires.map((w) => (
-            <path key={w.id} data-wire={w.id} d={w.d} className={cn("transition-[stroke] duration-300", hot === w.id ? "stroke-sky" : "stroke-[#4259b3]")} strokeWidth="1.75" />
+            <path key={w.id} data-wire={w.id} d={w.d} className={cn("transition-[stroke] duration-300", hot === w.id ? "stroke-glow" : "stroke-[#7a4a33]")} strokeWidth="1.75" />
           ))}
           <g ref={layer} />
         </svg>
@@ -149,7 +149,7 @@ export function OrderBoard() {
         <ul className="board-channels" aria-label="Sales channels in this demonstration">
           {channels.map((c, i) => (
             <li key={c.id} data-node={c.id} onPointerEnter={() => setHot(c.id)} onPointerLeave={() => setHot(null)} className="panel settle board-channel" style={{ animationDelay: `${120 + i * 70}ms` }}>
-              <Image src={c.logo} alt={c.name} width={96} height={36} priority sizes="96px" className="board-logo" />
+              <Image src={c.logo} alt={c.name} width={96} height={36} sizes="96px" className="board-logo" />
               <p className="board-facts num">
                 <span className="block text-[0.9375rem] font-[560] tracking-[-0.02em]">{pounds(priceFor(product.cost, c.fee))}</span>
                 <span key={shown[c.id]} className={cn("t-note -mx-1 rounded px-1 text-body", shown[c.id] !== product.stock && "flash")}>{shown[c.id]} left</span>
@@ -158,7 +158,7 @@ export function OrderBoard() {
                 type="button"
                 onClick={() => { touched.current = true; buy(c.id); }}
                 aria-label={`Buy one on ${c.name}`}
-                className="board-buy rounded-md bg-volt text-[0.8125rem] font-[540] text-white transition-colors hover:bg-ink active:translate-y-px"
+                className="board-buy rounded-full bg-flame text-[0.8125rem] font-[560] text-ink transition-colors hover:bg-ink hover:text-white active:translate-y-px"
               >
                 Buy one
               </button>
@@ -167,7 +167,7 @@ export function OrderBoard() {
         </ul>
 
         <div data-node="core" className="panel settle board-core" style={{ animationDelay: "60ms" }}>
-          <div className="board-pic"><Image src={product.image} alt="" fill sizes="(max-width: 640px) 120px, 260px" priority className="object-contain mix-blend-multiply" /></div>
+          <div className="board-pic"><Image src={product.image} alt="" fill sizes="(max-width: 640px) 120px, 260px" className="object-contain mix-blend-multiply" /></div>
           <div className="p-4">
             <p className="text-[0.9375rem] font-[560] leading-tight tracking-[-0.02em]">{product.name}</p>
             <p className="t-note mt-1 text-body">{product.sku}</p>
@@ -184,7 +184,7 @@ export function OrderBoard() {
             <ul className="num text-[0.8125rem]">
               {orders.map((o) => (
                 <li key={o.no} className={cn("flex items-center gap-2.5 whitespace-nowrap border-b border-ink-line px-4 py-2.5 last:border-0", o.fresh && "drop-in")}>
-                  <span className={cn("size-2 shrink-0 rounded-full", o.state === "New" ? "bg-order" : o.state === "Sent" ? "bg-ink-line" : "bg-sky")} aria-hidden />
+                  <span className={cn("size-2 shrink-0 rounded-full", o.state === "New" ? "bg-flame" : o.state === "Sent" ? "bg-ink-line" : "bg-glow")} aria-hidden />
                   <span className="font-[540]">{o.no}</span>
                   <span className="text-body-dark">{nameOf(o.channel)}</span>
                   <span className="ml-auto text-body-dark">{o.state}</span>
@@ -207,7 +207,7 @@ export function OrderBoard() {
               {channels.map((c) => (
                 <li key={c.id} className="grid grid-cols-[3.6rem_1fr_1.25rem] items-center gap-2">
                   <span className="text-body-dark">{c.name}</span>
-                  <span className="h-1.5 origin-left rounded-full bg-sky transition-transform duration-700 ease-[var(--ease)]" style={{ transform: `scaleX(${today[c.id] / most})` }} aria-hidden />
+                  <span className="h-1.5 origin-left rounded-full bg-glow transition-transform duration-700 ease-[var(--ease)]" style={{ transform: `scaleX(${today[c.id] / most})` }} aria-hidden />
                   <span className="text-right">{today[c.id]}</span>
                 </li>
               ))}
