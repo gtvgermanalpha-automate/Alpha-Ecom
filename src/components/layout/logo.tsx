@@ -3,25 +3,31 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { siteConfig } from "@/lib/site";
 
-/** The alpha wordmark, redrawn as a vector from the original logo so it stays sharp at any size. */
+/** The symbol: an "a" shaped like the gates in our pictures, with a parcel passing through it. Takes the text colour; the parcel stays orange. */
 export function AlphaMark({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 599 214" className={className} fill="none" stroke="currentColor" strokeWidth="23.5" aria-hidden>
-      <ellipse cx="64" cy="104" rx="52" ry="49" />
-      <path d="M114.5 104v58M154.5 1v161" />
-      <ellipse cx="256" cy="104" rx="54.5" ry="49" />
-      <path d="M201.3 104v110M357.5 1v161M357.5 106c0-31 17-51 41.5-51s42.2 20 42.2 51v56" />
-      <ellipse cx="535" cy="104" rx="52" ry="49" />
-      <path d="M586.5 104v58" />
+    <svg viewBox="0 9 88 90" className={className} aria-hidden>
+      <path fill="currentColor" fillRule="evenodd" d="M44 10a44 44 0 0 1 26 8.5V10h18v88H70v-8.5A44 44 0 1 1 44 10Zm0 18a26 26 0 1 0 0 52 26 26 0 0 0 0-52Z" />
+      <rect x="31" y="41" width="26" height="26" rx="3.5" fill="var(--brand)" />
     </svg>
   );
 }
 
-export function Logo({ className, onDark }: { className?: string; onDark?: boolean }) {
+/** Symbol and name side by side. Its size follows the font size. */
+export function AlphaLogo({ className }: { className?: string }) {
+  const [first, ...rest] = siteConfig.name.split(" ");
   return (
-    <Link href="/" aria-label={`${siteConfig.name}, home`} className={cn("inline-flex items-baseline gap-2.5", className)}>
-      <AlphaMark className={cn("h-[1.9rem] w-auto translate-y-[0.46rem]", "text-brand")} />
-      <span className={cn("font-display text-[1.125rem] font-[500] tracking-[-0.02em]", onDark ? "text-white" : "text-ink")}>E-Commerce</span>
+    <span className={cn("inline-flex items-center gap-[0.44em] whitespace-nowrap font-display leading-none tracking-[-0.028em]", className)}>
+      <AlphaMark className="h-[1.3em] w-auto shrink-0" />
+      <span className="font-[400]"><b className="font-[620]">{first}</b> {rest.join(" ")}</span>
+    </span>
+  );
+}
+
+export function Logo({ className }: { className?: string }) {
+  return (
+    <Link href="/" aria-label={`${siteConfig.name}, home`} className={cn("inline-flex min-h-11 items-center text-ink", className)}>
+      <AlphaLogo className="text-[1.3125rem]" />
     </Link>
   );
 }

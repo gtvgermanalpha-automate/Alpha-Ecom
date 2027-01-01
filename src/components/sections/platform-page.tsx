@@ -18,23 +18,24 @@ const lines = (text?: string) => (text ?? "").split(/\r?\n/).map((p) => p.trim()
 
 /* ─── Grounds: every section names the ones it can stand on, and never repeats the one before ─── */
 
-type Ground = "paper" | "mist" | "stone" | "ink";
+type Ground = "paper" | "mist" | "stone" | "sage" | "sky";
 const looks: Record<Ground, { box: string; quiet: string; rule: string; button: "ink" | "brand" }> = {
   paper: { box: "bg-paper", quiet: "text-body", rule: "border-line", button: "ink" },
   mist: { box: "bg-mist", quiet: "text-body", rule: "border-[#c6c8cc]", button: "ink" },
   stone: { box: "on-stone bg-stone text-ink", quiet: "font-[450]", rule: "border-ink/25", button: "ink" },
-  ink: { box: "on-dark bg-ink text-white", quiet: "text-body-dark", rule: "border-ink-line", button: "brand" },
+  sage: { box: "on-stone bg-sage text-ink", quiet: "font-[450]", rule: "border-ink/25", button: "ink" },
+  sky: { box: "on-stone bg-sky text-ink", quiet: "font-[450]", rule: "border-ink/25", button: "brand" },
 };
 type Kind = "belt" | "ladder" | "beside" | "route" | "table" | "text";
 const grounds: Record<Kind, Ground[]> = {
-  belt: ["ink", "stone"],
-  ladder: ["stone", "ink"],
+  belt: ["sky", "sage"],
+  ladder: ["sage", "sky"],
   beside: ["paper", "mist"],
-  route: ["ink", "stone"],
+  route: ["sky", "sage"],
   table: ["mist", "paper"],
   text: ["stone", "mist"],
 };
-const beside: FilmName[] = ["racks", "gates-day", "market", "over"];
+const beside: FilmName[] = ["racks", "hero-gates", "market", "over"];
 
 type Placed = { section: ServiceSection; kind: Kind; ground: Ground; film: FilmName; flip: boolean };
 
@@ -98,7 +99,7 @@ function Block({ section: s, kind, ground, film, flip }: Placed) {
         >
           <ul className="sv-belt-row">
             {items.map((item, i) => (
-              <li key={`${i}-${item.title}`} className="sv-parcel" data-box={ground === "stone" && i % 3 === 2 ? 0 : i % 3} style={{ "--tall": tall[i % tall.length] } as React.CSSProperties}>
+              <li key={`${i}-${item.title}`} className="sv-parcel" data-box={i % 3} style={{ "--tall": tall[i % tall.length] } as React.CSSProperties}>
                 <h3 className="t-h3">{keep(item.title)}</h3>
                 {item.text?.trim() ? <p className="t-body !leading-[1.5]"><RichInline text={item.text} /></p> : null}
               </li>
@@ -115,16 +116,16 @@ function Block({ section: s, kind, ground, film, flip }: Placed) {
       <section className={look.box}>
         <div className="wrap band">
           <Head s={s} ground={ground} />
-          <dl className="mt-14 lg:mt-20">
+          <ul className="mt-14 lg:mt-20">
             {items.map((item, i) => (
-              <div key={`${i}-${item.title}`} className={cn("reason border-t py-7 lg:grid lg:grid-cols-12 lg:py-9", look.rule)}>
+              <li key={`${i}-${item.title}`} className={cn("reason border-t py-7 lg:grid lg:grid-cols-12 lg:py-9", look.rule)}>
                 <div className={cn("lg:col-span-6", steps[i % steps.length])}>
-                  <dt className="t-h2">{keep(item.title)}</dt>
-                  {item.text?.trim() ? <dd className={cn("t-lead mt-3 max-w-[50ch]", look.quiet)}><RichInline text={item.text} /></dd> : null}
+                  <h3 className="t-h2">{keep(item.title)}</h3>
+                  {item.text?.trim() ? <p className={cn("t-lead mt-3 max-w-[50ch]", look.quiet)}><RichInline text={item.text} /></p> : null}
                 </div>
-              </div>
+              </li>
             ))}
-          </dl>
+          </ul>
           <Close section={s} ground={ground} className="mt-12" />
         </div>
       </section>
@@ -208,14 +209,14 @@ function Block({ section: s, kind, ground, film, flip }: Placed) {
   );
 }
 
-/** The studio by day for Shopify, whose work is the storefront itself; the market at night for the rest. */
-const openings: Record<string, { film: FilmName; tone: "ink" | "stone"; shade: string; focus?: string }> = {
-  shopify: { film: "shopfront", tone: "stone", shade: "sv-shade-Storefront", focus: "62% 50%" },
-  onbuy: { film: "ride", tone: "ink", shade: "sv-shade-Mapping" },
-  amazon: { film: "racks", tone: "ink", shade: "sv-shade-Dispatch" },
+/** The storefront for Shopify, whose work is the storefront itself; the market for the rest. */
+const openings: Record<string, { film: FilmName; shade: string; focus?: string }> = {
+  shopify: { film: "shopfront", shade: "sv-shade-Storefront", focus: "62% 50%" },
+  onbuy: { film: "ride", shade: "sv-shade-Mapping" },
+  amazon: { film: "racks", shade: "sv-shade-Dispatch" },
 };
-const nightMarket = { film: "market", tone: "ink", shade: "sv-shade-Listings", focus: "55% 50%" } as const;
-const searchOpening = { film: "gates", tone: "ink", shade: "sv-shade-Listings", focus: "70% 60%" } as const;
+const market = { film: "market", shade: "sv-shade-Listings", focus: "55% 50%" } as const;
+const searchOpening = { film: "gates", shade: "sv-shade-Listings", focus: "70% 60%" } as const;
 
 /** Page of a platform (Shopify, eBay, OnBuy...) or an SEO service. All text comes from the dashboard. */
 export function PlatformPage({ page: m }: { page: Marketplace }) {
@@ -226,7 +227,7 @@ export function PlatformPage({ page: m }: { page: Marketplace }) {
   const isPlatform = m.menuColumn === "Left";
   const others = platforms.filter((p) => p.slug !== m.slug);
   const searches = searchServices.filter((p) => p.slug !== m.slug);
-  const open = isPlatform ? (openings[m.slug] ?? nightMarket) : searchOpening;
+  const open = isPlatform ? (openings[m.slug] ?? market) : searchOpening;
   const placed = place(sections.length ? sections : m.features.length ? [{ title: `What we handle on ${m.name}`, intro: m.description, items: m.features.map((f) => ({ title: f })) }] : []);
   const [lead, ...more] = intro.length ? intro : [m.description];
   const jsonLd = {
@@ -246,13 +247,13 @@ export function PlatformPage({ page: m }: { page: Marketplace }) {
         title={heading}
         intro={m.blurb}
         crumbs={[isPlatform ? { label: "Platforms", href: "/platforms" } : { label: "Services", href: "/services" }, { label: m.name }]}
-        tone={open.tone}
+        tone="stone"
         film={open.film}
         focus={open.focus}
         shade={open.shade}
         aside={isPlatform ? <Sign solo sign={m} /> : <SearchDemo answers={/\b(aeo|geo|ai)\b/.test(m.slug)} />}
       >
-        <ButtonLink href="/contact" look={open.tone === "stone" ? "ink" : "brand"}>{m.ctaLabel?.trim() || "Book a free consultation"}</ButtonLink>
+        <ButtonLink href="/contact" look="brand">{m.ctaLabel?.trim() || "Book a free consultation"}</ButtonLink>
       </PageTop>
 
       <section className="sheet-top z-10 bg-paper">

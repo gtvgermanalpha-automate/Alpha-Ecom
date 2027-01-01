@@ -38,14 +38,14 @@ export default function PlatformsPage() {
         title={pageCopy.platforms.title}
         intro={pageCopy.platforms.description}
         crumbs={[{ label: "Platforms" }]}
-        tone="ink"
+        tone="stone"
         film="market"
         focus="55% 50%"
         shade="sv-shade-Listings"
-        aside={<><div className="sv-rail-bar !bg-[#e9ebef] lg:hidden" aria-hidden /><div className="sv-signs sv-street">{platforms.map((p) => <Sign key={p.slug} sign={p} />)}</div></>}
+        aside={<><div className="sv-rail-bar !bg-[#5f7389] lg:hidden" aria-hidden /><div className="sv-signs sv-street">{platforms.map((p) => <Sign key={p.slug} sign={p} />)}</div></>}
       />
 
-      <section className="on-stone sheet-top z-10 bg-stone text-ink">
+      <section className="on-stone sheet-top z-10 bg-sage text-ink">
         <div className="wrap band">
           <div className="grid items-end gap-x-16 gap-y-5 lg:grid-cols-12">
             <h2 className="t-d1 lg:col-span-8">{sectionCopy.platforms.title}</h2>
@@ -72,22 +72,22 @@ export default function PlatformsPage() {
         </ul>
       </section>
 
-      <section className="sv-pass on-dark bg-ink text-white">
+      <section className="sv-pass on-stone bg-stone text-ink">
         <div className="sv-pass-film">
           <Film name="ride" fill focus="60% 50%" />
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgb(20_22_26/.92)_10%,rgb(20_22_26/.7)_55%,rgb(20_22_26/.35))]" aria-hidden />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgb(228_235_241/.95)_10%,rgb(228_235_241/.76)_55%,rgb(228_235_241/.3))]" aria-hidden />
         </div>
         <div className="sv-pass-text wrap pb-[clamp(6rem,14vw,14rem)] pt-[clamp(4.5rem,9vw,8.5rem)]">
-          <h2 className="t-h3 max-w-[20ch] text-silver">Everything around the sale</h2>
+          <h2 className="t-h3 max-w-[20ch] text-steel">Everything around the sale</h2>
           <dl className="mt-6">
             {around.map((a) => (
               <div key={a.name} className="reason sv-pass-item">
                 <dt className="t-d1">{a.name}</dt>
-                <dd className="t-lead mt-4 max-w-[46ch] text-white/90">{a.text}</dd>
+                <dd className="t-lead mt-4 max-w-[46ch] font-[450]">{a.text}</dd>
               </div>
             ))}
           </dl>
-          <p className="t-small mt-8 max-w-[70ch] text-body-dark">Platform names and logos belong to their owners. We work with these platforms for our clients; showing them does not mean an official partnership.</p>
+          <p className="t-small mt-8 max-w-[70ch]">Platform names and logos belong to their owners. We work with these platforms for our clients; showing them does not mean an official partnership.</p>
         </div>
       </section>
       <CTA title={pageCopy.platforms.ctaTitle} description={pageCopy.platforms.ctaDescription} />

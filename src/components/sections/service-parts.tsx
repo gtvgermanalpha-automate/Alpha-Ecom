@@ -80,7 +80,7 @@ export function SearchDemo({ answers }: { answers?: boolean }) {
           </>
         )}
       </div>
-      <p className="t-note mt-3 pl-6 text-white/80">Example search, not a client result.</p>
+      <p className="t-note mt-3 pl-6 text-ink">Example search, not a client result.</p>
     </div>
   );
 }

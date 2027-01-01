@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 function Answer({ solution: s }: { solution: (typeof solutions)[number] }) {
   const f = serviceFilm[services.find((x) => x.slug === s.services[0])?.visual ?? "Storefront"];
   return (
-    <div className="sv-stage-answer on-stone flex flex-col bg-stone text-ink">
+    <div className="sv-stage-answer on-stone flex flex-col bg-white text-ink">
       <div className="relative min-h-44 flex-1"><Film name={f.film} fill focus={f.focus} sizes="(max-width: 1024px) 100vw, 60vw" /></div>
       <div className="p-6 sm:p-9 lg:px-11">
         <h3 className="t-d2">{keep(s.name)}</h3>
@@ -42,7 +42,7 @@ function Answer({ solution: s }: { solution: (typeof solutions)[number] }) {
         </ol>
         <ul className="mt-8 flex flex-wrap gap-2.5" aria-label="Services involved">
           {s.services.map(serviceLink).filter((l) => l !== null).map((l) => (
-            <li key={l.href}><Link href={l.href} className="flex min-h-12 items-center rounded-full bg-white px-6 font-[540] transition-colors hover:bg-ink hover:text-white">{keep(l.label)}</Link></li>
+            <li key={l.href}><Link href={l.href} className="flex min-h-12 items-center rounded-full bg-sky px-6 font-[540] transition-colors hover:bg-ink hover:text-white">{keep(l.label)}</Link></li>
           ))}
         </ul>
       </div>
@@ -54,8 +54,8 @@ export default function SolutionsPage() {
   return (
     <Sized page="solutions">
       <div className="sv-opened">
-      <PageTop title={pageCopy.solutions.title} intro={pageCopy.solutions.description} crumbs={[{ label: "Solutions" }]} tone="ink" film="ride" focus="62% 50%" shade="sv-shade-Mapping" />
-      <section className="on-dark sheet-top z-10 bg-ink text-white" aria-label="Choose your problem">
+      <PageTop title={pageCopy.solutions.title} intro={pageCopy.solutions.description} crumbs={[{ label: "Solutions" }]} tone="stone" film="ride" focus="62% 50%" shade="sv-shade-Mapping" />
+      <section className="lit sheet-top z-10 bg-sky" aria-label="Choose your problem">
         <div className="wrap pb-[clamp(4.5rem,9vw,8.5rem)] pt-[clamp(3rem,6vw,5.5rem)]">
           <ProblemStage items={solutions.map((s) => ({ slug: s.slug, situation: s.situation, panel: <Answer solution={s} /> }))} />
         </div>

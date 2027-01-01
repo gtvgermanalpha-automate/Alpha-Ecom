@@ -42,8 +42,8 @@ export default function BlogIndexPage() {
 
   return (
     <Sized page="blog">
-      <PageTop title={pageCopy.blog.title} intro={pageCopy.blog.description} crumbs={[{ label: "Guides" }]} tone="ink" />
-      <div className="-mt-px space-y-[clamp(0.75rem,1.4vw,1.5rem)] overflow-clip bg-ink pb-[calc(5rem+var(--round))]" aria-hidden>
+      <PageTop title={pageCopy.blog.title} intro={pageCopy.blog.description} crumbs={[{ label: "Guides" }]} tone="sky" />
+      <div className="-mt-px space-y-[clamp(0.75rem,1.4vw,1.5rem)] overflow-clip bg-sky pb-[calc(5rem+var(--round))]" aria-hidden>
         <Covers posts={rest.slice(0, half)} from="-2%" to="-26%" />
         <Covers posts={rest.slice(half)} from="-30%" to="-4%" />
       </div>

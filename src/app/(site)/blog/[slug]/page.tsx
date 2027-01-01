@@ -104,21 +104,21 @@ export default async function BlogPostPage({ params }: Props) {
     <Sized page="blog">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <article className="page-in bg-paper">
-        <header data-ground="ink" className="on-dark bg-ink pt-[calc(var(--head)+2rem)] text-white lg:pt-[calc(var(--head)+3rem)]">
+        <header data-ground="stone" className="on-stone bg-sky pt-[calc(var(--head)+2rem)] text-ink lg:pt-[calc(var(--head)+3rem)]">
           <div className="wrap">
             <nav aria-label="Breadcrumb"><Link href="/blog" className="wire t-small">{pageCopy.blog.title}</Link></nav>
             <h1 className="t-d1 mt-8 max-w-[17ch]"><span className="line"><span className="block">{post.title}</span></span></h1>
             <div className="mt-8 grid items-end gap-x-16 gap-y-7 pb-12 lg:mt-10 lg:grid-cols-12 lg:pb-16">
-              <p className="t-lead max-w-[56ch] text-body-dark lg:col-span-7">{post.excerpt}</p>
+              <p className="t-lead max-w-[56ch] font-[450] lg:col-span-7">{post.excerpt}</p>
               <ul className="flex flex-wrap gap-2 lg:col-span-5 lg:justify-end">
-                {[post.category, post.readingTime, post.date].filter(Boolean).map((x) => <li key={x} className="t-small rounded-full bg-ink-2 px-4 py-2 font-[520] shadow-[inset_0_0_0_1px_var(--ink-line)]">{x}</li>)}
+                {[post.category, post.readingTime, post.date].filter(Boolean).map((x) => <li key={x} className="t-small rounded-full bg-white px-4 py-2 font-[520]">{x}</li>)}
               </ul>
             </div>
           </div>
         </header>
-        <div className="bg-[linear-gradient(var(--ink)_50%,var(--paper)_50%)]">
+        <div className="bg-[linear-gradient(var(--sky)_50%,var(--paper)_50%)]">
           <div className="wrap">
-            <div className="frame parallax relative aspect-video bg-ink-2 lg:aspect-[2/1]"><div className="still absolute inset-0"><Image src={post.image} alt="" fill priority sizes="(max-width: 1536px) 100vw, 1424px" className="object-cover" /></div></div>
+            <div className="frame parallax relative aspect-video bg-stone lg:aspect-[2/1]"><div className="still absolute inset-0"><Image src={post.image} alt="" fill priority sizes="(max-width: 1536px) 100vw, 1424px" className="object-cover" /></div></div>
           </div>
         </div>
         <div className="wrap grid gap-x-16 pb-[clamp(5rem,10vw,9.5rem)] pt-12 lg:grid-cols-12 lg:pt-24">

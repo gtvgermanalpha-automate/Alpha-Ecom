@@ -1,7 +1,7 @@
 import "@/styles/company.css";
 
 import { cn } from "@/lib/utils";
-import { AlphaMark } from "@/components/layout/logo";
+import { AlphaLogo } from "@/components/layout/logo";
 
 const BARS = Array.from({ length: 44 }, (_, i) => [1.4, 3, 2, 3.6, 1.4, 2.6][(i * 7) % 6]);
 
@@ -36,7 +36,7 @@ export function ParcelLabel({ from, fromNote, lines, done = 1, status, stamp, cl
   return (
     <div className={cn("relative overflow-clip rounded-3xl bg-white text-ink shadow-[0_40px_70px_-30px_rgb(2_4_8/0.75)]", className)}>
       <div className="flex items-center justify-between bg-stone px-5 py-3.5 sm:px-6">
-        <AlphaMark className="h-8 w-auto translate-y-1 text-brand" />
+        <AlphaLogo className="text-[1.125rem]" />
         <span className="t-small font-[560]">{status}</span>
       </div>
       {row(from, true)}

@@ -10,15 +10,13 @@ type Crumb = { label: string; href?: string };
 const tones = {
   paper: "bg-paper text-ink",
   mist: "bg-mist text-ink",
-  ink: "bg-ink text-white on-dark",
   stone: "bg-stone text-ink on-stone",
+  sky: "bg-sky text-ink on-stone",
+  sage: "bg-sage text-ink on-stone",
 };
 
 /** Under the words when they sit on a film: solid where the text is, clear where the picture is. */
-const shades = {
-  ink: "bg-[linear-gradient(20deg,rgb(20_22_26/.94)_12%,rgb(20_22_26/.35)_52%,rgb(20_22_26/.55))]",
-  stone: "bg-[linear-gradient(20deg,rgb(226_229_232/.95)_14%,rgb(226_229_232/.25)_58%,transparent)]",
-};
+const shadeUnder = "bg-[linear-gradient(20deg,rgb(228_235_241/.95)_14%,rgb(228_235_241/.25)_58%,transparent)]";
 
 /**
  * Opening of every inner page. With a film it fills most of the first screen and the words stand
@@ -43,13 +41,13 @@ export function PageTop({
   children?: React.ReactNode;
   /** The visual. Without one, the intro moves to the right-hand column. */
   aside?: React.ReactNode;
-  /** Fills the opening. Use tone "ink" for night films and "stone" for day films. */
+  /** Fills the opening. */
   film?: FilmName;
   focus?: string;
   /** Replaces the standard shade, as Tailwind classes. */
   shade?: string;
 }) {
-  const quiet = tone === "ink" ? (film ? "text-white/85" : "text-body-dark") : tone === "stone" ? "text-ink font-[450]" : "text-body";
+  const quiet = tone === "paper" || tone === "mist" ? "text-body" : "text-ink font-[450]";
   const breadcrumbs = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -62,13 +60,14 @@ export function PageTop({
   };
 
   return (
-    <section data-ground={tone} className={cn("page-in relative overflow-clip", film ? "flex min-h-[min(86svh,54rem)] items-end pb-12 pt-[calc(var(--head)+16svh)] lg:pb-16" : "pb-16 pt-[calc(var(--head)+2rem)] lg:pb-24 lg:pt-[calc(var(--head)+3.25rem)]", tones[tone])}>
+    <section data-ground={tone === "sky" || tone === "sage" ? "stone" : tone} className={cn("page-in relative overflow-clip", film ? "flex min-h-[min(86svh,54rem)] items-end pb-12 pt-[calc(var(--head)+16svh)] lg:pb-16" : "pb-16 pt-[calc(var(--head)+2rem)] lg:pb-24 lg:pt-[calc(var(--head)+3.25rem)]", tones[tone])}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs).replace(/</g, "\\u003c") }} />
       {film ? (
         <>
           <Film name={film} fill priority focus={focus} />
-          <div className={cn("absolute inset-0", shade ?? shades[tone === "stone" ? "stone" : "ink"])} aria-hidden />
-          <div className={cn("absolute inset-x-0 bottom-0 h-1/2", tone === "stone" ? "bg-[linear-gradient(0deg,rgb(226_229_232/.92)_12%,rgb(226_229_232/.62)_52%,rgb(226_229_232/0))]" : "bg-[linear-gradient(0deg,rgb(20_22_26/.92)_12%,rgb(20_22_26/.62)_52%,rgb(20_22_26/0))]")} aria-hidden />
+          <div className={cn("absolute inset-0", shade ?? shadeUnder)} aria-hidden />
+          <div className="absolute inset-x-0 bottom-0 h-1/2 bg-[linear-gradient(0deg,rgb(228_235_241/.94)_20%,rgb(228_235_241/.74)_60%,rgb(228_235_241/0))]" aria-hidden />
+          <div className="absolute inset-x-0 top-0 h-36 bg-[linear-gradient(180deg,rgb(228_235_241/.95)_25%,rgb(228_235_241/0))]" aria-hidden />
         </>
       ) : null}
       <div className="wrap relative">
@@ -79,7 +78,7 @@ export function PageTop({
                 <li key={c.label} className="flex gap-x-2.5">
                   {i > 0 ? <span aria-hidden>/</span> : null}
                   {c.href ? (
-                    <Link href={c.href} className={cn("py-0.5 underline-offset-4 hover:underline", tone === "ink" ? "hover:text-white" : "hover:text-ink")}>
+                    <Link href={c.href} className="py-0.5 underline-offset-4 hover:text-ink hover:underline">
                       {c.label}
                     </Link>
                   ) : (

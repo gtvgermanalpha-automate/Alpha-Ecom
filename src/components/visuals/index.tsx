@@ -34,7 +34,7 @@ export function Storefront({ className }: { className?: string }) {
             <p className="mt-3 text-[1.25rem] tracking-[-0.02em]">{price("shopify")}</p>
             <p className="t-note mt-4 flex items-center gap-2"><span className="size-2 rounded-full bg-good" />48 in stock</p>
             <p className="t-note mt-1 text-body">Order by 3pm for delivery tomorrow</p>
-            <div className="mt-5 flex gap-2">{["#14161a", "#d5d7db", "#7e8084"].map((c, i) => <span key={c} className={cn("size-7 rounded-full", i === 0 && "ring-2 ring-ink ring-offset-2")} style={{ background: c }} />)}</div>
+            <div className="mt-5 flex gap-2">{["#18212b", "#a9c6df", "#8fb39f"].map((c, i) => <span key={c} className={cn("size-7 rounded-full", i === 0 && "ring-2 ring-ink ring-offset-2")} style={{ background: c }} />)}</div>
             <p className="mt-6 rounded-full bg-ink py-3 text-center text-[0.875rem] font-[540] text-white">Add to cart</p>
             <p className="t-note mt-3 text-body">30-day returns</p>
           </div>

@@ -30,29 +30,29 @@ const next = [
 export default function ContactPage() {
   return (
     <Sized page="contact">
-      <section data-ground="ink" className="on-dark page-in relative bg-ink text-white">
+      <section data-ground="stone" className="on-stone page-in relative bg-stone text-ink">
         {/* The film stays in the window while the form passes over it. */}
         <div className="absolute inset-0 overflow-clip" aria-hidden>
           <div className="sticky top-0 h-svh">
             <Film name="ride" fill priority focus="60% 50%" />
-            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(20_22_26/.84)_8%,rgb(20_22_26/.25)_60%,rgb(20_22_26/.5))]" />
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(228_235_241/.94)_10%,rgb(228_235_241/.5)_60%,rgb(228_235_241/.75))]" />
           </div>
         </div>
         <div className="wrap relative pb-[calc(clamp(4rem,8vw,7rem)+var(--round))] pt-[calc(var(--head)+1.5rem)] lg:pt-[calc(var(--head)+2.5rem)]">
           <div className="mb-10 grid items-end gap-x-16 gap-y-5 lg:mb-14 lg:grid-cols-12">
             <h1 className="t-d1 lg:col-span-8"><span className="line"><span className="block">{keep(pageCopy.contact.title)}</span></span></h1>
-            <p className="t-lead max-w-[40ch] text-white/85 lg:col-span-4">{keep(pageCopy.contact.description)}</p>
+            <p className="t-lead max-w-[40ch] font-[450] lg:col-span-4">{keep(pageCopy.contact.description)}</p>
           </div>
           <ContactForm interests={home.interestOptions} budgets={home.budgetOptions} sources={home.sourceOptions} email={siteConfig.email}>
-            <p className="t-body text-body-dark">Rather write it yourself?</p>
+            <p className="t-body">Rather write it yourself?</p>
             <a href={`mailto:${siteConfig.email}`} className="wire mt-1 inline-block font-display text-[clamp(1.25rem,1.9vw,1.625rem)] tracking-[-0.025em]">{siteConfig.email}</a>
             {siteConfig.phone ? <p className="mt-2"><a href={`tel:${siteConfig.phoneHref}`} className="wire text-[1.25rem]">{siteConfig.phone}</a></p> : null}
-            {fullAddress ? <p className="t-small mt-3 text-body-dark">{fullAddress}</p> : null}
+            {fullAddress ? <p className="t-small mt-3">{fullAddress}</p> : null}
           </ContactForm>
         </div>
       </section>
 
-      <section className="on-stone sheet-top z-10 bg-stone text-ink">
+      <section className="on-stone sheet-top z-10 bg-sage text-ink">
         <div className="wrap band">
           <h2 className="t-d1">What happens next</h2>
           <ol className="mt-12 lg:mt-20">
@@ -69,7 +69,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="on-dark bg-ink text-white">
+      <section className="lit bg-sky">
         <div className="wrap band">
           <div className="mb-12 grid items-end gap-x-16 gap-y-5 lg:mb-16 lg:grid-cols-12">
             <h2 className="t-d1 lg:col-span-7">{sectionCopy.locations.title}</h2>

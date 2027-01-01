@@ -62,7 +62,7 @@ export function Connector() {
   );
 
   return (
-    <div className="sv-desk on-dark grid gap-x-8 gap-y-9 lg:grid-cols-[13.5rem_minmax(0,1fr)_13.5rem] xl:gap-x-10">
+    <div className="sv-desk lit grid gap-x-8 gap-y-9 lg:grid-cols-[13.5rem_minmax(0,1fr)_13.5rem] xl:gap-x-10">
       {bank("connect-from", "Connect", from, to, setFrom, (n) => n.gives.length > 0)}
 
       <div className="sv-screen flex flex-col p-5 sm:p-8 max-lg:order-last">
@@ -76,9 +76,9 @@ export function Connector() {
 
         <ul className="mt-7 flex flex-1 flex-col justify-between gap-5 sm:mt-9">
           {lanes.map(({ flow, way }) => (
-            <li key={flow} className={cn("transition-opacity duration-300", !way && "opacity-75")}>
+            <li key={flow}>
               <p className="mb-2 flex flex-wrap items-baseline justify-between gap-x-5">
-                <span><span className="t-h4 font-[540]">{flow}</span>{way ? <span className="t-small ml-3.5 text-body-dark max-xl:hidden">{says[flow]}</span> : null}</span>
+                <span><span className={cn("t-h4 font-[540] transition-colors duration-300", !way && "text-body-dark")}>{flow}</span>{way ? <span className="t-small ml-3.5 text-body-dark max-xl:hidden">{says[flow]}</span> : null}</span>
                 <span className={cn("t-small", way ? "text-silver" : "text-body-dark")}>{way === "on" ? `${a.name} to ${inText(b.name)}` : way === "back" ? `${b.name} to ${inText(a.name)}` : "Not passed between these two"}</span>
               </p>
               <div className="sv-lane" data-on={way} aria-hidden>

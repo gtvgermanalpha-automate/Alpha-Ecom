@@ -4,7 +4,7 @@ import { type Service, marketplaces, platforms, sectionCopy, serviceLink, servic
 import { siteConfig } from "@/lib/site";
 import { cn, keep } from "@/lib/utils";
 import { Film } from "@/components/film/film";
-import { AlphaMark } from "@/components/layout/logo";
+import { AlphaLogo } from "@/components/layout/logo";
 import { ButtonLink } from "@/components/ui/button";
 import { CTA } from "@/components/sections/cta";
 import { Questions } from "@/components/sections/home-sections";
@@ -15,7 +15,7 @@ import { serviceFilm } from "@/components/sections/service-scenes";
 import { WorkVisual } from "@/components/visuals";
 import "@/styles/services.css";
 
-/** Page of one of the five services. Pages that open by day continue at night, and the other way round. */
+/** Page of one of the five services. */
 export function ServicePage({ service: s }: { service: Service }) {
   const f = serviceFilm[s.visual] ?? serviceFilm.Storefront;
   const next = services[(services.findIndex((x) => x.slug === s.slug) + 1) % services.length];
@@ -38,32 +38,32 @@ export function ServicePage({ service: s }: { service: Service }) {
   return (
     <div className="sv-opened">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <PageTop title={s.title} intro={s.summary} crumbs={[{ label: "Services", href: "/services" }, { label: s.name }]} tone={f.dark ? "ink" : "stone"} film={f.film} focus={f.focus} shade={`sv-shade-${s.visual}`}>
-        <ButtonLink href="/contact" look={f.dark ? "brand" : "ink"}>Discuss your project</ButtonLink>
+      <PageTop title={s.title} intro={s.summary} crumbs={[{ label: "Services", href: "/services" }, { label: s.name }]} tone="stone" film={f.film} focus={f.focus} shade={`sv-shade-${s.visual}`}>
+        <ButtonLink href="/contact" look="brand">Discuss your project</ButtonLink>
         {s.visual === "Mapping" ? <a href="#automation" className="wire">See it work</a> : null}
       </PageTop>
 
       {s.visual === "Mapping" ? (
-        <section id="automation" className="on-dark relative bg-ink pb-[calc(var(--round)+1rem)] text-white">
+        <section id="automation" className="lit relative bg-sky pb-[calc(var(--round)+1rem)]">
           <Pipeline film heading={sectionCopy.pipeline.title} intro={sectionCopy.pipeline.description} />
         </section>
       ) : null}
 
       {/* The work: its screen stays, the parts of it light up one by one. */}
-      <section className={cn("sheet-top z-10", f.dark ? "on-stone bg-stone text-ink" : "on-dark bg-ink text-white")}>
+      <section className="on-stone sheet-top z-10 bg-sage text-ink">
         <div className="wrap band grid gap-x-16 gap-y-12 lg:grid-cols-12 xl:gap-x-24">
           <div className="lg:col-span-6">
             <div className="lg:sticky lg:top-[max(5rem,calc(50svh-21rem))]">
               <h2 className="t-d2">What we do</h2>
               <div className="mt-8 lg:mt-10"><WorkVisual name={s.visual} /></div>
-              <p className={cn("t-note mt-5", f.dark ? "text-ink" : "text-body-dark")}>Example product and example data.</p>
+              <p className="t-note mt-5">Example product and example data.</p>
             </div>
           </div>
           <dl className="lg:col-span-6 lg:py-[16svh]">
             {s.items.map((i) => (
-              <div key={i.title} id={anchor(i.title)} className={cn("reason scroll-mt-[30svh] border-t py-7 first:border-0 lg:py-10", f.dark ? "border-ink/25" : "border-ink-line")}>
+              <div key={i.title} id={anchor(i.title)} className={cn("reason scroll-mt-[30svh] border-t border-ink/25 py-7 first:border-0 lg:py-10")}>
                 <dt className="t-h2">{keep(i.title)}</dt>
-                <dd className={cn("t-lead mt-3 max-w-[42ch]", f.dark ? "font-[450]" : "text-body-dark")}>{keep(i.text)}</dd>
+                <dd className="t-lead mt-3 max-w-[42ch] font-[450]">{keep(i.text)}</dd>
               </div>
             ))}
           </dl>
@@ -71,17 +71,17 @@ export function ServicePage({ service: s }: { service: Service }) {
       </section>
 
       {/* What is left behind, as the slip that comes with every parcel. */}
-      <section className={cn("relative flex min-h-[min(100svh,60rem)] items-center overflow-clip", f.dark ? "on-dark bg-ink text-white" : "on-stone bg-stone text-ink")}>
-        <Film name={f.dark ? "gates" : "gates-day"} fill className={f.dark ? undefined : "bg-stone"} focus="70% 60%" />
-        <div className={cn("absolute inset-0", f.dark ? "bg-[linear-gradient(180deg,rgb(20_22_26/.75),rgb(20_22_26/.15)_70%)]" : "bg-[linear-gradient(180deg,rgb(226_229_232/.85),transparent_70%)]")} aria-hidden />
+      <section className="on-stone relative flex min-h-[min(100svh,60rem)] items-center overflow-clip bg-stone text-ink">
+        <Film name="gates" fill focus="70% 60%" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(228_235_241/.85),transparent_70%)]" aria-hidden />
         <div className="wrap relative grid items-start gap-x-16 gap-y-12 py-[clamp(5rem,10vw,9rem)] lg:grid-cols-12">
-          <h2 className="t-d1 lg:col-span-6">What you have at the end</h2>
-          <div className="lg:col-span-5 lg:col-start-8">
+          <h2 className="t-d1 min-w-0 lg:col-span-6">What you have at the end</h2>
+          <div className="min-w-0 lg:col-span-5 lg:col-start-8">
             <div className="sv-printer">
               <div className="sv-printer-out">
                 <div className="sv-slip">
-                  <div className="flex items-center justify-between gap-6 border-b-2 border-ink pb-5">
-                    <AlphaMark className="h-9 w-auto text-brand" />
+                  <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b-2 border-ink pb-5">
+                    <AlphaLogo className="text-[1.25rem]" />
                     <p className="t-small text-right font-[540] leading-tight">{keep(s.name)}</p>
                   </div>
                   <ul>
@@ -115,7 +115,7 @@ export function ServicePage({ service: s }: { service: Service }) {
       <Questions items={s.faqs} title="Common questions" description="" structured />
 
       {/* The next service, already running. */}
-      <section className={cn("relative flex min-h-[min(88svh,56rem)] items-end overflow-clip pb-[calc(var(--round)+3.5rem)] pt-48", nextFilm.dark ? "on-dark bg-ink text-white" : "on-stone bg-stone text-ink")}>
+      <section className="on-stone relative flex min-h-[min(88svh,56rem)] items-end overflow-clip bg-stone pb-[calc(var(--round)+3.5rem)] pt-48 text-ink">
         <Film name={nextFilm.film} fill focus={nextFilm.focus} />
         <div className={cn("absolute inset-0", `sv-shade-${next.visual}`)} aria-hidden />
         <div className="wrap relative">

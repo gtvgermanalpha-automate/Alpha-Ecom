@@ -21,11 +21,6 @@ export type Collection = {
   validate: (data: unknown) => ValidationResult;
 };
 
-const ctaFields: FieldSpec[] = [
-  { key: "label", type: "string", required: true },
-  { key: "href", type: "string", required: true },
-];
-
 const headingFields: FieldSpec[] = [
   { key: "title", type: "string", required: true, max: 260 },
   { key: "description", label: "Intro line", type: "text", max: 300 },
@@ -200,10 +195,21 @@ const defs: Omit<Collection, "validate">[] = [
     file: "src/content/home.json",
     mode: "object",
     fields: [
-      { key: "title", label: "Headline", type: "string", required: true, max: 70 },
-      { key: "subtitle", label: "Text under the headline", type: "text", required: true, max: 300 },
-      { key: "primaryCta", label: "Main button", type: "object", required: true, fields: ctaFields },
-      { key: "secondaryCta", label: "Second button", type: "object", required: true, fields: ctaFields },
+      { key: "title", label: "First slide: headline", type: "string", required: true, max: 70 },
+      { key: "subtitle", label: "First slide: text under the headline", type: "text", required: true, max: 300 },
+      {
+        key: "slides",
+        label: "More slides, in order (four or fewer works best)",
+        type: "object[]",
+        itemLabel: "Slide",
+        fields: [
+          { key: "title", label: "Headline", type: "string", required: true, max: 50 },
+          { key: "text", label: "Text under the headline", type: "text", required: true, max: 160 },
+          { key: "href", label: "Page the headline opens (e.g. /services/shopify)", type: "string", required: true },
+          { key: "picture", label: "Studio picture", type: "string", required: true, enum: ["Gates", "Storefront", "Marketplace", "Production line", "Climb"] },
+          { key: "image", label: "Or your own picture (at least 1920 px wide, calm in the upper middle, where the words sit)", type: "string" },
+        ],
+      },
       { key: "interestOptions", label: "Contact form: what do you need help with", type: "string[]", required: true },
       { key: "budgetOptions", label: "Contact form: budget", type: "string[]", required: true },
       { key: "sourceOptions", label: "Contact form: how did you find us", type: "string[]", required: true },

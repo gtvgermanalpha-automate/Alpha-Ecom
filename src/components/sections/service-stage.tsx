@@ -5,11 +5,10 @@ import * as React from "react";
 
 import { keep } from "@/lib/utils";
 import { Film, type FilmName } from "@/components/film/film";
-import { direct } from "@/components/film/store";
 
 type Slat = { href: string; name: string; line: string; film: FilmName; focus: string };
 
-/** The five films side by side. The one pointed at, or reached with the keyboard, opens and plays. */
+/** The five films side by side. The one pointed at, or reached with the keyboard, opens. */
 export function ServiceSlats({ items }: { items: Slat[] }) {
   const [open, setOpen] = React.useState(0);
   const [wide, setWide] = React.useState(true);
@@ -21,8 +20,6 @@ export function ServiceSlats({ items }: { items: Slat[] }) {
     query.addEventListener("change", read);
     return () => query.removeEventListener("change", read);
   }, []);
-  // Only the open one plays; on phones they are full rows and the page decides.
-  React.useEffect(() => direct(), [open, wide]);
 
   return (
     <ul className="sv-slats">
@@ -32,7 +29,7 @@ export function ServiceSlats({ items }: { items: Slat[] }) {
           <div className="sv-slat-shade" aria-hidden />
           <div className="sv-slat-text">
             <h2 className="sv-slat-name t-h3"><Link href={s.href} className="after:absolute after:inset-0">{keep(s.name)}</Link></h2>
-            <p className="sv-slat-line t-body mt-1.5 text-white/90"><span>{s.line}</span></p>
+            <p className="sv-slat-line t-body mt-1.5 "><span>{s.line}</span></p>
           </div>
         </li>
       ))}
@@ -118,7 +115,6 @@ export function ProblemStage({ items }: { items: Answer[] }) {
     };
   }, [items]);
   // Films behind closed answers stay still.
-  React.useEffect(() => direct(), [open]);
 
   return (
     <div ref={box} className="sv-stage" style={{ "--n": items.length } as React.CSSProperties}>

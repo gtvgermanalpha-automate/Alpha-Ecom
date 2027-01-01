@@ -6,7 +6,6 @@ import * as React from "react";
 
 import { cn, keep } from "@/lib/utils";
 import { Film, type FilmName } from "@/components/film/film";
-import { direct } from "@/components/film/store";
 
 const reel: { film: FilmName; focus?: string }[] = [{ film: "market" }, { film: "ride", focus: "58% 50%" }, { film: "climb" }];
 const pick = (i: number) => reel[i % reel.length];
@@ -29,13 +28,11 @@ export function AboutStory({ paragraphs }: { paragraphs: string[] }) {
     return () => watcher.disconnect();
   }, []);
 
-  // Only the film that shows is allowed to run.
-  React.useEffect(direct, [now]);
 
   return (
     <div className="wrap grid gap-x-16 lg:grid-cols-12 xl:gap-x-24">
       <div className="hidden lg:col-span-7 lg:block" aria-hidden>
-        <div className="hold frame bg-ink">
+        <div className="hold frame bg-stone">
           {paragraphs.map((p, i) => (
             <div key={p} className="story-film" data-idle={i === now ? undefined : ""} data-state={i === now ? (before < 0 ? "first" : "on") : i === before ? "under" : undefined}>
               <Film name={pick(i).film} focus={pick(i).focus} fill sizes="58vw" />

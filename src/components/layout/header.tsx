@@ -7,7 +7,7 @@ import * as React from "react";
 
 import type { NavData } from "@/lib/content";
 import { cn } from "@/lib/utils";
-import { AlphaMark, Logo } from "@/components/layout/logo";
+import { AlphaLogo, Logo } from "@/components/layout/logo";
 import { ButtonLink } from "@/components/ui/button";
 
 type MenuKey = "services" | "solutions" | "platforms";
@@ -27,11 +27,11 @@ const LINKS = [
  * Transparent over the first screen (its colours follow the page's first screen, listed in `grounds`), solid once the page moves. It steps out of the
  * way while reading down and returns on the first scroll up.
  */
-export function Header({ nav, email, grounds }: { nav: NavData; email: string; grounds: Record<string, "ink" | "stone"> }) {
+export function Header({ nav, email }: { nav: NavData; email: string }) {
   const pathname = usePathname();
   const [solid, setSolid] = React.useState(false);
   /** Colour of the first screen under the bar while the page has not left it yet. */
-  const [under, setUnder] = React.useState<"ink" | "stone" | "paper" | null>(null);
+  const [under, setUnder] = React.useState<"stone" | "paper" | null>(null);
   const [away, setAway] = React.useState(false);
   const [open, setOpen] = React.useState<MenuKey | null>(null);
   const [preview, setPreview] = React.useState(0);
@@ -46,7 +46,7 @@ export function Header({ nav, email, grounds }: { nav: NavData; email: string; g
       // The bar takes its colour from the opening under it.
       setSolid(y > 24);
       const first = document.querySelector<HTMLElement>("main [data-ground]")?.dataset.ground;
-      setUnder(first === "ink" || first === "stone" ? first : "paper");
+      setUnder(first === "stone" ? first : "paper");
       if (Math.abs(y - last) > 8) {
         setAway(y > last && y > 480);
         last = y;
@@ -90,8 +90,7 @@ export function Header({ nav, email, grounds }: { nav: NavData; email: string; g
     timer.current = setTimeout(() => setOpen(null), 160);
   };
 
-  const ground = solid || open ? undefined : (under ?? grounds[pathname] ?? (pathname.startsWith("/blog/") ? "ink" : undefined));
-  const dark = ground === "ink";
+  const ground = solid || open ? undefined : (under ?? "stone");
   const isHere = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
@@ -105,12 +104,12 @@ export function Header({ nav, email, grounds }: { nav: NavData; email: string; g
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-[transform,background-color,box-shadow,color] duration-300 ease-[var(--ease)]",
         away && !open && "-translate-y-full",
-        dark ? "on-dark text-white" : "text-ink",
+        "text-ink",
         open ? "bg-paper" : solid ? "bg-paper/90 backdrop-blur-xl shadow-[0_1px_0_var(--line)]" : "bg-transparent"
       )}
     >
       <div className="wrap flex h-[var(--head)] items-center justify-between gap-6">
-        <Logo onDark={dark} />
+        <Logo />
 
         <nav aria-label="Main" className="hidden items-center gap-1 xl:flex">
           {MENUS.map((m) => (
@@ -144,7 +143,7 @@ export function Header({ nav, email, grounds }: { nav: NavData; email: string; g
         </nav>
 
         <div className="flex items-center gap-2">
-          <ButtonLink href="/contact" small look={dark ? "white" : ground === "stone" ? "ink" : "brand"} className="hidden sm:inline-flex">
+          <ButtonLink href="/contact" small look={ground === "stone" ? "ink" : "brand"} className="hidden sm:inline-flex">
             Discuss your project
           </ButtonLink>
           <button
@@ -248,13 +247,13 @@ export function Header({ nav, email, grounds }: { nav: NavData; email: string; g
       <dialog
         ref={sheet}
         aria-label="Site menu"
-        className="sheet on-dark m-0 h-dvh max-h-none w-screen max-w-none flex-col bg-ink text-white open:flex"
+        className="sheet on-dark m-0 h-dvh max-h-none w-screen max-w-none flex-col bg-night text-white open:flex"
         onClick={(e) => {
           if ((e.target as HTMLElement).closest("a")) sheet.current?.close();
         }}
       >
         <div className="wrap flex h-[var(--head)] shrink-0 items-center justify-between">
-          <AlphaMark className="h-[1.9rem] w-auto text-brand" />
+          <AlphaLogo className="text-[1.3125rem]" />
           <button type="button" autoFocus onClick={() => sheet.current?.close()} aria-label="Close menu" className="-mr-2.5 grid size-11 place-items-center">
             <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="m5 5 14 14M19 5 5 19" /></svg>
           </button>

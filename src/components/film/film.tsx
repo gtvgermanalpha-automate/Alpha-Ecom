@@ -1,29 +1,18 @@
-"use client";
-
 import { getImageProps } from "next/image";
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
-import { direct, register } from "@/components/film/store";
 
-/**
- * Pictures from Alpha's own studio, made for this site. All are stills; only the opening of the
- * home page moves. "tall" ones were also shot upright for phones.
- */
-const TALL = new Set(["gates", "gates-day", "shopfront", "market"]);
-export type FilmName = "gates" | "gates-day" | "ride" | "over" | "shopfront" | "market" | "climb" | "racks";
+/** Pictures from Alpha's own studio, made for this site. "tall" ones were also shot upright for phones. */
+const TALL = new Set(["gates", "shopfront", "market", "hero-gates", "hero-store", "hero-market", "hero-line", "hero-climb"]);
+export type FilmName =
+  | "gates" | "ride" | "over" | "shopfront" | "market" | "climb" | "racks"
+  | "hero-gates" | "hero-store" | "hero-market" | "hero-line" | "hero-climb";
 
-/** The lightest file that suits the frame. */
-function pick(name: FilmName, box: HTMLElement) {
-  if (matchMedia("(max-aspect-ratio: 4/5)").matches) return `/films/${name}-tall.mp4`;
-  const drawn = Math.max(box.offsetWidth, box.offsetHeight * (16 / 9)) * Math.min(devicePixelRatio || 1, 2);
-  return `/films/${name}${drawn <= 1500 ? "-sm" : ""}.mp4`;
-}
-
-/** The picture itself, upright on phones where there is one. */
-function Still({ name, priority, sizes }: { name: FilmName; priority?: boolean; sizes: string }) {
-  const common = { alt: "", fill: true, sizes, priority, fetchPriority: priority ? ("high" as const) : undefined, quality: 78 };
-  const { props: wide } = getImageProps({ ...common, src: `/films/${name}.jpg` });
+/** The picture itself, upright on phones where there is one. `name` can also be an uploaded picture ("/uploads/…"). */
+function Still({ name, priority, sizes, now }: { name: string; priority?: boolean; sizes: string; now?: boolean }) {
+  const common = { alt: "", fill: true, sizes, priority, fetchPriority: priority ? ("high" as const) : undefined, quality: 78, ...(now && !priority ? { loading: "eager" as const } : {}) };
+  const { props: wide } = getImageProps({ ...common, src: name.startsWith("/") ? name : `/films/${name}.jpg` });
   if (!TALL.has(name)) return <img {...wide} alt="" />; // eslint-disable-line @next/next/no-img-element
   const { props: tall } = getImageProps({ ...common, src: `/films/${name}-tall.jpg` });
   return (
@@ -34,76 +23,29 @@ function Still({ name, priority, sizes }: { name: FilmName; priority?: boolean; 
   );
 }
 
-/** A studio picture that fills its frame. With `moving`, its film fades in over it once the page is quiet. */
-export function Film({ name, className, fill, priority, sizes = "100vw", focus, label, moving }: {
-  name: FilmName;
+/** A studio picture that fills its frame. */
+export function Film({ name, className, fill, priority, now, sizes = "100vw", focus, label }: {
+  name: FilmName | `/${string}`;
   className?: string;
   /** Fill the nearest positioned parent. */
   fill?: boolean;
-  /** Load the still at once (first screen only). */
+  /** First screen only: ahead of everything else. */
   priority?: boolean;
+  /** Load as soon as it is on the page, in view or not. */
+  now?: boolean;
   sizes?: string;
   /** Which part stays in view when cropped, e.g. "30% 50%". */
   focus?: string;
   /** What it shows, for screen readers. Leave out when it is only atmosphere. */
   label?: string;
-  /** Play the film over the still. Home opening only. */
-  moving?: boolean;
 }) {
-  const box = React.useRef<HTMLDivElement>(null);
-  const video = React.useRef<HTMLVideoElement>(null);
-
-  React.useEffect(() => {
-    const el = video.current;
-    const frame = box.current;
-    if (!el || !frame) return;
-    const entry = {
-      el,
-      ratio: 0,
-      hold: false,
-      start: () => {
-        if (!el.getAttribute("src")) el.src = pick(name, frame);
-        if (el.paused) el.play().catch(() => {});
-      },
-      stop: () => {
-        if (!el.paused) el.pause();
-      },
-    };
-    const off = register(entry);
-    const watcher = new IntersectionObserver(
-      ([hit]) => {
-        entry.ratio = hit.isIntersecting ? (hit.intersectionRect.width * hit.intersectionRect.height) / (innerWidth * innerHeight) + 0.001 : 0;
-        direct();
-      },
-      { threshold: [0, 0.1, 0.25, 0.5, 0.75, 1] }
-    );
-    // Never before the page itself has loaded, so films do not compete with text.
-    // Then at the first quiet moment: the still is the film's first frame, so nobody waits.
-    let quiet = 0;
-    const watch = () => {
-      quiet = window.setTimeout(() => watcher.observe(frame), innerWidth < 768 ? 900 : 250);
-    };
-    if (document.readyState === "complete") watch();
-    else window.addEventListener("load", watch, { once: true });
-    return () => {
-      window.removeEventListener("load", watch);
-      clearTimeout(quiet);
-      watcher.disconnect();
-      off();
-      el.removeAttribute("src");
-      el.load();
-    };
-  }, [name, moving]);
-
   return (
     <div
-      ref={box}
       className={cn("film", fill && "film-fill", className)}
       style={focus ? ({ "--focus": focus } as React.CSSProperties) : undefined}
       {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}
     >
-      <Still name={name} priority={priority} sizes={sizes} />
-      {moving ? <video ref={video} muted loop playsInline preload="none" disablePictureInPicture tabIndex={-1} onPlaying={() => box.current?.setAttribute("data-rolling", "")} /> : null}
+      <Still name={name} priority={priority} sizes={sizes} now={now} />
     </div>
   );
 }

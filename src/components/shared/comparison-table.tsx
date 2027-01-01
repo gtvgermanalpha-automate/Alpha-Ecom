@@ -28,7 +28,7 @@ export function ComparisonTable({
       <table className="w-full border-collapse text-left">
         {caption ? <caption className="sr-only">{caption}</caption> : null}
         <thead className="max-md:sr-only">
-          <tr className="bg-ink text-white">
+          <tr className="bg-night text-white">
             {columns.map((col, i) => (
               <th
                 key={`${col}-${i}`}

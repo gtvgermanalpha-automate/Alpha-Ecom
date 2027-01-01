@@ -5,11 +5,9 @@
 */
 @layer components {
   /* ─── Shades that keep the words readable on each service's film ─── */
-  .sv-shade-Storefront, .sv-shade-Campaigns { --s: 226 229 232; background: linear-gradient(0deg, rgb(var(--s) / 0.96) 12%, rgb(var(--s) / 0.8) 32%, rgb(var(--s) / 0) 58%), linear-gradient(80deg, rgb(var(--s) / 0.94) 24%, rgb(var(--s) / 0) 60%); }
-  .sv-shade-Listings, .sv-shade-Mapping, .sv-shade-Dispatch { background: linear-gradient(180deg, rgb(20 22 26 / 0.6), rgb(20 22 26 / 0) 24%), linear-gradient(0deg, rgb(20 22 26 / 0.92) 8%, rgb(20 22 26 / 0.68) 32%, rgb(20 22 26 / 0) 62%), linear-gradient(74deg, rgb(20 22 26 / 0.85) 10%, rgb(20 22 26 / 0) 58%); }
+  [class*="sv-shade-"] { background: linear-gradient(0deg, rgb(228 235 241 / 0.96) 14%, rgb(228 235 241 / 0.8) 36%, rgb(228 235 241 / 0) 62%), linear-gradient(80deg, rgb(228 235 241 / 0.97) 30%, rgb(228 235 241 / 0) 68%); }
   @media (width < 1024px) {
-    .sv-shade-Storefront, .sv-shade-Campaigns { background: linear-gradient(0deg, rgb(226 229 232 / 0.97) 48%, rgb(226 229 232 / 0.25) 86%); }
-    .sv-shade-Listings, .sv-shade-Mapping, .sv-shade-Dispatch { background: linear-gradient(0deg, rgb(20 22 26 / 0.94) 42%, rgb(20 22 26 / 0.3) 86%, rgb(20 22 26 / 0.6)); }
+    [class*="sv-shade-"] { background: linear-gradient(0deg, rgb(228 235 241 / 0.97) 48%, rgb(228 235 241 / 0.25) 86%); }
   }
 
   /* The next section slides over these openings, so the words need its overlap as extra room. */
@@ -17,8 +15,8 @@
 
   /* ─── Five films side by side; the one you point at opens ─── */
   .sv-slats { display: grid; gap: 0.625rem; }
-  .sv-slat { position: relative; min-height: 11rem; border-radius: var(--round); overflow: clip; background: var(--ink-2); }
-  .sv-slat-shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgb(20 22 26 / 0.94) 8%, rgb(20 22 26 / 0.66) 46%, rgb(20 22 26 / 0.2)); }
+  .sv-slat { position: relative; min-height: 11rem; border-radius: var(--round); overflow: clip; background: var(--stone); }
+  .sv-slat-shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgb(228 235 241 / 0.96) 10%, rgb(228 235 241 / 0.74) 40%, rgb(228 235 241 / 0) 76%); }
   .sv-slat-text { position: absolute; inset: auto 0 0; padding: 1.25rem 1.5rem 1.375rem; }
   @media (width >= 1024px) {
     .sv-slats { display: flex; height: clamp(22rem, 54svh, 42rem); }
@@ -38,29 +36,29 @@
 
   /* ─── Shop signs: every platform hangs from its own two cords ─── */
   .sv-sign { --cord: 4rem; --up: 0rem; position: relative; padding-top: var(--cord); transform-origin: 50% calc(var(--up) * -1); }
-  .sv-sign::before, .sv-sign::after { content: ""; position: absolute; top: calc(var(--up) * -1); height: calc(var(--cord) + var(--up) + 1rem); width: 2.5px; background: var(--cords, var(--ink)); }
+  .sv-sign::before, .sv-sign::after { content: ""; position: absolute; top: calc(var(--up) * -1); height: calc(var(--cord) + var(--up) + 1rem); width: 2.5px; background: var(--cords, #5f7389); }
   .sv-sign::before { left: 26%; }
   .sv-sign::after { right: 26%; }
   .sv-sign-board {
     position: relative; z-index: 1; display: block; aspect-ratio: 3 / 2.05; border-radius: 1.75rem; background: #fff;
-    box-shadow: inset 0 0 0 5px var(--stone-soft), 0 30px 50px -24px rgb(20 22 26 / 0.6);
+    box-shadow: inset 0 0 0 5px var(--stone-soft), 0 30px 50px -24px rgb(43 59 75 / 0.45);
     transform-origin: 50% calc((var(--up) + var(--cord)) * -1); transition: box-shadow 0.3s, translate 0.4s var(--ease);
   }
   .sv-sign-board::before, .sv-sign-board::after { content: ""; position: absolute; top: 0.6875rem; width: 0.625rem; height: 0.625rem; margin-inline: -0.25rem; border-radius: 50%; background: var(--ink); }
   .sv-sign-board::before { left: 26%; }
   .sv-sign-board::after { right: 26%; }
   .sv-sign-logo { position: absolute; inset: 24% 15% 15%; }
-  a.sv-sign-board:hover, a.sv-sign-board:focus-visible { box-shadow: inset 0 0 0 5px var(--stone), 0 30px 50px -24px rgb(20 22 26 / 0.6); }
-  .sv-rail-bar { height: 0.875rem; border-radius: 9rem; background: var(--ink); }
+  a.sv-sign-board:hover, a.sv-sign-board:focus-visible { box-shadow: inset 0 0 0 5px var(--stone), 0 30px 50px -24px rgb(43 59 75 / 0.45); }
+  .sv-rail-bar { height: 0.875rem; border-radius: 9rem; background: #5f7389; }
   .sv-signs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 0.875rem; padding-inline: 0.5rem; }
   .sv-signs .sv-sign:nth-child(6n + 1) { --cord: 2.5rem; } .sv-signs .sv-sign:nth-child(6n + 2) { --cord: 5rem; } .sv-signs .sv-sign:nth-child(6n + 3) { --cord: 3.25rem; }
   .sv-signs .sv-sign:nth-child(6n + 4) { --cord: 2.25rem; } .sv-signs .sv-sign:nth-child(6n + 5) { --cord: 4rem; } .sv-signs .sv-sign:nth-child(6n) { --cord: 5.5rem; }
-  @media (width < 640px) { .sv-signs .sv-sign-board { border-radius: 1.125rem; box-shadow: inset 0 0 0 3px var(--stone-soft), 0 18px 28px -18px rgb(20 22 26 / 0.6); } .sv-signs .sv-sign-board::before, .sv-signs .sv-sign-board::after { top: 0.4375rem; width: 0.375rem; height: 0.375rem; margin-inline: 0; } }
+  @media (width < 640px) { .sv-signs .sv-sign-board { border-radius: 1.125rem; box-shadow: inset 0 0 0 3px var(--stone-soft), 0 18px 28px -18px rgb(43 59 75 / 0.45); } .sv-signs .sv-sign-board::before, .sv-signs .sv-sign-board::after { top: 0.4375rem; width: 0.375rem; height: 0.375rem; margin-inline: 0; } }
   @media (width < 640px) { .sv-signs[data-few] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (width >= 1024px) { .sv-signs[data-row] { grid-template-columns: repeat(var(--count, 6), minmax(0, 14rem)); justify-content: space-between; gap: 0 1.25rem; } }
 
   /* A lone, large sign in the opening of a platform page. Its cords run out of the top of the picture. */
-  .sv-sign-solo { --cord: 5rem; --up: 60rem; --cords: #e9ebef; width: min(100%, 25rem); margin-inline: auto; }
+  .sv-sign-solo { --cord: 5rem; --up: 60rem; --cords: #5f7389; width: min(100%, 25rem); margin-inline: auto; }
   .sv-sign-solo .sv-sign-board { border-radius: 2.75rem; }
   .sv-plat .t-d1 { font-size: calc(clamp(2.4rem, 1.15rem + 4.35vw, 5.5rem) * var(--h, 1)); line-height: 0.99; }
   @media (width < 1024px) {
@@ -70,7 +68,7 @@
   }
   @media (width < 400px) { .sv-sign-solo { width: 9.5rem; margin-top: -1rem; } }
   /* The street of signs in the opening of /platforms. */
-  .sv-street { --cords: #e9ebef; }
+  .sv-street { --cords: #5f7389; }
   @media (width >= 1024px) {
     .sv-street .sv-sign { --up: 60rem; }
     .sv-street .sv-sign:nth-child(-n + 3) { z-index: 1; }
@@ -107,29 +105,29 @@
   .sv-belt-row::after {
     content: ""; position: absolute; inset: auto 0 0; height: 3.375rem;
     background: radial-gradient(circle at 5rem 50%, #f5f7fb 0 4.5px, transparent 5px) 0 1.125rem / 10rem 1.5rem repeat-x,
-      linear-gradient(var(--stone), var(--stone)) 0 1.125rem / 100% 1.5rem no-repeat,
-      repeating-linear-gradient(90deg, #3c4149 0 1.875rem, #535559 1.875rem 2rem) 0 0 / auto 1.125rem repeat-x;
+      linear-gradient(#aec6da, #aec6da) 0 1.125rem / 100% 1.5rem no-repeat,
+      repeating-linear-gradient(90deg, #5f7389 0 1.875rem, #7489a0 1.875rem 2rem) 0 0 / auto 1.125rem repeat-x;
   }
   .sv-parcel {
-    --tape: var(--stone); --box: #fff;
+    --tape: #dbe7f1; --box: #fff;
     position: relative; z-index: 1; flex: none; width: min(80vw, 22.5rem); min-height: var(--tall, 21rem); display: flex; flex-direction: column; justify-content: space-between; gap: 1.75rem;
     padding: 1.625rem 4.25rem 1.5rem 1.625rem; border-radius: 1.25rem 1.25rem 0.375rem 0.375rem; color: var(--ink);
     background: linear-gradient(var(--tape), var(--tape)) calc(100% - 1.5rem) 0 / 1.375rem 100% no-repeat, var(--box);
   }
-  .sv-parcel[data-box="1"] { --box: #b1b3b7; }
-  .sv-parcel[data-box="2"] { --box: var(--stone); --tape: #fff; }
+  .sv-parcel[data-box="1"] { --box: #b3cfe6; --tape: #fff; }
+  .sv-parcel[data-box="2"] { --box: #bcd6c6; --tape: #fff; }
   .sv-parcel p { color: var(--ink); }
   .sv-parcel .rich-link { color: var(--ink); }
 
   /* ─── Route: a parcel comes down the line past each step ─── */
   .sv-route { --car: 3.5rem; position: relative; }
-  .sv-route-line { position: absolute; top: 0; bottom: 0; left: calc(var(--car) / 2 - 3px); width: 6px; border-radius: 9px; background: var(--ink-line); }
+  .sv-route-line { position: absolute; top: 0; bottom: 0; left: calc(var(--car) / 2 - 3px); width: 6px; border-radius: 9px; background: #b3c6d7; }
   .sv-route-run { position: absolute; inset: 0; clip-path: inset(0 -4rem -4rem -4rem); }
-  .sv-route-car { position: absolute; inset: 0; border-radius: 9px; background: var(--stone); }
+  .sv-route-car { position: absolute; inset: 0; border-radius: 9px; background: var(--steel); }
   .sv-route-car::after {
     content: ""; position: absolute; bottom: calc(var(--car) * -0.5); left: 50%; translate: -50% 0; width: var(--car); height: calc(var(--car) * 0.86); border-radius: 0.5rem;
     background: linear-gradient(90deg, transparent 58%, var(--stone) 58% 76%, transparent 76%), linear-gradient(#f5f7fb 0 24%, #d5d7db 24% 27%, #f5f7fb 27%);
-    box-shadow: 0 0 0 7px var(--ink);
+    box-shadow: 0 0 0 7px rgb(255 255 255 / 0.7);
   }
   .sv-route-step { position: relative; padding: 0 0 clamp(2.5rem, 5vw, 4.5rem) 5.25rem; }
   @media (width >= 1024px) {
@@ -138,12 +136,11 @@
     .sv-route-step:nth-of-type(even) .sv-route-no { order: 2; text-align: left; }
     .sv-route-no { text-align: right; }
   }
-  .sv-route-no { font-family: var(--font-display); font-weight: 500; font-size: clamp(3rem, 11vw, 11rem); line-height: 0.9; letter-spacing: -0.06em; color: var(--stone); }
+  .sv-route-no { font-family: var(--font-display); font-weight: 500; font-size: clamp(3rem, 11vw, 11rem); line-height: 0.9; letter-spacing: -0.06em; color: var(--steel); }
 
   /* ─── Packing slip: what you have at the end, printed as you arrive ─── */
   .sv-printer { position: relative; padding-top: 0.75rem; }
-  .sv-printer::before { content: ""; position: absolute; z-index: 2; top: 0; left: -1rem; right: -1rem; height: 1.5rem; border-radius: 9rem; background: var(--ink); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14), 0 14px 22px -10px rgb(20 22 26 / 0.7); }
-  .on-dark .sv-printer::before { background: var(--stone); }
+  .sv-printer::before { content: ""; position: absolute; z-index: 2; top: 0; left: -1rem; right: -1rem; height: 1.5rem; border-radius: 9rem; background: #5f7389; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14), 0 14px 22px -10px rgb(20 22 26 / 0.7); }
   .sv-printer-out { overflow: clip; overflow-clip-margin: 0; padding-bottom: 2rem; }
   .sv-slip { position: relative; background: #fff; color: var(--ink); padding: 2.75rem clamp(1.375rem, 3vw, 2.5rem) 3rem; --z: 0.75rem;
     mask: conic-gradient(from -45deg at 50% 100%, #000 0 90deg, transparent 0) 50% 100% / calc(var(--z) * 2) var(--z) repeat-x, linear-gradient(#000, #000) 0 0 / 100% calc(100% - var(--z)) no-repeat;
@@ -159,10 +156,10 @@
   .sv-stage { position: relative; }
   .sv-stage-anchor { display: block; height: 0; scroll-margin-top: 6rem; }
   .sv-stage-ask { position: relative; display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 1.25rem; padding: 1.25rem 0; border-top: 1px solid var(--ink-line); text-align: left; color: var(--body-dark); transition: color 0.3s, padding 0.5s var(--ease); }
-  .sv-stage-ask:hover { color: #fff; }
-  .sv-stage-ask[aria-expanded="true"] { color: #fff; }
+  .sv-stage-ask:hover { color: var(--fore); }
+  .sv-stage-ask[aria-expanded="true"] { color: var(--fore); }
   .sv-stage-dot { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--ink-line); color: var(--body-dark); transition: background-color 0.35s, color 0.35s, box-shadow 0.35s, rotate 0.5s var(--ease); }
-  .sv-stage-ask:hover .sv-stage-dot { box-shadow: inset 0 0 0 2px var(--stone); color: var(--stone); }
+  .sv-stage-ask:hover .sv-stage-dot { box-shadow: inset 0 0 0 2px var(--steel); color: var(--steel); }
   .sv-stage-ask[aria-expanded="true"] .sv-stage-dot { background: var(--stone); box-shadow: none; color: var(--ink); }
   .sv-stage-answer { border-radius: var(--round); overflow: clip; }
   @media (width < 1024px) {
@@ -192,21 +189,21 @@
   .sv-stage-steps li:not(:last-child)::before { content: ""; position: absolute; left: 1.0625rem; top: 2rem; bottom: -0.25rem; width: 4px; background: var(--ink); }
 
   /* ─── The switchboard on /platforms ─── */
-  .sv-desk { background: linear-gradient(#1b1d21, var(--ink) 40%); border-radius: var(--round); padding: clamp(1rem, 2.4vw, 2.25rem); color: #fff; box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.12), 0 50px 80px -40px rgb(27 29 33 / 0.7); }
-  .sv-key { position: relative; display: grid; place-items: center; height: 4rem; padding: 0 0.5rem; border-radius: 1.125rem; background: linear-gradient(#fff, #f1f3f7); color: var(--ink); text-align: center; cursor: pointer; box-shadow: 0 7px 0 #96989c, 0 14px 14px -6px rgb(0 0 0 / 0.5); transition: translate 0.14s, box-shadow 0.14s, background-color 0.2s; }
+  .sv-desk { background: linear-gradient(#fff, #f3f8fb 40%); border-radius: var(--round); padding: clamp(1rem, 2.4vw, 2.25rem); box-shadow: 0 50px 80px -40px rgb(43 59 75 / 0.5); }
+  .sv-key { position: relative; display: grid; place-items: center; height: 4rem; padding: 0 0.5rem; border-radius: 1.125rem; background: linear-gradient(#fff, #e9f1f7); color: var(--ink); text-align: center; cursor: pointer; box-shadow: 0 7px 0 #a9c0d4, 0 14px 14px -6px rgb(43 59 75 / 0.25); transition: translate 0.14s, box-shadow 0.14s, background-color 0.2s; }
   @media (width >= 1024px) { .sv-key { height: 5.5rem; } }
   .sv-key::after { content: ""; position: absolute; top: 0.4375rem; right: 0.4375rem; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #b9bec6; transition: background-color 0.2s, box-shadow 0.2s; }
-  .sv-key:hover { translate: 0 2px; box-shadow: 0 5px 0 #96989c, 0 10px 12px -6px rgb(0 0 0 / 0.5); }
-  .sv-key:has(:checked) { translate: 0 6px; box-shadow: 0 1px 0 #96989c, 0 0 0 3px var(--stone); }
+  .sv-key:hover { translate: 0 2px; box-shadow: 0 5px 0 #a9c0d4, 0 10px 12px -6px rgb(43 59 75 / 0.25); }
+  .sv-key:has(:checked) { translate: 0 6px; box-shadow: 0 1px 0 #a9c0d4, 0 0 0 3px var(--stone); }
   .sv-key:has(:checked)::after { background: var(--stone); box-shadow: 0 0 10px 2px var(--stone); }
-  .sv-key:has(:disabled) { cursor: not-allowed; translate: 0 5px; box-shadow: 0 2px 0 #5c5e62; background: #8d8f93; }
+  .sv-key:has(:disabled) { cursor: not-allowed; translate: 0 5px; box-shadow: 0 2px 0 #b9c8d6; background: #d3dee7; }
   .sv-key:has(:disabled)::after { display: none; }
-  .sv-key:has(:focus-visible) { outline: 2.5px solid #fff; outline-offset: 5px; }
-  .sv-screen { border-radius: calc(var(--round) * 0.75); background: #07090d; box-shadow: inset 0 0 0 1px var(--ink-line), inset 0 12px 30px rgb(0 0 0 / 0.6); }
+  .sv-key:has(:focus-visible) { outline: 2.5px solid var(--ink); outline-offset: 5px; }
+  .sv-screen { border-radius: calc(var(--round) * 0.75); background: #e6eff6; box-shadow: inset 0 0 0 1px var(--ink-line); }
   .sv-lane { --go: 1; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.75rem; }
   .sv-lane-lamp { width: 0.875rem; height: 0.875rem; border-radius: 50%; background: var(--ink-line); transition: background-color 0.3s, box-shadow 0.3s; }
-  .sv-lane-bed { position: relative; height: 2rem; border-radius: 9rem; overflow: clip; background: repeating-linear-gradient(90deg, #1d2025 0 1.25rem, #1e2024 1.25rem 1.375rem); }
-  .sv-lane[data-on] .sv-lane-lamp { background: var(--stone); box-shadow: 0 0 12px 1px rgb(226 229 232 / 0.8); }
+  .sv-lane-bed { position: relative; height: 2rem; border-radius: 9rem; overflow: clip; background: repeating-linear-gradient(90deg, #cddce8 0 1.25rem, #c2d3e1 1.25rem 1.375rem); }
+  .sv-lane[data-on] .sv-lane-lamp { background: var(--stone); box-shadow: 0 0 12px 1px rgb(148 182 212 / 0.8); }
   .sv-lane-load { position: absolute; inset: 0.375rem auto 0.375rem 0; display: flex; justify-content: space-around; width: 200%; opacity: 0; transition: opacity 0.3s; }
   .sv-lane-load i { width: 1.5rem; border-radius: 0.25rem; background: linear-gradient(90deg, transparent 55%, var(--stone) 55% 78%, transparent 78%), #f5f7fb; }
   .sv-lane-load i:nth-child(3n + 2) { background: linear-gradient(90deg, transparent 55%, #fff 55% 78%, transparent 78%), var(--stone); }

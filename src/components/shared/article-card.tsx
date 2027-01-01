@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 export function ArticleCard({ post, wide }: { post: Insight; wide?: boolean }) {
   return (
     <article className={cn("group relative", wide && "grid items-end gap-x-12 gap-y-7 lg:grid-cols-12")}>
-      <div className={cn("relative aspect-video overflow-clip bg-ink-2", wide ? "rounded-[var(--round)] lg:col-span-8" : "rounded-[clamp(1.25rem,2vw,2rem)]")}>
+      <div className={cn("relative aspect-video overflow-clip bg-stone", wide ? "rounded-[var(--round)] lg:col-span-8" : "rounded-[clamp(1.25rem,2vw,2rem)]")}>
         <Image
           src={post.image}
           alt=""

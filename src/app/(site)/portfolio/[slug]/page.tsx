@@ -7,7 +7,7 @@ import { notFound } from "next/navigation";
 
 import { projects } from "@/lib/content";
 import { shareMeta } from "@/lib/og";
-import { cn, keep } from "@/lib/utils";
+import { keep } from "@/lib/utils";
 import { Film } from "@/components/film/film";
 import { CTA } from "@/components/sections/cta";
 import { PageTop } from "@/components/sections/page-top";
@@ -44,7 +44,7 @@ export default async function ProjectPage({ params }: Props) {
         title={p.title}
         intro={p.excerpt}
         crumbs={[{ label: "Work", href: "/portfolio" }, { label: p.title }]}
-        tone={scene && !scene.dark ? "stone" : "ink"}
+        tone="stone"
         film={scene?.film}
         focus={scene?.focus}
       >
@@ -64,14 +64,14 @@ export default async function ProjectPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="on-stone bg-stone text-ink">
+      <section className="on-stone bg-sage text-ink">
         <div className="wrap band grid gap-x-16 gap-y-8 lg:grid-cols-12">
           <h2 className="t-h3 lg:col-span-3 lg:pt-2">What makes it hard</h2>
           <p className="co-read t-h2 !leading-[1.16] lg:col-span-9"><span>{keep(p.challenge)}</span></p>
         </div>
       </section>
 
-      <section className="on-dark sheet-top z-10 bg-ink text-white">
+      <section className="lit sheet-top z-10 bg-sky">
         <div className="wrap band">
           <h2 className="t-d1">{real ? "What we built" : "What we would build"}</h2>
           <div className="mt-12 grid gap-x-16 gap-y-12 lg:mt-16 lg:grid-cols-12 xl:gap-x-24">
@@ -116,9 +116,9 @@ export default async function ProjectPage({ params }: Props) {
         </div>
       </section>
 
-      <Link href={`/portfolio/${next.slug}`} className={cn("group sheet-top z-10 flex min-h-[72svh] items-end overflow-clip", nextScene.dark ? "on-dark bg-ink text-white" : "on-stone bg-stone text-ink")}>
+      <Link href={`/portfolio/${next.slug}`} className="on-stone group sheet-top z-10 flex min-h-[72svh] items-end overflow-clip bg-stone text-ink">
         <Film name={nextScene.film} fill focus={nextScene.focus} className="transition-transform duration-1000 ease-[var(--ease)] group-hover:scale-[1.04]" />
-        <span className={cn("absolute inset-0", nextScene.dark ? "bg-[linear-gradient(15deg,rgb(20_22_26/.94)_10%,rgb(20_22_26/.1)_70%)]" : "bg-[linear-gradient(15deg,rgb(226_229_232/.95)_12%,rgb(226_229_232/0)_66%)]")} aria-hidden />
+        <span className="absolute inset-0 bg-[linear-gradient(15deg,rgb(228_235_241/.95)_12%,rgb(228_235_241/0)_66%)]" aria-hidden />
         <span className="wrap relative block pb-[calc(3rem+var(--round))] pt-40">
           <span className="t-lead block">{next.kind === "Client project" ? "Next project" : "Next concept"}</span>
           <span className="t-d1 mt-2 block max-w-[14ch]">{keep(next.title)}</span>

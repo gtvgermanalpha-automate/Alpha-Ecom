@@ -1,8 +1,36 @@
 {
   "title": "Engineering the future of e-commerce",
   "subtitle": "We build the storefronts, run the marketplaces and engineer the automation that moves e-commerce businesses forward.",
-  "primaryCta": { "label": "Discuss your project", "href": "/contact" },
-  "secondaryCta": { "label": "See the automation", "href": "/#automation" },
+  "slides": [
+    {
+      "title": "Stores that make buying easy",
+      "text": "Shopify and custom storefronts, designed around how your customers choose, compare and check out.",
+      "href": "/services/ecommerce-development",
+      "picture": "Storefront",
+      "image": ""
+    },
+    {
+      "title": "Every marketplace, one team",
+      "text": "eBay, OnBuy, Amazon and more, listed, managed and kept in good order from one place.",
+      "href": "/services/marketplace-management",
+      "picture": "Marketplace",
+      "image": ""
+    },
+    {
+      "title": "Orders that move themselves",
+      "text": "We connect your channels, stock and couriers, so one sale updates everything else.",
+      "href": "/services/automation-engineering",
+      "picture": "Production line",
+      "image": ""
+    },
+    {
+      "title": "Growth that follows your margin",
+      "text": "Meta and Google campaigns planned from your product data, your stock and your profit.",
+      "href": "/services/performance-marketing",
+      "picture": "Climb",
+      "image": ""
+    }
+  ],
   "interestOptions": ["E-commerce development", "Marketplace management", "Automation and integrations", "Performance marketing", "E-commerce operations", "Not sure yet"],
   "budgetOptions": ["Under $1,000 / mo", "$1,000 – $2,500 / mo", "$2,500 – $5,000 / mo", "$5,000 – $10,000 / mo", "$10,000+ / mo"],
   "sourceOptions": ["Google Search", "Social Media", "Referral", "Other"]

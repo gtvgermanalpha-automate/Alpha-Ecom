@@ -86,7 +86,7 @@ export function OrderBoard() {
     const p = path.cloneNode() as SVGPathElement;
     p.removeAttribute("data-wire");
     p.setAttribute("class", "");
-    p.setAttribute("stroke", kind === "order" ? "var(--stone)" : "#fff");
+    p.setAttribute("stroke", kind === "order" ? "var(--silver)" : "#6f9c82");
     p.setAttribute("stroke-width", kind === "order" ? "4" : "3");
     p.setAttribute("stroke-linecap", "round");
     p.setAttribute("stroke-dasharray", `${seg} ${len + seg}`);
@@ -141,7 +141,7 @@ export function OrderBoard() {
       <div ref={board} className="board relative">
         <svg className="pointer-events-none absolute inset-0 size-full overflow-visible" fill="none" aria-hidden>
           {wires.map((w) => (
-            <path key={w.id} data-wire={w.id} d={w.d} className={cn("transition-[stroke] duration-300", hot === w.id ? "stroke-silver" : "stroke-[#535559]")} strokeWidth="1.75" />
+            <path key={w.id} data-wire={w.id} d={w.d} className={cn("transition-[stroke] duration-300", hot === w.id ? "stroke-silver" : "stroke-ink-line")} strokeWidth="1.75" />
           ))}
           <g ref={layer} />
         </svg>
@@ -216,7 +216,7 @@ export function OrderBoard() {
         </div>
       </div>
       <p className="t-small mt-6 min-h-12 text-body-dark sm:min-h-0" role="status">
-        <span className="text-white">{say}</span> Demonstration with example data.
+        <span className="text-fore">{say}</span> Demonstration with example data.
       </p>
     </div>
   );

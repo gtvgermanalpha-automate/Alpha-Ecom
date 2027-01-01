@@ -25,8 +25,8 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <Sized page="services">
-      <PageTop title={pageCopy.services.title} intro={pageCopy.services.description} crumbs={[{ label: "Services" }]} tone="ink" />
-      <section className="on-dark bg-ink pb-[calc(var(--round)+3rem)] text-white" aria-label="The five services">
+      <PageTop title={pageCopy.services.title} intro={pageCopy.services.description} crumbs={[{ label: "Services" }]} tone="sky" />
+      <section className="on-stone bg-sky pb-[calc(var(--round)+3rem)] text-ink" aria-label="The five services">
         <div className="px-2.5 lg:-mt-10">
           <ServiceSlats items={services.map((s) => {
             const f = serviceFilm[s.visual] ?? serviceFilm.Storefront;
@@ -48,14 +48,14 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="on-stone bg-stone text-ink">
+      <section className="on-stone bg-sage text-ink">
         <div className="wrap band">
           <h2 className="t-d1 max-w-[12ch]">By platform</h2>
           <div className="mt-12 lg:mt-16"><SignRail signs={platforms} /></div>
         </div>
       </section>
 
-      <section className="on-dark bg-ink text-white">
+      <section className="on-stone bg-sky text-ink">
         <div className="wrap band">
           <h2 className="t-d1 max-w-[12ch]">Search and AI visibility</h2>
           <div className="mt-12 lg:mt-16"><QueryLinks items={searchServices.map((s) => ({ href: `/services/${s.slug}`, label: s.name, blurb: s.blurb }))} /></div>

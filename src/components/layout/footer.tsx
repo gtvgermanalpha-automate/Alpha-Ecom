@@ -5,7 +5,7 @@ import Link from "next/link";
 import { footerContent, offices } from "@/lib/content";
 import { fullAddress, siteConfig } from "@/lib/site";
 import { Icon } from "@/lib/icons";
-import { AlphaMark } from "@/components/layout/logo";
+import { AlphaLogo } from "@/components/layout/logo";
 import { NewsletterForm } from "@/components/layout/newsletter-form";
 
 const socials = [
@@ -18,7 +18,7 @@ const socials = [
 
 export function Footer() {
   return (
-    <footer className="on-dark bg-ink text-white">
+    <footer className="on-dark bg-night text-white">
       <div className="wrap pb-10 pt-[clamp(4rem,8vw,7.5rem)]">
         <NewsletterForm heading={footerContent.newsletterHeading} />
 
@@ -56,9 +56,8 @@ export function Footer() {
 
         <div className="mt-[clamp(3.5rem,7vw,6.5rem)] grid items-end gap-x-12 gap-y-8 border-t border-ink-line pt-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <Link href="/" prefetch={false} aria-label={`${siteConfig.name}, home`} className="inline-flex items-baseline gap-3">
-              <AlphaMark className="h-12 w-auto translate-y-[0.74rem] text-brand" />
-              <span className="font-display text-[1.75rem] font-[500] tracking-[-0.03em]">E-Commerce</span>
+            <Link href="/" prefetch={false} aria-label={`${siteConfig.name}, home`} className="inline-flex text-white">
+              <AlphaLogo className="text-[1.75rem]" />
             </Link>
             <p className="t-small mt-7 max-w-[52ch] text-body-dark">{siteConfig.description}</p>
           </div>
@@ -69,7 +68,7 @@ export function Footer() {
             <Link prefetch={false} href="/privacy-policy" className="py-1 hover:text-white">Privacy Policy</Link>
             <Link prefetch={false} href="/terms-and-conditions" className="py-1 hover:text-white">Terms &amp; Conditions</Link>
             <a href="/sitemap.xml" className="py-1 hover:text-white">Sitemap</a>
-            <p className="basis-full lg:text-right">© {siteConfig.foundedYear}–2026 {siteConfig.legalName}</p>
+            <p className="basis-full lg:text-right">© {siteConfig.foundedYear}–{new Date().getFullYear()} {siteConfig.legalName}</p>
           </div>
         </div>
       </div>

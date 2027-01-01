@@ -82,7 +82,7 @@ export function PlatformBand() {
 /** Why Alpha: seven reasons at full size. The one being read is lit. */
 export function WhyAlpha() {
   return (
-    <section className="on-stone bg-stone text-ink">
+    <section className="on-stone bg-sage text-ink">
       <div className="wrap band">
         <div className="grid gap-x-16 gap-y-5 pb-10 lg:grid-cols-12 lg:pb-16">
           <h2 className="t-h3 lg:col-span-5">{sectionCopy.whyUs.title}</h2>
