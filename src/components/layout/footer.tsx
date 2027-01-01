@@ -19,7 +19,7 @@ const socials = [
 export function Footer() {
   return (
     <footer className="on-dark bg-night text-white">
-      <div className="wrap pb-10 pt-[clamp(4rem,8vw,7.5rem)]">
+      <div className="wrap pb-10 pt-[var(--band)]">
         <NewsletterForm heading={footerContent.newsletterHeading} />
 
         <div className="mt-[clamp(3.5rem,7vw,6.5rem)] grid gap-x-12 gap-y-12 border-t border-ink-line pt-12 lg:grid-cols-12 lg:pt-16">

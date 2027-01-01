@@ -51,7 +51,7 @@ export const COLLECTION_GUIDES: Record<string, Guide> = {
     diagram: "seo",
     title: "SEO: how each page looks in Google",
     steps: [
-      "SEO title: the blue link. \" | Alpha E-Commerce\" is added automatically, except on the home page.",
+      "SEO title: the blue link. \" | Alpha Digital Solutions\" is added automatically, except on the home page.",
       "Meta description: the grey text under it. This is also the text shown when the page is shared.",
     ],
   },
@@ -149,7 +149,7 @@ export const COLLECTION_GUIDES: Record<string, Guide> = {
   },
   "why-us": {
     diagram: "reasons",
-    title: "Why Alpha: the reasons on the home and About pages",
+    title: "Why Alpha Digital Solutions: the reasons on the home and About pages",
     steps: [
       "Title.",
       "Description.",

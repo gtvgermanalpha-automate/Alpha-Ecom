@@ -26,18 +26,18 @@ export default function AboutPage() {
   return (
     <Sized page="about">
       <PageTop title={pageCopy.about.title} intro={pageCopy.about.description} crumbs={[{ label: "About" }]} tone="stone" film="shopfront" focus="64% 40%" shade="bg-[linear-gradient(0deg,rgb(203_216_228/.97)_12%,rgb(203_216_228/.8)_42%,rgb(203_216_228/0)_74%)] max-lg:bg-[linear-gradient(0deg,rgb(203_216_228/.97)_28%,rgb(203_216_228/.72)_58%,rgb(203_216_228/0)_88%)]" />
-      <section className="after-top sheet-top z-10 bg-paper pb-[clamp(4.5rem,8vw,7rem)]">
-        <h2 className="ink-in t-d1 wrap max-w-none pb-14 pt-[clamp(4.5rem,9vw,9rem)] !leading-[1.04] lg:pb-20"><span>{keep(about.title)}</span></h2>
+      <section className="after-top sheet-top z-10 bg-paper pb-[var(--band)]">
+        <h2 className="ink-in t-d1 wrap max-w-none pb-14 pt-[var(--band)] !leading-[1.04] lg:pb-20"><span>{keep(about.title)}</span></h2>
         <AboutStory paragraphs={about.paragraphs} />
       </section>
 
       {about.figures.length ? (
-        <section className="on-stone sheet-top z-10 overflow-clip bg-sky pb-[clamp(4rem,8vw,7rem)] pt-[clamp(4rem,8vw,7rem)] text-ink">
+        <section className="on-stone sheet-top z-10 overflow-clip bg-sky pb-[var(--band)] pt-[var(--band)] text-ink">
           <dl className="wrap num flex flex-col gap-x-10 gap-y-9 md:flex-row md:justify-between">
             {about.figures.map((f, i) => (
               <div key={f.label} className="rise flex flex-col-reverse justify-end" style={{ "--rise": `${4 + i * 5}rem` } as React.CSSProperties}>
                 <dt className="t-lead mt-3 max-w-[20ch] font-[450]">{keep(f.label)}</dt>
-                <dd className="font-display text-[clamp(6rem,14.2vw,15rem)] font-[500] leading-[0.82] tracking-[-0.06em] text-steel">{f.value}</dd>
+                <dd className="font-display text-[clamp(4.5rem,10vw,9.5rem)] font-[500] leading-[0.82] tracking-[-0.06em] text-steel">{f.value}</dd>
               </div>
             ))}
           </dl>

@@ -121,7 +121,7 @@ export default async function BlogPostPage({ params }: Props) {
             <div className="frame parallax relative aspect-video bg-stone lg:aspect-[2/1]"><div className="still absolute inset-0"><Image src={post.image} alt="" fill priority sizes="(max-width: 1536px) 100vw, 1424px" className="object-cover" /></div></div>
           </div>
         </div>
-        <div className="wrap grid gap-x-16 pb-[clamp(5rem,10vw,9.5rem)] pt-12 lg:grid-cols-12 lg:pt-24">
+        <div className="wrap grid gap-x-16 pb-[var(--band)] pt-12 lg:grid-cols-12 lg:pt-24">
           <aside className="lg:col-span-4 xl:col-span-4"><ReadingRail parts={parts} of="guide-text" title="In this guide" minutes={minutes} /></aside>
           <div className="min-w-0 max-w-[46rem] lg:col-span-8 xl:col-span-7 xl:col-start-6">
             <div id="guide-text" className="prose-body">{body.length ? <ArticleBody blocks={body} /> : <p>{post.excerpt}</p>}</div>

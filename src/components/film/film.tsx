@@ -3,7 +3,7 @@ import * as React from "react";
 
 import { cn } from "@/lib/utils";
 
-/** Pictures from Alpha's own studio, made for this site. "tall" ones were also shot upright for phones. */
+/** Pictures from our own studio, made for this site. "tall" ones were also shot upright for phones. */
 const TALL = new Set(["gates", "shopfront", "market"]);
 export type FilmName =
   | "gates" | "ride" | "over" | "shopfront" | "market" | "climb" | "racks";

@@ -16,7 +16,7 @@ export default function NotFound() {
       <Film name="racks" fill priority focus="55% 50%" />
       <div className="absolute inset-0 bg-[linear-gradient(75deg,rgb(203_216_228/.96)_26%,rgb(203_216_228/.35)_78%)]" aria-hidden />
       <div className="wrap relative flex items-center justify-between gap-6 pt-6">
-        <Link href="/" aria-label="Alpha E-Commerce, home"><AlphaLogo className="text-[1.3125rem]" /></Link>
+        <Link href="/" aria-label="Alpha Digital Solutions, home"><AlphaLogo className="text-[1.3125rem]" /></Link>
         <nav aria-label="Main"><ul className="flex flex-wrap justify-end gap-x-5 sm:gap-x-8">{places.map(([label, href]) => <li key={href}><Link href={href} className="inline-block py-1 font-[520] decoration-steel decoration-2 underline-offset-[6px] hover:underline">{label}</Link></li>)}</ul></nav>
       </div>
       <div className="wrap relative my-auto grid items-center gap-x-16 gap-y-12 py-16 pb-24 lg:grid-cols-12">

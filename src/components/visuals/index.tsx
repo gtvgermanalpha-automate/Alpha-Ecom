@@ -90,14 +90,14 @@ export function Mapping({ className }: { className?: string }) {
   return (
     <Frame label="Example field mapping from an eBay listing to OnBuy: title, barcode, condition and color match, and one attribute is sent to a person to review" className={className}>
       <div className="panel-sys overflow-hidden">
-        <div className="grid grid-cols-[1fr_3rem_1fr] items-center border-b border-ink-line sm:grid-cols-[1fr_6rem_1fr]">
+        <div className="grid grid-cols-[minmax(0,1fr)_3rem_minmax(0,1fr)] items-center border-b border-ink-line sm:grid-cols-[minmax(0,1fr)_6rem_minmax(0,1fr)]">
           {["ebay", "", "onbuy"].map((id, i) => {
             const c = channels.find((x) => x.id === id);
             return c ? <div key={id} className="px-4 py-4 sm:px-6"><span className="inline-grid h-9 place-items-center rounded-md bg-white px-3"><Image src={c.logo} alt="" width={76} height={26} className="h-[1.125rem] w-auto" /></span></div> : <span key={i} />;
           })}
         </div>
         {map.map(([from, value, to, ok], i) => (
-          <div key={from} className="grid grid-cols-[1fr_3rem_1fr] items-center border-b border-ink-line text-[0.875rem] last:border-0 sm:grid-cols-[1fr_6rem_1fr]">
+          <div key={from} className="grid grid-cols-[minmax(0,1fr)_3rem_minmax(0,1fr)] items-center border-b border-ink-line text-[0.875rem] last:border-0 sm:grid-cols-[minmax(0,1fr)_6rem_minmax(0,1fr)]">
             <div className="min-w-0 px-4 py-3.5 sm:px-6"><p className="font-[540]">{from}</p><p className="t-note num truncate text-body-dark">{value}</p></div>
             <svg viewBox="0 0 96 20" className="w-full" fill="none" aria-hidden>
               <path d="M4 10H92" pathLength={1} className="draw" stroke={ok ? "var(--silver)" : "var(--stone)"} strokeWidth="3" style={{ animationRange: `entry ${20 + i * 8}% cover ${36 + i * 3}%` }} />

@@ -95,7 +95,7 @@ function Block({ section: s, kind, ground, film, flip }: Placed) {
           count={items.length}
           label={`${s.title.trim()}, scrollable`}
           head={<Head s={s} ground={ground} />}
-          foot={s.outro?.trim() || s.ctaLabel?.trim() ? <div className="wrap pb-[clamp(4.5rem,9vw,8.5rem)]"><Close section={s} ground={ground} /></div> : null}
+          foot={s.outro?.trim() || s.ctaLabel?.trim() ? <div className="wrap pb-[var(--band)]"><Close section={s} ground={ground} /></div> : null}
         >
           <ul className="sv-belt-row">
             {items.map((item, i) => (

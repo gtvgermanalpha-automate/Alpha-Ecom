@@ -60,7 +60,7 @@
   /* A lone, large sign in the opening of a platform page. Its cords run out of the top of the picture. */
   .sv-sign-solo { --cord: 5rem; --up: 60rem; --cords: #5f7389; width: min(100%, 25rem); margin-inline: auto; }
   .sv-sign-solo .sv-sign-board { border-radius: 2.75rem; }
-  .sv-plat .t-d1 { font-size: calc(clamp(2.4rem, 1.15rem + 4.35vw, 5.5rem) * var(--h, 1)); line-height: 0.99; }
+  .sv-plat .t-d1 { font-size: calc(clamp(2.25rem, 1.15rem + 3.7vw, 4.75rem) * var(--h, 1)); line-height: 1.04; }
   @media (width < 1024px) {
     .sv-plat [data-ground] div:has(> .sv-sign-solo) { order: -1; }
     .sv-sign-solo { --cord: 0rem; width: 11.5rem; margin-inline: auto 0; margin-top: -4.5rem; }

@@ -138,7 +138,7 @@ export function Hero({ slides }: { slides: Slide[] }) {
       ref={box}
       data-ground="stone"
       aria-roledescription="carousel"
-      aria-label="What Alpha does"
+      aria-label="What Alpha Digital Solutions does"
       className="opening on-stone relative overflow-clip bg-stone text-ink"
       onFocus={(e) => e.target.matches(":focus-visible") && setHold(true)}
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setHold(false)}

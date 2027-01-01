@@ -33,7 +33,7 @@ export function LoginForm() {
           <Lock className="size-6" />
         </span>
         <h1 className="mt-5 font-display text-2xl font-extrabold text-navy">
-          Alpha<span className="text-habanero">.</span> CMS
+          Alpha Digital Solutions CMS
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">Sign in to manage site content.</p>
 

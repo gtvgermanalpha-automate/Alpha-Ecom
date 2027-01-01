@@ -83,7 +83,7 @@
   .prose-body { font-size: calc(clamp(1.125rem, 1.06rem + 0.25vw, 1.25rem) * var(--t, 1)); line-height: 1.72; letter-spacing: -0.004em; color: #2e3034; }
   .prose-body > p { margin-top: 1.35em; }
   .prose-body > p:first-child { margin-top: 0; font-family: var(--font-display); font-size: calc(clamp(1.375rem, 1.15rem + 0.95vw, 1.875rem) * var(--t, 1)); line-height: 1.38; letter-spacing: -0.022em; color: var(--ink); }
-  .prose-body h2 { margin-top: 2em; font-size: calc(clamp(1.75rem, 1.35rem + 1.5vw, 2.75rem) * var(--h, 1)); line-height: 1.08; letter-spacing: -0.036em; color: var(--ink); }
+  .prose-body h2 { margin-top: 2em; font-size: calc(clamp(1.625rem, 1.35rem + 1.1vw, 2.25rem) * var(--h, 1)); line-height: 1.16; letter-spacing: -0.036em; color: var(--ink); }
   .prose-body h3 { margin-top: 1.7em; font-size: calc(clamp(1.3125rem, 1.2rem + 0.5vw, 1.625rem) * var(--h, 1)); line-height: 1.2; letter-spacing: -0.026em; color: var(--ink); }
   .prose-body h2 + *, .prose-body h3 + * { margin-top: 0.85em; }
   .prose-body ul { margin-top: 1.35em; display: grid; gap: 0.7em; }

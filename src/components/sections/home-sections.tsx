@@ -12,13 +12,13 @@ import { Film, type FilmName } from "@/components/film/film";
 /** Pictures set into the statement, straight after the word they show. */
 const clips: Record<string, FilmName> = { store: "shopfront", marketplaces: "market", automate: "ride" };
 
-/** What Alpha does, said once and large, with small pictures set into the line, then the figures. */
+/** What we do, said once and large, with small pictures set into the line, then the figures. */
 export function Positioning() {
   const words = keep(sectionCopy.positioning.title).split(" ");
   return (
     <section className="sheet-top z-10 bg-paper">
-      <div className="wrap pb-[clamp(6rem,11vw,11rem)] pt-[clamp(5rem,10vw,10rem)]">
-        <h2 className="t-d1 max-w-[19ch] !leading-[1.08] [text-wrap:wrap]">
+      <div className="wrap pb-[clamp(5rem,9vw,8rem)] pt-[var(--band)]">
+        <h2 className="t-d1 max-w-[19ch] !leading-[1.1] lg:max-w-[24ch] [text-wrap:wrap]">
           {words.map((w, i) => {
             const film = clips[w.toLowerCase().replace(/[^a-z]/g, "")];
             return (
@@ -50,7 +50,7 @@ export function Positioning() {
   );
 }
 
-/** Every channel Alpha works on, passing by. */
+/** Every channel we work on, passing by. */
 export function PlatformBand() {
   const row = (hidden?: boolean) => (
     <ul className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
@@ -65,7 +65,7 @@ export function PlatformBand() {
   );
   return (
     <section className="bg-mist">
-      <div className="py-[clamp(4.5rem,8vw,7.5rem)]">
+      <div className="py-[var(--band)]">
         <div className="wrap mb-10 grid items-end gap-x-16 gap-y-5 lg:mb-14 lg:grid-cols-12">
           <h2 className="t-d2 lg:col-span-7">{sectionCopy.platforms.title}</h2>
           <div className="lg:col-span-5">
@@ -79,7 +79,7 @@ export function PlatformBand() {
   );
 }
 
-/** Why Alpha: seven reasons at full size. The one being read is lit. */
+/** Why us: seven reasons at full size. The one being read is lit. */
 export function WhyAlpha() {
   return (
     <section className="on-stone bg-sage text-ink">
@@ -130,7 +130,7 @@ export function ProjectRow({ project: p, index: i, as: H = "h3" }: { project: (t
       <div className="mt-7 grid items-start gap-x-12 gap-y-3 lg:grid-cols-12">
         <H className="t-h2 lg:col-span-6"><Link href={`/portfolio/${p.slug}`} className="svc-link after:absolute after:inset-0">{p.title}</Link></H>
         <p className="t-body max-w-[46ch] text-body lg:col-span-4">{p.excerpt}</p>
-        <p className="lg:col-span-2 lg:justify-self-end"><span className="t-small inline-block rounded-full bg-mist px-4 py-1.5 font-[540]">{p.kind === "Client project" ? p.client || "Client project" : p.kind}</span></p>
+        <p className="lg:col-span-2 lg:justify-self-end"><span className="t-small inline-block whitespace-nowrap rounded-full bg-mist px-4 py-1.5 font-[540]">{p.kind === "Client project" ? p.client || "Client project" : p.kind}</span></p>
       </div>
     </article>
   );

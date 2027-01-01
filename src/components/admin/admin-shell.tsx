@@ -46,7 +46,7 @@ export function AdminShell({ nav, children }: { nav: NavItem[]; children: React.
       <div className="min-h-dvh bg-aster-50">
         <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-border bg-white px-4 sm:px-6">
           <Link href="/admin" className="flex items-center gap-2 font-display font-extrabold text-navy">
-            Alpha<span className="text-habanero">.</span>
+            Alpha Digital Solutions
             <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">CMS</span>
           </Link>
           <div className="flex items-center gap-2 text-sm">

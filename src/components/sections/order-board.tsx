@@ -29,7 +29,7 @@ function route(x1: number, y1: number, x2: number, y2: number, vertical: boolean
 const swap = (d: string) => d.replace(/([ML])([-\d.]+) ([-\d.]+)/g, "$1$3 $2");
 
 /**
- * A working model of the thing Alpha builds. Buying on any channel sends an order
+ * A working model of the thing we build. Buying on any channel sends an order
  * to the product record, which lowers the stock everywhere else.
  */
 export function OrderBoard() {

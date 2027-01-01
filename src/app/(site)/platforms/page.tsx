@@ -57,7 +57,7 @@ export default function PlatformsPage() {
       </section>
 
       <section className="bg-paper" aria-label="Platform pages">
-        <ul className="py-[clamp(3rem,6vw,6rem)]">
+        <ul className="py-[var(--band-tight)]">
           {platforms.map((p) => (
             <li key={p.slug} className="border-b border-line last:border-0">
               <Link href={`/services/${p.slug}`} className="sv-roll block">
@@ -77,7 +77,7 @@ export default function PlatformsPage() {
           <Film name="ride" fill focus="60% 50%" />
           <div className="absolute inset-0 bg-[linear-gradient(90deg,rgb(203_216_228/.95)_10%,rgb(203_216_228/.76)_55%,rgb(203_216_228/.3))]" aria-hidden />
         </div>
-        <div className="sv-pass-text wrap pb-[clamp(6rem,14vw,14rem)] pt-[clamp(4.5rem,9vw,8.5rem)]">
+        <div className="sv-pass-text wrap pb-[clamp(5rem,9vw,9rem)] pt-[var(--band)]">
           <h2 className="t-h3 max-w-[20ch] text-steel">Everything around the sale</h2>
           <dl className="mt-6">
             {around.map((a) => (

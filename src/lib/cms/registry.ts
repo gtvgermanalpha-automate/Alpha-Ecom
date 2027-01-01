@@ -217,7 +217,7 @@ const defs: Omit<Collection, "validate">[] = [
   },
   {
     id: "about",
-    label: "About Alpha",
+    label: "About Alpha Digital Solutions",
     description: "The story, figures and principles on the About page. The figures also show on the home page.",
     file: "src/content/about.json",
     mode: "object",
@@ -250,7 +250,7 @@ const defs: Omit<Collection, "validate">[] = [
       { key: "services", label: "Home: the five services", type: "object", fields: headingFields },
       { key: "pipeline", label: "Home: the automation demonstration", type: "object", fields: headingFields },
       { key: "platforms", label: "Home: the row of platforms", type: "object", fields: headingFields },
-      { key: "whyUs", label: "Why Alpha", type: "object", fields: headingFields },
+      { key: "whyUs", label: "Why Alpha Digital Solutions", type: "object", fields: headingFields },
       { key: "caseStudies", label: "Home: work", type: "object", fields: headingFields },
       { key: "approach", label: "Our approach", type: "object", fields: headingFields },
       { key: "testimonials", label: "Client reviews (hidden while there are none)", type: "object", fields: headingFields },
@@ -264,7 +264,7 @@ const defs: Omit<Collection, "validate">[] = [
     id: "seo",
     label: "SEO titles & descriptions",
     description:
-      'Search-engine title and meta description for each page. " | Alpha E-Commerce" is added after every title automatically, except the home page. Service pages and blog articles have their own SEO fields inside each Marketplaces / Insights entry.',
+      'Search-engine title and meta description for each page. " | Alpha Digital Solutions" is added after every title automatically, except the home page. Service pages and blog articles have their own SEO fields inside each Marketplaces / Insights entry.',
     file: "src/content/seo.json",
     mode: "object",
     fields: [
@@ -629,7 +629,7 @@ const defs: Omit<Collection, "validate">[] = [
         diagram: "seo",
         title: "Google search result for this service page",
         steps: [
-          'SEO title: the blue link. " | Alpha E-Commerce" is added automatically.',
+          'SEO title: the blue link. " | Alpha Digital Solutions" is added automatically.',
           "Meta description: the grey text under it.",
         ],
       }),
@@ -976,8 +976,8 @@ const defs: Omit<Collection, "validate">[] = [
   },
   {
     id: "why-us",
-    label: "Why Alpha points",
-    description: "The points in the Why Alpha section.",
+    label: "Why Alpha Digital Solutions points",
+    description: "The points in the Why Alpha Digital Solutions section.",
     file: "src/content/why-us.json",
     mode: "list",
     titleField: "title",

@@ -74,7 +74,7 @@ export function ServicePage({ service: s }: { service: Service }) {
       <section className="on-stone relative flex min-h-[min(100svh,60rem)] items-center overflow-clip bg-stone text-ink">
         <Film name="gates" fill focus="70% 60%" />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(203_216_228/.85),transparent_70%)]" aria-hidden />
-        <div className="wrap relative grid items-start gap-x-16 gap-y-12 py-[clamp(5rem,10vw,9rem)] lg:grid-cols-12">
+        <div className="wrap relative grid items-start gap-x-16 gap-y-12 py-[var(--band)] lg:grid-cols-12">
           <h2 className="t-d1 min-w-0 lg:col-span-6">What you have at the end</h2>
           <div className="min-w-0 lg:col-span-5 lg:col-start-8">
             <div className="sv-printer">

@@ -40,7 +40,7 @@ export function LegalPage({ banner, doc }: { banner: LegalBanner; doc: LegalDoc 
         <p className="t-small rounded-full bg-ink px-4 py-2 font-[520] text-white">Last updated {doc.updated}</p>
       </PageTop>
       <section className="after-top sheet-top bg-paper">
-        <div className="wrap grid gap-x-16 pb-[clamp(5rem,10vw,9.5rem)] pt-12 lg:grid-cols-12 lg:pt-24">
+        <div className="wrap grid gap-x-16 pb-[var(--band)] pt-12 lg:grid-cols-12 lg:pt-24">
           <aside className="lg:col-span-4"><ReadingRail parts={sections.map((s) => ({ id: s.id, text: s.title }))} of="legal-text" title="On this page" /></aside>
           <article className="min-w-0 max-w-[46rem] lg:col-span-8 xl:col-span-7 xl:col-start-6">
             <div id="legal-text">

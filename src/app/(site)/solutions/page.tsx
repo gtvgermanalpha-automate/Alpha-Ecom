@@ -56,7 +56,7 @@ export default function SolutionsPage() {
       <div className="sv-opened">
       <PageTop title={pageCopy.solutions.title} intro={pageCopy.solutions.description} crumbs={[{ label: "Solutions" }]} tone="stone" film="ride" focus="62% 50%" shade="sv-shade-Mapping" />
       <section className="lit sheet-top z-10 bg-sky" aria-label="Choose your problem">
-        <div className="wrap pb-[clamp(4.5rem,9vw,8.5rem)] pt-[clamp(3rem,6vw,5.5rem)]">
+        <div className="wrap pb-[var(--band)] pt-[var(--band-tight)]">
           <ProblemStage items={solutions.map((s) => ({ slug: s.slug, situation: s.situation, panel: <Answer solution={s} /> }))} />
         </div>
       </section>
