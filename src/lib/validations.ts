@@ -29,10 +29,16 @@ export const contactSchema = z.object({
 export type ContactValues = z.infer<typeof contactSchema>;
 
 /** Client-side constraints for the optional file attachment. */
-export const MAX_FILE_BYTES = 10 * 1024 * 1024; // 10 MB
+/** The host refuses requests above 4.5 MB before they reach the site. */
+export const MAX_FILE_MB = 4;
+export const MAX_FILE_BYTES = MAX_FILE_MB * 1024 * 1024;
 export const ACCEPTED_FILE_TYPES = [
   "application/pdf",
   "application/msword",
   "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
 ];
 export const ACCEPTED_FILE_EXT = ".pdf,.doc,.docx";
+
+/** Some systems send no type for Word files; the file's extension decides then. */
+export const fileAccepted = (file: { type: string; name: string }) =>
+  file.type ? ACCEPTED_FILE_TYPES.includes(file.type) : /\.(pdf|docx?)$/i.test(file.name);

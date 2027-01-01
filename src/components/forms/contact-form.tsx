@@ -6,10 +6,11 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as React from "react";
 import { type Control, useForm, useWatch } from "react-hook-form";
 
-import { ACCEPTED_FILE_EXT, ACCEPTED_FILE_TYPES, contactSchema, type ContactValues, MAX_FILE_BYTES } from "@/lib/validations";
+import { ACCEPTED_FILE_EXT, contactSchema, type ContactValues, fileAccepted, MAX_FILE_BYTES, MAX_FILE_MB } from "@/lib/validations";
 import { Tick } from "@/components/forms/tick";
 import { ParcelLabel } from "@/components/shared/parcel-label";
 import { Button } from "@/components/ui/button";
+import { TRAP_FIELD } from "@/lib/spam";
 
 type Status = "idle" | "submitting" | "success" | "error";
 type Props = { interests: string[]; budgets: string[]; sources: string[]; email: string; children?: React.ReactNode };
@@ -48,6 +49,7 @@ function RequestLabel({ values: v, done, stamp, className }: { values: Partial<C
  */
 export function ContactForm({ interests, budgets, sources, email, children }: Props) {
   const { register, handleSubmit, reset, setValue, control, formState: { errors } } = useForm<ContactValues>({ resolver: zodResolver(contactSchema), defaultValues: empty });
+  const trap = React.useRef<HTMLInputElement>(null);
   const [status, setStatus] = React.useState<Status>("idle");
   const [file, setFile] = React.useState<File | null>(null);
   const [fileError, setFileError] = React.useState("");
@@ -69,8 +71,8 @@ export function ContactForm({ interests, budgets, sources, email, children }: Pr
     setFileError("");
     setFile(null);
     if (!next) return;
-    if (next.size > MAX_FILE_BYTES) return setFileError("This file is over 10 MB. Choose a smaller one.");
-    if (!ACCEPTED_FILE_TYPES.includes(next.type)) return setFileError("Choose a PDF, DOC or DOCX file.");
+    if (next.size > MAX_FILE_BYTES) return setFileError(`This file is over ${MAX_FILE_MB} MB. Choose a smaller one.`);
+    if (!fileAccepted(next)) return setFileError("Choose a PDF, DOC or DOCX file.");
     setFile(next);
   }
 
@@ -80,6 +82,7 @@ export function ContactForm({ interests, budgets, sources, email, children }: Pr
       const data = new FormData();
       Object.entries(values).forEach(([key, value]) => data.append(key, String(value)));
       if (file) data.append("file", file);
+      data.append(TRAP_FIELD, trap.current?.value ?? "");
       const res = await fetch("/api/contact", { method: "POST", body: data });
       if (!res.ok) throw new Error("Request failed");
       setStatus("success");
@@ -125,6 +128,8 @@ export function ContactForm({ interests, budgets, sources, email, children }: Pr
           noValidate
           className="grid gap-x-5 gap-y-6 rounded-[var(--round)] bg-white p-5 text-ink sm:grid-cols-2 sm:p-9 lg:col-span-7 lg:p-12"
         >
+          {/* Hidden from people; see lib/spam. */}
+          <div className="absolute -left-[9999px]" aria-hidden><input ref={trap} name={TRAP_FIELD} type="text" tabIndex={-1} autoComplete="off" /></div>
           <Choices legend="What do you need help with?" name="interest" options={interests} input={register("interest")} error={errors.interest?.message} />
           <Rule />
           <Field label="Your name" name="name" error={errors.name?.message}><input className="field" autoComplete="name" {...field("name")} /></Field>
@@ -144,7 +149,7 @@ export function ContactForm({ interests, budgets, sources, email, children }: Pr
             <p className="mb-2 font-[540]" aria-hidden>A file <span className="font-normal text-body">(optional)</span></p>
             <label htmlFor="file" className="flex min-h-14 cursor-pointer flex-col justify-center rounded-2xl bg-mist px-4 py-2 leading-snug transition-colors hover:bg-stone-soft has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--strong)]">
               <span className="max-w-full truncate font-[540]">{file ? file.name : "Attach a brief"}</span>
-              <span className="t-note text-body">{file ? "Choose another file" : "PDF, DOC or DOCX, up to 10 MB"}</span>
+              <span className="t-note text-body">{file ? "Choose another file" : `PDF, DOC or DOCX, up to ${MAX_FILE_MB} MB`}</span>
               <input key={file ? "has" : "none"} id="file" type="file" accept={ACCEPTED_FILE_EXT} className="sr-only" aria-describedby={fileError ? "file-error" : undefined} onChange={(e) => pickFile(e.target.files?.[0] ?? null)} />
             </label>
             {file ? <button type="button" onClick={() => pickFile(null)} className="wire t-small mt-3">Remove the file</button> : null}

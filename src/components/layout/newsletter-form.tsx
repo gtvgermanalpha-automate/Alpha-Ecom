@@ -3,11 +3,13 @@
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
+import { TRAP_FIELD } from "@/lib/spam";
 
 type Status = "idle" | "loading" | "done" | "error";
 
 /** Newsletter sign-up, sent to /api/newsletter. */
 export function NewsletterForm({ heading }: { heading: string }) {
+  const trap = React.useRef<HTMLInputElement>(null);
   const [email, setEmail] = React.useState("");
   const [status, setStatus] = React.useState<Status>("idle");
   const [invalid, setInvalid] = React.useState(false);
@@ -21,7 +23,7 @@ export function NewsletterForm({ heading }: { heading: string }) {
       const res = await fetch("/api/newsletter", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, [TRAP_FIELD]: trap.current?.value ?? "" }),
       });
       if (!res.ok) throw new Error("request failed");
       setStatus("done");
@@ -41,6 +43,8 @@ export function NewsletterForm({ heading }: { heading: string }) {
 
   return (
     <form onSubmit={onSubmit} noValidate className="grid items-end gap-x-16 gap-y-7 lg:grid-cols-12">
+      {/* Hidden from people; see lib/spam. */}
+      <div className="absolute -left-[9999px]" aria-hidden><input ref={trap} name={TRAP_FIELD} type="text" tabIndex={-1} autoComplete="off" /></div>
       <label htmlFor="newsletter-email" className="t-d2 min-w-0 max-w-[14ch] font-display max-sm:text-[2rem] lg:col-span-6">{heading}</label>
       <div className="min-w-0 lg:col-span-6">
         <div className="flex rounded-full bg-white p-2 focus-within:outline-[3px] focus-within:outline-offset-4 focus-within:outline-white">
