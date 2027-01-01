@@ -6,11 +6,11 @@ import { Film, type FilmName } from "@/components/film/film";
 
 /** The film that belongs to each kind of work, and how the words sit on it. */
 export const serviceFilm: Record<Visual, { film: FilmName; dark: boolean; focus: string; at: string; shade: string }> = {
-  Storefront: { film: "shopfront", dark: false, focus: "62% 50%", at: "items-end", shade: "linear-gradient(52deg, rgb(255 160 78 / .98) 22%, rgb(255 160 78 / .8) 38%, rgb(255 160 78 / 0) 62%)" },
-  Listings: { film: "market", dark: true, focus: "55% 50%", at: "items-start", shade: "linear-gradient(162deg, rgb(25 10 5 / .96) 16%, rgb(25 10 5 / .74) 36%, rgb(25 10 5 / 0) 64%)" },
-  Mapping: { film: "ride", dark: true, focus: "62% 50%", at: "items-end", shade: "linear-gradient(15deg, rgb(25 10 5 / .95) 10%, rgb(25 10 5 / 0) 62%)" },
-  Campaigns: { film: "climb", dark: false, focus: "60% 50%", at: "items-start", shade: "linear-gradient(150deg, rgb(255 140 45 / .96) 18%, rgb(255 140 45 / .74) 36%, rgb(255 140 45 / 0) 58%)" },
-  Dispatch: { film: "racks", dark: true, focus: "60% 50%", at: "items-end", shade: "linear-gradient(75deg, rgb(25 10 5 / .94) 8%, rgb(25 10 5 / 0) 60%)" },
+  Storefront: { film: "shopfront", dark: false, focus: "62% 50%", at: "items-end", shade: "linear-gradient(52deg, rgb(226 229 232 / .98) 22%, rgb(226 229 232 / .8) 38%, rgb(226 229 232 / 0) 62%)" },
+  Listings: { film: "market", dark: true, focus: "55% 50%", at: "items-start", shade: "linear-gradient(162deg, rgb(20 22 26 / .96) 16%, rgb(20 22 26 / .74) 36%, rgb(20 22 26 / 0) 64%)" },
+  Mapping: { film: "ride", dark: true, focus: "62% 50%", at: "items-end", shade: "linear-gradient(15deg, rgb(20 22 26 / .95) 10%, rgb(20 22 26 / 0) 62%)" },
+  Campaigns: { film: "climb", dark: false, focus: "60% 50%", at: "items-start", shade: "linear-gradient(150deg, rgb(226 229 232 / .96) 18%, rgb(226 229 232 / .74) 36%, rgb(226 229 232 / 0) 58%)" },
+  Dispatch: { film: "racks", dark: true, focus: "60% 50%", at: "items-end", shade: "linear-gradient(75deg, rgb(20 22 26 / .94) 8%, rgb(20 22 26 / 0) 60%)" },
 };
 
 /** Five full-screen films, one per service, each sliding over the one before. */
@@ -21,7 +21,7 @@ export function ServiceScenes({ services }: { services: Service[] }) {
         const f = serviceFilm[s.visual] ?? serviceFilm.Storefront;
         return (
           <article key={s.slug} className="scene">
-            <div className={cn("scene-in", f.dark ? "on-dark bg-ink text-white" : "on-flame bg-flame text-ink")}>
+            <div className={cn("scene-in", f.dark ? "on-dark bg-ink text-white" : "on-stone bg-stone text-ink")}>
               <Film name={f.film} fill focus={f.focus} />
               <div className="scene-shade" style={{ background: f.shade }} aria-hidden />
               <div className={cn("scene-text wrap relative flex h-full pb-[clamp(2rem,7svh,5rem)] pt-[calc(var(--head)+2rem)]", f.at)}>

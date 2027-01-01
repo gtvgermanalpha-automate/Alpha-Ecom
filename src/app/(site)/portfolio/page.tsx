@@ -29,12 +29,12 @@ function Case({ project: p }: { project: Project }) {
   const scene = p.visual === "Picture" ? null : serviceFilm[p.visual];
   const dark = scene?.dark ?? true;
   return (
-    <article className={cn("case flex items-center", dark ? "on-dark bg-ink text-white" : "on-flame bg-flame text-ink")}>
+    <article className={cn("case flex items-center", dark ? "on-dark bg-ink text-white" : "on-stone bg-stone text-ink")}>
       {scene ? <Film name={scene.film} fill focus={scene.focus} /> : p.image?.startsWith("/") ? <Image src={p.image} alt="" fill sizes="100vw" className="still object-cover" /> : null}
       <div
         className={cn(
           "absolute inset-0",
-          dark ? "bg-[linear-gradient(90deg,rgb(25_10_5/.95)_12%,rgb(25_10_5/.35)_72%)] max-lg:bg-[linear-gradient(180deg,rgb(25_10_5/.95)_40%,rgb(25_10_5/.4))]" : "bg-[linear-gradient(90deg,rgb(255_138_44/.97)_12%,rgb(255_150_60/.15)_72%)] max-lg:bg-[linear-gradient(180deg,rgb(255_138_44/.97)_40%,rgb(255_150_60/.4))]"
+          dark ? "bg-[linear-gradient(90deg,rgb(20_22_26/.95)_12%,rgb(20_22_26/.35)_72%)] max-lg:bg-[linear-gradient(180deg,rgb(20_22_26/.95)_40%,rgb(20_22_26/.4))]" : "bg-[linear-gradient(90deg,rgb(226_229_232/.97)_12%,rgb(226_229_232/.15)_72%)] max-lg:bg-[linear-gradient(180deg,rgb(226_229_232/.97)_40%,rgb(226_229_232/.4))]"
         )}
         aria-hidden
       />

@@ -3,10 +3,10 @@ import * as React from "react";
 
 import { cn } from "@/lib/utils";
 
-type Look = "flame" | "white" | "ink" | "line";
+type Look = "brand" | "white" | "ink" | "line";
 type Shared = { look?: Look; small?: boolean; className?: string; children: React.ReactNode };
 
-const classes = ({ look = "flame", small, className }: Omit<Shared, "children">) =>
+const classes = ({ look = "brand", small, className }: Omit<Shared, "children">) =>
   cn("btn", `btn-${look}`, small && "btn-sm", className);
 
 export function Button({ look, small, className, ...props }: Shared & React.ComponentProps<"button">) {

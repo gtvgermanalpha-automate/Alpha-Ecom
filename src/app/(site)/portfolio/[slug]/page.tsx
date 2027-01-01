@@ -44,7 +44,7 @@ export default async function ProjectPage({ params }: Props) {
         title={p.title}
         intro={p.excerpt}
         crumbs={[{ label: "Work", href: "/portfolio" }, { label: p.title }]}
-        tone={scene && !scene.dark ? "flame" : "ink"}
+        tone={scene && !scene.dark ? "stone" : "ink"}
         film={scene?.film}
         focus={scene?.focus}
       >
@@ -64,7 +64,7 @@ export default async function ProjectPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="on-flame bg-flame text-ink">
+      <section className="on-stone bg-stone text-ink">
         <div className="wrap band grid gap-x-16 gap-y-8 lg:grid-cols-12">
           <h2 className="t-h3 lg:col-span-3 lg:pt-2">What makes it hard</h2>
           <p className="co-read t-h2 !leading-[1.16] lg:col-span-9"><span>{keep(p.challenge)}</span></p>
@@ -76,7 +76,7 @@ export default async function ProjectPage({ params }: Props) {
           <h2 className="t-d1">{real ? "What we built" : "What we would build"}</h2>
           <div className="mt-12 grid gap-x-16 gap-y-12 lg:mt-16 lg:grid-cols-12 xl:gap-x-24">
             <div className="lg:col-span-7">
-              <div className="hold frame flex items-center bg-flame p-5 py-10 sm:p-12">
+              <div className="hold frame flex items-center bg-stone p-5 py-10 sm:p-12">
                 {picture ? null : <Film name="over" fill sizes="58vw" focus="70% 50%" />}
                 {picture ? <Image src={picture} alt={p.title} fill sizes="(max-width: 1024px) 100vw, 58vw" className="object-cover" /> : null}
                 {picture ? <div className="aspect-[4/3] w-full" /> : <WorkVisual name={p.visual === "Picture" ? "Storefront" : p.visual} className="relative mx-auto w-full max-w-[38rem]" />}
@@ -85,7 +85,7 @@ export default async function ProjectPage({ params }: Props) {
             <ol className="lg:col-span-5">
               {p.solution.map((s, i) => (
                 <li key={s.title} className="reason flex flex-col justify-center border-t border-ink-line py-9 first:border-0 lg:min-h-[52svh] lg:border-0 lg:py-0">
-                  <span className="num font-display text-[1.375rem] font-[500] text-glow">{i + 1}</span>
+                  <span className="num font-display text-[1.375rem] font-[500] text-silver">{i + 1}</span>
                   <h3 className="t-h2 mt-2">{s.title}</h3>
                   <p className="t-lead mt-4 max-w-[40ch] text-body-dark">{s.text}</p>
                 </li>
@@ -116,9 +116,9 @@ export default async function ProjectPage({ params }: Props) {
         </div>
       </section>
 
-      <Link href={`/portfolio/${next.slug}`} className={cn("group sheet-top z-10 flex min-h-[72svh] items-end overflow-clip", nextScene.dark ? "on-dark bg-ink text-white" : "on-flame bg-flame text-ink")}>
+      <Link href={`/portfolio/${next.slug}`} className={cn("group sheet-top z-10 flex min-h-[72svh] items-end overflow-clip", nextScene.dark ? "on-dark bg-ink text-white" : "on-stone bg-stone text-ink")}>
         <Film name={nextScene.film} fill focus={nextScene.focus} className="transition-transform duration-1000 ease-[var(--ease)] group-hover:scale-[1.04]" />
-        <span className={cn("absolute inset-0", nextScene.dark ? "bg-[linear-gradient(15deg,rgb(25_10_5/.94)_10%,rgb(25_10_5/.1)_70%)]" : "bg-[linear-gradient(15deg,rgb(255_140_45/.95)_12%,rgb(255_140_45/0)_66%)]")} aria-hidden />
+        <span className={cn("absolute inset-0", nextScene.dark ? "bg-[linear-gradient(15deg,rgb(20_22_26/.94)_10%,rgb(20_22_26/.1)_70%)]" : "bg-[linear-gradient(15deg,rgb(226_229_232/.95)_12%,rgb(226_229_232/0)_66%)]")} aria-hidden />
         <span className="wrap relative block pb-[calc(3rem+var(--round))] pt-40">
           <span className="t-lead block">{next.kind === "Client project" ? "Next project" : "Next concept"}</span>
           <span className="t-d1 mt-2 block max-w-[14ch]">{keep(next.title)}</span>

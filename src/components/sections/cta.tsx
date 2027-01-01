@@ -9,9 +9,9 @@ import { BriefStarter } from "@/components/sections/brief-starter";
 /** Close of every page: the studio from above, and the first question of the brief. */
 export function CTA({ title, description }: { title?: string; description?: string }) {
   return (
-    <section className="on-flame sheet-top z-10 overflow-clip bg-flame text-ink">
+    <section className="on-stone sheet-top z-10 overflow-clip bg-stone text-ink">
       <Film name="over" fill focus="80% 50%" />
-      <div className="absolute inset-0 bg-[linear-gradient(90deg,#f67a1c_18%,rgb(246_122_28/.72)_46%,transparent_72%)] max-lg:bg-[linear-gradient(180deg,#f67a1c_30%,rgb(246_122_28/.45))]" aria-hidden />
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,#e2e5e8_18%,rgb(226_229_232/.72)_46%,transparent_72%)] max-lg:bg-[linear-gradient(180deg,#e2e5e8_30%,rgb(226_229_232/.45))]" aria-hidden />
       <div className="wrap relative pb-[clamp(5rem,9vw,9rem)] pt-[clamp(5rem,9vw,9rem)]">
         <h2 className="t-d1 max-w-[12ch]">{keep(title || sectionCopy.cta.title)}</h2>
         <p className="t-lead mt-6 max-w-[42ch] font-[450]">{keep(description || sectionCopy.cta.description)}</p>

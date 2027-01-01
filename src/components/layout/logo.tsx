@@ -17,10 +17,10 @@ export function AlphaMark({ className }: { className?: string }) {
   );
 }
 
-export function Logo({ className, onDark, plain }: { className?: string; onDark?: boolean; /** One color, for the orange ground. */ plain?: boolean }) {
+export function Logo({ className, onDark }: { className?: string; onDark?: boolean }) {
   return (
     <Link href="/" aria-label={`${siteConfig.name}, home`} className={cn("inline-flex items-baseline gap-2.5", className)}>
-      <AlphaMark className={cn("h-[1.9rem] w-auto translate-y-[0.46rem]", !plain && "text-flame")} />
+      <AlphaMark className={cn("h-[1.9rem] w-auto translate-y-[0.46rem]", "text-brand")} />
       <span className={cn("font-display text-[1.125rem] font-[500] tracking-[-0.02em]", onDark ? "text-white" : "text-ink")}>E-Commerce</span>
     </Link>
   );

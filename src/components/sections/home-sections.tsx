@@ -2,17 +2,17 @@ import Image from "next/image";
 import Link from "next/link";
 import * as React from "react";
 
-import { faqs, insights, platforms, processSteps, projects, sectionCopy, testimonials, whyUs } from "@/lib/content";
+import { about, faqs, insights, platforms, processSteps, projects, sectionCopy, testimonials, whyUs } from "@/lib/content";
 import { cn, keep } from "@/lib/utils";
 import { ArticleCard } from "@/components/shared/article-card";
 import { FaqList } from "@/components/shared/faq-list";
 import { ProjectVisual } from "@/components/sections/project-visual";
 import { Film, type FilmName } from "@/components/film/film";
 
-/** Films set into the statement, straight after the word they show. */
+/** Pictures set into the statement, straight after the word they show. */
 const clips: Record<string, FilmName> = { store: "shopfront", marketplaces: "market", automate: "ride" };
 
-/** What Alpha does, said once and large, with small moving pictures set into the line. */
+/** What Alpha does, said once and large, with small pictures set into the line, then the figures. */
 export function Positioning() {
   const words = keep(sectionCopy.positioning.title).split(" ");
   return (
@@ -31,6 +31,20 @@ export function Positioning() {
         <div className="mt-12 grid lg:mt-16 lg:grid-cols-12">
           <p className="t-lead max-w-[46ch] text-body lg:col-span-5 lg:col-start-8">{keep(sectionCopy.positioning.description)}</p>
         </div>
+        <div className="mt-16 grid gap-x-16 gap-y-10 border-t border-line pt-10 lg:mt-24 lg:grid-cols-12 lg:pt-14">
+          <div className="lg:col-span-5">
+            <h3 className="t-h3 max-w-[18ch]">{keep(sectionCopy.day.title)}</h3>
+            <p className="t-body mt-4 max-w-[44ch] text-body">{keep(sectionCopy.day.description)}</p>
+          </div>
+          <dl className="grid grid-cols-3 gap-x-5 lg:col-span-7">
+            {about.figures.map((f) => (
+              <div key={f.label} className="flex flex-col-reverse justify-end">
+                <dt className="t-small mt-3 max-w-[14ch] leading-snug text-body">{keep(f.label)}</dt>
+                <dd className="t-d2 leading-none">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
     </section>
   );
@@ -42,7 +56,7 @@ export function PlatformBand() {
     <ul className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
       {platforms.map((m) => (
         <li key={m.slug} className="mr-4 sm:mr-6">
-          <Link href={`/services/${m.slug}`} tabIndex={hidden ? -1 : undefined} prefetch={false} className="grid h-24 w-44 place-items-center rounded-full bg-white px-9 transition-colors duration-300 hover:bg-flame-soft sm:h-32 sm:w-64 sm:px-14">
+          <Link href={`/services/${m.slug}`} tabIndex={hidden ? -1 : undefined} prefetch={false} className="grid h-24 w-44 place-items-center rounded-full bg-white px-9 transition-colors duration-300 hover:bg-stone-soft sm:h-32 sm:w-64 sm:px-14">
             <Image src={m.logo} alt={m.name} width={150} height={70} className="max-h-10 w-auto max-w-full object-contain sm:max-h-14" />
           </Link>
         </li>
@@ -68,7 +82,7 @@ export function PlatformBand() {
 /** Why Alpha: seven reasons at full size. The one being read is lit. */
 export function WhyAlpha() {
   return (
-    <section className="on-flame bg-flame text-ink">
+    <section className="on-stone bg-stone text-ink">
       <div className="wrap band">
         <div className="grid gap-x-16 gap-y-5 pb-10 lg:grid-cols-12 lg:pb-16">
           <h2 className="t-h3 lg:col-span-5">{sectionCopy.whyUs.title}</h2>
@@ -133,7 +147,7 @@ export function Approach({ tone = "paper" }: { tone?: "paper" | "white" }) {
           {processSteps.map((s, i) => (
             <li key={s.slug} style={{ "--i": i } as React.CSSProperties} className="climb-step">
               <div className="climb-text">
-                <p className="num text-[0.9375rem] font-[560] text-rust">{s.number}</p>
+                <p className="num text-[0.9375rem] font-[560] text-strong">{s.number}</p>
                 <h3 className="t-h3 mt-1.5">{s.title}</h3>
                 <p className="t-small mt-2.5 text-body">{s.description}</p>
               </div>

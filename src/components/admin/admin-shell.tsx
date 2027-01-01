@@ -203,7 +203,7 @@ function PublishBar() {
             type="button"
             onClick={() => run("publish")}
             disabled={busy !== null}
-            className="inline-flex items-center gap-1.5 rounded-full bg-habanero px-5 py-2 text-sm font-semibold text-white shadow-glow hover:bg-aster hover:text-navy disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 rounded-full bg-habanero px-5 py-2 text-sm font-semibold text-white shadow-silver hover:bg-aster hover:text-navy disabled:opacity-60"
           >
             {busy === "publish" ? <Loader2 className="size-4 animate-spin" /> : <UploadCloud className="size-4" />}
             Publish {status.pending}

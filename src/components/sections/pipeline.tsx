@@ -98,7 +98,7 @@ export function Pipeline({ film, heading, intro }: { film?: boolean; heading?: s
               <tr key={i} className={i === 0 ? "text-white" : "text-body-dark"}>
                 {r.map((c, j) => {
                   const bad = (i === 0 && j === 1) || (i === 1 && (j === 2 || j === 3)) || (i === 2 && j === 3);
-                  return <td key={j} className="border-b border-ink-line py-3 pr-5"><span className={cn(bad && "rounded bg-flame/25 px-1.5 py-0.5 text-[#ffc89c]")}>{c || "empty"}</span></td>;
+                  return <td key={j} className="border-b border-ink-line py-3 pr-5"><span className={cn(bad && "rounded bg-stone/25 px-1.5 py-0.5 text-[#ffffff]")}>{c || "empty"}</span></td>;
                 })}
               </tr>
             ))}
@@ -112,7 +112,7 @@ export function Pipeline({ film, heading, intro }: { film?: boolean; heading?: s
         <div key={f} className="grid grid-cols-[1fr_1.4fr] items-baseline gap-x-5 border-b border-ink-line py-3 text-[0.9375rem] last:border-0 sm:grid-cols-[7rem_1fr_1.2fr]">
           <span className="text-body-dark max-sm:row-span-2">{f}</span>
           <span className="font-code text-[0.8125rem] text-body-dark line-through decoration-ink-line decoration-2">{a}</span>
-          <span className={cn("font-[540]", i === 5 && "text-glow")}>{b}</span>
+          <span className={cn("font-[540]", i === 5 && "text-silver")}>{b}</span>
         </div>
       ))}
     </div>,
@@ -129,7 +129,7 @@ export function Pipeline({ film, heading, intro }: { film?: boolean; heading?: s
           {(market === "ebay"
             ? [["sku", `"${product.sku}"`], ["title", '"Studio Headphones Over-Ear Wired 40mm Black"'], ["condition", '"NEW"'], ["aspects.Color", '["Black"]'], ["price", `"${priceFor(cost, 0.13).toFixed(2)}"`], ["quantity", `${stock}`]]
             : [["uid", `"${product.sku}"`], ["product_name", '"Studio Headphones, Black"'], ["product_codes", '["5012345678900"]'], ["condition", '"new"'], ["price", `${priceFor(cost, 0.09).toFixed(2)}`], ["stock", `${Math.max(0, stock - 2)}`]]
-          ).map(([k, v]) => <React.Fragment key={k}><span className="text-glow">{k}</span>: <span className="text-white">{v}</span>{"\n"}</React.Fragment>)}
+          ).map(([k, v]) => <React.Fragment key={k}><span className="text-silver">{k}</span>: <span className="text-white">{v}</span>{"\n"}</React.Fragment>)}
         </code>
       </pre>
       <p className="t-small mt-4 text-body-dark">Same product, two formats. Simplified to stay readable.</p>
@@ -165,7 +165,7 @@ export function Pipeline({ film, heading, intro }: { film?: boolean; heading?: s
             <Row key={c.id}>
               <Logo id={c.id} />
               <span className="t-small mr-auto hidden text-body-dark sm:block">{reserve[c.id] ? `keeps ${reserve[c.id]} back` : "shows all"}</span>
-              <span key={q} className={cn("drop-in text-right font-[560]", q === 0 && "text-glow")}>{q === 0 ? "Paused, not oversold" : `${q} for sale`}</span>
+              <span key={q} className={cn("drop-in text-right font-[560]", q === 0 && "text-silver")}>{q === 0 ? "Paused, not oversold" : `${q} for sale`}</span>
             </Row>
           );
         })}
@@ -183,7 +183,7 @@ export function Pipeline({ film, heading, intro }: { film?: boolean; heading?: s
           : [["10:14:02", "Order 2042 paid on eBay", 1], ["10:14:02", "One unit reserved, stock updated", 1], ["10:14:03", "Courier booked, label printed", 1], ["10:14:05", "Tracking number sent to eBay and the buyer", 1]]
         ).map(([t, text, k], i) => (
           <li key={i} className="drop-in relative grid grid-cols-[1fr_auto] gap-4 pl-8" style={{ animationDelay: `${i * 140}ms`, animationFillMode: "both" }}>
-            <span className={cn("absolute left-0 top-1.5 size-4 rounded-full ring-4 ring-ink-2", k === 2 ? "bg-flame" : "bg-glow")} aria-hidden />
+            <span className={cn("absolute left-0 top-1.5 size-4 rounded-full ring-4 ring-ink-2", k === 2 ? "bg-stone" : "bg-silver")} aria-hidden />
             <span className="leading-snug">{text}</span><time className="num t-small text-body-dark">{t}</time>
           </li>
         ))}
@@ -199,7 +199,7 @@ export function Pipeline({ film, heading, intro }: { film?: boolean; heading?: s
           return (
             <Row key={c.id}>
               <Logo id={c.id} />
-              <span className="h-2 flex-1 overflow-hidden rounded-full bg-ink-3" aria-hidden><span className="block h-full origin-left rounded-full bg-glow transition-transform duration-500" style={{ transform: `scaleX(${each / best})` }} /></span>
+              <span className="h-2 flex-1 overflow-hidden rounded-full bg-ink-3" aria-hidden><span className="block h-full origin-left rounded-full bg-silver transition-transform duration-500" style={{ transform: `scaleX(${each / best})` }} /></span>
               <span className="w-16 text-right font-[560]">{pounds(each)}</span>
               <span className="t-small hidden w-16 text-right text-body-dark sm:block">{sold[c.id]} sold</span>
             </Row>
@@ -263,7 +263,7 @@ export function Pipeline({ film, heading, intro }: { film?: boolean; heading?: s
           tab(s, i, <>
             <span className="step-name block whitespace-nowrap font-[540] tracking-[-0.03em]">{s.name}</span>
             <span className={cn("step-does hidden lg:grid", at === i ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}><span className="overflow-hidden"><span className="t-body block max-w-[40ch] pt-2 text-body-dark">{s.does}</span></span></span>
-          </>, cn("step relative shrink-0 snap-start text-left transition-colors", at === i ? "text-white" : i < at ? "text-body-dark hover:text-white" : "text-[#c39a82] hover:text-white"))
+          </>, cn("step relative shrink-0 snap-start text-left transition-colors", at === i ? "text-white" : i < at ? "text-body-dark hover:text-white" : "text-[#a1a3a7] hover:text-white"))
         ))}
       </div>
 

@@ -15,10 +15,10 @@ export default function NotFound() {
   return (
     <main className="on-dark relative flex min-h-dvh flex-col overflow-clip bg-ink text-white">
       <Film name="racks" fill priority focus="55% 50%" />
-      <div className="absolute inset-0 bg-[linear-gradient(75deg,rgb(25_10_5/.95)_22%,rgb(25_10_5/.4)_78%)]" aria-hidden />
+      <div className="absolute inset-0 bg-[linear-gradient(75deg,rgb(20_22_26/.95)_22%,rgb(20_22_26/.4)_78%)]" aria-hidden />
       <div className="wrap relative flex items-center justify-between gap-6 pt-6">
-        <Link href="/" aria-label="Alpha E-Commerce, home"><AlphaMark className="h-9 w-auto text-flame" /></Link>
-        <nav aria-label="Main"><ul className="flex flex-wrap justify-end gap-x-5 sm:gap-x-8">{places.map(([label, href]) => <li key={href}><Link href={href} className="inline-block py-1 font-[520] decoration-flame decoration-2 underline-offset-[6px] hover:underline">{label}</Link></li>)}</ul></nav>
+        <Link href="/" aria-label="Alpha E-Commerce, home"><AlphaMark className="h-9 w-auto text-brand" /></Link>
+        <nav aria-label="Main"><ul className="flex flex-wrap justify-end gap-x-5 sm:gap-x-8">{places.map(([label, href]) => <li key={href}><Link href={href} className="inline-block py-1 font-[520] decoration-stone decoration-2 underline-offset-[6px] hover:underline">{label}</Link></li>)}</ul></nav>
       </div>
       <div className="wrap relative my-auto grid items-center gap-x-16 gap-y-12 py-16 pb-24 lg:grid-cols-12">
         <div className="lg:col-span-7">

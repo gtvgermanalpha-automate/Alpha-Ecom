@@ -44,7 +44,7 @@ export function ComparisonTable({
           {rows.map((row, r) => (
             <tr
               key={`${row.label}-${r}`}
-              className="border-t border-line transition-colors duration-200 hover:bg-[#fff1e4] max-md:block max-md:px-5 max-md:py-5 max-md:first:border-t-0"
+              className="border-t border-line transition-colors duration-200 hover:bg-[#f5f7fb] max-md:block max-md:px-5 max-md:py-5 max-md:first:border-t-0"
             >
               <th
                 scope="row"

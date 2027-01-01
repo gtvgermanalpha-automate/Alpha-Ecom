@@ -38,8 +38,8 @@ export function ServicePage({ service: s }: { service: Service }) {
   return (
     <div className="sv-opened">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <PageTop title={s.title} intro={s.summary} crumbs={[{ label: "Services", href: "/services" }, { label: s.name }]} tone={f.dark ? "ink" : "flame"} film={f.film} focus={f.focus} shade={`sv-shade-${s.visual}`}>
-        <ButtonLink href="/contact" look={f.dark ? "flame" : "ink"}>Discuss your project</ButtonLink>
+      <PageTop title={s.title} intro={s.summary} crumbs={[{ label: "Services", href: "/services" }, { label: s.name }]} tone={f.dark ? "ink" : "stone"} film={f.film} focus={f.focus} shade={`sv-shade-${s.visual}`}>
+        <ButtonLink href="/contact" look={f.dark ? "brand" : "ink"}>Discuss your project</ButtonLink>
         {s.visual === "Mapping" ? <a href="#automation" className="wire">See it work</a> : null}
       </PageTop>
 
@@ -50,7 +50,7 @@ export function ServicePage({ service: s }: { service: Service }) {
       ) : null}
 
       {/* The work: its screen stays, the parts of it light up one by one. */}
-      <section className={cn("sheet-top z-10", f.dark ? "on-flame bg-flame text-ink" : "on-dark bg-ink text-white")}>
+      <section className={cn("sheet-top z-10", f.dark ? "on-stone bg-stone text-ink" : "on-dark bg-ink text-white")}>
         <div className="wrap band grid gap-x-16 gap-y-12 lg:grid-cols-12 xl:gap-x-24">
           <div className="lg:col-span-6">
             <div className="lg:sticky lg:top-[max(5rem,calc(50svh-21rem))]">
@@ -71,9 +71,9 @@ export function ServicePage({ service: s }: { service: Service }) {
       </section>
 
       {/* What is left behind, as the slip that comes with every parcel. */}
-      <section className={cn("relative flex min-h-[min(100svh,60rem)] items-center overflow-clip", f.dark ? "on-dark bg-ink text-white" : "on-flame bg-flame text-ink")}>
-        <Film name={f.dark ? "gates" : "gates-day"} fill className={f.dark ? undefined : "bg-flame"} focus="70% 60%" />
-        <div className={cn("absolute inset-0", f.dark ? "bg-[linear-gradient(180deg,rgb(25_10_5/.75),rgb(25_10_5/.15)_70%)]" : "bg-[linear-gradient(180deg,rgb(250_132_40/.85),transparent_70%)]")} aria-hidden />
+      <section className={cn("relative flex min-h-[min(100svh,60rem)] items-center overflow-clip", f.dark ? "on-dark bg-ink text-white" : "on-stone bg-stone text-ink")}>
+        <Film name={f.dark ? "gates" : "gates-day"} fill className={f.dark ? undefined : "bg-stone"} focus="70% 60%" />
+        <div className={cn("absolute inset-0", f.dark ? "bg-[linear-gradient(180deg,rgb(20_22_26/.75),rgb(20_22_26/.15)_70%)]" : "bg-[linear-gradient(180deg,rgb(226_229_232/.85),transparent_70%)]")} aria-hidden />
         <div className="wrap relative grid items-start gap-x-16 gap-y-12 py-[clamp(5rem,10vw,9rem)] lg:grid-cols-12">
           <h2 className="t-d1 lg:col-span-6">What you have at the end</h2>
           <div className="lg:col-span-5 lg:col-start-8">
@@ -81,13 +81,13 @@ export function ServicePage({ service: s }: { service: Service }) {
               <div className="sv-printer-out">
                 <div className="sv-slip">
                   <div className="flex items-center justify-between gap-6 border-b-2 border-ink pb-5">
-                    <AlphaMark className="h-9 w-auto text-rust" />
+                    <AlphaMark className="h-9 w-auto text-brand" />
                     <p className="t-small text-right font-[540] leading-tight">{keep(s.name)}</p>
                   </div>
                   <ul>
                     {s.deliverables.map((d) => (
-                      <li key={d} className="flex items-start gap-4 border-b border-dashed border-[#c9ab95] py-5">
-                        <svg viewBox="0 0 32 32" className="mt-[-0.125rem] size-8 shrink-0" aria-hidden><circle cx="16" cy="16" r="16" fill="var(--flame)" /><path d="m9 16.5 5 5 9.5-11" fill="none" stroke="var(--ink)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                      <li key={d} className="flex items-start gap-4 border-b border-dashed border-[#afb1b5] py-5">
+                        <svg viewBox="0 0 32 32" className="mt-[-0.125rem] size-8 shrink-0" aria-hidden><circle cx="16" cy="16" r="16" fill="var(--stone)" /><path d="m9 16.5 5 5 9.5-11" fill="none" stroke="var(--ink)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>
                         <span className="t-h3">{d}</span>
                       </li>
                     ))}
@@ -115,7 +115,7 @@ export function ServicePage({ service: s }: { service: Service }) {
       <Questions items={s.faqs} title="Common questions" description="" structured />
 
       {/* The next service, already running. */}
-      <section className={cn("relative flex min-h-[min(88svh,56rem)] items-end overflow-clip pb-[calc(var(--round)+3.5rem)] pt-48", nextFilm.dark ? "on-dark bg-ink text-white" : "on-flame bg-flame text-ink")}>
+      <section className={cn("relative flex min-h-[min(88svh,56rem)] items-end overflow-clip pb-[calc(var(--round)+3.5rem)] pt-48", nextFilm.dark ? "on-dark bg-ink text-white" : "on-stone bg-stone text-ink")}>
         <Film name={nextFilm.film} fill focus={nextFilm.focus} />
         <div className={cn("absolute inset-0", `sv-shade-${next.visual}`)} aria-hidden />
         <div className="wrap relative">

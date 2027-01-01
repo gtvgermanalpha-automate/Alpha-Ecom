@@ -57,9 +57,9 @@ export function NewsletterForm({ heading }: { heading: string }) {
               if (status !== "loading") setStatus("idle");
             }}
             placeholder="you@company.com"
-            className="h-14 w-full min-w-0 flex-1 bg-transparent pl-5 pr-3 text-[1.125rem] text-ink placeholder:text-[#84695b] focus-visible:outline-none sm:pl-7"
+            className="h-14 w-full min-w-0 flex-1 bg-transparent pl-5 pr-3 text-[1.125rem] text-ink placeholder:text-[#6d6f73] focus-visible:outline-none sm:pl-7"
           />
-          <button type="submit" disabled={status === "loading"} className="btn btn-flame !min-h-14 shrink-0 !px-6 [--over:var(--ink)] [--over-text:#fff] disabled:opacity-70 sm:!px-9">
+          <button type="submit" disabled={status === "loading"} className="btn btn-brand !min-h-14 shrink-0 !px-6 [--over:var(--ink)] [--over-text:#fff] disabled:opacity-70 sm:!px-9">
             {status === "loading" ? "Signing up" : "Sign up"}
           </button>
         </div>

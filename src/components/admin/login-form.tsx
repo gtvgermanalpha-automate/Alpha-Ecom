@@ -53,7 +53,7 @@ export function LoginForm() {
         <button
           type="submit"
           disabled={busy || !password}
-          className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-habanero px-6 py-2.5 text-sm font-semibold text-white shadow-glow transition-colors hover:bg-aster hover:text-navy disabled:opacity-60"
+          className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-habanero px-6 py-2.5 text-sm font-semibold text-white shadow-silver transition-colors hover:bg-aster hover:text-navy disabled:opacity-60"
         >
           {busy ? <Loader2 className="size-4 animate-spin" /> : null}
           Sign in

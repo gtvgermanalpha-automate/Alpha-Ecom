@@ -111,7 +111,7 @@ export function ContactForm({ interests, budgets, sources, email, children }: Pr
       </div>
 
       {success ? (
-        <div className="settle rounded-[var(--round)] bg-flame p-7 text-ink on-flame sm:p-12 lg:col-span-7">
+        <div className="settle rounded-[var(--round)] bg-stone p-7 text-ink on-stone sm:p-12 lg:col-span-7">
           <h2 ref={done} tabIndex={-1} className="t-d2 outline-none">Your message is with us</h2>
           <p className="t-lead mt-5 max-w-[42ch] font-[450]">We reply within one business day, from Monday to Friday.</p>
           <Button look="ink" className="mt-9" onClick={() => setStatus("idle")}>Send another message</Button>
@@ -142,7 +142,7 @@ export function ContactForm({ interests, budgets, sources, email, children }: Pr
           </Field>
           <div>
             <p className="mb-2 font-[540]" aria-hidden>A file <span className="font-normal text-body">(optional)</span></p>
-            <label htmlFor="file" className="flex min-h-14 cursor-pointer flex-col justify-center rounded-2xl bg-mist px-4 py-2 leading-snug transition-colors hover:bg-flame-soft has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--rust)]">
+            <label htmlFor="file" className="flex min-h-14 cursor-pointer flex-col justify-center rounded-2xl bg-mist px-4 py-2 leading-snug transition-colors hover:bg-stone-soft has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--strong)]">
               <span className="max-w-full truncate font-[540]">{file ? file.name : "Attach a brief"}</span>
               <span className="t-note text-body">{file ? "Choose another file" : "PDF, DOC or DOCX, up to 10 MB"}</span>
               <input key={file ? "has" : "none"} id="file" type="file" accept={ACCEPTED_FILE_EXT} className="sr-only" aria-describedby={fileError ? "file-error" : undefined} onChange={(e) => pickFile(e.target.files?.[0] ?? null)} />
@@ -152,7 +152,7 @@ export function ContactForm({ interests, budgets, sources, email, children }: Pr
           </div>
 
           <label className="flex min-h-6 cursor-pointer items-start gap-3 sm:col-span-2">
-            <input type="checkbox" className="size-6 shrink-0 accent-[var(--flame)]" {...register("nda")} />
+            <input type="checkbox" className="size-6 shrink-0 accent-[var(--stone)]" {...register("nda")} />
             <span className="t-small text-body">I&apos;d like to sign an NDA before sharing details.</span>
           </label>
 

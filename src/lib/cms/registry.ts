@@ -239,7 +239,7 @@ const defs: Omit<Collection, "validate">[] = [
     mode: "object",
     fields: [
       { key: "day", label: "Home: the daylight screen that opens as you scroll", type: "object", fields: headingFields },
-      { key: "positioning", label: "Home: the large statement with film clips (after the words store, marketplaces and automate)", type: "object", fields: headingFields },
+      { key: "positioning", label: "Home: the large statement with small pictures (after the words store, marketplaces and automate)", type: "object", fields: headingFields },
       { key: "ecosystem", label: "Home: the Buy one demonstration", type: "object", fields: headingFields },
       { key: "services", label: "Home: the five services", type: "object", fields: headingFields },
       { key: "pipeline", label: "Home: the automation demonstration", type: "object", fields: headingFields },
@@ -699,7 +699,7 @@ const defs: Omit<Collection, "validate">[] = [
             "Add one entry per section. They appear on the page in the same order.",
             "Pick a layout for each: Cards (grid), List (heading on the left, points on the right), Steps (numbered), Table (comparison table) or Text (paragraphs only).",
             "Each point gets an icon. Leave it on Default to pick one from the point title, or choose one.",
-            "Fill in Button text to show an orange button in that section.",
+            "Fill in Button text to show a button in that section.",
           ],
         },
         label: "Service page: content sections (shown in this order)",

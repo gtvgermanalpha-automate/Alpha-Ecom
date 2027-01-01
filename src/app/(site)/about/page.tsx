@@ -20,12 +20,12 @@ export const metadata: Metadata = {
   ...shareMeta("/about", title, description),
 };
 
-const grounds = ["on-dark bg-ink text-white", "on-flame bg-flame text-ink", "bg-flame-soft text-ink"];
+const grounds = ["on-dark bg-ink text-white", "on-stone bg-stone text-ink", "bg-stone-soft text-ink"];
 
 export default function AboutPage() {
   return (
     <Sized page="about">
-      <PageTop title={pageCopy.about.title} intro={pageCopy.about.description} crumbs={[{ label: "About" }]} tone="flame" film="shopfront" focus="64% 40%" shade="bg-[linear-gradient(0deg,rgb(255_140_45/.97)_10%,rgb(255_140_45/.62)_36%,rgb(255_140_45/0)_70%)] max-lg:bg-[linear-gradient(0deg,rgb(255_140_45/.97)_28%,rgb(255_140_45/.72)_58%,rgb(255_140_45/0)_88%)]" />
+      <PageTop title={pageCopy.about.title} intro={pageCopy.about.description} crumbs={[{ label: "About" }]} tone="stone" film="shopfront" focus="64% 40%" shade="bg-[linear-gradient(0deg,rgb(226_229_232/.97)_10%,rgb(226_229_232/.62)_36%,rgb(226_229_232/0)_70%)] max-lg:bg-[linear-gradient(0deg,rgb(226_229_232/.97)_28%,rgb(226_229_232/.72)_58%,rgb(226_229_232/0)_88%)]" />
       <section className="after-top sheet-top z-10 bg-paper pb-[clamp(4.5rem,8vw,7rem)]">
         <h2 className="ink-in t-d1 wrap max-w-none pb-14 pt-[clamp(4.5rem,9vw,9rem)] !leading-[1.04] lg:pb-20"><span>{keep(about.title)}</span></h2>
         <AboutStory paragraphs={about.paragraphs} />
@@ -37,7 +37,7 @@ export default function AboutPage() {
             {about.figures.map((f, i) => (
               <div key={f.label} className="rise flex flex-col-reverse justify-end" style={{ "--rise": `${4 + i * 5}rem` } as React.CSSProperties}>
                 <dt className="t-lead mt-3 max-w-[20ch] text-body-dark">{keep(f.label)}</dt>
-                <dd className="font-display text-[clamp(6rem,14.2vw,15rem)] font-[500] leading-[0.82] tracking-[-0.06em] text-flame">{f.value}</dd>
+                <dd className="font-display text-[clamp(6rem,14.2vw,15rem)] font-[500] leading-[0.82] tracking-[-0.06em] text-stone">{f.value}</dd>
               </div>
             ))}
           </dl>

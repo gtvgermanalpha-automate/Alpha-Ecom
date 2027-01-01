@@ -79,7 +79,7 @@ export function Connector() {
             <li key={flow} className={cn("transition-opacity duration-300", !way && "opacity-75")}>
               <p className="mb-2 flex flex-wrap items-baseline justify-between gap-x-5">
                 <span><span className="t-h4 font-[540]">{flow}</span>{way ? <span className="t-small ml-3.5 text-body-dark max-xl:hidden">{says[flow]}</span> : null}</span>
-                <span className={cn("t-small", way ? "text-glow" : "text-body-dark")}>{way === "on" ? `${a.name} to ${inText(b.name)}` : way === "back" ? `${b.name} to ${inText(a.name)}` : "Not passed between these two"}</span>
+                <span className={cn("t-small", way ? "text-silver" : "text-body-dark")}>{way === "on" ? `${a.name} to ${inText(b.name)}` : way === "back" ? `${b.name} to ${inText(a.name)}` : "Not passed between these two"}</span>
               </p>
               <div className="sv-lane" data-on={way} aria-hidden>
                 <span className="sv-lane-lamp" />

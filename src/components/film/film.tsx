@@ -7,22 +7,20 @@ import { cn } from "@/lib/utils";
 import { direct, register } from "@/components/film/store";
 
 /**
- * The studio films, made for this site (see /studio in the repository for the scenes).
- * Each has a full HD and a light version. "tall" ones were also shot upright for phones.
+ * Pictures from Alpha's own studio, made for this site. All are stills; only the opening of the
+ * home page moves. "tall" ones were also shot upright for phones.
  */
 const TALL = new Set(["gates", "gates-day", "shopfront", "market"]);
-export type FilmName = "gates" | "gates-day" | "ride" | "over" | "shopfront" | "market" | "climb" | "racks" | "line";
+export type FilmName = "gates" | "gates-day" | "ride" | "over" | "shopfront" | "market" | "climb" | "racks";
 
 /** The lightest file that suits the frame. */
 function pick(name: FilmName, box: HTMLElement) {
-  const { offsetWidth: w, offsetHeight: h } = box;
-  if (TALL.has(name) && matchMedia("(max-aspect-ratio: 4/5)").matches) return `/films/${name}-tall.mp4`;
-  // Width the picture is really drawn at, since it is cropped to fill.
-  const drawn = Math.max(w, h * (16 / 9)) * Math.min(devicePixelRatio || 1, 2);
-  return `/films/${name}${drawn <= 1500 || innerWidth < 768 ? "-sm" : ""}.mp4`;
+  if (matchMedia("(max-aspect-ratio: 4/5)").matches) return `/films/${name}-tall.mp4`;
+  const drawn = Math.max(box.offsetWidth, box.offsetHeight * (16 / 9)) * Math.min(devicePixelRatio || 1, 2);
+  return `/films/${name}${drawn <= 1500 ? "-sm" : ""}.mp4`;
 }
 
-/** The still that stands in for a film, upright on phones where there is one. */
+/** The picture itself, upright on phones where there is one. */
 function Still({ name, priority, sizes }: { name: FilmName; priority?: boolean; sizes: string }) {
   const common = { alt: "", fill: true, sizes, priority, fetchPriority: priority ? ("high" as const) : undefined, quality: 78 };
   const { props: wide } = getImageProps({ ...common, src: `/films/${name}.jpg` });
@@ -36,12 +34,8 @@ function Still({ name, priority, sizes }: { name: FilmName; priority?: boolean; 
   );
 }
 
-/**
- * A silent looping film that fills its frame. The still is all that loads until the frame is on
- * screen; the film fades in once it is playing. One switch in the corner stops them all, and
- * visitors who prefer less motion or save data keep the stills.
- */
-export function Film({ name, className, fill, priority, sizes = "100vw", focus, label, loop = true, ref }: {
+/** A studio picture that fills its frame. With `moving`, its film fades in over it once the page is quiet. */
+export function Film({ name, className, fill, priority, sizes = "100vw", focus, label, moving }: {
   name: FilmName;
   className?: string;
   /** Fill the nearest positioned parent. */
@@ -53,12 +47,11 @@ export function Film({ name, className, fill, priority, sizes = "100vw", focus, 
   focus?: string;
   /** What it shows, for screen readers. Leave out when it is only atmosphere. */
   label?: string;
-  loop?: boolean;
-  ref?: React.Ref<HTMLVideoElement>;
+  /** Play the film over the still. Home opening only. */
+  moving?: boolean;
 }) {
   const box = React.useRef<HTMLDivElement>(null);
   const video = React.useRef<HTMLVideoElement>(null);
-  React.useImperativeHandle(ref, () => video.current!, []);
 
   React.useEffect(() => {
     const el = video.current;
@@ -100,7 +93,7 @@ export function Film({ name, className, fill, priority, sizes = "100vw", focus, 
       el.removeAttribute("src");
       el.load();
     };
-  }, [name]);
+  }, [name, moving]);
 
   return (
     <div
@@ -110,7 +103,7 @@ export function Film({ name, className, fill, priority, sizes = "100vw", focus, 
       {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}
     >
       <Still name={name} priority={priority} sizes={sizes} />
-      <video ref={video} muted loop={loop} playsInline preload="none" disablePictureInPicture tabIndex={-1} onPlaying={() => box.current?.setAttribute("data-rolling", "")} />
+      {moving ? <video ref={video} muted loop playsInline preload="none" disablePictureInPicture tabIndex={-1} onPlaying={() => box.current?.setAttribute("data-rolling", "")} /> : null}
     </div>
   );
 }

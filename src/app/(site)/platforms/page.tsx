@@ -42,10 +42,10 @@ export default function PlatformsPage() {
         film="market"
         focus="55% 50%"
         shade="sv-shade-Listings"
-        aside={<><div className="sv-rail-bar !bg-[#f3d9c4] lg:hidden" aria-hidden /><div className="sv-signs sv-street">{platforms.map((p) => <Sign key={p.slug} sign={p} />)}</div></>}
+        aside={<><div className="sv-rail-bar !bg-[#e9ebef] lg:hidden" aria-hidden /><div className="sv-signs sv-street">{platforms.map((p) => <Sign key={p.slug} sign={p} />)}</div></>}
       />
 
-      <section className="on-flame sheet-top z-10 bg-flame text-ink">
+      <section className="on-stone sheet-top z-10 bg-stone text-ink">
         <div className="wrap band">
           <div className="grid items-end gap-x-16 gap-y-5 lg:grid-cols-12">
             <h2 className="t-d1 lg:col-span-8">{sectionCopy.platforms.title}</h2>
@@ -75,10 +75,10 @@ export default function PlatformsPage() {
       <section className="sv-pass on-dark bg-ink text-white">
         <div className="sv-pass-film">
           <Film name="ride" fill focus="60% 50%" />
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgb(25_10_5/.92)_10%,rgb(25_10_5/.7)_55%,rgb(25_10_5/.35))]" aria-hidden />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgb(20_22_26/.92)_10%,rgb(20_22_26/.7)_55%,rgb(20_22_26/.35))]" aria-hidden />
         </div>
         <div className="sv-pass-text wrap pb-[clamp(6rem,14vw,14rem)] pt-[clamp(4.5rem,9vw,8.5rem)]">
-          <h2 className="t-h3 max-w-[20ch] text-glow">Everything around the sale</h2>
+          <h2 className="t-h3 max-w-[20ch] text-silver">Everything around the sale</h2>
           <dl className="mt-6">
             {around.map((a) => (
               <div key={a.name} className="reason sv-pass-item">

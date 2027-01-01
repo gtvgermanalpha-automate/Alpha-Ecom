@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
-import { about, home, sectionCopy, seo, services } from "@/lib/content";
+import { home, sectionCopy, seo, services } from "@/lib/content";
 import { shareMeta } from "@/lib/og";
 import { CTA } from "@/components/sections/cta";
 import { Hero } from "@/components/sections/hero";
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <Sized page="home">
-      <Hero title={home.title} subtitle={home.subtitle} primary={home.primaryCta} secondary={home.secondaryCta} day={sectionCopy.day} figures={about.figures} />
+      <Hero title={home.title} subtitle={home.subtitle} primary={home.primaryCta} secondary={home.secondaryCta} />
       <Positioning />
       <ServiceScenes services={services} />
       {/* Each interactive part starts up on its own, so none of them holds up the first screen. */}

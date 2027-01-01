@@ -36,7 +36,7 @@ export function LegalPage({ banner, doc }: { banner: LegalBanner; doc: LegalDoc 
   const sections = doc.sections.map((s, i) => ({ ...s, id: slugify(s.title) || `section-${i + 1}` }));
   return (
     <Sized page="legal">
-      <PageTop title={banner.title} intro={banner.description} crumbs={[{ label: banner.title }]} tone="flame">
+      <PageTop title={banner.title} intro={banner.description} crumbs={[{ label: banner.title }]} tone="stone">
         <p className="t-small rounded-full bg-ink px-4 py-2 font-[520] text-white">Last updated {doc.updated}</p>
       </PageTop>
       <section className="after-top sheet-top bg-paper">
@@ -46,7 +46,7 @@ export function LegalPage({ banner, doc }: { banner: LegalBanner; doc: LegalDoc 
             <div id="legal-text">
               {sections.map((s, i) => (
                 <section key={s.id} className="prose-body mt-16 border-t border-line pt-10 first:mt-0 first:border-0 first:pt-0">
-                  <h2 id={s.id} className="!mt-0"><span className="num text-[var(--rust)]">{i + 1}. </span>{s.title}</h2>
+                  <h2 id={s.id} className="!mt-0"><span className="num text-[var(--strong)]">{i + 1}. </span>{s.title}</h2>
                   <LegalBody blocks={s.body} />
                 </section>
               ))}

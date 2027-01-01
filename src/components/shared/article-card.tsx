@@ -16,7 +16,7 @@ export function ArticleCard({ post, wide }: { post: Insight; wide?: boolean }) {
           sizes={wide ? "(max-width: 1024px) 100vw, 930px" : "(max-width: 768px) 100vw, (max-width: 1536px) 48vw, 700px"}
           className="object-cover transition-transform duration-1000 ease-[var(--ease)] group-hover:scale-[1.045]"
         />
-        <span className="absolute bottom-4 right-4 grid size-12 translate-y-2 place-items-center rounded-full bg-flame text-ink opacity-0 transition duration-500 ease-[var(--ease)] group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:translate-y-0 group-hover:opacity-100" aria-hidden>
+        <span className="absolute bottom-4 right-4 grid size-12 translate-y-2 place-items-center rounded-full bg-stone text-ink opacity-0 transition duration-500 ease-[var(--ease)] group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:translate-y-0 group-hover:opacity-100" aria-hidden>
           <svg viewBox="0 0 20 20" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 10h12M11 5l5 5-5 5" /></svg>
         </span>
       </div>

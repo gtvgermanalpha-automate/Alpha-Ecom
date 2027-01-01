@@ -18,21 +18,21 @@ const lines = (text?: string) => (text ?? "").split(/\r?\n/).map((p) => p.trim()
 
 /* ─── Grounds: every section names the ones it can stand on, and never repeats the one before ─── */
 
-type Ground = "paper" | "mist" | "flame" | "ink";
-const looks: Record<Ground, { box: string; quiet: string; rule: string; button: "ink" | "flame" }> = {
+type Ground = "paper" | "mist" | "stone" | "ink";
+const looks: Record<Ground, { box: string; quiet: string; rule: string; button: "ink" | "brand" }> = {
   paper: { box: "bg-paper", quiet: "text-body", rule: "border-line", button: "ink" },
-  mist: { box: "bg-mist", quiet: "text-body", rule: "border-[#dcc3ae]", button: "ink" },
-  flame: { box: "on-flame bg-flame text-ink", quiet: "font-[450]", rule: "border-ink/25", button: "ink" },
-  ink: { box: "on-dark bg-ink text-white", quiet: "text-body-dark", rule: "border-ink-line", button: "flame" },
+  mist: { box: "bg-mist", quiet: "text-body", rule: "border-[#c6c8cc]", button: "ink" },
+  stone: { box: "on-stone bg-stone text-ink", quiet: "font-[450]", rule: "border-ink/25", button: "ink" },
+  ink: { box: "on-dark bg-ink text-white", quiet: "text-body-dark", rule: "border-ink-line", button: "brand" },
 };
 type Kind = "belt" | "ladder" | "beside" | "route" | "table" | "text";
 const grounds: Record<Kind, Ground[]> = {
-  belt: ["ink", "flame"],
-  ladder: ["flame", "ink"],
+  belt: ["ink", "stone"],
+  ladder: ["stone", "ink"],
   beside: ["paper", "mist"],
-  route: ["ink", "flame"],
+  route: ["ink", "stone"],
   table: ["mist", "paper"],
-  text: ["flame", "mist"],
+  text: ["stone", "mist"],
 };
 const beside: FilmName[] = ["racks", "gates-day", "market", "over"];
 
@@ -98,7 +98,7 @@ function Block({ section: s, kind, ground, film, flip }: Placed) {
         >
           <ul className="sv-belt-row">
             {items.map((item, i) => (
-              <li key={`${i}-${item.title}`} className="sv-parcel" data-box={ground === "flame" && i % 3 === 2 ? 0 : i % 3} style={{ "--tall": tall[i % tall.length] } as React.CSSProperties}>
+              <li key={`${i}-${item.title}`} className="sv-parcel" data-box={ground === "stone" && i % 3 === 2 ? 0 : i % 3} style={{ "--tall": tall[i % tall.length] } as React.CSSProperties}>
                 <h3 className="t-h3">{keep(item.title)}</h3>
                 {item.text?.trim() ? <p className="t-body !leading-[1.5]"><RichInline text={item.text} /></p> : null}
               </li>
@@ -209,8 +209,8 @@ function Block({ section: s, kind, ground, film, flip }: Placed) {
 }
 
 /** The studio by day for Shopify, whose work is the storefront itself; the market at night for the rest. */
-const openings: Record<string, { film: FilmName; tone: "ink" | "flame"; shade: string; focus?: string }> = {
-  shopify: { film: "shopfront", tone: "flame", shade: "sv-shade-Storefront", focus: "62% 50%" },
+const openings: Record<string, { film: FilmName; tone: "ink" | "stone"; shade: string; focus?: string }> = {
+  shopify: { film: "shopfront", tone: "stone", shade: "sv-shade-Storefront", focus: "62% 50%" },
   onbuy: { film: "ride", tone: "ink", shade: "sv-shade-Mapping" },
   amazon: { film: "racks", tone: "ink", shade: "sv-shade-Dispatch" },
 };
@@ -252,7 +252,7 @@ export function PlatformPage({ page: m }: { page: Marketplace }) {
         shade={open.shade}
         aside={isPlatform ? <Sign solo sign={m} /> : <SearchDemo answers={/\b(aeo|geo|ai)\b/.test(m.slug)} />}
       >
-        <ButtonLink href="/contact" look={open.tone === "flame" ? "ink" : "flame"}>{m.ctaLabel?.trim() || "Book a free consultation"}</ButtonLink>
+        <ButtonLink href="/contact" look={open.tone === "stone" ? "ink" : "brand"}>{m.ctaLabel?.trim() || "Book a free consultation"}</ButtonLink>
       </PageTop>
 
       <section className="sheet-top z-10 bg-paper">

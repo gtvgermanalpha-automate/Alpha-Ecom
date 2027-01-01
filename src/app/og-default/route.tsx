@@ -15,10 +15,10 @@ export async function GET() {
   const [font, still] = await Promise.all([file("src", "app", "og-default", "funnel-display-500.ttf"), file("public", "films", "gates.jpg")]);
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", background: "#190a05", color: "white", fontFamily: "Funnel Display" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", background: "#14161a", color: "white", fontFamily: "Funnel Display" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={`data:image/jpeg;base64,${still.toString("base64")}`} alt="" width={1200} height={675} style={{ position: "absolute", left: 0, top: -20 }} />
-        <div style={{ position: "absolute", left: 0, top: 0, width: 1200, height: 630, display: "flex", backgroundImage: "linear-gradient(180deg, rgba(25,10,5,.92) 0%, rgba(25,10,5,.6) 42%, rgba(25,10,5,0) 66%)" }} />
+        <div style={{ position: "absolute", left: 0, top: 0, width: 1200, height: 630, display: "flex", backgroundImage: "linear-gradient(180deg, rgba(20,22,26,.92) 0%, rgba(20,22,26,.6) 42%, rgba(20,22,26,0) 66%)" }} />
         <div style={{ position: "relative", display: "flex", flexDirection: "column", padding: "52px 60px" }}>
           <div style={{ display: "flex", alignItems: "flex-end" }}>
             <svg width="140" height="50" viewBox="0 0 599 214" fill="none" stroke="#ff7a00" strokeWidth="23.5">

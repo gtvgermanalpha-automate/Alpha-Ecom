@@ -29,8 +29,8 @@ function route(x1: number, y1: number, x2: number, y2: number, vertical: boolean
 const swap = (d: string) => d.replace(/([ML])([-\d.]+) ([-\d.]+)/g, "$1$3 $2");
 
 /**
- * A working model of the thing Alpha builds. Buying on any channel sends an order (orange)
- * to the product record, which lowers the stock everywhere else (blue).
+ * A working model of the thing Alpha builds. Buying on any channel sends an order
+ * to the product record, which lowers the stock everywhere else.
  */
 export function OrderBoard() {
   const board = React.useRef<HTMLDivElement>(null);
@@ -86,7 +86,7 @@ export function OrderBoard() {
     const p = path.cloneNode() as SVGPathElement;
     p.removeAttribute("data-wire");
     p.setAttribute("class", "");
-    p.setAttribute("stroke", kind === "order" ? "var(--flame)" : "#fff");
+    p.setAttribute("stroke", kind === "order" ? "var(--stone)" : "#fff");
     p.setAttribute("stroke-width", kind === "order" ? "4" : "3");
     p.setAttribute("stroke-linecap", "round");
     p.setAttribute("stroke-dasharray", `${seg} ${len + seg}`);
@@ -141,7 +141,7 @@ export function OrderBoard() {
       <div ref={board} className="board relative">
         <svg className="pointer-events-none absolute inset-0 size-full overflow-visible" fill="none" aria-hidden>
           {wires.map((w) => (
-            <path key={w.id} data-wire={w.id} d={w.d} className={cn("transition-[stroke] duration-300", hot === w.id ? "stroke-glow" : "stroke-[#7a4a33]")} strokeWidth="1.75" />
+            <path key={w.id} data-wire={w.id} d={w.d} className={cn("transition-[stroke] duration-300", hot === w.id ? "stroke-silver" : "stroke-[#535559]")} strokeWidth="1.75" />
           ))}
           <g ref={layer} />
         </svg>
@@ -158,7 +158,7 @@ export function OrderBoard() {
                 type="button"
                 onClick={() => { touched.current = true; buy(c.id); }}
                 aria-label={`Buy one on ${c.name}`}
-                className="board-buy rounded-full bg-flame text-[0.8125rem] font-[560] text-ink transition-colors hover:bg-ink hover:text-white active:translate-y-px"
+                className="board-buy rounded-full bg-brand text-[0.8125rem] font-[560] text-ink transition-colors hover:bg-ink hover:text-white active:translate-y-px"
               >
                 Buy one
               </button>
@@ -184,7 +184,7 @@ export function OrderBoard() {
             <ul className="num text-[0.8125rem]">
               {orders.map((o) => (
                 <li key={o.no} className={cn("flex items-center gap-2.5 whitespace-nowrap border-b border-ink-line px-4 py-2.5 last:border-0", o.fresh && "drop-in")}>
-                  <span className={cn("size-2 shrink-0 rounded-full", o.state === "New" ? "bg-flame" : o.state === "Sent" ? "bg-ink-line" : "bg-glow")} aria-hidden />
+                  <span className={cn("size-2 shrink-0 rounded-full", o.state === "New" ? "bg-stone" : o.state === "Sent" ? "bg-ink-line" : "bg-silver")} aria-hidden />
                   <span className="font-[540]">{o.no}</span>
                   <span className="text-body-dark">{nameOf(o.channel)}</span>
                   <span className="ml-auto text-body-dark">{o.state}</span>
@@ -207,7 +207,7 @@ export function OrderBoard() {
               {channels.map((c) => (
                 <li key={c.id} className="grid grid-cols-[3.6rem_1fr_1.25rem] items-center gap-2">
                   <span className="text-body-dark">{c.name}</span>
-                  <span className="h-1.5 origin-left rounded-full bg-glow transition-transform duration-700 ease-[var(--ease)]" style={{ transform: `scaleX(${today[c.id] / most})` }} aria-hidden />
+                  <span className="h-1.5 origin-left rounded-full bg-silver transition-transform duration-700 ease-[var(--ease)]" style={{ transform: `scaleX(${today[c.id] / most})` }} aria-hidden />
                   <span className="text-right">{today[c.id]}</span>
                 </li>
               ))}

@@ -61,7 +61,7 @@ export const COLLECTION_GUIDES: Record<string, Guide> = {
     steps: [
       "Title: the main heading of the page.",
       "Intro line beside it.",
-      "Closing title and text change the orange block at the end of that page. Leave them empty to use the standard one.",
+      "Closing title and text change the closing block at the end of that page. Leave them empty to use the standard one.",
     ],
   },
   footer: {
@@ -161,7 +161,7 @@ export const COLLECTION_GUIDES: Record<string, Guide> = {
     steps: [
       "Number.",
       "Title.",
-      "Description, with what the client gets shown in the orange step.",
+      "Description, with what the client gets shown in the highlighted step.",
     ],
   },
 };

@@ -7,18 +7,18 @@ import { siteConfig } from "@/lib/site";
 
 /** Colour each page opens on, so the menu over it is readable before scripts run. After that the menu reads it from the page itself. */
 const day = ["Storefront", "Campaigns"];
-const grounds: Record<string, "ink" | "flame"> = {
-  "/": "ink",
+const grounds: Record<string, "ink" | "stone"> = {
+  "/": "stone",
   "/services": "ink",
   "/platforms": "ink",
   "/contact": "ink",
   "/portfolio": "ink",
   "/blog": "ink",
-  "/privacy-policy": "flame",
-  "/terms-and-conditions": "flame",
-  ...Object.fromEntries(projects.map((p) => [`/portfolio/${p.slug}`, day.includes(p.visual) ? ("flame" as const) : ("ink" as const)])),
-  ...Object.fromEntries(marketplaces.map((m) => [`/services/${m.slug}`, m.slug === "shopify" ? ("flame" as const) : ("ink" as const)])),
-  ...Object.fromEntries(services.map((s) => [`/services/${s.slug}`, day.includes(s.visual) ? ("flame" as const) : ("ink" as const)])),
+  "/privacy-policy": "stone",
+  "/terms-and-conditions": "stone",
+  ...Object.fromEntries(projects.map((p) => [`/portfolio/${p.slug}`, day.includes(p.visual) ? ("stone" as const) : ("ink" as const)])),
+  ...Object.fromEntries(marketplaces.map((m) => [`/services/${m.slug}`, m.slug === "shopify" ? ("stone" as const) : ("ink" as const)])),
+  ...Object.fromEntries(services.map((s) => [`/services/${s.slug}`, day.includes(s.visual) ? ("stone" as const) : ("ink" as const)])),
 };
 
 /** Public pages: header, footer and the structured data that describes the company. */
@@ -47,7 +47,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
 
   return (
     <>
-      <a href="#main-content" className="btn btn-flame fixed left-4 top-3 z-[100] -translate-y-24 focus:translate-y-0">
+      <a href="#main-content" className="btn btn-brand fixed left-4 top-3 z-[100] -translate-y-24 focus:translate-y-0">
         Skip to content
       </a>
       <PageChange />

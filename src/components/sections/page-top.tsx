@@ -11,13 +11,13 @@ const tones = {
   paper: "bg-paper text-ink",
   mist: "bg-mist text-ink",
   ink: "bg-ink text-white on-dark",
-  flame: "bg-flame text-ink on-flame",
+  stone: "bg-stone text-ink on-stone",
 };
 
 /** Under the words when they sit on a film: solid where the text is, clear where the picture is. */
 const shades = {
-  ink: "bg-[linear-gradient(20deg,rgb(25_10_5/.94)_12%,rgb(25_10_5/.35)_52%,rgb(25_10_5/.55))]",
-  flame: "bg-[linear-gradient(20deg,rgb(250_132_40/.95)_14%,rgb(250_132_40/.25)_58%,transparent)]",
+  ink: "bg-[linear-gradient(20deg,rgb(20_22_26/.94)_12%,rgb(20_22_26/.35)_52%,rgb(20_22_26/.55))]",
+  stone: "bg-[linear-gradient(20deg,rgb(226_229_232/.95)_14%,rgb(226_229_232/.25)_58%,transparent)]",
 };
 
 /**
@@ -43,13 +43,13 @@ export function PageTop({
   children?: React.ReactNode;
   /** The visual. Without one, the intro moves to the right-hand column. */
   aside?: React.ReactNode;
-  /** Fills the opening. Use tone "ink" for night films and "flame" for day films. */
+  /** Fills the opening. Use tone "ink" for night films and "stone" for day films. */
   film?: FilmName;
   focus?: string;
   /** Replaces the standard shade, as Tailwind classes. */
   shade?: string;
 }) {
-  const quiet = tone === "ink" ? (film ? "text-white/85" : "text-body-dark") : tone === "flame" ? "text-ink font-[450]" : "text-body";
+  const quiet = tone === "ink" ? (film ? "text-white/85" : "text-body-dark") : tone === "stone" ? "text-ink font-[450]" : "text-body";
   const breadcrumbs = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -67,8 +67,8 @@ export function PageTop({
       {film ? (
         <>
           <Film name={film} fill priority focus={focus} />
-          <div className={cn("absolute inset-0", shade ?? shades[tone === "flame" ? "flame" : "ink"])} aria-hidden />
-          <div className={cn("absolute inset-x-0 bottom-0 h-1/2", tone === "flame" ? "bg-[linear-gradient(0deg,rgb(255_146_56/.92)_12%,rgb(255_146_56/.62)_52%,rgb(255_146_56/0))]" : "bg-[linear-gradient(0deg,rgb(25_10_5/.92)_12%,rgb(25_10_5/.62)_52%,rgb(25_10_5/0))]")} aria-hidden />
+          <div className={cn("absolute inset-0", shade ?? shades[tone === "stone" ? "stone" : "ink"])} aria-hidden />
+          <div className={cn("absolute inset-x-0 bottom-0 h-1/2", tone === "stone" ? "bg-[linear-gradient(0deg,rgb(226_229_232/.92)_12%,rgb(226_229_232/.62)_52%,rgb(226_229_232/0))]" : "bg-[linear-gradient(0deg,rgb(20_22_26/.92)_12%,rgb(20_22_26/.62)_52%,rgb(20_22_26/0))]")} aria-hidden />
         </>
       ) : null}
       <div className="wrap relative">

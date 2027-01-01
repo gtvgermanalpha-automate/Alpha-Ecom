@@ -57,14 +57,14 @@ export function Footer() {
         <div className="mt-[clamp(3.5rem,7vw,6.5rem)] grid items-end gap-x-12 gap-y-8 border-t border-ink-line pt-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <Link href="/" prefetch={false} aria-label={`${siteConfig.name}, home`} className="inline-flex items-baseline gap-3">
-              <AlphaMark className="h-12 w-auto translate-y-[0.74rem] text-flame" />
+              <AlphaMark className="h-12 w-auto translate-y-[0.74rem] text-brand" />
               <span className="font-display text-[1.75rem] font-[500] tracking-[-0.03em]">E-Commerce</span>
             </Link>
             <p className="t-small mt-7 max-w-[52ch] text-body-dark">{siteConfig.description}</p>
           </div>
           <div className="t-small flex flex-wrap items-center gap-x-6 gap-y-2 text-body-dark lg:col-span-5 lg:justify-end">
             {socials.map((s) => (
-              <a key={s.key} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="grid size-11 place-items-center rounded-full bg-ink-2 text-white transition-colors hover:bg-flame hover:text-ink"><Icon name={s.key} className="size-5" /></a>
+              <a key={s.key} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="grid size-11 place-items-center rounded-full bg-ink-2 text-white transition-colors hover:bg-stone hover:text-ink"><Icon name={s.key} className="size-5" /></a>
             ))}
             <Link prefetch={false} href="/privacy-policy" className="py-1 hover:text-white">Privacy Policy</Link>
             <Link prefetch={false} href="/terms-and-conditions" className="py-1 hover:text-white">Terms &amp; Conditions</Link>

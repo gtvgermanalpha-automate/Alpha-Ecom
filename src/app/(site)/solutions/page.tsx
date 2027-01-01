@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 function Answer({ solution: s }: { solution: (typeof solutions)[number] }) {
   const f = serviceFilm[services.find((x) => x.slug === s.services[0])?.visual ?? "Storefront"];
   return (
-    <div className="sv-stage-answer on-flame flex flex-col bg-flame text-ink">
+    <div className="sv-stage-answer on-stone flex flex-col bg-stone text-ink">
       <div className="relative min-h-44 flex-1"><Film name={f.film} fill focus={f.focus} sizes="(max-width: 1024px) 100vw, 60vw" /></div>
       <div className="p-6 sm:p-9 lg:px-11">
         <h3 className="t-d2">{keep(s.name)}</h3>

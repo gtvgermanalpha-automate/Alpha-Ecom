@@ -226,7 +226,7 @@ function SaveButton({ state, onClick }: { state: Save; onClick: () => void }) {
       type="button"
       onClick={onClick}
       disabled={state === "saving"}
-      className="inline-flex items-center gap-2 rounded-full bg-habanero px-6 py-2.5 text-sm font-semibold text-white shadow-glow transition-colors hover:bg-aster hover:text-navy disabled:opacity-60"
+      className="inline-flex items-center gap-2 rounded-full bg-habanero px-6 py-2.5 text-sm font-semibold text-white shadow-silver transition-colors hover:bg-aster hover:text-navy disabled:opacity-60"
     >
       {state === "saving" ? (
         <>

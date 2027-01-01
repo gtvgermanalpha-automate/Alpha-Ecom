@@ -39,7 +39,7 @@ export default function ServicesPage() {
         <div className="wrap band">
           {services.map((s) => (
             <div key={s.slug} className="reason grid gap-x-12 gap-y-4 border-t border-line py-9 first:border-0 first:pt-0 lg:grid-cols-12 lg:py-14">
-              <p className="t-h4 max-w-[16ch] font-[540] text-rust lg:col-span-3 lg:pt-2"><Link href={`/services/${s.slug}`} className="wire">{keep(s.name)}</Link></p>
+              <p className="t-h4 max-w-[16ch] font-[540] text-strong lg:col-span-3 lg:pt-2"><Link href={`/services/${s.slug}`} className="wire">{keep(s.name)}</Link></p>
               <ul className="sv-run-on lg:col-span-9">
                 {s.items.map((i) => <li key={i.title}><Link href={`/services/${s.slug}#${anchor(i.title)}`} prefetch={false} className="svc-link">{keep(i.title)}</Link></li>)}
               </ul>
@@ -48,7 +48,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="on-flame bg-flame text-ink">
+      <section className="on-stone bg-stone text-ink">
         <div className="wrap band">
           <h2 className="t-d1 max-w-[12ch]">By platform</h2>
           <div className="mt-12 lg:mt-16"><SignRail signs={platforms} /></div>

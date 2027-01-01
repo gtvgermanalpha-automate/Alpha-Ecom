@@ -56,7 +56,7 @@ export function OfficeClocks({ countries, hours, timezone }: { countries: string
         })}
       </ul>
       <p className="t-lead mt-12 lg:mt-16">
-        {open === null ? null : <span className="font-[560] text-glow">{open ? "It is office hours right now. " : "It is outside office hours right now. "}</span>}
+        {open === null ? null : <span className="font-[560] text-silver">{open ? "It is office hours right now. " : "It is outside office hours right now. "}</span>}
         <span className="text-body-dark">{hours}, {timezone}.</span>
       </p>
     </>

@@ -66,13 +66,13 @@ export function SearchDemo({ answers }: { answers?: boolean }) {
         {answers ? (
           <>
             <p className="sv-found t-lead font-[480]" style={at(0)}>For long studio sessions, look for a closed back, 40 mm drivers and a cable you can replace.</p>
-            <p className="sv-found t-small mt-5 inline-flex items-center gap-3 rounded-full bg-flame py-2 pl-2 pr-5 font-[560]" style={at(2)}><span className="relative size-9 rounded-full bg-white"><Image src={product.image} alt="" fill sizes="36px" className="rounded-full object-contain p-1 mix-blend-multiply" /></span>Source: your store</p>
+            <p className="sv-found t-small mt-5 inline-flex items-center gap-3 rounded-full bg-stone py-2 pl-2 pr-5 font-[560]" style={at(2)}><span className="relative size-9 rounded-full bg-white"><Image src={product.image} alt="" fill sizes="36px" className="rounded-full object-contain p-1 mix-blend-multiply" /></span>Source: your store</p>
           </>
         ) : (
           <>
             <div className="sv-found flex items-center gap-5" style={at(0)}>
               <span className="relative size-24 shrink-0 rounded-[1.25rem] bg-mist"><Image src={product.image} alt="" fill sizes="96px" className="object-contain p-2 mix-blend-multiply" /></span>
-              <p><span className="t-small inline-block rounded-full bg-flame px-3 py-0.5 font-[560]">Your store</span><span className="t-h3 mt-2 block font-display font-[500]">{product.name}</span></p>
+              <p><span className="t-small inline-block rounded-full bg-stone px-3 py-0.5 font-[560]">Your store</span><span className="t-h3 mt-2 block font-display font-[500]">{product.name}</span></p>
             </div>
             {[78, 62].map((w, i) => (
               <div key={w} className="sv-found mt-5 border-t border-line pt-5" style={at(i + 1)}><span className="block h-3 rounded-full bg-line" style={{ width: `${w}%` }} /><span className="mt-2.5 block h-2.5 rounded-full bg-mist" style={{ width: `${w - 20}%` }} /></div>
