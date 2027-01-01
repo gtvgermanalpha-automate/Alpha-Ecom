@@ -5,9 +5,9 @@
 */
 @layer components {
   /* ─── Shades that keep the words readable on each service's film ─── */
-  [class*="sv-shade-"] { background: linear-gradient(0deg, rgb(228 235 241 / 0.96) 14%, rgb(228 235 241 / 0.8) 36%, rgb(228 235 241 / 0) 62%), linear-gradient(80deg, rgb(228 235 241 / 0.97) 30%, rgb(228 235 241 / 0) 68%); }
+  [class*="sv-shade-"] { background: linear-gradient(0deg, rgb(203 216 228 / 0.96) 14%, rgb(203 216 228 / 0.8) 36%, rgb(203 216 228 / 0) 62%), linear-gradient(80deg, rgb(203 216 228 / 0.97) 30%, rgb(203 216 228 / 0) 68%); }
   @media (width < 1024px) {
-    [class*="sv-shade-"] { background: linear-gradient(0deg, rgb(228 235 241 / 0.97) 48%, rgb(228 235 241 / 0.25) 86%); }
+    [class*="sv-shade-"] { background: linear-gradient(0deg, rgb(203 216 228 / 0.97) 48%, rgb(203 216 228 / 0.25) 86%); }
   }
 
   /* The next section slides over these openings, so the words need its overlap as extra room. */
@@ -16,7 +16,7 @@
   /* ─── Five films side by side; the one you point at opens ─── */
   .sv-slats { display: grid; gap: 0.625rem; }
   .sv-slat { position: relative; min-height: 11rem; border-radius: var(--round); overflow: clip; background: var(--stone); }
-  .sv-slat-shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgb(228 235 241 / 0.96) 10%, rgb(228 235 241 / 0.74) 40%, rgb(228 235 241 / 0) 76%); }
+  .sv-slat-shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgb(203 216 228 / 0.96) 10%, rgb(203 216 228 / 0.74) 40%, rgb(203 216 228 / 0) 76%); }
   .sv-slat-text { position: absolute; inset: auto 0 0; padding: 1.25rem 1.5rem 1.375rem; }
   @media (width >= 1024px) {
     .sv-slats { display: flex; height: clamp(22rem, 54svh, 42rem); }

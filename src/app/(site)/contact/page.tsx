@@ -35,7 +35,7 @@ export default function ContactPage() {
         <div className="absolute inset-0 overflow-clip" aria-hidden>
           <div className="sticky top-0 h-svh">
             <Film name="ride" fill priority focus="60% 50%" />
-            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(228_235_241/.94)_10%,rgb(228_235_241/.5)_60%,rgb(228_235_241/.75))]" />
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(203_216_228/.94)_10%,rgb(203_216_228/.5)_60%,rgb(203_216_228/.75))]" />
           </div>
         </div>
         <div className="wrap relative pb-[calc(clamp(4rem,8vw,7rem)+var(--round))] pt-[calc(var(--head)+1.5rem)] lg:pt-[calc(var(--head)+2.5rem)]">

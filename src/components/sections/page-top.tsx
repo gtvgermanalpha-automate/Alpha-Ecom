@@ -16,7 +16,7 @@ const tones = {
 };
 
 /** Under the words when they sit on a film: solid where the text is, clear where the picture is. */
-const shadeUnder = "bg-[linear-gradient(20deg,rgb(228_235_241/.95)_14%,rgb(228_235_241/.25)_58%,transparent)]";
+const shadeUnder = "bg-[linear-gradient(20deg,rgb(203_216_228/.95)_14%,rgb(203_216_228/.25)_58%,transparent)]";
 
 /**
  * Opening of every inner page. With a film it fills most of the first screen and the words stand
@@ -66,8 +66,8 @@ export function PageTop({
         <>
           <Film name={film} fill priority focus={focus} />
           <div className={cn("absolute inset-0", shade ?? shadeUnder)} aria-hidden />
-          <div className="absolute inset-x-0 bottom-0 h-1/2 bg-[linear-gradient(0deg,rgb(228_235_241/.94)_20%,rgb(228_235_241/.74)_60%,rgb(228_235_241/0))]" aria-hidden />
-          <div className="absolute inset-x-0 top-0 h-36 bg-[linear-gradient(180deg,rgb(228_235_241/.95)_25%,rgb(228_235_241/0))]" aria-hidden />
+          <div className="absolute inset-x-0 bottom-0 h-1/2 bg-[linear-gradient(0deg,rgb(203_216_228/.94)_20%,rgb(203_216_228/.74)_60%,rgb(203_216_228/0))]" aria-hidden />
+          <div className="absolute inset-x-0 top-0 h-36 bg-[linear-gradient(180deg,rgb(203_216_228/.95)_25%,rgb(203_216_228/0))]" aria-hidden />
         </>
       ) : null}
       <div className="wrap relative">

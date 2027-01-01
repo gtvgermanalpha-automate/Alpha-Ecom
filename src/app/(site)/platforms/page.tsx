@@ -75,7 +75,7 @@ export default function PlatformsPage() {
       <section className="sv-pass on-stone bg-stone text-ink">
         <div className="sv-pass-film">
           <Film name="ride" fill focus="60% 50%" />
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgb(228_235_241/.95)_10%,rgb(228_235_241/.76)_55%,rgb(228_235_241/.3))]" aria-hidden />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgb(203_216_228/.95)_10%,rgb(203_216_228/.76)_55%,rgb(203_216_228/.3))]" aria-hidden />
         </div>
         <div className="sv-pass-text wrap pb-[clamp(6rem,14vw,14rem)] pt-[clamp(4.5rem,9vw,8.5rem)]">
           <h2 className="t-h3 max-w-[20ch] text-steel">Everything around the sale</h2>

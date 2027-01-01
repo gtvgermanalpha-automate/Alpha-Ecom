@@ -6,11 +6,11 @@ import { Film, type FilmName } from "@/components/film/film";
 
 /** The film that belongs to each kind of work, and how the words sit on it. */
 export const serviceFilm: Record<Visual, { film: FilmName; focus: string; at: string; shade: string }> = {
-  Storefront: { film: "shopfront", focus: "62% 50%", at: "items-end", shade: "linear-gradient(52deg, rgb(228 235 241 / .98) 22%, rgb(228 235 241 / .8) 38%, rgb(228 235 241 / 0) 62%)" },
-  Listings: { film: "market", focus: "55% 50%", at: "items-start", shade: "linear-gradient(162deg, rgb(228 235 241 / .96) 16%, rgb(228 235 241 / .74) 36%, rgb(228 235 241 / 0) 64%)" },
-  Mapping: { film: "ride", focus: "62% 50%", at: "items-end", shade: "linear-gradient(15deg, rgb(228 235 241 / .95) 10%, rgb(228 235 241 / 0) 62%)" },
-  Campaigns: { film: "climb", focus: "60% 50%", at: "items-start", shade: "linear-gradient(150deg, rgb(228 235 241 / .96) 18%, rgb(228 235 241 / .74) 36%, rgb(228 235 241 / 0) 58%)" },
-  Dispatch: { film: "racks", focus: "60% 50%", at: "items-end", shade: "linear-gradient(75deg, rgb(228 235 241 / .94) 8%, rgb(228 235 241 / 0) 60%)" },
+  Storefront: { film: "shopfront", focus: "62% 50%", at: "items-end", shade: "linear-gradient(52deg, rgb(203 216 228 / .98) 22%, rgb(203 216 228 / .8) 38%, rgb(203 216 228 / 0) 62%)" },
+  Listings: { film: "market", focus: "55% 50%", at: "items-start", shade: "linear-gradient(162deg, rgb(203 216 228 / .96) 16%, rgb(203 216 228 / .74) 36%, rgb(203 216 228 / 0) 64%)" },
+  Mapping: { film: "ride", focus: "62% 50%", at: "items-end", shade: "linear-gradient(15deg, rgb(203 216 228 / .95) 10%, rgb(203 216 228 / 0) 62%)" },
+  Campaigns: { film: "climb", focus: "60% 50%", at: "items-start", shade: "linear-gradient(150deg, rgb(203 216 228 / .96) 18%, rgb(203 216 228 / .74) 36%, rgb(203 216 228 / 0) 58%)" },
+  Dispatch: { film: "racks", focus: "60% 50%", at: "items-end", shade: "linear-gradient(75deg, rgb(203 216 228 / .94) 8%, rgb(203 216 228 / 0) 60%)" },
 };
 
 /** Five full-screen films, one per service, each sliding over the one before. */

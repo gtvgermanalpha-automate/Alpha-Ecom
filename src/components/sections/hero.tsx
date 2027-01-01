@@ -157,6 +157,7 @@ export function Hero({ slides }: { slides: Slide[] }) {
           i === 0 || all ? (
             <div key={i} data-slide={i} className="hs-pic" style={tint(s)} data-state={i === at ? "on" : i === from ? "out" : undefined} data-first={from === null || undefined}>
               {isSet(s.picture) ? <Layer name={s.picture} first={i === 0} /> : <Upload src={s.picture} first={i === 0} />}
+              <span className="hs-veil" />
               <span className="hs-arch" />
               {isSet(s.picture) && <Layer name={s.picture} cut first={i === 0} />}
             </div>

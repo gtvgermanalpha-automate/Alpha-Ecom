@@ -38,6 +38,9 @@
   --good: #1d7a45;
   --alert: #b3240c;
 
+  /* One blue veil over every section ground and its pictures. Cards, logos and text stay clear of it. */
+  --veil: rgb(48 98 150 / 0.14);
+
   --ease: cubic-bezier(0.2, 0.7, 0.15, 1);
   --head: 5rem;
   --round: clamp(1.5rem, 3vw, 2.75rem);
@@ -298,8 +301,16 @@
 ::view-transition-new(root) { animation: portal 0.75s cubic-bezier(0.5, 0, 0.15, 1) both; mix-blend-mode: normal; }
 ::view-transition { background: var(--stone); }
 
+/* ─── The blue veil on every ground ─── */
+#main-content { --line: #c3d1de; --body: #46525f; --steel: #2a5480; }
+#main-content, main.bg-stone,
+#main-content :is(section, header, nav, article, a.sheet-top, .ground):is(.bg-paper, .bg-white, .bg-mist, .bg-sky, .bg-sage, .bg-stone) { background-image: linear-gradient(var(--veil), var(--veil)); }
+#main-content { background-color: var(--paper); }
+#main-content .lit { --body-dark: #414e5b; --silver: #2a5480; --ink-line: #a9bccd; }
+
 /* ─── Films ─── */
 @layer components {
+  .film-fill::after { content: ""; position: absolute; inset: 0; background: var(--veil); }
   .film { position: relative; overflow: clip; background: var(--stone); }
   .film-fill { position: absolute; inset: 0; }
   .on-stone .film { background: var(--stone); }
@@ -319,6 +330,8 @@
   .hs-set:not([data-cut])::after { content: ""; position: absolute; inset: -1px; background: linear-gradient(var(--wall), transparent 22%), linear-gradient(90deg, var(--wall), transparent 12% 88%, var(--wall)); }
   .hs-set img { object-fit: cover; }
   .hs-upload { object-fit: cover; }
+  /* The same blue veil, a little deeper at the top and the floor. It lies behind the doorway and the subject. */
+  .hs-veil { position: absolute; inset: 0; background: linear-gradient(rgb(38 88 142 / 0.3), rgb(48 98 150 / 0.16) 45%, rgb(38 88 142 / 0.28)); }
   /* The overlay: a doorway of light the words stand in, with the subject in front of it. */
   .hs-arch { position: absolute; left: 50%; top: calc(var(--head) + 0.25rem); bottom: 0; width: min(64rem, 118svh, 100vw - 11rem); translate: -50% 0; border-radius: 50% 50% 0 0 / min(19rem, 36svh) min(19rem, 36svh) 0 0; background: linear-gradient(rgb(255 255 255 / 0.82), rgb(255 255 255 / 0.66) 45%, rgb(255 255 255 / 0) 84%); }
   .hs-arch::before { content: ""; position: absolute; inset: -1.5rem -3.5rem 0; border-radius: inherit; background: linear-gradient(rgb(255 255 255 / 0.34), rgb(255 255 255 / 0) 72%); }
@@ -383,7 +396,7 @@
   }
   .scene-shade { position: absolute; inset: 0; }
   /* Upright screens: clear behind the words, which sit at the top or the foot. */
-  @media (max-aspect-ratio: 4/5) { .scene-shade { background: linear-gradient(var(--to), rgb(228 235 241 / 0.97) 44%, rgb(228 235 241 / 0) 78%) !important; } }
+  @media (max-aspect-ratio: 4/5) { .scene-shade { background: linear-gradient(var(--to), rgb(203 216 228 / 0.97) 44%, rgb(203 216 228 / 0) 78%) !important; } }
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
       .scene .film { animation: drift linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }

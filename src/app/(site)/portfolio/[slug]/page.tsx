@@ -118,7 +118,7 @@ export default async function ProjectPage({ params }: Props) {
 
       <Link href={`/portfolio/${next.slug}`} className="on-stone group sheet-top z-10 flex min-h-[72svh] items-end overflow-clip bg-stone text-ink">
         <Film name={nextScene.film} fill focus={nextScene.focus} className="transition-transform duration-1000 ease-[var(--ease)] group-hover:scale-[1.04]" />
-        <span className="absolute inset-0 bg-[linear-gradient(15deg,rgb(228_235_241/.95)_12%,rgb(228_235_241/0)_66%)]" aria-hidden />
+        <span className="absolute inset-0 bg-[linear-gradient(15deg,rgb(203_216_228/.95)_12%,rgb(203_216_228/0)_66%)]" aria-hidden />
         <span className="wrap relative block pb-[calc(3rem+var(--round))] pt-40">
           <span className="t-lead block">{next.kind === "Client project" ? "Next project" : "Next concept"}</span>
           <span className="t-d1 mt-2 block max-w-[14ch]">{keep(next.title)}</span>

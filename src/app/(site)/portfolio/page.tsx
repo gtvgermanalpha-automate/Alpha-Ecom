@@ -31,7 +31,7 @@ function Case({ project: p }: { project: Project }) {
     <article className="case on-stone flex items-center bg-stone text-ink">
       {scene ? <Film name={scene.film} fill focus={scene.focus} /> : p.image?.startsWith("/") ? <Image src={p.image} alt="" fill sizes="100vw" className="still object-cover" /> : null}
       <div
-        className="absolute inset-0 bg-[linear-gradient(90deg,rgb(228_235_241/.97)_12%,rgb(228_235_241/.15)_72%)] max-lg:bg-[linear-gradient(180deg,rgb(228_235_241/.97)_40%,rgb(228_235_241/.4))]"
+        className="absolute inset-0 bg-[linear-gradient(90deg,rgb(203_216_228/.97)_12%,rgb(203_216_228/.15)_72%)] max-lg:bg-[linear-gradient(180deg,rgb(203_216_228/.97)_40%,rgb(203_216_228/.4))]"
         aria-hidden
       />
       <div className="wrap relative grid items-center gap-x-14 gap-y-10 pb-[calc(4rem+var(--round))] pt-20 lg:grid-cols-12 lg:py-16 xl:gap-x-20">
