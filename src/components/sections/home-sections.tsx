@@ -8,6 +8,7 @@ import { ArticleCard } from "@/components/shared/article-card";
 import { FaqList } from "@/components/shared/faq-list";
 import { ProjectVisual } from "@/components/sections/project-visual";
 import { Film, type FilmName } from "@/components/film/film";
+import { RichInline } from "@/components/shared/rich-text";
 
 /** Pictures set into the statement, straight after the word they show. */
 const clips: Record<string, FilmName> = { store: "shopfront", marketplaces: "market", automate: "ride" };
@@ -29,12 +30,12 @@ export function Positioning() {
           })}
         </h2>
         <div className="mt-12 grid lg:mt-16 lg:grid-cols-12">
-          <p className="t-lead max-w-[46ch] text-body lg:col-span-5 lg:col-start-8">{keep(sectionCopy.positioning.description)}</p>
+          <p className="t-lead max-w-[46ch] text-body lg:col-span-5 lg:col-start-8"><RichInline text={keep(sectionCopy.positioning.description)} /></p>
         </div>
         <div className="mt-16 grid gap-x-16 gap-y-10 border-t border-line pt-10 lg:mt-24 lg:grid-cols-12 lg:pt-14">
           <div className="lg:col-span-5">
             <h3 className="t-h3 max-w-[18ch]">{keep(sectionCopy.day.title)}</h3>
-            <p className="t-body mt-4 max-w-[44ch] text-body">{keep(sectionCopy.day.description)}</p>
+            <p className="t-body mt-4 max-w-[44ch] text-body"><RichInline text={keep(sectionCopy.day.description)} /></p>
           </div>
           <dl className="grid grid-cols-3 gap-x-5 lg:col-span-7">
             {about.figures.map((f) => (
@@ -69,7 +70,7 @@ export function PlatformBand() {
         <div className="wrap mb-10 grid items-end gap-x-16 gap-y-5 lg:mb-14 lg:grid-cols-12">
           <h2 className="t-d2 lg:col-span-7">{sectionCopy.platforms.title}</h2>
           <div className="lg:col-span-5">
-            <p className="t-lead max-w-[44ch] text-body">{sectionCopy.platforms.description}</p>
+            <p className="t-lead max-w-[44ch] text-body"><RichInline text={sectionCopy.platforms.description} /></p>
             <Link href="/platforms" className="wire mt-5 inline-block">See what can sync</Link>
           </div>
         </div>
@@ -86,13 +87,13 @@ export function WhyAlpha() {
       <div className="wrap band">
         <div className="grid gap-x-16 gap-y-5 pb-10 lg:grid-cols-12 lg:pb-16">
           <h2 className="t-h3 lg:col-span-5">{sectionCopy.whyUs.title}</h2>
-          <p className="t-lead max-w-[48ch] font-[450] lg:col-span-6 lg:col-start-7">{sectionCopy.whyUs.description}</p>
+          <p className="t-lead max-w-[48ch] font-[450] lg:col-span-6 lg:col-start-7"><RichInline text={sectionCopy.whyUs.description} /></p>
         </div>
         <dl>
           {whyUs.map((r) => (
             <div key={r.slug} className="reason grid items-baseline gap-x-16 gap-y-2 border-t border-ink/25 py-7 lg:grid-cols-12 lg:py-9">
               <dt className="t-d2 lg:col-span-8">{keep(r.title)}</dt>
-              <dd className="t-body max-w-[36ch] font-[450] lg:col-span-4">{keep(r.description)}</dd>
+              <dd className="t-body max-w-[36ch] font-[450] lg:col-span-4"><RichInline text={keep(r.description)} /></dd>
             </div>
           ))}
         </dl>
@@ -111,7 +112,7 @@ export function WorkFeature({ limit = 3 }: { limit?: number }) {
         <div className="grid items-end gap-x-16 gap-y-5 lg:grid-cols-12">
           <h2 className="t-d1 lg:col-span-7">{sectionCopy.caseStudies.title}</h2>
           <div className="lg:col-span-5">
-            <p className="t-lead max-w-[44ch] text-body">{sectionCopy.caseStudies.description}</p>
+            <p className="t-lead max-w-[44ch] text-body"><RichInline text={sectionCopy.caseStudies.description} /></p>
             <Link href="/portfolio" className="wire mt-5 inline-block">All work</Link>
           </div>
         </div>
@@ -129,7 +130,7 @@ export function ProjectRow({ project: p, index: i, as: H = "h3" }: { project: (t
       <ProjectVisual project={p} flip={i % 2 === 1} />
       <div className="mt-7 grid items-start gap-x-12 gap-y-3 lg:grid-cols-12">
         <H className="t-h2 lg:col-span-6"><Link href={`/portfolio/${p.slug}`} className="svc-link after:absolute after:inset-0">{p.title}</Link></H>
-        <p className="t-body max-w-[46ch] text-body lg:col-span-4">{p.excerpt}</p>
+        <p className="t-body max-w-[46ch] text-body lg:col-span-4"><RichInline text={p.excerpt} /></p>
         <p className="lg:col-span-2 lg:justify-self-end"><span className="t-small inline-block whitespace-nowrap rounded-full bg-mist px-4 py-1.5 font-[540]">{p.kind === "Client project" ? p.client || "Client project" : p.kind}</span></p>
       </div>
     </article>
@@ -142,14 +143,14 @@ export function Approach({ tone = "paper" }: { tone?: "paper" | "white" }) {
     <section className={tone === "white" ? "bg-white" : "bg-paper"}>
       <div className="wrap band">
         <h2 className="t-d1 max-w-[14ch]">{sectionCopy.approach.title}</h2>
-        {sectionCopy.approach.description ? <p className="t-lead mt-5 max-w-[50ch] text-body">{sectionCopy.approach.description}</p> : null}
+        {sectionCopy.approach.description ? <p className="t-lead mt-5 max-w-[50ch] text-body"><RichInline text={sectionCopy.approach.description} /></p> : null}
         <ol className="climb mt-12 lg:mt-0" style={{ "--n": processSteps.length } as React.CSSProperties}>
           {processSteps.map((s, i) => (
             <li key={s.slug} style={{ "--i": i } as React.CSSProperties} className="climb-step">
               <div className="climb-text">
                 <p className="num text-[0.9375rem] font-[560] text-strong">{s.number}</p>
                 <h3 className="t-h3 mt-1.5">{s.title}</h3>
-                <p className="t-small mt-2.5 text-body">{s.description}</p>
+                <p className="t-small mt-2.5 text-body"><RichInline text={s.description} /></p>
               </div>
               <p className="climb-block t-small"><span>You get</span><span className="block font-[560]">{s.deliverable}</span></p>
             </li>
@@ -170,7 +171,7 @@ export function Reviews() {
         <div className="mt-12 grid gap-x-16 gap-y-12 lg:grid-cols-2">
           {testimonials.map((t) => (
             <figure key={t.slug} className="border-t-2 border-ink pt-6">
-              <blockquote className="t-h3 !font-[480]">{t.quote}</blockquote>
+              <blockquote className="t-h3 !font-[480]"><RichInline text={t.quote} /></blockquote>
               <figcaption className="t-small mt-5"><span className="font-[560]">{t.name}</span>, <span className="text-body">{t.role}, {t.company}</span></figcaption>
             </figure>
           ))}

@@ -10,6 +10,7 @@ import { CTA } from "@/components/sections/cta";
 import { Approach, Reviews, WhyAlpha } from "@/components/sections/home-sections";
 import { PageTop } from "@/components/sections/page-top";
 import { Sized } from "@/components/shared/sized";
+import { RichInline } from "@/components/shared/rich-text";
 
 const { title, description } = seo.about;
 
@@ -59,7 +60,7 @@ export default function AboutPage() {
               {about.principles.map((p, i) => (
                 <div key={p.title} className={cn("stack-card flex flex-col justify-between gap-10 p-7 sm:p-12", grounds[i % grounds.length])} style={{ "--i": i } as React.CSSProperties}>
                   <dt className="t-d1 max-w-[11ch]">{p.title}</dt>
-                  <dd className="t-lead max-w-[44ch] font-[450]">{p.text}</dd>
+                  <dd className="t-lead max-w-[44ch] font-[450]"><RichInline text={p.text} /></dd>
                 </div>
               ))}
             </dl>

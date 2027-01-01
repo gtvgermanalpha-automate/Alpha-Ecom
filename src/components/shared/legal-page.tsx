@@ -7,6 +7,7 @@ import { fullAddress, siteConfig } from "@/lib/site";
 import { PageTop } from "@/components/sections/page-top";
 import { ReadingRail } from "@/components/shared/reading-rail";
 import { Sized } from "@/components/shared/sized";
+import { RichInline } from "@/components/shared/rich-text";
 
 export type LegalSection = {
   title: string;
@@ -23,9 +24,9 @@ function LegalBody({ blocks }: { blocks: string[] }) {
     if (blocks[i].startsWith("- ")) {
       const items: string[] = [];
       while (i < blocks.length && blocks[i].startsWith("- ")) items.push(blocks[i++].slice(2));
-      out.push(<ul key={out.length}>{items.map((item, j) => <li key={j}>{item}</li>)}</ul>);
+      out.push(<ul key={out.length}>{items.map((item, j) => <li key={j}><RichInline text={item} /></li>)}</ul>);
     } else {
-      out.push(<p key={out.length}>{blocks[i++]}</p>);
+      out.push(<p key={out.length}><RichInline text={blocks[i++]} /></p>);
     }
   }
   return <>{out}</>;

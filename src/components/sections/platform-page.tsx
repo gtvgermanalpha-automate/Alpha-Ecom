@@ -13,6 +13,8 @@ import { PageTop } from "@/components/sections/page-top";
 import { QueryLinks, SearchDemo, Sign, SignRail } from "@/components/sections/service-parts";
 import { Belt } from "@/components/sections/service-stage";
 import "@/styles/services.css";
+import { ArticleBody } from "@/components/shared/article-body";
+import { plainInline } from "@/lib/inline-text";
 
 const lines = (text?: string) => (text ?? "").split(/\r?\n/).map((p) => p.trim()).filter(Boolean);
 
@@ -234,7 +236,7 @@ export function PlatformPage({ page: m }: { page: Marketplace }) {
     "@context": "https://schema.org",
     "@type": "Service",
     name: heading,
-    description: m.seoDescription?.trim() || m.description,
+    description: m.seoDescription?.trim() || plainInline(m.description),
     url: `${siteConfig.url}/services/${m.slug}`,
     provider: { "@id": `${siteConfig.url}/#organization` },
     areaServed: ["US", "GB", "AE"],
@@ -267,6 +269,10 @@ export function PlatformPage({ page: m }: { page: Marketplace }) {
       </section>
 
       {placed.map((p, i) => <Block key={i} {...p} />)}
+
+      {m.body?.length ? (
+        <section className="bg-paper"><div className="wrap band"><div className="prose-body max-w-[46rem]"><ArticleBody blocks={m.body} /></div></div></section>
+      ) : null}
 
       <Questions items={faqs} title={m.faqTitle?.trim() || "Common questions"} description="" structured />
 

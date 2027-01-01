@@ -12,6 +12,7 @@ import { serviceFilm } from "@/components/sections/service-scenes";
 import { ProblemStage } from "@/components/sections/service-stage";
 import { Sized } from "@/components/shared/sized";
 import "@/styles/services.css";
+import { RichInline } from "@/components/shared/rich-text";
 
 const { title, description } = seo.solutions;
 
@@ -30,7 +31,7 @@ function Answer({ solution: s }: { solution: (typeof solutions)[number] }) {
       <div className="relative min-h-44 flex-1"><Film name={f.film} fill focus={f.focus} sizes="(max-width: 1024px) 100vw, 60vw" /></div>
       <div className="p-6 sm:p-9 lg:px-11">
         <h3 className="t-d2">{keep(s.name)}</h3>
-        <p className="t-lead mt-4 max-w-[52ch] font-[450]">{keep(s.summary)}</p>
+        <p className="t-lead mt-4 max-w-[52ch] font-[450]"><RichInline text={keep(s.summary)} /></p>
         <h4 className="t-small mt-7 font-[600] !tracking-normal">What we would do, in order</h4>
         <ol className="sv-stage-steps mt-5">
           {s.steps.map((step, n) => (

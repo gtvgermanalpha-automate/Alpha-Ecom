@@ -6,6 +6,7 @@ import * as React from "react";
 
 import { cn, keep } from "@/lib/utils";
 import { Film, type FilmName } from "@/components/film/film";
+import { RichInline } from "@/components/shared/rich-text";
 
 const reel: { film: FilmName; focus?: string }[] = [{ film: "market" }, { film: "ride", focus: "58% 50%" }, { film: "climb" }];
 const pick = (i: number) => reel[i % reel.length];
@@ -45,7 +46,7 @@ export function AboutStory({ paragraphs }: { paragraphs: string[] }) {
           <div key={p} className="story-text" data-on={i === now}>
             <div>
               <Film name={pick(i).film} focus={pick(i).focus} className={cn("frame mb-7 aspect-[4/3] lg:hidden")} />
-              <p className="t-h3 !leading-[1.36]">{keep(p)}</p>
+              <p className="t-h3 !leading-[1.36]"><RichInline text={keep(p)} /></p>
             </div>
           </div>
         ))}

@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Service, Visual } from "@/lib/content";
 import { cn, keep } from "@/lib/utils";
 import { Film, type FilmName } from "@/components/film/film";
+import { RichInline } from "@/components/shared/rich-text";
 
 /** The film that belongs to each kind of work, and how the words sit on it. */
 export const serviceFilm: Record<Visual, { film: FilmName; focus: string; at: string; shade: string }> = {
@@ -30,7 +31,7 @@ export function ServiceScenes({ services }: { services: Service[] }) {
                     <h3 className="t-d1">
                       <Link href={`/services/${s.slug}`} className="after:absolute after:inset-0 focus-visible:outline-offset-8">{keep(s.name)}</Link>
                     </h3>
-                    <p className="t-lead mt-5 max-w-[46ch] font-[450]">{keep(s.summary)}</p>
+                    <p className="t-lead mt-5 max-w-[46ch] font-[450]"><RichInline text={keep(s.summary)} /></p>
                   </div>
                   <ul className="flex flex-wrap gap-2 max-lg:hidden lg:col-span-5 lg:justify-end">
                     {s.items.slice(0, 6).map((i) => (

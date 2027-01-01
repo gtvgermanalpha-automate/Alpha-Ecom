@@ -1,5 +1,6 @@
 import "@/styles/company.css";
 
+import { plainInline } from "@/lib/inline-text";
 import { RichInline } from "@/components/shared/rich-text";
 
 type Item = { question: string; answer: string };
@@ -18,7 +19,7 @@ export function FaqList({ items, structured }: { items: Item[]; structured?: boo
               mainEntity: items.map((f) => ({
                 "@type": "Question",
                 name: f.question,
-                acceptedAnswer: { "@type": "Answer", text: f.answer },
+                acceptedAnswer: { "@type": "Answer", text: plainInline(f.answer) },
               })),
             }).replace(/</g, "\\u003c"),
           }}

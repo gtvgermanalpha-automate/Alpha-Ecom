@@ -6,12 +6,16 @@ export type FieldSpec = {
   label?: string;
   type: "string" | "text" | "string[]" | "number" | "boolean" | "object" | "object[]";
   required?: boolean;
-  format?: "email" | "url" | "slug" | "hex";
+  format?: "email" | "url" | "slug" | "hex" | "path";
   max?: number;
   enum?: string[];
+  emptyLabel?: string; // optional dropdown: what its empty choice is called (default "Default")
   fields?: FieldSpec[];
   itemLabel?: string;
   longText?: boolean; // string[] edited as one big text box (one block per line)
+  longTextNoun?: string; // what that box holds, for its hints (default "article")
+  plain?: boolean; // text without the Bold/Italic/Underline/Link buttons (headlines, search descriptions)
+  rich?: boolean; // string[] whose items are paragraphs with those buttons
   guide?: { diagram: string; title: string; steps: string[] }; // picture + directions shown above the field
 };
 
@@ -20,9 +24,13 @@ export type CollectionMeta = {
   sha: string | null;
   mode: "object" | "list";
   idField?: string;
+  pagePath?: string;
+  pageRedirects?: boolean;
   fields: FieldSpec[];
   label: string;
   guide?: FieldSpec["guide"];
+  /** How the order of a list shows on the site. */
+  orderNote?: string;
 };
 
 async function parse(res: Response) {
@@ -49,11 +57,17 @@ export const saveObject = (id: string, data: unknown, sha: string | null) =>
     body: JSON.stringify({ data, sha }),
   }).then(parse);
 
-export const saveEntry = (id: string, entry: Record<string, unknown>, sha: string | null) =>
+/** Save one entry. `originalSlug` is the slug it was opened with, so a changed slug renames it. */
+export const saveEntry = (
+  id: string,
+  entry: Record<string, unknown>,
+  sha: string | null,
+  originalSlug?: string
+): Promise<{ ok: true; updated?: string[] }> =>
   fetch(`/api/admin/content/${id}`, {
     method: "PUT",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ entry, sha }),
+    body: JSON.stringify({ entry, sha, originalSlug }),
   }).then(parse);
 
 export const createEntry = (id: string, title: string): Promise<{ slug: string }> =>
@@ -61,6 +75,15 @@ export const createEntry = (id: string, title: string): Promise<{ slug: string }
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ title }),
+  }).then(parse);
+
+/** Move a list entry up, down or to the top; pages show entries in list order. */
+/** Move an entry one step, to the top, or to a position in the list (0 = first). */
+export const moveEntry = (id: string, slug: string, move: "up" | "down" | "top" | number) =>
+  fetch(`/api/admin/content/${id}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(typeof move === "number" ? { slug, to: move } : { slug, move }),
   }).then(parse);
 
 export const deleteEntry = (id: string, slug: string) =>
@@ -129,7 +152,7 @@ async function shrinkImage(file: File): Promise<File> {
 export async function uploadImage(file: File): Promise<{ url: string }> {
   const ready = await shrinkImage(file);
   if (ready.size > MAX_UPLOAD_BYTES) {
-    throw new Error("This file is too large to upload. Please use an image under 4 MB.");
+    throw new Error("This file is too large to upload. Please use a file under 4 MB.");
   }
   const fd = new FormData();
   fd.append("file", ready);

@@ -101,6 +101,10 @@
   --color-navy: var(--navy);
   --color-habanero: var(--habanero);
   --color-habanero-50: var(--habanero-50);
+  /* Dashboard only: orange dark enough for small text and white labels. */
+  --color-habanero-600: #b04600;
+  --color-accent-fill: #b04600;
+  --shadow-glow: 0 8px 20px -10px rgb(176 70 0 / 0.6);
   --color-aster: var(--aster);
   --color-aster-700: var(--aster-700);
   --color-aster-100: var(--aster-100);
@@ -595,7 +599,7 @@
 /* ─── Bold and links inside dashboard text; both adapt to the ground they sit on ─── */
 @layer components {
   .rich-strong { font-weight: 600; color: var(--ink); }
-  .rich-link { font-weight: 520; color: var(--strong); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+  .rich-link { position: relative; z-index: 1; font-weight: 520; color: var(--strong); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
   .rich-link:hover { color: var(--ink); }
   .on-dark :not(.panel *) > .rich-strong, .on-dark :not(.panel *) > .rich-link { color: #fff; }
 }

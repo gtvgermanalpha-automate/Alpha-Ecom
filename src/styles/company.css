@@ -85,7 +85,8 @@
   .prose-body > p:first-child { margin-top: 0; font-family: var(--font-display); font-size: calc(clamp(1.375rem, 1.15rem + 0.95vw, 1.875rem) * var(--t, 1)); line-height: 1.38; letter-spacing: -0.022em; color: var(--ink); }
   .prose-body h2 { margin-top: 2em; font-size: calc(clamp(1.625rem, 1.35rem + 1.1vw, 2.25rem) * var(--h, 1)); line-height: 1.16; letter-spacing: -0.036em; color: var(--ink); }
   .prose-body h3 { margin-top: 1.7em; font-size: calc(clamp(1.3125rem, 1.2rem + 0.5vw, 1.625rem) * var(--h, 1)); line-height: 1.2; letter-spacing: -0.026em; color: var(--ink); }
-  .prose-body h2 + *, .prose-body h3 + * { margin-top: 0.85em; }
+  .prose-body h4 { margin-top: 1.5em; font-size: calc(1.1875rem * var(--h, 1)); line-height: 1.3; letter-spacing: -0.018em; color: var(--ink); }
+  .prose-body h2 + *, .prose-body h3 + *, .prose-body h4 + * { margin-top: 0.85em; }
   .prose-body ul { margin-top: 1.35em; display: grid; gap: 0.7em; }
   .prose-body li { position: relative; padding-left: 1.75em; }
   .prose-body li::before { content: ""; position: absolute; left: 0.15em; top: 0.56em; width: 0.62em; height: 0.62em; border-radius: 50%; border: 0.19em solid var(--ink); }

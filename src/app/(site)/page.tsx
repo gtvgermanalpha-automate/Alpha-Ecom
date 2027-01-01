@@ -10,6 +10,7 @@ import { OrderBoard } from "@/components/sections/order-board";
 import { Pipeline } from "@/components/sections/pipeline";
 import { ServiceScenes } from "@/components/sections/service-scenes";
 import { Sized } from "@/components/shared/sized";
+import { RichInline } from "@/components/shared/rich-text";
 
 export const metadata: Metadata = {
   title: { absolute: seo.home.title },
@@ -42,7 +43,7 @@ export default function HomePage() {
         <div className="wrap band">
           <div className="mb-14 grid items-end gap-x-16 gap-y-5 lg:mb-20 lg:grid-cols-12">
             <h2 className="t-d1 lg:col-span-7">{sectionCopy.ecosystem.title}</h2>
-            <p className="t-lead max-w-[44ch] text-body-dark lg:col-span-5">{sectionCopy.ecosystem.description}</p>
+            <p className="t-lead max-w-[44ch] text-body-dark lg:col-span-5"><RichInline text={sectionCopy.ecosystem.description} /></p>
           </div>
           <Suspense><OrderBoard /></Suspense>
         </div>

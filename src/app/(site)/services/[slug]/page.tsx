@@ -6,6 +6,7 @@ import { shareMeta } from "@/lib/og";
 import { PlatformPage } from "@/components/sections/platform-page";
 import { ServicePage } from "@/components/sections/service-page";
 import { Sized } from "@/components/shared/sized";
+import { plainInline } from "@/lib/inline-text";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = service
     ? service.seoTitle?.trim() || service.name
     : page!.seoTitle?.trim() || page!.heroTitle?.trim() || `${page!.name} Store Creation & Management`;
-  const description = service ? service.seoDescription?.trim() || service.summary : page!.seoDescription?.trim() || page!.description;
+  const description = service ? service.seoDescription?.trim() || plainInline(service.summary) : page!.seoDescription?.trim() || plainInline(page!.description);
   return { title, description, alternates: { canonical: `/services/${slug}` }, ...shareMeta(`/services/${slug}`, title, description) };
 }
 

@@ -14,6 +14,9 @@ import { PageTop } from "@/components/sections/page-top";
 import { serviceFilm } from "@/components/sections/service-scenes";
 import { Sized } from "@/components/shared/sized";
 import { WorkVisual } from "@/components/visuals";
+import { RichInline } from "@/components/shared/rich-text";
+import { ArticleBody } from "@/components/shared/article-body";
+import { plainInline } from "@/lib/inline-text";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -25,7 +28,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = projects.find((x) => x.slug === slug);
   if (!p) return {};
   const title = p.kind === "Client project" ? p.title : `${p.title} (Concept)`;
-  return { title, description: p.excerpt, alternates: { canonical: `/portfolio/${slug}` }, ...shareMeta(`/portfolio/${slug}`, title, p.excerpt) };
+  const description = plainInline(p.excerpt);
+  return { title, description, alternates: { canonical: `/portfolio/${slug}` }, ...shareMeta(`/portfolio/${slug}`, title, description) };
 }
 
 export default async function ProjectPage({ params }: Props) {
@@ -55,7 +59,7 @@ export default async function ProjectPage({ params }: Props) {
         <div className="wrap band">
           <div className="grid gap-x-16 gap-y-8 lg:grid-cols-12">
             <h2 className="t-h3 lg:col-span-3 lg:pt-3">Objective</h2>
-            <p className="ink-in t-d2 !leading-[1.06] lg:col-span-9"><span>{keep(p.objective)}</span></p>
+            <p className="ink-in t-d2 !leading-[1.06] lg:col-span-9"><span><RichInline text={keep(p.objective)} /></span></p>
           </div>
           <dl className="mt-14 grid gap-x-16 gap-y-8 lg:mt-20 lg:grid-cols-12">
             <div className="lg:col-span-4 lg:col-start-4"><dt className="t-small text-body">Type of work</dt><dd className="t-h3 mt-1.5">{p.area}</dd></div>
@@ -67,7 +71,7 @@ export default async function ProjectPage({ params }: Props) {
       <section className="on-stone bg-sage text-ink">
         <div className="wrap band grid gap-x-16 gap-y-8 lg:grid-cols-12">
           <h2 className="t-h3 lg:col-span-3 lg:pt-2">What makes it hard</h2>
-          <p className="co-read t-h2 !leading-[1.16] lg:col-span-9"><span>{keep(p.challenge)}</span></p>
+          <p className="co-read t-h2 !leading-[1.16] lg:col-span-9"><span><RichInline text={keep(p.challenge)} /></span></p>
         </div>
       </section>
 
@@ -87,13 +91,17 @@ export default async function ProjectPage({ params }: Props) {
                 <li key={s.title} className="reason flex flex-col justify-center border-t border-ink-line py-9 first:border-0 lg:min-h-[52svh] lg:border-0 lg:py-0">
                   <span className="num font-display text-[1.375rem] font-[500] text-silver">{i + 1}</span>
                   <h3 className="t-h2 mt-2">{s.title}</h3>
-                  <p className="t-lead mt-4 max-w-[40ch] text-body-dark">{s.text}</p>
+                  <p className="t-lead mt-4 max-w-[40ch] text-body-dark"><RichInline text={s.text} /></p>
                 </li>
               ))}
             </ol>
           </div>
         </div>
       </section>
+
+      {p.body?.length ? (
+        <section className="bg-paper"><div className="wrap pt-[var(--band)]"><div className="prose-body max-w-[46rem]"><ArticleBody blocks={p.body} /></div></div></section>
+      ) : null}
 
       <section className="bg-paper">
         <div className="wrap band">

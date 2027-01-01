@@ -13,6 +13,8 @@ const ALLOWED: Record<string, string> = {
   "image/webp": "webp",
   "image/svg+xml": "svg",
   "image/avif": "avif",
+  "video/mp4": "mp4",
+  "video/webm": "webm",
 };
 
 export async function POST(req: Request) {
@@ -23,7 +25,7 @@ export async function POST(req: Request) {
     if (file.size > MAX_BYTES) return NextResponse.json({ error: "File must be under 4 MB." }, { status: 422 });
 
     const ext = ALLOWED[file.type];
-    if (!ext) return NextResponse.json({ error: "Unsupported image type." }, { status: 422 });
+    if (!ext) return NextResponse.json({ error: "Unsupported file type (images, MP4 or WebM)." }, { status: 422 });
 
     const base = slugify(file.name.replace(/\.[^.]+$/, "")) || "upload";
     const stamp = Math.abs(hashString(`${file.name}:${file.size}`)).toString(36).slice(0, 6);

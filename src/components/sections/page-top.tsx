@@ -4,6 +4,7 @@ import * as React from "react";
 import { siteConfig } from "@/lib/site";
 import { cn, keep } from "@/lib/utils";
 import { Film, type FilmName } from "@/components/film/film";
+import { RichInline } from "@/components/shared/rich-text";
 
 type Crumb = { label: string; href?: string };
 
@@ -94,14 +95,14 @@ export function PageTop({
             <h1 className="t-d1">
               <span className="line"><span className="block">{keep(title)}</span></span>
             </h1>
-            {aside && intro ? <p className={cn("t-lead mt-6 max-w-[54ch]", quiet)}>{keep(intro)}</p> : null}
+            {aside && intro ? <p className={cn("t-lead mt-6 max-w-[54ch]", quiet)}><RichInline text={keep(intro)} /></p> : null}
             {aside && children ? <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">{children}</div> : null}
           </div>
           {aside ? (
             <div className="min-w-0 lg:col-span-6">{aside}</div>
           ) : (
             <div className="lg:col-span-4">
-              {intro ? <p className={cn("t-lead max-w-[54ch]", quiet)}>{keep(intro)}</p> : null}
+              {intro ? <p className={cn("t-lead max-w-[54ch]", quiet)}><RichInline text={keep(intro)} /></p> : null}
               {children ? <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">{children}</div> : null}
             </div>
           )}

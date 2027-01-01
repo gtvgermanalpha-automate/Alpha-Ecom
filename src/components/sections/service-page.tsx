@@ -14,6 +14,7 @@ import { anchor, QueryLinks, SignRail } from "@/components/sections/service-part
 import { serviceFilm } from "@/components/sections/service-scenes";
 import { WorkVisual } from "@/components/visuals";
 import "@/styles/services.css";
+import { RichInline } from "@/components/shared/rich-text";
 
 /** Page of one of the five services. */
 export function ServicePage({ service: s }: { service: Service }) {
@@ -63,7 +64,7 @@ export function ServicePage({ service: s }: { service: Service }) {
             {s.items.map((i) => (
               <div key={i.title} id={anchor(i.title)} className={cn("reason scroll-mt-[30svh] border-t border-ink/25 py-7 first:border-0 lg:py-10")}>
                 <dt className="t-h2">{keep(i.title)}</dt>
-                <dd className="t-lead mt-3 max-w-[42ch] font-[450]">{keep(i.text)}</dd>
+                <dd className="t-lead mt-3 max-w-[42ch] font-[450]"><RichInline text={keep(i.text)} /></dd>
               </div>
             ))}
           </dl>

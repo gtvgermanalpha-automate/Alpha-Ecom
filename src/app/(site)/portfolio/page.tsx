@@ -14,6 +14,7 @@ import { PageTop } from "@/components/sections/page-top";
 import { serviceFilm } from "@/components/sections/service-scenes";
 import { Sized } from "@/components/shared/sized";
 import { WorkVisual } from "@/components/visuals";
+import { RichInline } from "@/components/shared/rich-text";
 
 const { title, description } = seo.caseStudies;
 
@@ -38,7 +39,7 @@ function Case({ project: p }: { project: Project }) {
         <div className="lg:col-span-6">
           <p className="t-small mb-6 inline-block rounded-full bg-white px-4 py-1.5 font-[560] text-ink">{p.kind === "Client project" ? p.client || "Client project" : p.kind}</p>
           <h2 className="t-d1"><Link href={`/portfolio/${p.slug}`} className="after:absolute after:inset-0">{keep(p.title)}</Link></h2>
-          <p className="t-lead mt-6 max-w-[42ch] font-[450]">{keep(p.excerpt)}</p>
+          <p className="t-lead mt-6 max-w-[42ch] font-[450]"><RichInline text={keep(p.excerpt)} /></p>
           <p className="mt-7"><span className="wire" aria-hidden>See how it works</span></p>
         </div>
         {scene && p.visual !== "Picture" ? <div className="min-w-0 lg:col-span-6"><WorkVisual name={p.visual} className="mx-auto max-w-[38rem] lg:mr-0" /></div> : null}

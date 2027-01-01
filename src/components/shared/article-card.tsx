@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import type { Insight } from "@/lib/content";
 import { cn } from "@/lib/utils";
+import { RichInline } from "@/components/shared/rich-text";
 
 /** A guide in a list. `wide` is the lead article: a large picture with the text beside it on large screens. */
 export function ArticleCard({ post, wide }: { post: Insight; wide?: boolean }) {
@@ -26,7 +27,7 @@ export function ArticleCard({ post, wide }: { post: Insight; wide?: boolean }) {
             {post.title}
           </Link>
         </h3>
-        {wide ? <p className="t-lead mt-4 text-body">{post.excerpt}</p> : null}
+        {wide ? <p className="t-lead mt-4 text-body"><RichInline text={post.excerpt} links={false} /></p> : null}
         <p className="t-small mt-3 text-body">
           {post.category}, {post.readingTime}
         </p>

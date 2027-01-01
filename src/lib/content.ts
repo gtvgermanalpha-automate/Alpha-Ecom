@@ -74,6 +74,8 @@ export type Marketplace = {
   blurb: string; // short, for grids
   description: string; // longer, for detail
   features: string[];
+  /** More text after the sections, one block per line (see ArticleBody). */
+  body?: string[];
   accent: string; // brand-ish accent for subtle theming (kept within neutral usage)
   /** Optional SEO overrides for the /services/[slug] page. */
   seoTitle?: string;
@@ -132,6 +134,8 @@ export type Project = {
   kind: "Concept demonstration" | "Client project";
   client?: string;
   area: string;
+  /** The full write-up, one block per line (see ArticleBody). */
+  body?: string[];
   visual: Visual | "Picture";
   image?: string;
   excerpt: string;
@@ -161,6 +165,8 @@ export type Insight = {
   readingTime: string;
   excerpt: string;
   image: string;
+  /** What the picture shows. */
+  imageAlt?: string;
   date?: string;
   /** Article body as an ordered list of blocks: "## …" = heading, "- …" = bullet, else paragraph. */
   body?: string[];

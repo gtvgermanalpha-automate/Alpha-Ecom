@@ -6,6 +6,7 @@ import * as React from "react";
 import { channels, pounds, priceFor, product, profitFor } from "@/lib/demo";
 import { cn } from "@/lib/utils";
 import { LineFilm } from "@/components/film/line-film";
+import { RichInline } from "@/components/shared/rich-text";
 
 const steps = [
   { name: "Product source", does: "Reads the supplier's file on a schedule, whatever shape it arrives in." },
@@ -236,7 +237,7 @@ export function Pipeline({ film, heading, intro }: { film?: boolean; heading?: s
         <div className="journey-in wrap">
           <div className="journey-head grid items-end gap-x-16 gap-y-3 lg:grid-cols-12">
             <h2 className="t-h2 lg:col-span-8">{heading}</h2>
-            <p className="t-small text-body-dark lg:col-span-4">{intro}</p>
+            <p className="t-small text-body-dark lg:col-span-4"><RichInline text={intro ?? ""} /></p>
           </div>
           <div className="journey-film frame relative">
             <LineFilm at={at} of={steps.length} />

@@ -11,6 +11,7 @@ import { ContactForm } from "@/components/forms/contact-form";
 import { Questions } from "@/components/sections/home-sections";
 import { OfficeClocks } from "@/components/sections/office-clocks";
 import { Sized } from "@/components/shared/sized";
+import { RichInline } from "@/components/shared/rich-text";
 
 const { title, description } = seo.contact;
 
@@ -41,7 +42,7 @@ export default function ContactPage() {
         <div className="wrap relative pb-[calc(clamp(4rem,8vw,7rem)+var(--round))] pt-[calc(var(--head)+1.5rem)] lg:pt-[calc(var(--head)+2.5rem)]">
           <div className="mb-10 grid items-end gap-x-16 gap-y-5 lg:mb-14 lg:grid-cols-12">
             <h1 className="t-d1 lg:col-span-8"><span className="line"><span className="block">{keep(pageCopy.contact.title)}</span></span></h1>
-            <p className="t-lead max-w-[40ch] font-[450] lg:col-span-4">{keep(pageCopy.contact.description)}</p>
+            <p className="t-lead max-w-[40ch] font-[450] lg:col-span-4"><RichInline text={keep(pageCopy.contact.description)} /></p>
           </div>
           <ContactForm interests={home.interestOptions} budgets={home.budgetOptions} sources={home.sourceOptions} email={siteConfig.email}>
             <p className="t-body">Rather write it yourself?</p>
@@ -73,7 +74,7 @@ export default function ContactPage() {
         <div className="wrap band">
           <div className="mb-12 grid items-end gap-x-16 gap-y-5 lg:mb-16 lg:grid-cols-12">
             <h2 className="t-d1 lg:col-span-7">{sectionCopy.locations.title}</h2>
-            <p className="t-lead max-w-[40ch] text-body-dark lg:col-span-5">{sectionCopy.locations.description}</p>
+            <p className="t-lead max-w-[40ch] text-body-dark lg:col-span-5"><RichInline text={sectionCopy.locations.description} /></p>
           </div>
           <OfficeClocks countries={offices.map((o) => o.country)} hours={siteConfig.officeHours} timezone={siteConfig.timezone} />
         </div>

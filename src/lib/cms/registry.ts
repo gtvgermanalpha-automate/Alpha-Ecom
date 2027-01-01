@@ -15,6 +15,12 @@ export type Collection = {
   file: string; // repo-relative path
   mode: CollectionMode;
   idField?: string; // list entries are addressed by this field (default "slug")
+  /** Where an entry's page lives: its address is this followed by the slug. */
+  pagePath?: string;
+  /** The page path is a real page, so a changed slug leaves a redirect from the old address. */
+  pageRedirects?: boolean;
+  /** How the order of this list shows on the site (the line under the list's title in the dashboard). */
+  orderNote?: string;
   titleField?: string; // which field to show as an entry's title in lists
   fields: FieldSpec[];
   guide?: FieldSpec["guide"]; // picture + directions shown at the top of the section
@@ -38,6 +44,7 @@ const seoFields: FieldSpec[] = [
     key: "description",
     label: "Meta description (aim for 140-160 characters)",
     type: "text",
+    plain: true,
     required: true,
     max: 220,
   },
@@ -54,6 +61,7 @@ const seoOverrideFields: FieldSpec[] = [
     key: "seoDescription",
     label: "Meta description (optional - leave empty to use the default)",
     type: "text",
+    plain: true,
     max: 220,
   },
 ];
@@ -112,6 +120,7 @@ const legalDocFields: FieldSpec[] = [
         key: "body",
         label: 'Paragraphs (start a line with "- " for a bullet point)',
         type: "string[]",
+        rich: true,
         required: true,
         max: 1500,
       },
@@ -167,7 +176,7 @@ const defs: Omit<Collection, "validate">[] = [
       { key: "legalName", type: "string" },
       { key: "url", type: "string", format: "url" },
       { key: "tagline", type: "string" },
-      { key: "description", type: "text", required: true },
+      { key: "description", type: "text", plain: true, required: true },
       { key: "email", type: "string", format: "email", required: true },
       { key: "phone", label: "Phone (empty: not shown)", type: "string" },
       { key: "phoneHref", label: "Phone for the call link, digits only", type: "string" },
@@ -196,7 +205,7 @@ const defs: Omit<Collection, "validate">[] = [
     mode: "object",
     fields: [
       { key: "title", label: "First slide: headline", type: "string", required: true, max: 70 },
-      { key: "subtitle", label: "First slide: text under the headline", type: "text", required: true, max: 300 },
+      { key: "subtitle", label: "First slide: text under the headline", type: "text", plain: true, required: true, max: 300 },
       {
         key: "slides",
         label: "More slides, in order (four or fewer works best)",
@@ -204,7 +213,7 @@ const defs: Omit<Collection, "validate">[] = [
         itemLabel: "Slide",
         fields: [
           { key: "title", label: "Headline", type: "string", required: true, max: 50 },
-          { key: "text", label: "Text under the headline", type: "text", required: true, max: 160 },
+          { key: "text", label: "Text under the headline", type: "text", plain: true, required: true, max: 160 },
           { key: "href", label: "Page the headline opens (e.g. /services/shopify)", type: "string", required: true },
           { key: "picture", label: "Studio picture", type: "string", required: true, enum: ["Logo gate", "Storefront", "Market stalls", "Delivery van", "Rising steps"] },
           { key: "image", label: "Or your own picture (at least 1920 px wide, calm in the upper middle, where the words sit)", type: "string" },
@@ -223,7 +232,7 @@ const defs: Omit<Collection, "validate">[] = [
     mode: "object",
     fields: [
       { key: "title", type: "string", required: true },
-      { key: "paragraphs", label: "Story, one item per paragraph", type: "string[]", required: true, max: 900 },
+      { key: "paragraphs", label: "Story, one item per paragraph", type: "string[]", rich: true, required: true, max: 900 },
       {
         key: "figures",
         label: "Figures (only numbers you can prove; remove an entry to hide it)",
@@ -357,6 +366,7 @@ const defs: Omit<Collection, "validate">[] = [
             key: "description",
             label: "Preview description",
             type: "text",
+            plain: true,
             required: true,
             max: 220,
           },
@@ -595,6 +605,9 @@ const defs: Omit<Collection, "validate">[] = [
       "One page per platform (Shopify, eBay, OnBuy...) and per SEO service: sections, FAQs and buttons.",
     file: "src/content/marketplaces.json",
     mode: "list",
+    pagePath: "/services/",
+    pageRedirects: true,
+    orderNote: "Menus and lists show the pages in this order, platforms and search services separately. Set a card's position with the number box or the arrows.",
     titleField: "name",
     fields: [
       { key: "slug", type: "string", format: "slug", required: true },
@@ -614,7 +627,7 @@ const defs: Omit<Collection, "validate">[] = [
         },
       },
       { key: "logo", type: "string", required: true },
-      { key: "blurb", type: "text", required: true },
+      { key: "blurb", type: "text", plain: true, required: true },
       { key: "description", type: "text", required: true },
       { key: "features", type: "string[]", required: true },
       { key: "accent", type: "string", format: "hex", required: true },
@@ -688,6 +701,7 @@ const defs: Omit<Collection, "validate">[] = [
         label:
           "Service page: opening paragraphs (empty uses the description above)",
         type: "string[]",
+        rich: true,
         max: 800,
       },
       {
@@ -773,7 +787,7 @@ const defs: Omit<Collection, "validate">[] = [
             itemLabel: "Row",
             fields: [
               { key: "label", label: "Row name (first column)", type: "string", required: true, max: 80 },
-              { key: "cells", label: "Values, one per remaining column, in order", type: "string[]", max: 300 },
+              { key: "cells", label: "Values, one per remaining column, in order", type: "string[]", rich: true, max: 300 },
             ],
           },
           {
@@ -795,6 +809,13 @@ const defs: Omit<Collection, "validate">[] = [
             max: 200,
           },
         ],
+      },
+      {
+        key: "body",
+        label: "Service page: more text (optional): type it or paste it from Google Docs. It shows after the sections above",
+        type: "string[]",
+        longText: true,
+        longTextNoun: "page text",
       },
       {
         key: "faqTitle",
@@ -848,6 +869,9 @@ const defs: Omit<Collection, "validate">[] = [
     description: "The five kinds of work. Each entry is a page and a block on the home page.",
     file: "src/content/services.json",
     mode: "list",
+    pagePath: "/services/",
+    pageRedirects: true,
+    orderNote: "The home page, the Services page and the menu show the services in this order. Set a card's position with the number box or the arrows.",
     titleField: "name",
     fields: [
       { key: "slug", type: "string", format: "slug", required: true },
@@ -869,6 +893,7 @@ const defs: Omit<Collection, "validate">[] = [
     description: "The situations on the Solutions page.",
     file: "src/content/solutions.json",
     mode: "list",
+    orderNote: "The Solutions page and menu show them in this order. Set a card's position with the number box or the arrows.",
     titleField: "name",
     fields: [
       { key: "slug", type: "string", format: "slug", required: true },
@@ -886,6 +911,9 @@ const defs: Omit<Collection, "validate">[] = [
       "Projects on the Work page. Choose Client project only for real, approved work: results are shown for those only. Anything else is labeled as a concept demonstration.",
     file: "src/content/case-studies.json",
     mode: "list",
+    pagePath: "/portfolio/",
+    pageRedirects: true,
+    orderNote: "The Work page and the home page show the projects in this order: number 1 comes first. Set a card's position with the number box or the arrows.",
     titleField: "title",
     fields: [
       { key: "slug", type: "string", format: "slug", required: true },
@@ -899,6 +927,7 @@ const defs: Omit<Collection, "validate">[] = [
       { key: "objective", type: "text", required: true, max: 400 },
       { key: "challenge", type: "text", required: true },
       { key: "solution", type: "object[]", itemLabel: "Part", fields: pointFields },
+      { key: "body", label: "Full write-up (optional): type it or paste it from Google Docs. It shows above the results", type: "string[]", longText: true, longTextNoun: "project write-up" },
       { key: "stack", label: "Technology used", type: "string[]", max: 60 },
       { key: "measures", label: "What gets measured", type: "string[]", max: 120 },
       {
@@ -919,6 +948,7 @@ const defs: Omit<Collection, "validate">[] = [
     description: "Real client quotes, used with permission. The section stays hidden until there is at least one.",
     file: "src/content/testimonials.json",
     mode: "list",
+    orderNote: "Reviews show on the site in this order.",
     titleField: "name",
     fields: [
       { key: "slug", type: "string", format: "slug", required: true },
@@ -934,6 +964,9 @@ const defs: Omit<Collection, "validate">[] = [
     description: "Blog/guide cards.",
     file: "src/content/insights.json",
     mode: "list",
+    pagePath: "/blog/",
+    pageRedirects: true,
+    orderNote: "The Guides page, the menu and the home page show the articles in this order: number 1 is the large one. Set a card's position with the number box or the arrows.",
     titleField: "title",
     fields: [
       { key: "slug", type: "string", format: "slug", required: true },
@@ -943,6 +976,7 @@ const defs: Omit<Collection, "validate">[] = [
       { key: "date", type: "string" },
       { key: "excerpt", type: "text", required: true },
       { key: "image", type: "string", required: true },
+      { key: "imageAlt", label: "What the picture shows (for search engines and screen readers)", type: "string", max: 160 },
       { key: "body", label: "Article body", type: "string[]", longText: true },
       ...seoOverrideFields,
     ],
@@ -953,6 +987,7 @@ const defs: Omit<Collection, "validate">[] = [
     description: "Questions and answers.",
     file: "src/content/faqs.json",
     mode: "list",
+    orderNote: "Questions show on the site in this order.",
     titleField: "question",
     fields: [
       { key: "slug", type: "string", format: "slug", required: true },
@@ -980,6 +1015,7 @@ const defs: Omit<Collection, "validate">[] = [
     description: "The points in the Why Alpha Digital Solutions section.",
     file: "src/content/why-us.json",
     mode: "list",
+    orderNote: "Points show on the site in this order.",
     titleField: "title",
     fields: [
       { key: "slug", type: "string", format: "slug", required: true },
@@ -993,6 +1029,7 @@ const defs: Omit<Collection, "validate">[] = [
     description: "The numbered steps on the home and About pages.",
     file: "src/content/process.json",
     mode: "list",
+    orderNote: "Steps show on the site in this order.",
     titleField: "title",
     fields: [
       { key: "slug", type: "string", format: "slug", required: true },
@@ -1000,6 +1037,20 @@ const defs: Omit<Collection, "validate">[] = [
       { key: "title", type: "string", required: true },
       { key: "description", type: "text", required: true, max: 240 },
       { key: "deliverable", label: "What the client has at the end of the step", type: "string", required: true, max: 60 },
+    ],
+  },
+  {
+    id: "redirects",
+    label: "Redirects",
+    description:
+      "Old page addresses that forward to new ones. One is added for you when you change the slug of a page; remove one only if the old address should stop working.",
+    file: "src/content/redirects.json",
+    mode: "list",
+    idField: "from",
+    titleField: "from",
+    fields: [
+      { key: "from", label: "Old address (for example /services/old-name)", type: "string", format: "path", required: true, max: 200 },
+      { key: "to", label: "New address (for example /services/new-name)", type: "string", format: "path", required: true, max: 200 },
     ],
   },
 ];

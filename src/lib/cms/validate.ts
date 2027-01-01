@@ -1,4 +1,5 @@
-import { isEmail, isHexColor, isSlug, isUrl, limitFor } from "@/lib/cms/limits";
+import { isEmail, isHexColor, isPath, isSlug, isUrl, limitFor } from "@/lib/cms/limits";
+import { isRichField, plainInline } from "@/lib/inline-text";
 
 export type FieldType =
   | "string"
@@ -14,12 +15,16 @@ export type FieldSpec = {
   label?: string;
   type: FieldType;
   required?: boolean;
-  format?: "email" | "url" | "slug" | "hex";
+  format?: "email" | "url" | "slug" | "hex" | "path";
   max?: number;
   enum?: readonly string[];
+  emptyLabel?: string; // optional dropdown: what its empty choice is called (default "Default")
   fields?: FieldSpec[]; // for object / object[]
   itemLabel?: string; // for object[] entries
   longText?: boolean; // string[] edited as one big text box (one block per line)
+  longTextNoun?: string; // what that box holds, for its hints (default "article")
+  plain?: boolean; // text without the Bold/Italic/Underline/Link buttons (headlines, search descriptions)
+  rich?: boolean; // string[] whose items are paragraphs with those buttons
   guide?: { diagram: string; title: string; steps: string[] }; // picture + directions shown above the field
 };
 
@@ -31,6 +36,7 @@ function checkFormat(value: string, format: FieldSpec["format"]): string | null 
   if (format === "url" && !isUrl(value)) return "must be a URL (http/https)";
   if (format === "slug" && !isSlug(value)) return "must be a slug (a-z, 0-9, hyphens)";
   if (format === "hex" && !isHexColor(value)) return "must be a hex colour (#rgb or #rrggbb)";
+  if (format === "path" && !isPath(value)) return "must be a site address starting with / (a-z, 0-9, hyphens and /)";
   return null;
 }
 
@@ -54,13 +60,15 @@ export function validateObject(fields: FieldSpec[], obj: unknown, prefix = ""): 
     if (!present) continue;
 
     const max = f.max ?? limitFor(f.key);
+    // Marks and link addresses do not count toward a paragraph's limit, only its words.
+    const lengthOf = (s: string) => (isRichField(f) ? plainInline(s).length : s.length);
 
     switch (f.type) {
       case "string":
       case "text": {
         if (typeof v !== "string") errors.push(`${at(f.key)} must be text`);
         else {
-          if (v.length > max) errors.push(`${at(f.key)} is too long (max ${max})`);
+          if (lengthOf(v) > max) errors.push(`${at(f.key)} is too long (max ${max})`);
           const fmt = checkFormat(v, f.format);
           if (fmt) errors.push(`${at(f.key)} ${fmt}`);
           if (f.enum && !f.enum.includes(v)) errors.push(`${at(f.key)} must be one of: ${f.enum.join(", ")}`);
@@ -78,7 +86,7 @@ export function validateObject(fields: FieldSpec[], obj: unknown, prefix = ""): 
         else
           v.forEach((item, i) => {
             if (typeof item !== "string") errors.push(`${at(f.key)}[${i}] must be text`);
-            else if (item.length > max) errors.push(`${at(f.key)}[${i}] is too long (max ${max})`);
+            else if (lengthOf(item) > max) errors.push(`${at(f.key)}[${i}] is too long (max ${max})`);
           });
         break;
       }

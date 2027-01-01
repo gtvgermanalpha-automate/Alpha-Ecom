@@ -11,6 +11,7 @@ import { PageTop } from "@/components/sections/page-top";
 import { Sign } from "@/components/sections/service-parts";
 import { Sized } from "@/components/shared/sized";
 import "@/styles/services.css";
+import { RichInline } from "@/components/shared/rich-text";
 
 const { title, description } = seo.platforms;
 
@@ -49,7 +50,7 @@ export default function PlatformsPage() {
         <div className="wrap band">
           <div className="grid items-end gap-x-16 gap-y-5 lg:grid-cols-12">
             <h2 className="t-d1 lg:col-span-8">{sectionCopy.platforms.title}</h2>
-            <p className="t-lead max-w-[44ch] font-[450] lg:col-span-4">{sectionCopy.platforms.description}</p>
+            <p className="t-lead max-w-[44ch] font-[450] lg:col-span-4"><RichInline text={sectionCopy.platforms.description} /></p>
           </div>
           <div className="mt-12 lg:mt-16"><Connector /></div>
           <p className="t-small mt-8 max-w-[78ch]">Shown by what each platform&apos;s own interface allows. Some need approval or a certain seller plan, which we check first.</p>
@@ -83,7 +84,7 @@ export default function PlatformsPage() {
             {around.map((a) => (
               <div key={a.name} className="reason sv-pass-item">
                 <dt className="t-d1">{a.name}</dt>
-                <dd className="t-lead mt-4 max-w-[46ch] font-[450]">{a.text}</dd>
+                <dd className="t-lead mt-4 max-w-[46ch] font-[450]"><RichInline text={a.text} /></dd>
               </div>
             ))}
           </dl>
