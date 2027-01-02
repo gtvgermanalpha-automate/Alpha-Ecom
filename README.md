@@ -2,7 +2,7 @@
 
 A production-ready, five-page marketing website for **Alpha Digital Solutions** — a marketplace
 **store-creation & management agency**. The site offers six services only:
-**Amazon, eBay, Etsy, OnBuy, TikTok Shop and Shopify** store creation and handling.
+**Amazon, eBay, OnBuy, TikTok Shop and Shopify** store creation and handling.
 
 The layout, section structure and interaction patterns follow a modern agency reference
 (sticky mega-nav → hero → awards carousel → about + animated counters → services grid →

@@ -1,4 +1,6 @@
 [
   { "from": "/services/performance-marketing", "to": "/services" },
-  { "from": "/blog/digital-marketing-trends", "to": "/blog" }
+  { "from": "/blog/digital-marketing-trends", "to": "/blog" },
+  { "from": "/services/etsy", "to": "/services/marketplace-management" },
+  { "from": "/blog/etsy-seo-ranking-your-listings-the-right-way", "to": "/blog" }
 ]

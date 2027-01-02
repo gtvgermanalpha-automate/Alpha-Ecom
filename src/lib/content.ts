@@ -224,7 +224,7 @@ export function itemHref(s: Service, title: string): string {
 }
 
 export const navData: NavData = {
-  // Operations stays out of the menu; the home page, the Services page and the footer lead to it.
+  // Operations stays out of the menu; the Services page and the footer lead to it.
   services: services.filter((s) => s.visual !== "Dispatch").map((s) => ({
     label: s.name,
     href: `/services/${s.slug}`,

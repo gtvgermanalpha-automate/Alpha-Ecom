@@ -38,7 +38,7 @@
       { "title": "Orders and compliance", "text": "Dispatch times, messages and policy checks, so account health is never a surprise." }
     ],
     "deliverables": ["A named account manager", "A clean, complete catalog", "A monthly report in plain language", "Policy issues flagged early"],
-    "platforms": ["ebay", "onbuy", "amazon", "etsy", "tiktok-shop", "shopify"],
+    "platforms": ["ebay", "onbuy", "amazon", "tiktok-shop", "shopify"],
     "faqs": [
       { "question": "Can you take over an account that is already running?", "answer": "Yes. We start with an audit of listings, policies and orders, then agree what changes first." },
       { "question": "Which marketplace should we add next?", "answer": "It depends on your products, margins and stock. We compare the channels with your own numbers before recommending one." },
@@ -87,7 +87,7 @@
       { "title": "Reporting and business intelligence", "text": "Sales, stock and margin by channel in one place." }
     ],
     "deliverables": ["A written daily routine", "One view of orders across channels", "Courier rules set up and tested", "A monthly operations review"],
-    "platforms": ["shopify", "ebay", "onbuy", "amazon", "etsy", "tiktok-shop"],
+    "platforms": ["shopify", "ebay", "onbuy", "amazon", "tiktok-shop"],
     "faqs": [
       { "question": "Do you store or ship the products?", "answer": "No. We run the systems and the order flow. Your warehouse, supplier or fulfillment partner ships the goods." },
       { "question": "Can you work with our existing team?", "answer": "Yes. We agree who does what, write it down and work from the same order list." },

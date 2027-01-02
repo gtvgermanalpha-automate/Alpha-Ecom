@@ -866,7 +866,7 @@ const defs: Omit<Collection, "validate">[] = [
   {
     id: "services",
     label: "Services",
-    description: "The five kinds of work. Each entry is a page and a block on the home page.",
+    description: "The four services. Each entry is a page; all but E-commerce Operations also show on the home page and in the menu.",
     file: "src/content/services.json",
     mode: "list",
     pagePath: "/services/",

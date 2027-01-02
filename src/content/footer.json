@@ -12,7 +12,6 @@
       { "label": "Amazon", "href": "/services/amazon" },
       { "label": "eBay", "href": "/services/ebay" },
       { "label": "OnBuy", "href": "/services/onbuy" },
-      { "label": "Etsy", "href": "/services/etsy" },
       { "label": "TikTok Shop", "href": "/services/tiktok-shop" }
     ] },
     { "heading": "Company", "links": [

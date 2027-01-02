@@ -32,7 +32,8 @@ export default function HomePage() {
     <Sized page="home">
       <Hero slides={slides} />
       <Positioning />
-      <ServiceScenes services={services} />
+      {/* Operations has its own page; it is not shown here or in the menu. */}
+      <ServiceScenes services={services.filter((s) => s.visual !== "Dispatch")} />
       <PlatformBand />
       <WorkFeature />
       <Reviews />

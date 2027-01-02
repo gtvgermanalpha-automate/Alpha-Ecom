@@ -15,7 +15,6 @@ const nodes: Node[] = [
   { id: "ebay", name: "eBay", logo: "/Ebay.png", gives: ["Products", "Prices", "Stock", "Orders"], takes: ["Products", "Prices", "Stock", "Tracking"] },
   { id: "onbuy", name: "OnBuy", logo: "/OnBuy.png", gives: ["Products", "Prices", "Stock", "Orders"], takes: ["Products", "Prices", "Stock", "Tracking"] },
   { id: "amazon", name: "Amazon", logo: "/amazon-logo-amazon-icon-transparent-free-png.webp", gives: ["Products", "Prices", "Stock", "Orders"], takes: ["Products", "Prices", "Stock", "Tracking"] },
-  { id: "etsy", name: "Etsy", logo: "/Etsy-circular.png", gives: ["Products", "Prices", "Stock", "Orders"], takes: ["Products", "Prices", "Stock", "Tracking"] },
   { id: "tiktok", name: "TikTok Shop", logo: "/TikTok.png", gives: ["Products", "Prices", "Stock", "Orders"], takes: ["Products", "Prices", "Stock", "Tracking"] },
   { id: "google", name: "Google", gives: [], takes: ["Products", "Prices", "Stock"] },
   { id: "meta", name: "Meta", gives: [], takes: ["Products", "Prices", "Stock"] },
@@ -55,7 +54,7 @@ export function Connector() {
         {nodes.filter(can).map((n) => (
           <label key={n.id} className="sv-key">
             <input type="radio" name={side} value={n.id} checked={value === n.id} disabled={other === n.id} onChange={() => set(n.id)} className="sr-only" />
-            {n.logo ? <Image src={n.logo} alt={n.name} width={96} height={44} className={cn("w-auto max-w-[78%] object-contain", ["etsy", "tiktok"].includes(n.id) ? "max-h-10" : "max-h-6")} /> : <span className="text-[0.9375rem] font-[560] leading-tight tracking-[-0.02em]">{n.name}</span>}
+            {n.logo ? <Image src={n.logo} alt={n.name} width={96} height={44} className={cn("w-auto max-w-[78%] object-contain", n.id === "tiktok" ? "max-h-10" : "max-h-6")} /> : <span className="text-[0.9375rem] font-[560] leading-tight tracking-[-0.02em]">{n.name}</span>}
           </label>
         ))}
       </div>
