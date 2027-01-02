@@ -20,7 +20,7 @@ export function Storefront({ className }: { className?: string }) {
   return (
     <Frame label="Example Shopify product page for a pair of trainers, with the Liquid theme code that shows live stock" className={cn("relative pb-[4.75rem] sm:pr-10", className)}>
       <div className="panel panel-lift overflow-hidden">
-        <div className="flex items-center justify-between border-b border-line px-5 py-3.5 text-[0.8125rem]">
+        <div className="flex items-center justify-between border-b border-line px-5 py-3.5 text-[0.875rem]">
           <span className="text-[1.0625rem] font-[620] tracking-[-0.04em]">Fieldnote Footwear</span>
           <span className="hidden gap-5 text-body sm:flex"><span>Trainers</span><span>Boots</span><span>Support</span></span>
           <span>Cart (1)</span>
@@ -40,7 +40,7 @@ export function Storefront({ className }: { className?: string }) {
           </div>
         </div>
       </div>
-      <pre className="panel-sys absolute bottom-0 right-0 max-w-[92%] overflow-hidden px-3.5 py-3.5 font-code text-[clamp(0.5625rem,2.85vw,0.75rem)] leading-[1.7] sm:px-5 sm:py-4 text-body-dark sm:text-[0.8125rem]"><code><span className="text-silver">{"{% if"}</span> variant.inventory_quantity <span className="text-silver">{"> 0 %}"}</span>{"\n  "}<span className="text-fore">{"{{ variant.inventory_quantity }}"}</span> left{"\n"}<span className="text-silver">{"{% endif %}"}</span></code></pre>
+      <pre className="panel-sys absolute bottom-0 right-0 max-w-[92%] overflow-hidden px-3.5 py-3.5 font-code text-[clamp(0.5625rem,2.85vw,0.75rem)] leading-[1.7] sm:px-5 sm:py-4 text-body-dark sm:text-[0.875rem]"><code><span className="text-silver">{"{% if"}</span> variant.inventory_quantity <span className="text-silver">{"> 0 %}"}</span>{"\n  "}<span className="text-fore">{"{{ variant.inventory_quantity }}"}</span> left{"\n"}<span className="text-silver">{"{% endif %}"}</span></code></pre>
     </Frame>
   );
 }
@@ -162,7 +162,7 @@ export function Dispatch({ className }: { className?: string }) {
           ))}
         </ul>
       </div>
-      <div className="panel panel-lift num absolute bottom-0 left-6 w-60 rotate-[-2.5deg] p-4 text-[0.75rem]">
+      <div className="panel panel-lift num absolute bottom-0 left-6 w-60 rotate-[-2.5deg] p-4 text-[0.8125rem]">
         <div className="flex justify-between border-b-2 border-ink pb-2"><span className="font-[620]">NEXT DAY</span><span>1 of 1</span></div>
         <svg viewBox="0 0 200 40" className="mt-3 h-9 w-full" preserveAspectRatio="none" aria-hidden>{Array.from({ length: 46 }, (_, i) => <rect key={i} x={i * 4.4} width={[1.2, 2.6, 1.8, 3][(i * 7) % 4]} height="40" fill="var(--ink)" />)}</svg>
         <p className="mt-2">Order 2041, {shelf.speaker.sku}</p>

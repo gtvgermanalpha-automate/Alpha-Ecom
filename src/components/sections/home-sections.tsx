@@ -2,35 +2,20 @@ import Image from "next/image";
 import Link from "next/link";
 import * as React from "react";
 
-import { about, faqs, insights, platforms, processSteps, projects, sectionCopy, testimonials, whyUs } from "@/lib/content";
-import { cn, keep } from "@/lib/utils";
-import { ArticleCard } from "@/components/shared/article-card";
+import { about, faqs, platforms, processSteps, projects, sectionCopy, testimonials, whyUs } from "@/lib/content";
+import { keep } from "@/lib/utils";
 import { FaqList } from "@/components/shared/faq-list";
 import { ProjectVisual } from "@/components/sections/project-visual";
-import { Film, type FilmName } from "@/components/film/film";
 import { RichInline } from "@/components/shared/rich-text";
 
-/** Pictures set into the statement, straight after the word they show. */
-const clips: Record<string, FilmName> = { store: "shopfront", marketplaces: "market", automate: "ride" };
-
-/** What we do, said once and large, with small pictures set into the line, then the figures. */
+/** What we do, said once and large, then the figures. */
 export function Positioning() {
-  const words = keep(sectionCopy.positioning.title).split(" ");
   return (
     <section className="sheet-top z-10 bg-paper">
       <div className="wrap pb-[clamp(5rem,9vw,8rem)] pt-[var(--band)]">
-        <h2 className="t-d1 max-w-[19ch] !leading-[1.1] lg:max-w-[24ch] [text-wrap:wrap]">
-          {words.map((w, i) => {
-            const film = clips[w.toLowerCase().replace(/[^a-z]/g, "")];
-            return (
-              <React.Fragment key={i}>
-                {film ? <span className="whitespace-nowrap">{w} <Film name={film} sizes="240px" className="clip-in !inline-block h-[0.74em] w-[1.7em] rounded-full align-[-0.06em]" /></span> : w}{" "}
-              </React.Fragment>
-            );
-          })}
-        </h2>
-        <div className="mt-12 grid lg:mt-16 lg:grid-cols-12">
-          <p className="t-lead max-w-[46ch] text-body lg:col-span-5 lg:col-start-8"><RichInline text={keep(sectionCopy.positioning.description)} /></p>
+        <h2 className="t-d1 max-w-[22ch]">{keep(sectionCopy.positioning.title)}</h2>
+        <div className="mt-8 lg:mt-10">
+          <p className="t-lead max-w-[56ch] text-body"><RichInline text={keep(sectionCopy.positioning.description)} /></p>
         </div>
         <div className="mt-16 grid gap-x-16 gap-y-10 border-t border-line pt-10 lg:mt-24 lg:grid-cols-12 lg:pt-14">
           <div className="lg:col-span-5">
@@ -65,7 +50,7 @@ export function PlatformBand() {
     </ul>
   );
   return (
-    <section className="bg-mist">
+    <section className="sheet-top z-10 bg-mist">
       <div className="py-[var(--band)]">
         <div className="wrap mb-10 grid items-end gap-x-16 gap-y-5 lg:mb-14 lg:grid-cols-12">
           <h2 className="t-d2 lg:col-span-7">{sectionCopy.platforms.title}</h2>
@@ -85,15 +70,15 @@ export function WhyAlpha() {
   return (
     <section className="on-stone bg-sage text-ink">
       <div className="wrap band">
-        <div className="grid gap-x-16 gap-y-5 pb-10 lg:grid-cols-12 lg:pb-16">
-          <h2 className="t-h3 lg:col-span-5">{sectionCopy.whyUs.title}</h2>
-          <p className="t-lead max-w-[48ch] font-[450] lg:col-span-6 lg:col-start-7"><RichInline text={sectionCopy.whyUs.description} /></p>
+        <div className="grid items-end gap-x-16 gap-y-5 pb-10 lg:grid-cols-12 lg:pb-16">
+          <h2 className="t-d1 lg:col-span-7">{sectionCopy.whyUs.title}</h2>
+          <p className="t-lead max-w-[44ch] font-[450] lg:col-span-5"><RichInline text={sectionCopy.whyUs.description} /></p>
         </div>
         <dl>
           {whyUs.map((r) => (
-            <div key={r.slug} className="reason grid items-baseline gap-x-16 gap-y-2 border-t border-ink/25 py-7 lg:grid-cols-12 lg:py-9">
-              <dt className="t-d2 lg:col-span-8">{keep(r.title)}</dt>
-              <dd className="t-body max-w-[36ch] font-[450] lg:col-span-4"><RichInline text={keep(r.description)} /></dd>
+            <div key={r.slug} className="reason grid items-baseline gap-x-16 gap-y-2 border-t border-ink/25 py-6 lg:grid-cols-12 lg:py-7">
+              <dt className="t-h2 lg:col-span-7">{keep(r.title)}</dt>
+              <dd className="t-body max-w-[44ch] font-[450] lg:col-span-5"><RichInline text={keep(r.description)} /></dd>
             </div>
           ))}
         </dl>
@@ -107,7 +92,7 @@ export function WorkFeature({ limit = 3 }: { limit?: number }) {
   const list = projects.slice(0, limit);
   if (!list.length) return null;
   return (
-    <section className="bg-paper">
+    <section className="relative z-10 bg-paper">
       <div className="wrap band">
         <div className="grid items-end gap-x-16 gap-y-5 lg:grid-cols-12">
           <h2 className="t-d1 lg:col-span-7">{sectionCopy.caseStudies.title}</h2>
@@ -131,16 +116,16 @@ export function ProjectRow({ project: p, index: i, as: H = "h3" }: { project: (t
       <div className="mt-7 grid items-start gap-x-12 gap-y-3 lg:grid-cols-12">
         <H className="t-h2 lg:col-span-6"><Link href={`/portfolio/${p.slug}`} className="svc-link after:absolute after:inset-0">{p.title}</Link></H>
         <p className="t-body max-w-[46ch] text-body lg:col-span-4"><RichInline text={p.excerpt} /></p>
-        <p className="lg:col-span-2 lg:justify-self-end"><span className="t-small inline-block whitespace-nowrap rounded-full bg-mist px-4 py-1.5 font-[540]">{p.kind === "Client project" ? p.client || "Client project" : p.kind}</span></p>
+        <p className="lg:col-span-2 lg:justify-self-end"><span className="t-small inline-block whitespace-nowrap rounded-full bg-white px-4 py-1.5 font-[540]">{p.kind === "Client project" ? p.client || "Client project" : p.kind}</span></p>
       </div>
     </article>
   );
 }
 
 /** The five steps climb: each one stands on the step before it. */
-export function Approach({ tone = "paper" }: { tone?: "paper" | "white" }) {
+export function Approach({ tone = "paper" }: { tone?: "paper" | "mist" }) {
   return (
-    <section className={tone === "white" ? "bg-white" : "bg-paper"}>
+    <section className={tone === "mist" ? "bg-mist" : "bg-paper"}>
       <div className="wrap band">
         <h2 className="t-d1 max-w-[14ch]">{sectionCopy.approach.title}</h2>
         {sectionCopy.approach.description ? <p className="t-lead mt-5 max-w-[50ch] text-body"><RichInline text={sectionCopy.approach.description} /></p> : null}
@@ -175,25 +160,6 @@ export function Reviews() {
               <figcaption className="t-small mt-5"><span className="font-[560]">{t.name}</span>, <span className="text-body">{t.role}, {t.company}</span></figcaption>
             </figure>
           ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function LatestGuides() {
-  const [lead, ...rest] = insights.slice(0, 4);
-  if (!lead) return null;
-  return (
-    <section className="bg-mist">
-      <div className="wrap band">
-        <div className="mb-12 flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
-          <h2 className="t-h2">{sectionCopy.insights.title}</h2>
-          <Link href="/blog" className="wire">All guides</Link>
-        </div>
-        <ArticleCard post={lead} wide />
-        <div className="mt-12 grid gap-x-8 gap-y-7 sm:grid-cols-2 sm:gap-y-12 lg:grid-cols-3">
-          {rest.map((p, i) => <div key={p.slug} className={cn(i === 2 && "sm:max-lg:hidden")}><ArticleCard post={p} /></div>)}
         </div>
       </div>
     </section>

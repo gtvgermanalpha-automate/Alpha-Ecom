@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { pageCopy, platforms, searchServices, seo, services } from "@/lib/content";
+import { itemHref, pageCopy, platforms, searchServices, seo, services } from "@/lib/content";
 import { shareMeta } from "@/lib/og";
 import { keep } from "@/lib/utils";
 import { CTA } from "@/components/sections/cta";
 import { Questions } from "@/components/sections/home-sections";
 import { PageTop } from "@/components/sections/page-top";
-import { QueryLinks, SignRail, anchor } from "@/components/sections/service-parts";
+import { QueryLinks, SignRail } from "@/components/sections/service-parts";
 import { serviceFilm } from "@/components/sections/service-scenes";
 import { ServiceSlats } from "@/components/sections/service-stage";
 import { Sized } from "@/components/shared/sized";
@@ -38,10 +38,13 @@ export default function ServicesPage() {
       <section className="sheet-top z-10 bg-paper" aria-label="Everything we do, by service">
         <div className="wrap band">
           {services.map((s) => (
-            <div key={s.slug} className="reason grid gap-x-12 gap-y-4 border-t border-line py-9 first:border-0 first:pt-0 lg:grid-cols-12 lg:py-14">
-              <p className="t-h4 max-w-[16ch] font-[540] text-strong lg:col-span-3 lg:pt-2"><Link href={`/services/${s.slug}`} className="wire">{keep(s.name)}</Link></p>
-              <ul className="sv-run-on lg:col-span-9">
-                {s.items.map((i) => <li key={i.title}><Link href={`/services/${s.slug}#${anchor(i.title)}`} prefetch={false} className="svc-link">{keep(i.title)}</Link></li>)}
+            <div key={s.slug} className="reason grid gap-x-12 gap-y-6 border-t border-line py-10 first:border-0 first:pt-0 lg:grid-cols-12 lg:py-16">
+              <div className="lg:col-span-5">
+                <h2 className="t-h2"><Link href={`/services/${s.slug}`} className="svc-link">{keep(s.name)}</Link></h2>
+                <p className="t-body mt-3 max-w-[38ch] text-body">{s.line}</p>
+              </div>
+              <ul className="grid content-start gap-x-10 sm:grid-cols-2 lg:col-span-7">
+                {s.items.map((i) => <li key={i.title} className="border-b border-line"><Link href={itemHref(s, i.title)} prefetch={false} className="t-h4 block py-3.5 font-[520] transition-colors hover:text-steel">{keep(i.title)}</Link></li>)}
               </ul>
             </div>
           ))}

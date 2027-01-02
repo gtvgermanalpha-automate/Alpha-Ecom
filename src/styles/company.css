@@ -14,7 +14,7 @@
   /* ─── Choices: the disc of the logo rolls in when one is picked, like the buttons ─── */
   .pick {
     position: relative; isolation: isolate; overflow: clip; display: inline-flex; align-items: center; min-height: 3rem; padding: 0.5rem 1.25rem;
-    border-radius: 99rem; background: var(--mist); color: var(--ink); font-size: 1rem; font-weight: 520; letter-spacing: -0.008em; line-height: 1.2; cursor: pointer;
+    border-radius: 99rem; background: var(--sky); color: var(--ink); font-size: 1rem; font-weight: 520; letter-spacing: -0.008em; line-height: 1.2; cursor: pointer;
     transition: background-color 0.25s, scale 0.2s var(--ease);
   }
   .pick::before {
@@ -22,7 +22,7 @@
     background: var(--ink); translate: -100% -50%; transition: translate 0.5s var(--ease);
   }
   .pick svg { width: 0.95rem; height: 0.95rem; margin-right: -0.95rem; scale: 0; transition: scale 0.35s var(--ease), margin 0.35s var(--ease); }
-  .pick:hover { background: var(--stone-soft); }
+  .pick:hover { background: var(--silver); }
   .pick:active { scale: 0.97; }
   .pick:has(:checked) { color: #fff; }
   .pick:has(:checked)::before { translate: 0 -50%; }
@@ -47,10 +47,8 @@
   .story-film[data-state="under"] { z-index: 1; visibility: visible; }
   .story-film[data-state="on"] { z-index: 2; visibility: visible; animation: co-circle 0.9s cubic-bezier(0.5, 0, 0.15, 1) both; }
   .story-film[data-state="first"] { z-index: 2; visibility: visible; }
-  .story-text { transition: opacity 0.5s; }
   @media (width >= 1024px) {
     .story-text { min-height: 78svh; display: flex; align-items: center; }
-    .story-text[data-on="false"] { opacity: 0.6; }
     .story-text:first-child { min-height: 62svh; }
   }
 
@@ -113,7 +111,7 @@
   /* ─── Questions ─── */
   .faq .ask > summary { align-items: center; padding-block: 1.5rem; }
   .faq .ask > summary:hover { color: var(--strong); }
-  .faq .cross { width: 2.75rem; height: 2.75rem; margin: 0; border-radius: 50%; background: var(--stone-soft); transition: background-color 0.3s, color 0.3s; color: var(--ink); }
+  .faq .cross { width: 2.75rem; height: 2.75rem; margin: 0; border-radius: 50%; background: var(--sky); transition: background-color 0.3s, color 0.3s; color: var(--ink); }
   .faq .cross::before { width: 0.9375rem; }
   .faq .cross::after { height: 0.9375rem; }
   .faq .ask > summary:hover .cross, .faq .ask[open] .cross { background: var(--stone); }
@@ -129,8 +127,8 @@
   .foot-link:hover, .foot-link:focus-visible { background-size: 100% 2px; }
 
   /* A statement on a dark or stone ground that fills as it is read. */
-  .co-read > span { --off: #6c727c; --on: #fff; }
-  .on-stone .co-read > span { --off: #7c828b; --on: var(--ink); }
+  .co-read > span { --off: #aab5c1; --on: #fff; }
+  .on-stone .co-read > span { --off: #5d6874; --on: var(--ink); }
 
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {

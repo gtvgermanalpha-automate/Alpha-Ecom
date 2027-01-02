@@ -45,7 +45,7 @@ export function NewsletterForm({ heading }: { heading: string }) {
     <form onSubmit={onSubmit} noValidate className="grid items-end gap-x-16 gap-y-7 lg:grid-cols-12">
       {/* Hidden from people; see lib/spam. */}
       <div className="absolute -left-[9999px]" aria-hidden><input ref={trap} name={TRAP_FIELD} type="text" tabIndex={-1} autoComplete="off" /></div>
-      <label htmlFor="newsletter-email" className="t-d2 min-w-0 max-w-[14ch] font-display max-sm:text-[2rem] lg:col-span-6">{heading}</label>
+      <label htmlFor="newsletter-email" className="t-h2 min-w-0 max-w-[24ch] lg:col-span-6">{heading}</label>
       <div className="min-w-0 lg:col-span-6">
         <div className="flex rounded-full bg-white p-2 focus-within:outline-[3px] focus-within:outline-offset-4 focus-within:outline-white">
           <input

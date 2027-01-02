@@ -1,43 +1,47 @@
 import Link from "next/link";
 
-import type { Service, Visual } from "@/lib/content";
-import { cn, keep } from "@/lib/utils";
+import { itemHref, type Service, type Visual } from "@/lib/content";
+import { keep } from "@/lib/utils";
 import { Film, type FilmName } from "@/components/film/film";
+import { SwipeScene } from "@/components/sections/swipe-scene";
 import { RichInline } from "@/components/shared/rich-text";
 
-/** The film that belongs to each kind of work, and how the words sit on it. */
-export const serviceFilm: Record<Visual, { film: FilmName; focus: string; at: string; shade: string }> = {
-  Storefront: { film: "shopfront", focus: "62% 50%", at: "items-end", shade: "linear-gradient(52deg, rgb(203 216 228 / .98) 22%, rgb(203 216 228 / .8) 38%, rgb(203 216 228 / 0) 62%)" },
-  Listings: { film: "market", focus: "55% 50%", at: "items-start", shade: "linear-gradient(162deg, rgb(203 216 228 / .96) 16%, rgb(203 216 228 / .74) 36%, rgb(203 216 228 / 0) 64%)" },
-  Mapping: { film: "ride", focus: "62% 50%", at: "items-end", shade: "linear-gradient(15deg, rgb(203 216 228 / .95) 10%, rgb(203 216 228 / 0) 62%)" },
-  Campaigns: { film: "climb", focus: "60% 50%", at: "items-start", shade: "linear-gradient(150deg, rgb(203 216 228 / .96) 18%, rgb(203 216 228 / .74) 36%, rgb(203 216 228 / 0) 58%)" },
-  Dispatch: { film: "racks", focus: "60% 50%", at: "items-end", shade: "linear-gradient(75deg, rgb(203 216 228 / .94) 8%, rgb(203 216 228 / 0) 60%)" },
+/** The film that belongs to each kind of work, and the part of it that stays in view. */
+export const serviceFilm: Record<Visual, { film: FilmName; focus: string }> = {
+  Storefront: { film: "shopfront", focus: "62% 50%" },
+  Listings: { film: "market", focus: "55% 50%" },
+  Mapping: { film: "ride", focus: "62% 50%" },
+  Campaigns: { film: "climb", focus: "60% 50%" },
+  Dispatch: { film: "racks", focus: "60% 50%" },
 };
 
-/** Full-screen films, one per service, each sliding over the one before. */
+/** Full-screen films, one per service, each sliding over the one before. Operations then swipes through its steps. */
 export function ServiceScenes({ services }: { services: Service[] }) {
   return (
     <section id="services" className="scenes bg-stone" aria-label="Services">
       {services.map((s) => {
         const f = serviceFilm[s.visual] ?? serviceFilm.Storefront;
+        const head = (
+          <>
+            <h3 className="t-h2"><Link href={`/services/${s.slug}`} className="svc-link">{keep(s.name)}</Link></h3>
+            <p className="scene-intro t-body mt-3.5 text-body"><RichInline text={keep(s.summary)} /></p>
+          </>
+        );
+        const foot = <Link href={`/services/${s.slug}`} prefetch={false} aria-label={`See ${s.name}`} className="btn btn-ink btn-sm mt-5">See this service</Link>;
+        if (s.visual === "Dispatch") return <SwipeScene key={s.slug} head={head} foot={foot} steps={s.items.slice(0, 4).map((i) => ({ title: i.title, text: <RichInline text={keep(i.text)} /> }))} />;
         return (
           <article key={s.slug} className="scene">
             <div className="scene-in on-stone bg-stone text-ink">
               <Film name={f.film} fill focus={f.focus} />
-              <div className="scene-shade" style={{ background: f.shade, "--to": f.at === "items-start" ? "180deg" : "0deg" } as React.CSSProperties} aria-hidden />
-              <div className={cn("scene-text wrap relative flex h-full pb-[clamp(2rem,7svh,5rem)] pt-[calc(var(--head)+2rem)]", f.at)}>
-                <div className="grid w-full items-end gap-x-12 gap-y-6 lg:grid-cols-12">
-                  <div className="lg:col-span-7">
-                    <h3 className="t-d1">
-                      <Link href={`/services/${s.slug}`} className="after:absolute after:inset-0 focus-visible:outline-offset-8">{keep(s.name)}</Link>
-                    </h3>
-                    <p className="t-lead mt-5 max-w-[46ch] font-[450]"><RichInline text={keep(s.summary)} /></p>
-                  </div>
-                  <ul className="flex flex-wrap gap-2 max-lg:hidden lg:col-span-5 lg:justify-end">
-                    {s.items.slice(0, 6).map((i) => (
-                      <li key={i.title} className="rounded-full bg-white/75 px-4 py-2 text-[0.9375rem] font-[500] backdrop-blur-md">{i.title}</li>
+              <div className="scene-text wrap relative flex h-full items-end pb-[clamp(1.25rem,6svh,4.5rem)] pt-[calc(var(--head)+1rem)]">
+                <div className="scene-card">
+                  {head}
+                  <ul className="mt-5">
+                    {s.items.slice(0, 3).map((i) => (
+                      <li key={i.title}><Link href={itemHref(s, i.title)} prefetch={false} className="block py-2.5 font-[540] transition-colors hover:text-steel">{i.title}</Link></li>
                     ))}
                   </ul>
+                  {foot}
                 </div>
               </div>
             </div>

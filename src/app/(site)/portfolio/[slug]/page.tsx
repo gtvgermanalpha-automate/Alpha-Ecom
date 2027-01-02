@@ -63,7 +63,7 @@ export default async function ProjectPage({ params }: Props) {
           </div>
           <dl className="mt-14 grid gap-x-16 gap-y-8 lg:mt-20 lg:grid-cols-12">
             <div className="lg:col-span-4 lg:col-start-4"><dt className="t-small text-body">Type of work</dt><dd className="t-h3 mt-1.5">{p.area}</dd></div>
-            {p.stack.length ? <div className="lg:col-span-5"><dt className="t-small text-body">Built with</dt><dd><ul className="mt-3 flex flex-wrap gap-2">{p.stack.map((s) => <li key={s} className="rounded-full bg-mist px-4 py-2 font-[520]">{s}</li>)}</ul></dd></div> : null}
+            {p.stack.length ? <div className="lg:col-span-5"><dt className="t-small text-body">Built with</dt><dd><ul className="mt-3 flex flex-wrap gap-2">{p.stack.map((s) => <li key={s} className="rounded-full bg-white px-4 py-2 font-[520]">{s}</li>)}</ul></dd></div> : null}
           </dl>
         </div>
       </section>

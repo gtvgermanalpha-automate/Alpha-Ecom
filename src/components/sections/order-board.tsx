@@ -160,7 +160,7 @@ export function OrderBoard() {
                 type="button"
                 onClick={() => { touched.current = true; buy(c.id); }}
                 aria-label={`Buy one on ${c.name}`}
-                className="board-buy rounded-full bg-brand text-[0.8125rem] font-[560] text-ink transition-colors hover:bg-ink hover:text-white active:translate-y-px"
+                className="board-buy rounded-full bg-ink text-[0.875rem] font-[560] text-white transition-colors hover:bg-steel active:translate-y-px"
               >
                 Buy one
               </button>
@@ -183,7 +183,7 @@ export function OrderBoard() {
         <div className="board-ops">
           <div data-node="orders" className="panel-sys settle overflow-hidden" style={{ animationDelay: "260ms" }}>
             <p className="t-note border-b border-ink-line px-4 py-2.5 text-body-dark">Orders</p>
-            <ul className="num text-[0.8125rem]">
+            <ul className="num text-[0.875rem]">
               {orders.map((o) => (
                 <li key={o.no} className={cn("flex items-center gap-2.5 whitespace-nowrap border-b border-ink-line px-4 py-2.5 last:border-0", o.fresh && "drop-in")}>
                   <span className={cn("size-2 shrink-0 rounded-full", o.state === "New" ? "bg-stone" : o.state === "Sent" ? "bg-ink-line" : "bg-silver")} aria-hidden />
@@ -198,14 +198,14 @@ export function OrderBoard() {
             <svg viewBox="0 0 64 44" className="h-11 w-16 shrink-0" aria-hidden>
               {[0, 5, 8, 14, 17, 23, 29, 32, 38, 41, 47, 50, 56, 61].map((x, i) => <rect key={x} x={x} width={i % 3 === 0 ? 3 : 1.6} height="44" fill="var(--ink)" />)}
             </svg>
-            <p className="num text-[0.8125rem] leading-snug">
+            <p className="num text-[0.875rem] leading-snug">
               <span className="block font-[540]">Courier label</span>
               <span className="text-body">Order {orders.find((o) => o.state !== "New")?.no}</span>
             </p>
           </div>
           <div data-node="today" className="panel-sys settle hidden p-4 sm:block" style={{ animationDelay: "400ms" }}>
             <p className="t-note text-body-dark">Orders today</p>
-            <ul className="num mt-3 space-y-2 text-[0.8125rem]">
+            <ul className="num mt-3 space-y-2 text-[0.875rem]">
               {channels.map((c) => (
                 <li key={c.id} className="grid grid-cols-[3.6rem_1fr_1.25rem] items-center gap-2">
                   <span className="text-body-dark">{c.name}</span>

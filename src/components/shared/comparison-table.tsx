@@ -56,7 +56,7 @@ export function ComparisonTable({
                 <td
                   key={`${col}-${i}`}
                   data-label={col.replace(/\*/g, "")}
-                  className="px-6 py-5 align-top text-base leading-relaxed text-body lg:px-8 max-md:block max-md:px-0 max-md:py-2 max-md:before:mb-0.5 max-md:before:block max-md:before:text-[0.8125rem] max-md:before:font-[540] max-md:before:text-ink max-md:before:content-[attr(data-label)]"
+                  className="px-6 py-5 align-top text-base leading-relaxed text-body lg:px-8 max-md:block max-md:px-0 max-md:py-2 max-md:before:mb-0.5 max-md:before:block max-md:before:text-[0.875rem] max-md:before:font-[540] max-md:before:text-ink max-md:before:content-[attr(data-label)]"
                 >
                   <RichInline text={row.cells?.[i] ?? ""} />
                 </td>

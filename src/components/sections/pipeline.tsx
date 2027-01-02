@@ -109,7 +109,7 @@ export function Pipeline({ film, heading, intro }: { film?: boolean; heading?: s
     <div key="source">
       <p className="t-small text-body-dark">supplier-stock.csv, as it arrived</p>
       <div className="no-bar mt-4 overflow-x-auto" tabIndex={0} role="group" aria-label="Supplier file, scrollable">
-        <table className="num w-full min-w-[34rem] text-left font-code text-[0.8125rem]">
+        <table className="num w-full min-w-[34rem] text-left font-code text-[0.875rem]">
           <thead className="text-body-dark"><tr>{["CODE", "DESC", "COL", "QTY", "COST"].map((h) => <th key={h} className="border-b border-ink-line py-2.5 pr-5 font-normal">{h}</th>)}</tr></thead>
           <tbody>
             {[["0417", "HEADPHNS STUDIO 40MM  BLK", "Blk", "48", "62"], ["417-B", "headphones studio blue", "", "12 pcs", "£62.00"], ["0418", "SPKR DESK PAIR", "Black", "-3", "88"]].map((r, i) => (
@@ -129,7 +129,7 @@ export function Pipeline({ film, heading, intro }: { film?: boolean; heading?: s
       {[["Name", "HEADPHNS STUDIO 40MM  BLK", product.name], ["Code", "0417", product.sku], ["Color", "Blk", "Black"], ["Driver size", "inside the name", "40 mm"], ["Barcode", "missing", "Found in the supplier's catalog"], ["Weight", "missing", "Sent to a person to measure"]].map(([f, a, b], i) => (
         <div key={f} className="grid grid-cols-[1fr_1.4fr] items-baseline gap-x-5 border-b border-ink-line py-3 text-[0.9375rem] last:border-0 sm:grid-cols-[7rem_1fr_1.2fr]">
           <span className="text-body-dark max-sm:row-span-2">{f}</span>
-          <span className="font-code text-[0.8125rem] text-body-dark line-through decoration-ink-line decoration-2">{a}</span>
+          <span className="font-code text-[0.875rem] text-body-dark line-through decoration-ink-line decoration-2">{a}</span>
           <span className={cn("font-[540]", i === 5 && "text-silver")}>{b}</span>
         </div>
       ))}
@@ -143,7 +143,7 @@ export function Pipeline({ film, heading, intro }: { film?: boolean; heading?: s
           </button>
         ))}
       </div>
-      <pre key={market} className="swap no-bar mt-5 overflow-x-auto font-code text-[0.8125rem] leading-[1.85] text-body-dark" tabIndex={0}>
+      <pre key={market} className="swap no-bar mt-5 overflow-x-auto font-code text-[0.875rem] leading-[1.85] text-body-dark" tabIndex={0}>
         <code>
           {(market === "ebay"
             ? [["sku", `"${product.sku}"`], ["title", '"Studio Headphones Over-Ear Wired 40mm Black"'], ["condition", '"NEW"'], ["aspects.Color", '["Black"]'], ["price", `"${priceFor(cost, 0.13).toFixed(2)}"`], ["quantity", `${stock}`]]

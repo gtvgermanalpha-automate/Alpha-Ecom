@@ -9,9 +9,11 @@ import { ButtonLink } from "@/components/ui/button";
 import { CTA } from "@/components/sections/cta";
 import { Questions } from "@/components/sections/home-sections";
 import { PageTop } from "@/components/sections/page-top";
+import { OrderBoard } from "@/components/sections/order-board";
 import { Pipeline } from "@/components/sections/pipeline";
 import { anchor, QueryLinks, SignRail } from "@/components/sections/service-parts";
 import { serviceFilm } from "@/components/sections/service-scenes";
+import { WhenSeen } from "@/components/shared/when-seen";
 import { WorkVisual } from "@/components/visuals";
 import "@/styles/services.css";
 import { RichInline } from "@/components/shared/rich-text";
@@ -47,6 +49,19 @@ export function ServicePage({ service: s }: { service: Service }) {
       {s.visual === "Mapping" ? (
         <section id="automation" className="lit relative bg-sky pb-[calc(var(--round)+1rem)]">
           <Pipeline film heading={sectionCopy.pipeline.title} intro={sectionCopy.pipeline.description} />
+        </section>
+      ) : null}
+
+      {/* One sale, every channel: pressed by the visitor. */}
+      {s.visual === "Listings" ? (
+        <section className="lit relative bg-sky pb-[calc(var(--round)+1rem)]">
+          <div className="wrap band">
+            <div className="mb-14 grid items-end gap-x-16 gap-y-5 lg:mb-20 lg:grid-cols-12">
+              <h2 className="t-d1 lg:col-span-7">{sectionCopy.ecosystem.title}</h2>
+              <p className="t-lead max-w-[44ch] text-body-dark lg:col-span-5"><RichInline text={sectionCopy.ecosystem.description} /></p>
+            </div>
+            <WhenSeen><OrderBoard /></WhenSeen>
+          </div>
         </section>
       ) : null}
 

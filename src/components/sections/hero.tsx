@@ -7,7 +7,7 @@ import * as React from "react";
 import { keep } from "@/lib/utils";
 
 /** How long a slide stays up, in milliseconds. */
-const STAY = 6500;
+const STAY = 2000;
 
 /** The sets built for this carousel. Each has its own wall color and a deep shade of it for the words. */
 const SETS = {
@@ -56,7 +56,7 @@ const words = (title: string) =>
 /**
  * The opening of the home page: one set per slide, its caption in the arch behind it and an arrow
  * at each end. It changes by itself, with the arrows or with a swipe. It waits while the pointer is
- * on the caption or an arrow, while the keyboard is in it and while it is out of view.
+ * on a linked title or an arrow, while the keyboard is in it and while it is out of view.
  */
 export function Hero({ slides }: { slides: Slide[] }) {
   const n = slides.length;
@@ -69,21 +69,30 @@ export function Hero({ slides }: { slides: Slide[] }) {
   const turn = React.useRef(0);
   const down = React.useRef<{ x: number; y: number } | null>(null);
 
-  // The other pictures load once the page itself has, and only then does it start to move.
+  // The other pictures load once the page itself has and the visitor moves, touches or scrolls, or
+  // after three quiet seconds. Until then a slow phone has enough to do.
   React.useEffect(() => {
     let id = 0;
-    const start = () => {
-      id = window.setTimeout(() => {
+    const signs = ["pointermove", "pointerdown", "scroll", "keydown"] as const;
+    const begin = () => {
+      stop();
+      React.startTransition(() => {
         setAll(true);
         setPlaying(!matchMedia("(prefers-reduced-motion: reduce)").matches);
-      }, 600);
+      });
+    };
+    const start = () => {
+      id = window.setTimeout(begin, 3000);
+      signs.forEach((n) => window.addEventListener(n, begin, { passive: true, once: true }));
+    };
+    const stop = () => {
+      clearTimeout(id);
+      window.removeEventListener("load", start);
+      signs.forEach((n) => window.removeEventListener(n, begin));
     };
     if (document.readyState === "complete") start();
     else window.addEventListener("load", start, { once: true });
-    return () => {
-      clearTimeout(id);
-      window.removeEventListener("load", start);
-    };
+    return stop;
   }, []);
 
   const [away, setAway] = React.useState(false);
@@ -170,8 +179,8 @@ export function Hero({ slides }: { slides: Slide[] }) {
           {slides.map((s, i) => {
             const Title = i === 0 ? "h1" : "h2";
             return (
-              <div key={i} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${n}`} className="hs-text" style={tint(s)} data-on={i === at || undefined} data-first={from === null || undefined} inert={i !== at} {...over}>
-                <Title className="t-d1 opening-title">{s.href ? <Link href={s.href} prefetch={false} className="hs-link">{words(s.title)}</Link> : words(s.title)}</Title>
+              <div key={i} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${n}`} className="hs-text" style={tint(s)} data-on={i === at || undefined} data-first={from === null || undefined} inert={i !== at}>
+                <Title className="t-d1 opening-title">{s.href ? <Link href={s.href} prefetch={false} className="hs-link" {...over}>{words(s.title)}</Link> : words(s.title)}</Title>
                 <p className="t-lead hs-line">{keep(s.text)}</p>
               </div>
             );

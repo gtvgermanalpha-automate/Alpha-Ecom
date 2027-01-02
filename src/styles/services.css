@@ -16,7 +16,7 @@
   /* ─── Five films side by side; the one you point at opens ─── */
   .sv-slats { display: grid; gap: 0.625rem; }
   .sv-slat { position: relative; min-height: 11rem; border-radius: var(--round); overflow: clip; background: var(--stone); }
-  .sv-slat-shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgb(203 216 228 / 0.96) 10%, rgb(203 216 228 / 0.74) 40%, rgb(203 216 228 / 0) 76%); }
+  .sv-slat-shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgb(214 226 237 / 0.98) 18%, rgb(214 226 237 / 0.9) 42%, rgb(214 226 237 / 0) 74%); }
   .sv-slat-text { position: absolute; inset: auto 0 0; padding: 1.25rem 1.5rem 1.375rem; }
   @media (width >= 1024px) {
     .sv-slats { display: flex; height: clamp(22rem, 54svh, 42rem); }
@@ -29,10 +29,6 @@
     .sv-slat-line > span { overflow: hidden; width: 22rem; }
   }
 
-  /* Work named in running text, each part a way in. */
-  .sv-run-on { font-family: var(--font-display); font-size: calc(clamp(1.5rem, 1.1rem + 1.75vw, 2.75rem) * var(--h, 1)); line-height: 1.22; letter-spacing: -0.034em; font-weight: 500; }
-  .sv-run-on li { display: inline; }
-  .sv-run-on li:not(:last-child)::after { content: "\a0\2022\20"; color: #9aa0a8; }
 
   /* ─── Shop signs: every platform hangs from its own two cords ─── */
   .sv-sign { --cord: 4rem; --up: 0rem; position: relative; padding-top: var(--cord); transform-origin: 50% calc(var(--up) * -1); }

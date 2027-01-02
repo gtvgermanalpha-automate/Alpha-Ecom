@@ -212,16 +212,25 @@ export const textSizes = sizesData;
 /* ─── Navigation ─── */
 
 export type NavData = {
-  /** The main services, each with its first three kinds of work. */
+  /** The services in the menu. Marketplace Management lists the platforms, each with its own page; the others their first three kinds of work. */
   services: { label: string; href: string; items: { label: string; href: string }[] }[];
   solutions: { label: string; href: string; line: string }[];
-  platforms: { label: string; href: string; logo: string }[];
 };
 
+/** Where a kind of work leads: "eBay management" to the eBay page, anything else to its place on the service page. */
+export function itemHref(s: Service, title: string): string {
+  const platform = s.visual === "Listings" ? platforms.find((p) => title.startsWith(`${p.name} `)) : undefined;
+  return platform ? `/services/${platform.slug}` : `/services/${s.slug}#${anchor(title)}`;
+}
+
 export const navData: NavData = {
-  services: services.map((s) => ({ label: s.name, href: `/services/${s.slug}`, items: s.items.slice(0, 3).map((i) => ({ label: i.title, href: `/services/${s.slug}#${anchor(i.title)}` })) })),
+  // Operations stays out of the menu; the home page, the Services page and the footer lead to it.
+  services: services.filter((s) => s.visual !== "Dispatch").map((s) => ({
+    label: s.name,
+    href: `/services/${s.slug}`,
+    items: s.visual === "Listings" ? platforms.map((p) => ({ label: p.name, href: `/services/${p.slug}` })) : s.items.slice(0, 3).map((i) => ({ label: i.title, href: itemHref(s, i.title) })),
+  })),
   solutions: solutions.map((s) => ({ label: s.name, href: `/solutions#${s.slug}`, line: s.situation })),
-  platforms: platforms.map((m) => ({ label: m.name, href: `/services/${m.slug}`, logo: m.logo })),
 };
 
 /** Name + address of any page under /services, whichever list it comes from. */

@@ -254,16 +254,16 @@ const defs: Omit<Collection, "validate">[] = [
     mode: "object",
     fields: [
       { key: "day", label: "Home: the daylight screen that opens as you scroll", type: "object", fields: headingFields },
-      { key: "positioning", label: "Home: the large statement with small pictures (after the words store, marketplaces and automate)", type: "object", fields: headingFields },
-      { key: "ecosystem", label: "Home: the Buy one demonstration", type: "object", fields: headingFields },
+      { key: "positioning", label: "Home: the large statement", type: "object", fields: headingFields },
+      { key: "ecosystem", label: "Marketplace Management page: the Buy one demonstration", type: "object", fields: headingFields },
       { key: "services", label: "Home: the five services", type: "object", fields: headingFields },
-      { key: "pipeline", label: "Home: the automation demonstration", type: "object", fields: headingFields },
+      { key: "pipeline", label: "E-commerce Automation page: the demonstration", type: "object", fields: headingFields },
       { key: "platforms", label: "Home: the row of platforms", type: "object", fields: headingFields },
       { key: "whyUs", label: "Why Alpha Digital Solutions", type: "object", fields: headingFields },
       { key: "caseStudies", label: "Home: work", type: "object", fields: headingFields },
       { key: "approach", label: "Our approach", type: "object", fields: headingFields },
       { key: "testimonials", label: "Client reviews (hidden while there are none)", type: "object", fields: headingFields },
-      { key: "insights", label: "Home: guides", type: "object", fields: headingFields },
+      { key: "insights", label: "Guides (not shown on the site at the moment)", type: "object", fields: headingFields },
       { key: "faq", label: "Questions", type: "object", fields: headingFields },
       { key: "locations", label: "Regions (Contact page)", type: "object", fields: headingFields },
       { key: "cta", label: "Closing call to action", type: "object", fields: headingFields },
@@ -634,7 +634,7 @@ const defs: Omit<Collection, "validate">[] = [
       {
         key: "menuColumn",
         label:
-          "Menu: Left (selling platforms, in the Services menu), Right (SEO services, on the Services page) or Hidden (on neither). Default = Right. The column headings are edited under Section headings",
+          "Menu: Left (selling platforms, in the menu under Marketplace Management), Right (SEO services, on the Services page) or Hidden (on neither). Default = Right. The column headings are edited under Section headings",
         type: "string",
         enum: MENU_COLUMNS,
       },
@@ -966,7 +966,7 @@ const defs: Omit<Collection, "validate">[] = [
     mode: "list",
     pagePath: "/blog/",
     pageRedirects: true,
-    orderNote: "The Guides page, the menu and the home page show the articles in this order: number 1 is the large one. Set a card's position with the number box or the arrows.",
+    orderNote: "The Guides page shows the articles in this order: number 1 is the large one. Set a card's position with the number box or the arrows.",
     titleField: "title",
     fields: [
       { key: "slug", type: "string", format: "slug", required: true },

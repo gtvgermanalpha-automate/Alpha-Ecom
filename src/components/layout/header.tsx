@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import * as React from "react";
@@ -175,40 +174,24 @@ export function Header({ nav, email }: { nav: NavData; email: string }) {
         >
           <div className="wrap pb-11 pt-6">
             {m.key === "services" ? (
-              <div className="grid grid-cols-12 gap-x-12">
-                <div className="col-span-7">
-                  <p id="menu-what" className="t-small text-body">What we do</p>
-                  <ul aria-labelledby="menu-what" className="mt-4 grid grid-cols-2 gap-x-10 gap-y-7">
-                    {nav.services.map((s) => (
-                      <li key={s.href}>
-                        <Link prefetch={open === m.key ? null : false} href={s.href} className="block py-1 font-display text-[1.5rem] font-[500] leading-tight tracking-[-0.03em] transition-colors hover:text-strong">{s.label}</Link>
-                        <ul className="mt-1.5">
-                          {s.items.map((i) => (
-                            <li key={i.href}><Link prefetch={false} href={i.href} className="t-small block py-1 text-body transition-colors hover:text-strong">{i.label}</Link></li>
-                          ))}
-                        </ul>
-                      </li>
-                    ))}
-                  </ul>
-                  <Link prefetch={open === m.key ? null : false} href="/services" className="wire t-small mt-7 inline-block">All services</Link>
-                </div>
-                <div className="col-span-5 flex flex-col items-start border-l border-line pl-12">
-                  <p id="menu-platforms" className="t-small text-body">Platforms we work with</p>
-                  <ul aria-labelledby="menu-platforms" className="mt-5 grid w-full grid-cols-3 gap-x-3 gap-y-5">
-                    {nav.platforms.map((p) => (
-                      <li key={p.href}>
-                        <Link prefetch={open === m.key ? null : false} href={p.href} className="group block">
-                          <span className="grid h-24 place-items-center rounded-[1.25rem] bg-mist px-5 transition-colors duration-300 group-hover:bg-stone-soft">
-                            <Image src={p.logo} alt="" width={110} height={48} className="max-h-10 w-auto max-w-full object-contain" />
-                          </span>
-                          <span className="t-small mt-2 block font-[540] group-hover:text-strong">{p.label}</span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                  <Link prefetch={open === m.key ? null : false} href="/platforms" className="wire t-small mt-auto inline-block">See what can sync</Link>
-                </div>
-              </div>
+              <>
+                <ul className="grid grid-cols-3 gap-x-14 pt-2">
+                  {nav.services.map((s) => (
+                    <li key={s.href}>
+                      <Link prefetch={open === m.key ? null : false} href={s.href} className="block border-b border-line pb-3.5 pt-1 font-display text-[1.5rem] font-[500] leading-tight tracking-[-0.03em] transition-colors hover:text-steel">{s.label}</Link>
+                      <ul className={cn("mt-2.5", s.items.length > 4 && "grid grid-cols-2 gap-x-6")}>
+                        {s.items.map((i) => (
+                          <li key={i.href}><Link prefetch={false} href={i.href} className="block py-2 text-[1.0625rem] font-[480] text-body transition-colors hover:text-ink"><span className="nav-word">{i.label}</span></Link></li>
+                        ))}
+                      </ul>
+                    </li>
+                  ))}
+                </ul>
+                <p className="t-small mt-8 flex gap-x-8">
+                  <Link prefetch={open === m.key ? null : false} href="/services" className="wire">All services</Link>
+                  <Link prefetch={open === m.key ? null : false} href="/platforms" className="wire">See what can sync</Link>
+                </p>
+              </>
             ) : (
               <div className="grid grid-cols-12 gap-x-12">
                 <p className="t-lead col-span-3 pt-3 text-body">Start with the problem you have.</p>
@@ -253,8 +236,7 @@ export function Header({ nav, email }: { nav: NavData; email: string }) {
               </summary>
               {m.key === "services" ? (
                 <div className="pb-5">
-                  {[...nav.services.map((s) => ({ label: s.label, links: [{ label: "Overview", href: s.href }, ...s.items] })),
-                    { label: "Platforms we work with", links: [...nav.platforms, { label: "See what can sync", href: "/platforms" }] }].map((g) => (
+                  {nav.services.map((s) => ({ label: s.label, links: [{ label: "Overview", href: s.href }, ...s.items] })).map((g) => (
                     <details key={g.label} name="sheet-services" className="ask !border-0">
                       <summary className="!py-3 hover:!text-silver">
                         <span className="text-[1.1875rem] font-[520] leading-snug">{g.label}</span>
@@ -268,6 +250,7 @@ export function Header({ nav, email }: { nav: NavData; email: string }) {
                     </details>
                   ))}
                   <Link href={m.href} className="block py-3 text-[1.1875rem] font-[520]">All services</Link>
+                  <Link href="/platforms" className="block py-3 text-[1.1875rem] font-[520]">See what can sync</Link>
                 </div>
               ) : (
                 <ul className="space-y-0.5 pb-5">
