@@ -8,7 +8,7 @@ import { Film, type FilmName } from "@/components/film/film";
 
 type Slat = { href: string; name: string; line: string; film: FilmName; focus: string };
 
-/** The five films side by side. The one pointed at, or reached with the keyboard, opens. */
+/** The films side by side. The one pointed at, or reached with the keyboard, opens. */
 export function ServiceSlats({ items }: { items: Slat[] }) {
   const [open, setOpen] = React.useState(0);
   const [wide, setWide] = React.useState(true);

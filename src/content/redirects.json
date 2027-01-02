@@ -1,1 +1,4 @@
-[]
+[
+  { "from": "/services/performance-marketing", "to": "/services" },
+  { "from": "/blog/digital-marketing-trends", "to": "/blog" }
+]

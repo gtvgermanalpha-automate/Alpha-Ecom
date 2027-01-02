@@ -23,6 +23,7 @@ export function Sized({
   return (
     <div
       className="sized"
+      data-page={page}
       data-heading-size={heading || fromCms?.headingSize || "Medium"}
       data-text-size={text || fromCms?.textSize || "Medium"}
     >

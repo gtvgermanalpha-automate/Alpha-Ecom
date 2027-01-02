@@ -245,7 +245,7 @@
   .ask .cross::before, .ask .cross::after { content: ""; position: absolute; inset: 0; margin: auto; background: currentColor; transition: transform 0.35s var(--ease); }
   .ask .cross::before { height: 2px; width: 100%; }
   .ask .cross::after { width: 2px; height: 100%; }
-  .ask[open] .cross::after { transform: rotate(90deg); }
+  .ask[open] > summary .cross::after { transform: rotate(90deg); }
   .ask::details-content { height: 0; overflow: clip; transition: height 0.4s var(--ease), content-visibility 0.4s allow-discrete; }
   .ask[open]::details-content { height: auto; }
 
@@ -396,6 +396,17 @@
 
   /* ─── Service scenes: full-screen films that slide over one another ─── */
   .scenes { position: relative; }
+  /* Phones and tablets: a part of the home page is only laid out as it comes near. Each has its
+     usual height set aside, so the scroll bar stays steady. */
+  @media (width < 1024px) {
+    .sized[data-page="home"] > :nth-child(n + 3) { content-visibility: auto; contain-intrinsic-size: auto 100vw auto var(--tall, 1500px); }
+    .sized[data-page="home"] > .scenes { --tall: 400svh; }
+    .sized[data-page="home"] > #automation { --tall: 2200px; }
+    .sized[data-page="home"] > :nth-child(5) { --tall: 520px; }
+    .sized[data-page="home"] > :nth-child(6) { --tall: 3350px; }
+    .sized[data-page="home"] > #faq { --tall: 860px; }
+    .sized[data-page="home"] > :last-child { --tall: 1000px; }
+  }
   .scene { position: relative; height: 100svh; min-height: 36rem; }
   .scene-in { position: relative; height: 100%; overflow: clip; border-radius: var(--round) var(--round) 0 0; }
   @media (height >= 36rem) {

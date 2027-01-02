@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 
 import { home, sectionCopy, seo, services } from "@/lib/content";
 import { shareMeta } from "@/lib/og";
@@ -10,6 +9,7 @@ import { OrderBoard } from "@/components/sections/order-board";
 import { Pipeline } from "@/components/sections/pipeline";
 import { ServiceScenes } from "@/components/sections/service-scenes";
 import { Sized } from "@/components/shared/sized";
+import { WhenSeen } from "@/components/shared/when-seen";
 import { RichInline } from "@/components/shared/rich-text";
 
 export const metadata: Metadata = {
@@ -37,15 +37,15 @@ export default function HomePage() {
       <Hero slides={slides} />
       <Positioning />
       <ServiceScenes services={services} />
-      {/* Each interactive part starts up on its own, so none of them holds up the first screen. */}
+      {/* Each interactive part starts up as it comes near, so none of them holds up the first screen. */}
       <section id="automation" className="lit relative bg-sky">
-        <Suspense><Pipeline film heading={sectionCopy.pipeline.title} intro={sectionCopy.pipeline.description} /></Suspense>
+        <WhenSeen><Pipeline film heading={sectionCopy.pipeline.title} intro={sectionCopy.pipeline.description} /></WhenSeen>
         <div className="wrap band">
           <div className="mb-14 grid items-end gap-x-16 gap-y-5 lg:mb-20 lg:grid-cols-12">
             <h2 className="t-d1 lg:col-span-7">{sectionCopy.ecosystem.title}</h2>
             <p className="t-lead max-w-[44ch] text-body-dark lg:col-span-5"><RichInline text={sectionCopy.ecosystem.description} /></p>
           </div>
-          <Suspense><OrderBoard /></Suspense>
+          <WhenSeen><OrderBoard /></WhenSeen>
         </div>
       </section>
       <PlatformBand />

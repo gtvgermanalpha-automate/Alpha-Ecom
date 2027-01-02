@@ -5,8 +5,7 @@ import * as React from "react";
 import { shelf } from "@/lib/demo";
 import { cn, keep } from "@/lib/utils";
 
-/** Address of one kind of work inside its service page. */
-export const anchor = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+export { anchor } from "@/lib/utils";
 
 type Board = { slug: string; name: string; logo: string };
 

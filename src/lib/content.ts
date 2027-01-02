@@ -8,6 +8,7 @@
  * every article and service page to the browser. Client components take what they need as props.
  */
 
+import { anchor } from "@/lib/utils";
 import marketplacesData from "@/content/marketplaces.json";
 import servicesData from "@/content/services.json";
 import solutionsData from "@/content/solutions.json";
@@ -211,15 +212,14 @@ export const textSizes = sizesData;
 /* ─── Navigation ─── */
 
 export type NavData = {
-  services: { label: string; href: string; line: string; items: string[] }[];
-  search: { label: string; href: string }[];
+  /** The main services, each with its first three kinds of work. */
+  services: { label: string; href: string; items: { label: string; href: string }[] }[];
   solutions: { label: string; href: string; line: string }[];
   platforms: { label: string; href: string; logo: string }[];
 };
 
 export const navData: NavData = {
-  services: services.map((s) => ({ label: s.name, href: `/services/${s.slug}`, line: s.line, items: s.items.map((i) => i.title) })),
-  search: searchServices.map((m) => ({ label: m.name, href: `/services/${m.slug}` })),
+  services: services.map((s) => ({ label: s.name, href: `/services/${s.slug}`, items: s.items.slice(0, 3).map((i) => ({ label: i.title, href: `/services/${s.slug}#${anchor(i.title)}` })) })),
   solutions: solutions.map((s) => ({ label: s.name, href: `/solutions#${s.slug}`, line: s.situation })),
   platforms: platforms.map((m) => ({ label: m.name, href: `/services/${m.slug}`, logo: m.logo })),
 };

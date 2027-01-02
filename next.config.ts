@@ -80,8 +80,6 @@ const nextConfig: NextConfig = {
         (slug) => ({ source: `/services/${slug}`, destination: "/services/seo-services-for-ecommerce", permanent: false })
       ),
       ...Object.entries({
-        "social-media-marketing": "performance-marketing",
-        "ppc-and-paid-social": "performance-marketing",
         "web-development": "ecommerce-development",
         "ecommerce-website-development": "ecommerce-development",
         wordpress: "ecommerce-development",
@@ -90,6 +88,7 @@ const nextConfig: NextConfig = {
         "ai-agents": "automation-engineering",
         "custom-software": "automation-engineering",
       }).map(([from, to]) => ({ source: `/services/${from}`, destination: `/services/${to}`, permanent: false })),
+      ...["social-media-marketing", "ppc-and-paid-social"].map((slug) => ({ source: `/services/${slug}`, destination: "/services", permanent: false })),
       ...["manchester-accounting-firm-website-seo", "aesthetic-clinic-social-media", "brightline-tech"].map((slug) => ({ source: `/portfolio/${slug}`, destination: "/portfolio", permanent: false })),
     ];
   },

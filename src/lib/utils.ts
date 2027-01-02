@@ -8,3 +8,6 @@ export const keep = (text: string) => text.replace(/\b(e|co|re)-(?=[a-z])/gi, "$
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
+
+/** Address of one kind of work inside its service page. */
+export const anchor = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

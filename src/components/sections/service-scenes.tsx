@@ -14,7 +14,7 @@ export const serviceFilm: Record<Visual, { film: FilmName; focus: string; at: st
   Dispatch: { film: "racks", focus: "60% 50%", at: "items-end", shade: "linear-gradient(75deg, rgb(203 216 228 / .94) 8%, rgb(203 216 228 / 0) 60%)" },
 };
 
-/** Five full-screen films, one per service, each sliding over the one before. */
+/** Full-screen films, one per service, each sliding over the one before. */
 export function ServiceScenes({ services }: { services: Service[] }) {
   return (
     <section id="services" className="scenes bg-stone" aria-label="Services">

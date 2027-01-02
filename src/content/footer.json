@@ -2,17 +2,16 @@
   "newsletterHeading": "Get our guides by email, once a month",
   "columns": [
     { "heading": "Services", "links": [
-      { "label": "E-commerce development", "href": "/services/ecommerce-development" },
-      { "label": "Marketplace management", "href": "/services/marketplace-management" },
-      { "label": "Automation and engineering", "href": "/services/automation-engineering" },
-      { "label": "Performance marketing", "href": "/services/performance-marketing" },
-      { "label": "E-commerce operations", "href": "/services/ecommerce-operations" }
+      { "label": "E-commerce Development", "href": "/services/ecommerce-development" },
+      { "label": "Marketplace Management", "href": "/services/marketplace-management" },
+      { "label": "E-commerce Automation", "href": "/services/automation-engineering" },
+      { "label": "E-commerce Operations", "href": "/services/ecommerce-operations" }
     ] },
     { "heading": "Platforms", "links": [
       { "label": "Shopify", "href": "/services/shopify" },
+      { "label": "Amazon", "href": "/services/amazon" },
       { "label": "eBay", "href": "/services/ebay" },
       { "label": "OnBuy", "href": "/services/onbuy" },
-      { "label": "Amazon", "href": "/services/amazon" },
       { "label": "Etsy", "href": "/services/etsy" },
       { "label": "TikTok Shop", "href": "/services/tiktok-shop" }
     ] },

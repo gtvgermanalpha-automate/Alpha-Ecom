@@ -29,7 +29,7 @@
     "situation": "Sales have dropped and I can't see why.",
     "summary": "It could be traffic, price, page speed, tracking or account health. We find out which before changing anything.",
     "steps": ["Check that the numbers can be trusted", "Compare traffic, price, stock and account health", "Fix the largest leak first", "Measure again before the next change"],
-    "services": ["performance-marketing", "ecommerce-development"]
+    "services": ["ecommerce-development", "marketplace-management"]
   },
   {
     "slug": "hand-over-the-day-to-day",

@@ -10,11 +10,10 @@ import { cn } from "@/lib/utils";
 import { AlphaLogo, Logo } from "@/components/layout/logo";
 import { ButtonLink } from "@/components/ui/button";
 
-type MenuKey = "services" | "solutions" | "platforms";
+type MenuKey = "services" | "solutions";
 const MENUS: { key: MenuKey; label: string; href: string }[] = [
   { key: "services", label: "Services", href: "/services" },
   { key: "solutions", label: "Solutions", href: "/solutions" },
-  { key: "platforms", label: "Platforms", href: "/platforms" },
 ];
 const LINKS = [
   { label: "Work", href: "/portfolio" },
@@ -34,7 +33,6 @@ export function Header({ nav, email }: { nav: NavData; email: string }) {
   const [under, setUnder] = React.useState<"stone" | "paper" | null>(null);
   const [away, setAway] = React.useState(false);
   const [open, setOpen] = React.useState<MenuKey | null>(null);
-  const [preview, setPreview] = React.useState(0);
   const sheet = React.useRef<HTMLDialogElement>(null);
   const bar = React.useRef<HTMLElement>(null);
   const timer = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -91,7 +89,8 @@ export function Header({ nav, email }: { nav: NavData; email: string }) {
   };
 
   const ground = solid || open ? undefined : (under ?? "stone");
-  const isHere = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  // The platforms page lives in the Services menu.
+  const isHere = (href: string) => pathname === href || pathname.startsWith(`${href}/`) || (href === "/services" && pathname === "/platforms");
 
   return (
     <header
@@ -167,6 +166,8 @@ export function Header({ nav, email }: { nav: NavData; email: string }) {
           id={`menu-${m.key}`}
           inert={open !== m.key}
           onPointerEnter={() => clearTimeout(timer.current)}
+          // A link to another part of the same page does not change the page, so close here too.
+          onClick={(e) => (e.target as HTMLElement).closest("a") && setOpen(null)}
           className={cn(
             "absolute inset-x-0 top-full hidden overflow-hidden rounded-b-[var(--round)] bg-paper text-ink shadow-[0_50px_70px_-40px_rgb(31_33_37/0.5)] transition-[clip-path,visibility] duration-[480ms] ease-[var(--ease)] xl:block",
             open === m.key ? "visible [clip-path:inset(0_0_-4rem_0)]" : "invisible [clip-path:inset(0_0_100%_0)]"
@@ -175,42 +176,46 @@ export function Header({ nav, email }: { nav: NavData; email: string }) {
           <div className="wrap pb-11 pt-6">
             {m.key === "services" ? (
               <div className="grid grid-cols-12 gap-x-12">
-                <ul className="col-span-6">
-                  {nav.services.map((s, i) => (
-                    <li key={s.href}>
-                      <Link prefetch={open === m.key ? null : false}
-                        href={s.href}
-                        onPointerEnter={() => setPreview(i)}
-                        onFocus={() => setPreview(i)}
-                        className={cn("block py-1.5 font-display text-[2.375rem] font-[500] leading-[1.08] tracking-[-0.04em] transition-[color,transform] duration-300", preview === i ? "translate-x-2 text-strong" : "text-ink")}
-                      >
-                        {s.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-                <div className="col-span-6 border-l border-line pl-12">
-                  <div key={preview} className="swap min-h-[13.5rem]">
-                    <p className="t-lead max-w-[40ch]">{nav.services[preview]?.line}</p>
-                    <ul className="t-small mt-5 grid grid-cols-2 gap-x-6 gap-y-1.5 text-body">
-                      {nav.services[preview]?.items.map((i) => <li key={i}>{i}</li>)}
-                    </ul>
-                  </div>
+                <div className="col-span-7">
+                  <p id="menu-what" className="t-small text-body">What we do</p>
+                  <ul aria-labelledby="menu-what" className="mt-4 grid grid-cols-2 gap-x-10 gap-y-7">
+                    {nav.services.map((s) => (
+                      <li key={s.href}>
+                        <Link prefetch={open === m.key ? null : false} href={s.href} className="block py-1 font-display text-[1.5rem] font-[500] leading-tight tracking-[-0.03em] transition-colors hover:text-strong">{s.label}</Link>
+                        <ul className="mt-1.5">
+                          {s.items.map((i) => (
+                            <li key={i.href}><Link prefetch={false} href={i.href} className="t-small block py-1 text-body transition-colors hover:text-strong">{i.label}</Link></li>
+                          ))}
+                        </ul>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link prefetch={open === m.key ? null : false} href="/services" className="wire t-small mt-7 inline-block">All services</Link>
                 </div>
-                <div className="t-small col-span-12 mt-7 flex flex-wrap items-center gap-x-7 gap-y-2 border-t border-line pt-5">
-                  {nav.search.map((s) => (
-                    <Link prefetch={open === m.key ? null : false} key={s.href} href={s.href} className="text-body hover:text-strong">{s.label}</Link>
-                  ))}
-                  <Link prefetch={open === m.key ? null : false} href="/services" className="wire ml-auto">All services</Link>
+                <div className="col-span-5 flex flex-col items-start border-l border-line pl-12">
+                  <p id="menu-platforms" className="t-small text-body">Platforms we work with</p>
+                  <ul aria-labelledby="menu-platforms" className="mt-5 grid w-full grid-cols-3 gap-x-3 gap-y-5">
+                    {nav.platforms.map((p) => (
+                      <li key={p.href}>
+                        <Link prefetch={open === m.key ? null : false} href={p.href} className="group block">
+                          <span className="grid h-24 place-items-center rounded-[1.25rem] bg-mist px-5 transition-colors duration-300 group-hover:bg-stone-soft">
+                            <Image src={p.logo} alt="" width={110} height={48} className="max-h-10 w-auto max-w-full object-contain" />
+                          </span>
+                          <span className="t-small mt-2 block font-[540] group-hover:text-strong">{p.label}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link prefetch={open === m.key ? null : false} href="/platforms" className="wire t-small mt-auto inline-block">See what can sync</Link>
                 </div>
               </div>
-            ) : m.key === "solutions" ? (
+            ) : (
               <div className="grid grid-cols-12 gap-x-12">
                 <p className="t-lead col-span-3 pt-3 text-body">Start with the problem you have.</p>
                 <ul className="col-span-9">
                   {nav.solutions.map((s) => (
                     <li key={s.href} className="border-b border-line last:border-0">
-                      <Link prefetch={open === m.key ? null : false} href={s.href} onClick={() => setOpen(null)} className="group grid grid-cols-9 items-baseline gap-6 py-3.5">
+                      <Link prefetch={open === m.key ? null : false} href={s.href} className="group grid grid-cols-9 items-baseline gap-6 py-3.5">
                         <span className="col-span-6 font-display text-[1.625rem] font-[500] leading-snug tracking-[-0.03em] transition-colors group-hover:text-strong">{s.line}</span>
                         <span className="t-small col-span-3 text-body">{s.label}</span>
                       </Link>
@@ -218,25 +223,6 @@ export function Header({ nav, email }: { nav: NavData; email: string }) {
                   ))}
                 </ul>
                 <div className="t-small col-span-9 col-start-4 mt-4"><Link prefetch={open === m.key ? null : false} href="/solutions" className="wire">All solutions</Link></div>
-              </div>
-            ) : (
-              <div className="grid grid-cols-12 items-end gap-x-12">
-                <ul className="col-span-9 grid grid-cols-6 gap-3">
-                  {nav.platforms.map((p) => (
-                    <li key={p.href}>
-                      <Link prefetch={open === m.key ? null : false} href={p.href} className="group block">
-                        <span className="grid h-36 place-items-center rounded-[1.5rem] bg-white px-5 transition-colors duration-300 group-hover:bg-stone-soft">
-                          <Image src={p.logo} alt="" width={120} height={60} className="max-h-14 w-auto max-w-full object-contain" />
-                        </span>
-                        <span className="t-small mt-2.5 block font-[540] group-hover:text-strong">{p.label}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-                <div className="col-span-3">
-                  <p className="t-small text-body">Also connected: Google, Meta, payment providers and couriers.</p>
-                  <Link prefetch={open === m.key ? null : false} href="/platforms" className="wire t-small mt-4 inline-block">See what can sync</Link>
-                </div>
               </div>
             )}
           </div>
@@ -265,14 +251,32 @@ export function Header({ nav, email }: { nav: NavData; email: string }) {
                 <span className="font-display text-[2.125rem] font-[500] leading-none tracking-[-0.04em]">{m.label}</span>
                 <span className="cross" aria-hidden />
               </summary>
-              <ul className="space-y-0.5 pb-5">
-                {(m.key === "services" ? [...nav.services, ...nav.search] : nav[m.key]).map((item) => (
-                  <li key={item.href}>
-                    <Link href={item.href} className="block py-2.5 text-[1.0625rem] text-body-dark">{item.label}</Link>
-                  </li>
-                ))}
-                <li><Link href={m.href} className="block py-2.5 text-[1.0625rem] font-[540] text-white">All {m.label.toLowerCase()}</Link></li>
-              </ul>
+              {m.key === "services" ? (
+                <div className="pb-5">
+                  {[...nav.services.map((s) => ({ label: s.label, links: [{ label: "Overview", href: s.href }, ...s.items] })),
+                    { label: "Platforms we work with", links: [...nav.platforms, { label: "See what can sync", href: "/platforms" }] }].map((g) => (
+                    <details key={g.label} name="sheet-services" className="ask !border-0">
+                      <summary className="!py-3 hover:!text-silver">
+                        <span className="text-[1.1875rem] font-[520] leading-snug">{g.label}</span>
+                        <span className="cross !size-3.5" aria-hidden />
+                      </summary>
+                      <ul className="mb-2 border-l border-ink-line pl-4">
+                        {g.links.map((l) => (
+                          <li key={l.href}><Link href={l.href} aria-label={l.label === "Overview" ? `${g.label} overview` : undefined} className="block py-2.5 text-[1.0625rem] text-body-dark">{l.label}</Link></li>
+                        ))}
+                      </ul>
+                    </details>
+                  ))}
+                  <Link href={m.href} className="block py-3 text-[1.1875rem] font-[520]">All services</Link>
+                </div>
+              ) : (
+                <ul className="space-y-0.5 pb-5">
+                  {nav.solutions.map((item) => (
+                    <li key={item.href}><Link href={item.href} className="block py-2.5 text-[1.0625rem] text-body-dark">{item.label}</Link></li>
+                  ))}
+                  <li><Link href={m.href} className="block py-2.5 text-[1.0625rem] font-[540] text-white">All solutions</Link></li>
+                </ul>
+              )}
             </details>
           ))}
           {LINKS.map((l) => (

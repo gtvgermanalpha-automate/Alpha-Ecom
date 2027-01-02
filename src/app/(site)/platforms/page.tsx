@@ -23,8 +23,8 @@ export const metadata: Metadata = {
 };
 
 const around = [
-  { name: "Google", text: "Merchant Center feeds, Shopping and Search campaigns, analytics and Search Console." },
-  { name: "Meta", text: "Product catalogs and campaigns on Facebook and Instagram, with matching conversion events." },
+  { name: "Google", text: "Merchant Center product feeds, analytics and Search Console." },
+  { name: "Meta", text: "Product catalogs for your Facebook and Instagram shops, kept in step with your store." },
   { name: "Payment gateways", text: "Checkout providers set up, tested and matched against orders." },
   { name: "Couriers and fulfillment", text: "Labels, service rules and tracking numbers passed in both directions." },
   { name: "REST APIs and webhooks", text: "Direct connections where a platform offers one, with logs, retries and alerts." },

@@ -1,7 +1,7 @@
 [
   {
     "slug": "ecommerce-development",
-    "name": "E-commerce development",
+    "name": "E-commerce Development",
     "line": "Storefronts built to load fast and sell clearly.",
     "title": "Storefronts engineered to sell",
     "summary": "We design and build Shopify stores and custom storefronts, then keep improving the parts that decide a sale: product pages, search, cart and speed.",
@@ -24,7 +24,7 @@
   },
   {
     "slug": "marketplace-management",
-    "name": "Marketplace management",
+    "name": "Marketplace Management",
     "line": "eBay, OnBuy and more, run as one operation.",
     "title": "Every marketplace, run as one operation",
     "summary": "We set up, manage and expand marketplace accounts. Listings, catalog, promotions, orders and account health stay with one team that knows each platform's rules.",
@@ -47,7 +47,7 @@
   },
   {
     "slug": "automation-engineering",
-    "name": "Automation and engineering",
+    "name": "E-commerce Automation",
     "line": "The systems that keep stock, prices and orders in step.",
     "title": "Automation that runs your store's back office",
     "summary": "We build the connections between your channels, stock and couriers. A sale in one place updates every other place, and nobody has to copy anything by hand.",
@@ -71,32 +71,8 @@
     ]
   },
   {
-    "slug": "performance-marketing",
-    "name": "Performance marketing and growth",
-    "line": "Meta and Google ads that know what is in stock.",
-    "title": "Advertising connected to your catalog",
-    "summary": "We run Meta and Google campaigns from your product data, fix the tracking behind them and work on the pages people land on. Spend follows margin and stock, not guesswork.",
-    "visual": "Campaigns",
-    "items": [
-      { "title": "Meta Ads", "text": "Catalog, prospecting and creative testing across Facebook and Instagram." },
-      { "title": "Google Ads", "text": "Shopping, Search and Performance Max campaigns, built on a clean product feed." },
-      { "title": "Conversion rate optimization", "text": "Finding where buyers stop, then testing a better version." },
-      { "title": "Growth strategy", "text": "Which products, channels and offers to push next, and which to stop." },
-      { "title": "Tracking and analytics", "text": "Events that fire once, in the right place, so reports match your orders." },
-      { "title": "Retargeting", "text": "Bringing back people who looked, with stock and price still correct." },
-      { "title": "Campaign optimization", "text": "Regular work on bids, budgets, search terms and products." }
-    ],
-    "deliverables": ["A tracking check before any spend", "Campaigns in your own ad accounts", "A product feed that stays clean", "A monthly report tied to orders"],
-    "platforms": ["shopify", "seo-services-for-ecommerce", "seo-services-for-shopify", "aeo-and-geo-services"],
-    "faqs": [
-      { "question": "Do you guarantee a return on ad spend?", "answer": "No, and nobody honestly can. We agree a target with you, show what the data says each month and change course when it is not working." },
-      { "question": "Who owns the ad accounts?", "answer": "You do. We work inside your accounts, so the history and data stay with you." },
-      { "question": "Do you also handle SEO?", "answer": "Yes. We cover SEO for online stores and Shopify, plus visibility in AI search." }
-    ]
-  },
-  {
     "slug": "ecommerce-operations",
-    "name": "E-commerce operations",
+    "name": "E-commerce Operations",
     "line": "The daily work, done properly and on time.",
     "title": "The daily work behind every order",
     "summary": "We take on the running of your store: products, orders, courier bookings and reporting. You keep the decisions and the overview. We keep the day moving.",

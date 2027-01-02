@@ -26,7 +26,7 @@ export default function ServicesPage() {
   return (
     <Sized page="services">
       <PageTop title={pageCopy.services.title} intro={pageCopy.services.description} crumbs={[{ label: "Services" }]} tone="sky" />
-      <section className="on-stone bg-sky pb-[calc(var(--round)+3rem)] text-ink" aria-label="The five services">
+      <section className="on-stone bg-sky pb-[calc(var(--round)+3rem)] text-ink" aria-label="Our services">
         <div className="px-2.5 lg:-mt-10">
           <ServiceSlats items={services.map((s) => {
             const f = serviceFilm[s.visual] ?? serviceFilm.Storefront;

@@ -16,7 +16,7 @@ import { WorkVisual } from "@/components/visuals";
 import "@/styles/services.css";
 import { RichInline } from "@/components/shared/rich-text";
 
-/** Page of one of the five services. */
+/** Page of a service. */
 export function ServicePage({ service: s }: { service: Service }) {
   const f = serviceFilm[s.visual] ?? serviceFilm.Storefront;
   const next = services[(services.findIndex((x) => x.slug === s.slug) + 1) % services.length];

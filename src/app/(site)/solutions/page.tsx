@@ -25,7 +25,8 @@ export const metadata: Metadata = {
 
 /** The answer to one problem: what it needs, what happens in which order, and who does it. */
 function Answer({ solution: s }: { solution: (typeof solutions)[number] }) {
-  const f = serviceFilm[services.find((x) => x.slug === s.services[0])?.visual ?? "Storefront"];
+  // The rising steps suit a store that has stalled; the others borrow the picture of their first service.
+  const f = s.slug === "fix-a-store-that-stalled" ? serviceFilm.Campaigns : serviceFilm[services.find((x) => x.slug === s.services[0])?.visual ?? "Storefront"];
   return (
     <div className="sv-stage-answer on-stone flex flex-col bg-white text-ink">
       <div className="relative min-h-44 flex-1"><Film name={f.film} fill focus={f.focus} sizes="(max-width: 1024px) 100vw, 60vw" /></div>

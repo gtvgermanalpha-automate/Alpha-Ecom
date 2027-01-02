@@ -634,7 +634,7 @@ const defs: Omit<Collection, "validate">[] = [
       {
         key: "menuColumn",
         label:
-          "Menu: Left (selling platforms), Right (SEO services) or Hidden (not in the menu). Default = Right. The column headings are edited under Section headings",
+          "Menu: Left (selling platforms, in the Services menu), Right (SEO services, on the Services page) or Hidden (on neither). Default = Right. The column headings are edited under Section headings",
         type: "string",
         enum: MENU_COLUMNS,
       },
