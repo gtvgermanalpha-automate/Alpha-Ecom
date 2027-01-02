@@ -6,6 +6,7 @@ import * as React from "react";
 import { channels, pounds, priceFor, product, profitFor } from "@/lib/demo";
 import { cn } from "@/lib/utils";
 import { LineFilm } from "@/components/film/line-film";
+import { Hint } from "@/components/shared/hint";
 import { RichInline } from "@/components/shared/rich-text";
 
 const steps = [
@@ -72,6 +73,22 @@ export function Pipeline({ film, heading, intro }: { film?: boolean; heading?: s
     return () => window.removeEventListener("scroll", onScroll);
   }, [film]);
 
+  // Where the section is not held (small laptops), the parcel makes the trip once by itself,
+  // until the visitor presses or changes something.
+  const used = React.useRef(false);
+  React.useEffect(() => {
+    const el = track.current?.querySelector(".journey-film");
+    if (!film || !el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = setInterval(() => {
+      if (used.current || document.hidden || innerWidth < 1024 || held()) return;
+      // Only while the middle of the picture is on screen.
+      const r = el.getBoundingClientRect(), middle = (r.top + r.bottom) / 2;
+      if (middle < 0 || middle > innerHeight) return;
+      setAt((n) => Math.min(n + 1, steps.length - 1));
+    }, 4500);
+    return () => clearInterval(id);
+  }, [film]);
+
   const go = (i: number, focus = false) => {
     const n = (i + steps.length) % steps.length;
     const el = held();
@@ -118,6 +135,7 @@ export function Pipeline({ film, heading, intro }: { film?: boolean; heading?: s
       ))}
     </div>,
     <div key="listing">
+      <Hint>Press a format to see the listing change</Hint>
       <div className="flex gap-2" role="group" aria-label="Marketplace format">
         {(["ebay", "onbuy"] as const).map((m) => (
           <button key={m} type="button" aria-pressed={market === m} onClick={() => setMarket(m)} className={cn("h-11 rounded-md px-4 text-[0.9375rem] font-[540] transition-colors", market === m ? "bg-ink text-white" : "bg-ink-3 text-fore hover:bg-ink-line")}>
@@ -136,6 +154,7 @@ export function Pipeline({ film, heading, intro }: { film?: boolean; heading?: s
       <p className="t-small mt-4 text-body-dark">Same product, two formats. Simplified to stay readable.</p>
     </div>,
     <div key="price">
+      <Hint>Drag the dot and watch every price change</Hint>
       <label htmlFor="cost" className="flex items-baseline justify-between"><span>Supplier cost</span><output htmlFor="cost" className="num text-2xl font-[560] tracking-[-0.03em]">{pounds(cost)}</output></label>
       <input id="cost" type="range" min={40} max={90} value={cost} onChange={(e) => setCost(+e.target.value)} className="range mt-3 w-full" style={{ "--at": `${((cost - 40) / 50) * 100}%` } as React.CSSProperties} />
       <div className="num mt-4">
@@ -150,6 +169,7 @@ export function Pipeline({ film, heading, intro }: { film?: boolean; heading?: s
       <p className="t-small mt-4 text-body-dark">Rule: cost plus {pounds(product.delivery)} delivery, channel fee and a 22% margin, ending in .99.</p>
     </div>,
     <div key="stock">
+      <Hint>Press − or + and watch every channel</Hint>
       <div className="flex items-center justify-between gap-5">
         <span id="count">Counted on the shelf</span>
         <div className="flex items-center gap-2" role="group" aria-labelledby="count">
@@ -173,6 +193,7 @@ export function Pipeline({ film, heading, intro }: { film?: boolean; heading?: s
       </div>
     </div>,
     <div key="order">
+      <Hint>Flip the switch and see what happens</Hint>
       <label className="flex cursor-pointer items-center justify-between gap-5">
         <span>Pretend the courier&apos;s system is down</span>
         <input type="checkbox" role="switch" checked={down} onChange={(e) => setDown(e.target.checked)} className="switch" />
@@ -189,7 +210,7 @@ export function Pipeline({ film, heading, intro }: { film?: boolean; heading?: s
           </li>
         ))}
       </ol>
-      <p className="t-small mt-6 text-body-dark">{down ? "The buyer never notices. Nobody had to sit and refresh." : "Now switch the courier off and see what happens."}</p>
+      {down ? <p className="t-small mt-6 text-body-dark">The buyer never notices. Nobody had to sit and refresh.</p> : null}
     </div>,
     <div key="report" className="num">
       <p className="t-small text-body-dark">Left over per sale, after fees and delivery</p>
@@ -208,7 +229,7 @@ export function Pipeline({ film, heading, intro }: { film?: boolean; heading?: s
         })}
       </div>
       <p className="mt-5 flex items-baseline justify-between"><span>Today, all channels</span><span className="text-3xl font-[560] tracking-[-0.04em]">{pounds(channels.reduce((n, c) => n + profitFor(cost, c.fee) * sold[c.id], 0))}</span></p>
-      <p className="t-small mt-3 text-body-dark">Go back to Price synchronization, move the cost and this changes with it.</p>
+      <button type="button" onClick={() => go(3, true)} className="wire t-small mt-3 text-left">Change the cost and watch this total move</button>
     </div>,
   ];
 
@@ -233,7 +254,7 @@ export function Pipeline({ film, heading, intro }: { film?: boolean; heading?: s
 
   if (film)
     return (
-      <div ref={track} className="journey">
+      <div ref={track} className="journey" onPointerDown={() => { used.current = true; }} onKeyDown={() => { used.current = true; }}>
         <div className="journey-in wrap">
           <div className="journey-head grid items-end gap-x-16 gap-y-3 lg:grid-cols-12">
             <h2 className="t-h2 lg:col-span-8">{heading}</h2>
@@ -241,6 +262,7 @@ export function Pipeline({ film, heading, intro }: { film?: boolean; heading?: s
           </div>
           <div className="journey-film frame relative">
             <LineFilm at={at} of={steps.length} />
+            <Hint className="hint-over">Press any step below to move the parcel</Hint>
           </div>
           <div id="step-panel" role="tabpanel" aria-labelledby={`step-${at}`} className="journey-panel">
             <div key={at} className="swap">

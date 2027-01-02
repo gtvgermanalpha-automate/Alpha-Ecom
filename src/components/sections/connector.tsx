@@ -4,6 +4,7 @@ import Image from "next/image";
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
+import { Hint } from "@/components/shared/hint";
 
 type Flow = "Products" | "Prices" | "Stock" | "Orders" | "Tracking";
 type Node = { id: string; name: string; logo?: string; gives: Flow[]; takes: Flow[] };
@@ -62,6 +63,8 @@ export function Connector() {
   );
 
   return (
+    <>
+    <Hint className="mb-5">Pick a platform on each side to see what can sync</Hint>
     <div className="sv-desk lit grid gap-x-8 gap-y-9 lg:grid-cols-[13.5rem_minmax(0,1fr)_13.5rem] xl:gap-x-10">
       {bank("connect-from", "Connect", from, to, setFrom, (n) => n.gives.length > 0)}
 
@@ -100,5 +103,6 @@ export function Connector() {
 
       {bank("connect-to", "with", to, from, setTo, () => true)}
     </div>
+    </>
   );
 }

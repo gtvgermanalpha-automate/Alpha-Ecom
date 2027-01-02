@@ -5,6 +5,7 @@ import * as React from "react";
 
 import { channels, pounds, priceFor, product, shelf } from "@/lib/demo";
 import { cn } from "@/lib/utils";
+import { Hint } from "@/components/shared/hint";
 
 type Order = { no: number; channel: string; state: "New" | "Labeled" | "Sent"; fresh?: boolean };
 type Wire = { id: string; d: string };
@@ -43,7 +44,7 @@ export function OrderBoard() {
   const [orders, setOrders] = React.useState(first);
   const [today, setToday] = React.useState<Record<string, number>>({ shopify: 6, ebay: 9, onbuy: 4, amazon: 7 });
   const [hot, setHot] = React.useState<string | null>(null);
-  const [say, setSay] = React.useState("Press Buy one and watch the stock change everywhere.");
+  const [say, setSay] = React.useState("Waiting for the next sale.");
 
   // Wires are measured from the real panels, so they fit every screen size.
   React.useEffect(() => {
@@ -138,6 +139,7 @@ export function OrderBoard() {
 
   return (
     <div>
+      <Hint className="mb-5">Press Buy one and watch the stock</Hint>
       <div ref={board} className="board relative">
         <svg className="pointer-events-none absolute inset-0 size-full overflow-visible" fill="none" aria-hidden>
           {wires.map((w) => (

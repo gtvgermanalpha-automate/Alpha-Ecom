@@ -38,7 +38,7 @@ export default function HomePage() {
       <Positioning />
       <ServiceScenes services={services} />
       {/* Each interactive part starts up as it comes near, so none of them holds up the first screen. */}
-      <section id="automation" className="lit relative bg-sky">
+      <section id="automation" className="lit sheet-top z-10 bg-sky">
         <WhenSeen><Pipeline film heading={sectionCopy.pipeline.title} intro={sectionCopy.pipeline.description} /></WhenSeen>
         <div className="wrap band">
           <div className="mb-14 grid items-end gap-x-16 gap-y-5 lg:mb-20 lg:grid-cols-12">

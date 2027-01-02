@@ -12,6 +12,7 @@ import { serviceFilm } from "@/components/sections/service-scenes";
 import { ProblemStage } from "@/components/sections/service-stage";
 import { Sized } from "@/components/shared/sized";
 import "@/styles/services.css";
+import { Hint } from "@/components/shared/hint";
 import { RichInline } from "@/components/shared/rich-text";
 
 const { title, description } = seo.solutions;
@@ -59,6 +60,7 @@ export default function SolutionsPage() {
       <PageTop title={pageCopy.solutions.title} intro={pageCopy.solutions.description} crumbs={[{ label: "Solutions" }]} tone="stone" film="ride" focus="62% 50%" shade="sv-shade-Mapping" />
       <section className="lit sheet-top z-10 bg-sky" aria-label="Choose your problem">
         <div className="wrap pb-[var(--band)] pt-[var(--band-tight)]">
+          <Hint className="mb-6">Press your problem to see the plan</Hint>
           <ProblemStage items={solutions.map((s) => ({ slug: s.slug, situation: s.situation, panel: <Answer solution={s} /> }))} />
         </div>
       </section>
